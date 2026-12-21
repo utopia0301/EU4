@@ -490,19 +490,117 @@
         .tag-meta { font-size: 11.5px; color: var(--text-muted); }
         .tag-btns { display: flex; gap: 0.35rem; }
 
-        /* Combo Modal */
-        .combo-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
-        .combo-steps { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
-        .combo-step {
-            display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
-            padding: 0.6rem 0.75rem; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
-            cursor: pointer;
+        /* Combo Modal (Enhanced 2.0) */
+        .combo-modal-box { max-width: 660px; }
+        .combo-head-actions { display: flex; align-items: center; gap: 0.4rem; }
+        .combo-tabs-wrap { display: flex; flex-wrap: wrap; gap: 0.38rem; margin-bottom: 0.8rem; }
+        .combo-tab-btn {
+            display: inline-flex; align-items: center; gap: 0.3rem;
+            padding: 0.34rem 0.65rem; border-radius: 10px; font-size: 12px; font-weight: 500; font-family: inherit;
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.09); color: var(--text-muted); cursor: pointer;
+            transition: background-color 0.16s, border-color 0.16s, color 0.16s;
         }
-        .combo-step:hover { border-color: rgba(255,255,255,0.18); }
+        .combo-tab-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+        .combo-tab-btn.is-active { background: rgba(10,132,255,0.24); border-color: rgba(10,132,255,0.58); color: #fff; }
+        .combo-tab-btn.is-custom-tab { border-color: rgba(255,100,130,0.34); }
+        .combo-tab-btn.is-custom-tab.is-active { background: rgba(255,100,130,0.24); border-color: rgba(255,100,130,0.65); }
+
+        .combo-meta-bar {
+            display: flex; flex-direction: column; gap: 0.55rem;
+            padding: 0.72rem 0.85rem; margin-bottom: 0.8rem;
+            border-radius: 14px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08);
+        }
+        .combo-meta-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+        .combo-desc { margin: 0; font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+        .combo-progress-row { display: flex; align-items: center; gap: 0.65rem; }
+        .combo-progress-track { flex: 1; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.09); overflow: hidden; }
+        .combo-progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--blue), var(--green)); transition: width 0.22s ease; }
+        .combo-progress-text { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+        .combo-target-row {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+            padding-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .combo-target-label { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+        .combo-target-input {
+            width: 96px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 9px; padding: 0.3rem 0.55rem; color: var(--yellow); font-family: var(--font-mono); font-size: 12.5px; font-weight: 600;
+        }
+        .combo-target-input:focus { outline: none; border-color: var(--blue); }
+        .combo-target-input::placeholder { color: rgba(235,235,245,0.34); font-weight: 400; }
+        .combo-target-input.is-required-empty { border-color: rgba(255,159,10,0.65); }
+        .combo-target-badge { font-size: 11.5px; color: #8AC8FF; }
+
+        .combo-steps { display: flex; flex-direction: column; gap: 0.48rem; margin-bottom: 0.9rem; max-height: 44dvh; overflow-y: auto; overscroll-behavior: contain; padding-right: 2px; }
+        .combo-step {
+            display: flex; align-items: center; gap: 0.6rem;
+            padding: 0.58rem 0.72rem; border-radius: 13px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+            cursor: pointer; transition: background-color 0.16s, border-color 0.16s, opacity 0.16s;
+        }
+        .combo-step:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); }
         .combo-step.is-current { background: rgba(10,132,255,0.16); border-color: var(--blue); }
-        .combo-step.is-done { opacity: 0.55; }
-        .combo-step-cmd { font-family: var(--font-mono); font-size: 12.8px; color: #A6E22E; }
-        .combo-step-note { font-size: 11.5px; color: var(--text-muted); }
+        .combo-step.is-done { background: rgba(50,215,75,0.08); border-color: rgba(50,215,75,0.28); }
+        .combo-step.is-done .combo-step-cmd { opacity: 0.8; }
+        .combo-step.is-skipped { opacity: 0.42; }
+        .combo-step.is-skipped .combo-step-cmd { text-decoration: line-through; color: var(--text-muted); }
+
+        .combo-step-check {
+            width: 17px; height: 17px; accent-color: var(--blue); cursor: pointer; flex-shrink: 0; margin: 0;
+        }
+        .combo-step-body { flex: 1; min-width: 0; }
+        .combo-step-head { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+        .combo-step-num {
+            font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--text-muted);
+            background: rgba(255,255,255,0.07); padding: 0.05rem 0.38rem; border-radius: 6px;
+        }
+        .combo-step.is-current .combo-step-num { background: var(--blue); color: #fff; }
+        .combo-step.is-done .combo-step-num { background: var(--green); color: #000; }
+        .combo-step-cmd { font-family: var(--font-mono); font-size: 12.6px; color: #A6E22E; word-break: break-all; }
+        .combo-step-tag-hl { color: var(--yellow); font-weight: 700; }
+        .combo-step-note { font-size: 11.5px; color: var(--text-muted); margin-top: 0.18rem; line-height: 1.38; }
+        .combo-step-actions { display: flex; align-items: center; gap: 0.3rem; flex-shrink: 0; }
+        .combo-step-done-badge { font-size: 11px; color: var(--green); font-weight: 600; white-space: nowrap; }
+
+        .combo-footer { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; padding-top: 0.7rem; border-top: 1px solid rgba(255,255,255,0.08); }
+        .combo-footer-left, .combo-footer-right { display: flex; flex-wrap: wrap; gap: 0.42rem; align-items: center; }
+        .combo-kbd-hint { font-size: 11px; color: var(--text-muted); width: 100%; margin-top: 0.15rem; }
+        .combo-kbd { font-family: var(--font-mono); font-size: 10.5px; padding: 0.05rem 0.35rem; border-radius: 5px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: #fff; }
+
+        /* Combo Editor Panel */
+        .combo-editor { display: none; flex-direction: column; gap: 0.7rem; }
+        .combo-editor.is-open { display: flex; }
+        .combo-view.is-hidden { display: none; }
+        .combo-textarea {
+            width: 100%; min-height: 155px; resize: vertical;
+            background: rgba(0,0,0,0.42); border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 12px; padding: 0.65rem 0.75rem; color: #A6E22E;
+            font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55;
+        }
+        .combo-textarea:focus { outline: none; border-color: var(--blue); }
+        .combo-checkbox-row { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 12.5px; color: var(--text-muted); cursor: pointer; }
+
+        /* Floating Mini Combo Dock */
+        .combo-dock {
+            position: fixed; left: 1.25rem; bottom: max(env(safe-area-inset-bottom), 1.25rem); z-index: 64;
+            width: min(420px, calc(100vw - 14rem));
+            background: rgba(22,22,28,0.96); border: 1px solid rgba(10,132,255,0.45); border-radius: 18px;
+            padding: 0.68rem 0.82rem; box-shadow: 0 14px 36px rgba(0,0,0,0.68);
+            display: none; flex-direction: column; gap: 0.45rem;
+        }
+        .combo-dock.is-open { display: flex; }
+        .combo-dock-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+        .combo-dock-title { font-size: 12px; font-weight: 600; color: #FFD082; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .combo-dock-main { display: flex; align-items: center; justify-content: space-between; gap: 0.55rem; }
+        .combo-dock-cmd { font-family: var(--font-mono); font-size: 12.2px; color: #A6E22E; word-break: break-all; flex: 1; min-width: 0; }
+        @media (max-width: 767px) {
+            .combo-dock {
+                left: 0.75rem; right: 0.75rem; width: auto;
+                bottom: calc(max(env(safe-area-inset-bottom), 1rem) + 3.4rem);
+            }
+            .combo-target-input { font-size: 16px; width: 92px; }
+            .combo-textarea { font-size: 15px; }
+            .combo-steps { max-height: 38dvh; }
+        }
 
         /* Custom Form */
         .form-grid { display: flex; flex-direction: column; gap: 0.75rem; }
@@ -678,7 +776,7 @@
                         <svg class="ico"><use href="#i-flag"/></svg> 国家 Tag 速查 (976)
                     </button>
                     <button type="button" id="openComboModalBtn" class="tool-btn is-orange">
-                        <svg class="ico"><use href="#i-play"/></svg> 开局连招
+                        <svg class="ico"><use href="#i-play"/></svg> 开局连招 (9+)
                     </button>
                     <button type="button" id="openCustomModalBtn" class="tool-btn">
                         <svg class="ico"><use href="#i-plus"/></svg> 自定义 / 备份
@@ -843,19 +941,104 @@
 
     <!-- Opening Combo Modal -->
     <div id="comboModalOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="comboModalTitle">
-        <div class="modal-box">
-            <div class="modal-head">
+        <div class="modal-box combo-modal-box">
+            <div class="modal-head" style="margin-bottom:0.7rem;">
                 <h2 id="comboModalTitle" class="modal-title">开局连招 · 逐条复制助手</h2>
-                <button type="button" class="close-modal-btn" data-close="comboModalOverlay" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button>
+                <div class="combo-head-actions">
+                    <button type="button" id="comboMinimizeBtn" class="tool-btn is-ghost" style="padding:0.3rem 0.6rem;font-size:12px;" title="收起为页面底部迷你连招条，方便边查指令或双屏连按">收起浮条</button>
+                    <button type="button" id="comboNewBtn" class="tool-btn is-orange" style="padding:0.3rem 0.6rem;font-size:12px;">
+                        <svg class="ico"><use href="#i-plus"/></svg> 新建连招
+                    </button>
+                    <button type="button" class="close-modal-btn" data-close="comboModalOverlay" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button>
+                </div>
             </div>
-            <div id="comboTabs" class="combo-tabs"></div>
-            <div id="comboSteps" class="combo-steps"></div>
-            <div style="display:flex;gap:0.6rem;justify-content:space-between;align-items:center;flex-wrap:wrap;">
-                <button type="button" id="comboResetBtn" class="tool-btn is-ghost">重置进度</button>
-                <button type="button" id="comboNextBtn" class="tool-btn is-accent" style="padding:0.55rem 1.1rem;font-size:13.5px;">
-                    <svg class="ico"><use href="#i-copy"/></svg> <span id="comboNextLabel">复制第 1 条</span>
-                </button>
+
+            <div id="comboView" class="combo-view">
+                <div id="comboTabs" class="combo-tabs-wrap"></div>
+
+                <div class="combo-meta-bar">
+                    <div class="combo-meta-top">
+                        <p id="comboDesc" class="combo-desc"></p>
+                        <div style="display:flex;gap:0.35rem;flex-shrink:0;">
+                            <button type="button" id="comboCloneEditBtn" class="tool-btn is-ghost" style="padding:0.22rem 0.52rem;font-size:11.5px;">基于此套微调</button>
+                            <button type="button" id="comboDeleteCustomBtn" class="tool-btn is-ghost" style="padding:0.22rem 0.52rem;font-size:11.5px;color:var(--red);display:none;">删除</button>
+                        </div>
+                    </div>
+                    <div class="combo-progress-row">
+                        <div class="combo-progress-track" aria-hidden="true"><div id="comboProgressFill" class="combo-progress-fill"></div></div>
+                        <span id="comboProgressText" class="combo-progress-text">0 / 0</span>
+                    </div>
+                    <div id="comboTargetRow" class="combo-target-row">
+                        <label for="comboTargetInput" class="combo-target-label">目标国家 Tag：</label>
+                        <input id="comboTargetInput" type="text" maxlength="6" autocomplete="off" spellcheck="false" placeholder="留空=本国" class="combo-target-input">
+                        <button type="button" id="comboSyncGlobalBtn" class="tool-btn is-ghost" style="padding:0.22rem 0.5rem;font-size:11.5px;">同步全局</button>
+                        <button type="button" id="comboClearTargetBtn" class="tool-btn is-ghost" style="padding:0.22rem 0.5rem;font-size:11.5px;">本国</button>
+                        <span id="comboTargetBadge" class="combo-target-badge"></span>
+                    </div>
+                </div>
+
+                <div id="comboSteps" class="combo-steps"></div>
+
+                <div class="combo-footer">
+                    <div class="combo-footer-left">
+                        <button type="button" id="comboPrevBtn" class="tool-btn is-ghost" style="padding:0.42rem 0.65rem;">上一步</button>
+                        <button type="button" id="comboResetBtn" class="tool-btn is-ghost" style="padding:0.42rem 0.65rem;">重置</button>
+                        <button type="button" id="comboCopyAllBtn" class="tool-btn" style="padding:0.42rem 0.7rem;" title="将已勾选步骤整理成清单复制，方便分享或备忘">复制清单</button>
+                    </div>
+                    <div class="combo-footer-right">
+                        <button type="button" id="comboNextBtn" class="tool-btn is-accent" style="padding:0.52rem 1.05rem;font-size:13.2px;">
+                            <svg class="ico"><use href="#i-copy"/></svg> <span id="comboNextLabel">复制第 1 条</span>
+                        </button>
+                    </div>
+                    <div class="combo-kbd-hint">提示：勾选框可自由跳过不需要的步骤；弹窗打开时按 <span class="combo-kbd">Space</span> 可直接复制下一条并推进。</div>
+                </div>
             </div>
+
+            <!-- Custom Combo Editor View -->
+            <form id="comboEditorForm" class="combo-editor">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+                    <strong id="comboEditorHeading" style="font-size:14.5px;color:#fff;">新建自定义连招</strong>
+                    <button type="button" id="comboEditorCancelBtn" class="tool-btn is-ghost" style="padding:0.28rem 0.65rem;font-size:12px;">返回列表</button>
+                </div>
+                <div class="form-row">
+                    <label for="ceName">连招名称 *</label>
+                    <input id="ceName" type="text" required maxlength="28" placeholder="如：拜占庭破局开局" class="form-control">
+                </div>
+                <div class="form-row">
+                    <label for="ceDesc">一句话说明（可选）</label>
+                    <input id="ceDesc" type="text" maxlength="80" placeholder="如：先砸奥斯曼再补满钱和人力" class="form-control">
+                </div>
+                <div class="form-row">
+                    <label for="ceSteps">指令列表 *（每行一条，支持「指令 # 注释」格式，也可写 {TAG} 自动替换目标国家）</label>
+                    <textarea id="ceSteps" required class="combo-textarea" placeholder="cash 5000 # 5000 启动资金&#10;manpower 50 # 5万预备人力&#10;event 5060 {TAG} # 给目标砸彗星"></textarea>
+                    <p class="form-hint">不写 # 注释时将自动匹配内置中文注释；最多 30 条。</p>
+                </div>
+                <label class="combo-checkbox-row">
+                    <input id="ceRequireTag" type="checkbox" style="width:16px;height:16px;accent-color:var(--orange);">
+                    <span>强制要求填写目标国家 Tag（适用于搞崩宿敌类连招，防止误伤本国）</span>
+                </label>
+                <div style="display:flex;justify-content:flex-end;gap:0.5rem;padding-top:0.5rem;border-top:1px solid rgba(255,255,255,0.08);">
+                    <button type="button" id="comboEditorCancelBtn2" class="tool-btn is-ghost">取消</button>
+                    <button type="submit" class="tool-btn is-accent" style="padding:0.48rem 1rem;">保存连招</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Mini Combo Dock -->
+    <div id="comboDock" class="combo-dock" role="region" aria-label="迷你连招条">
+        <div class="combo-dock-top">
+            <span id="comboDockTitle" class="combo-dock-title">连招助手</span>
+            <div style="display:flex;align-items:center;gap:0.3rem;flex-shrink:0;">
+                <button type="button" id="comboDockExpandBtn" class="tool-btn is-ghost" style="padding:0.18rem 0.48rem;font-size:11px;">展开</button>
+                <button type="button" id="comboDockCloseBtn" class="tool-btn is-ghost" style="padding:0.18rem 0.42rem;font-size:11px;" aria-label="关闭迷你连招条">✕</button>
+            </div>
+        </div>
+        <div class="combo-dock-main">
+            <code id="comboDockCmd" class="combo-dock-cmd"></code>
+            <button type="button" id="comboDockCopyBtn" class="tool-btn is-accent" style="padding:0.38rem 0.72rem;font-size:12px;flex-shrink:0;">
+                <svg class="ico"><use href="#i-copy"/></svg> <span id="comboDockBtnText">下一条</span>
+            </button>
         </div>
     </div>
 
@@ -942,10 +1125,14 @@
         const STORAGE_KEYS = {
             favs: 'eu4_console_favs_v3',
             history: 'eu4_console_history_v3',
-            custom: 'eu4_console_custom_v3'
+            custom: 'eu4_console_custom_v3',
+            combos: 'eu4_console_combos_v3'
         };
         const MAX_IMPORT_BYTES = 512 * 1024;
         const MAX_CUSTOM_ITEMS = 200;
+        const MAX_CUSTOM_COMBOS = 40;
+        const MAX_COMBO_STEPS = 30;
+        const SAFE_COMBO_ID_RE = /^combo_[a-zA-Z0-9_-]{1,40}$/;
         const MAX_FAV_ITEMS = 500;
         const VALID_TYPES = new Set(['breakthrough', 'monarch', 'general', 'religion', 'event']);
         const VALID_INPUTS = new Set(['none', 'number', 'tag', 'optional_tag', 'province', 'optional_prov', 'prov_pair', 'cot_pair', 'cb_pair', 'num_opt_tag', 'estate_pair', 'idea_pair', 'leader_pips', 'date_str', 'text']);
@@ -1607,66 +1794,109 @@
             {
                 id: "god_ruler",
                 name: "6/6/6 完美神君开局",
+                desc: "刷出高属性继承人并立刻登基，叠加长生不老与两项核心军事/外交特质。",
                 steps: [
-                    { cmd: "event 9469", note: "Lux Stella 三选一（可选单项为 6 的继承人，也可改用 dynastic_events.3）" },
-                    { cmd: "die", note: "送走现任君主，让神君立刻登基" },
-                    { cmd: "add_trait immortal_personality", note: "赋予长生不老特质" },
-                    { cmd: "add_trait strict_personality", note: "训练度 +5%" },
-                    { cmd: "add_trait careful_personality", note: "侵略扩张 -10%" }
+                    { cmd: "event 9469", note: "Lux Stella 三选一（可选单项为 6 的继承人，也可改用 dynastic_events.3）", taggable: true },
+                    { cmd: "die", note: "送走现任君主，让新神君立刻登基", taggable: true },
+                    { cmd: "add_trait immortal_personality", note: "赋予长生不老特质（不会自然老死）" },
+                    { cmd: "add_trait strict_personality", note: "训练度 +5.0%" },
+                    { cmd: "add_trait careful_personality", note: "侵略扩张影响 -10.0%" }
                 ]
             },
             {
                 id: "fast_start",
                 name: "资源拉满极速起步",
+                desc: "一次性补齐杜卡特资金、人力、三围点数、稳定度、腐败清零与政府改革进度。",
                 steps: [
-                    { cmd: "cash 10000", note: "10000 杜卡特起步资金" },
-                    { cmd: "manpower 100", note: "10 万预备人力" },
-                    { cmd: "powerpoints", note: "三围点数全拉满" },
-                    { cmd: "stability 3", note: "稳定度拉满 +3" },
-                    { cmd: "corrupt 0", note: "腐败清零" }
+                    { cmd: "cash 10000", note: "10000 杜卡特起步资金", taggable: true },
+                    { cmd: "manpower 100", note: "10 万预备人力", taggable: true },
+                    { cmd: "powerpoints", note: "行政/外交/军事点数全拉满", taggable: true },
+                    { cmd: "stability 3", note: "稳定度拉满 +3", taggable: true },
+                    { cmd: "corrupt 0", note: "腐败度清零", taggable: true },
+                    { cmd: "reformprogress 500", note: "增加 500 政府改革进度", taggable: true }
                 ]
             },
             {
                 id: "god_mode",
-                name: "全图上帝视角 + 强制和谈",
+                name: "全图视野 + 强制和谈",
+                desc: "驱散黑云与战争迷雾，开启 AI 无条件同意和满战分，适合快速测试外交与版图。",
                 steps: [
-                    { cmd: "ti", note: "开启全地图视野" },
-                    { cmd: "fow", note: "关闭战争迷雾" },
-                    { cmd: "yesman", note: "AI 无条件接受外交提案" },
-                    { cmd: "winwars", note: "所有战争分数直接 100%" }
+                    { cmd: "ti", note: "开启/关闭全地图探索视野" },
+                    { cmd: "fow", note: "关闭/开启战争迷雾" },
+                    { cmd: "yesman", note: "AI 无条件接受外交与和谈提案" },
+                    { cmd: "winwars", note: "当前参与的所有战争分数直接 100%" }
                 ]
             },
             {
                 id: "military_god",
                 name: "战争机器满配套餐",
+                desc: "拉满陆军传统/职业度/操练度并刷出 6/6/6/6 陆海双将；锁 9 骰子默认不勾选以防敌我同效。",
                 steps: [
-                    { cmd: "army_tradition 100", note: "陆军传统拉满 100" },
-                    { cmd: "army_professionalism 100", note: "陆军职业度拉满 100" },
-                    { cmd: "army_drill 100", note: "全军操练度拉满 100" },
-                    { cmd: "leader 6 6 6 6", note: "生成 6/6/6/6 完美陆军将领" },
-                    { cmd: "admiral 6 6 6 6", note: "生成 6/6/6/6 完美海军提督" },
-                    { cmd: "combat_dice 9", note: "固定全图双方战斗骰子为 9（对敌我均生效，用完输 -1 恢复）" }
+                    { cmd: "army_tradition 100", note: "陆军传统拉满 100", taggable: true },
+                    { cmd: "army_professionalism 100", note: "陆军职业度拉满 100", taggable: true },
+                    { cmd: "army_drill 100", note: "全军操练度拉满 100", taggable: true },
+                    { cmd: "leader 6 6 6 6", note: "生成 6/6/6/6 完美陆军将领", taggable: true },
+                    { cmd: "admiral 6 6 6 6", note: "生成 6/6/6/6 完美海军提督", taggable: true },
+                    { cmd: "combat_dice 9", note: "可选：固定全图双方骰子为 9（对敌我均生效，用完输 combat_dice -1 恢复）", defaultEnabled: false }
                 ]
             },
             {
                 id: "court_and_country",
-                name: "宫廷与国家 +20 专制上限速刷",
+                name: "宫廷与国家 +20 专制",
+                desc: "先把专制度拉到 100，再连续触发并秒结算「宫廷与国家」，永久拿满 +20 最大专制度。",
                 steps: [
-                    { cmd: "absolutism 100", note: "先将当前专制度拉满至 100（需 ≥65）" },
-                    { cmd: "event court_and_country.1", note: "强制爆发「宫廷与国家」灾难" },
-                    { cmd: "event court_and_country.100", note: "立刻结算灾难，永久获得 +20 最大专制度" }
+                    { cmd: "absolutism 100", note: "先将当前专制度拉满至 100（结算需 ≥65）", taggable: true },
+                    { cmd: "event court_and_country.1", note: "强制爆发「宫廷与国家」灾难", taggable: true },
+                    { cmd: "event court_and_country.100", note: "立刻结算灾难，永久获得 +20 最大专制度", taggable: true }
                 ]
             },
             {
                 id: "eternal_buffs",
-                name: "永生神君强力 Buff 叠满套餐",
+                name: "永生神君强力 Buff 叠满",
+                desc: "先上长生不老，再叠加米马尔·希南、希腊妻子、腓特烈改革、德·维特与骑士比武强力修正。",
                 steps: [
-                    { cmd: "add_trait immortal_personality", note: "先给现任君主赋予长生不老（保证君主Buff永久生效）" },
-                    { cmd: "event flavor_tur.3374", note: "米马尔·希南：发展度花费 -10%、建造花费 -10%" },
-                    { cmd: "event flavor_tur.3377", note: "希腊妻子：科技花费 -10%、理念花费 -10%" },
-                    { cmd: "event flavor_brapru.3530", note: "腓特烈大帝开明改革（Wiki 已确认事件 ID）" },
-                    { cmd: "event flavor_hol.3713", note: "德·维特：外交声誉 +1、外交关系 +1" },
-                    { cmd: "event cultural_event.5", note: "最后的骑士比武：陆军士气 +10%" }
+                    { cmd: "add_trait immortal_personality", note: "先给现任君主赋予长生不老（保证君主 Buff 长期生效）" },
+                    { cmd: "event flavor_tur.3374", note: "米马尔·希南：发展度花费 -10%、建造花费 -10%", taggable: true },
+                    { cmd: "event flavor_tur.3377", note: "希腊妻子：科技花费 -10%、理念花费 -10%", taggable: true },
+                    { cmd: "event flavor_brapru.3530", note: "腓特烈大帝开明改革（Wiki 已确认事件 ID）", taggable: true },
+                    { cmd: "event flavor_hol.3713", note: "德·维特：外交声誉 +1、外交关系 +1", taggable: true },
+                    { cmd: "event cultural_event.5", note: "最后的骑士比武：陆军士气 +10%、陆军传统与威望", taggable: true }
+                ]
+            },
+            {
+                id: "celestial_empire",
+                name: "天朝大明/大清天命稳局",
+                desc: "适合中华皇帝开局稳天命、清腐败，并触发传国玉玺、科举大考与大明盛世延长黄金时代。",
+                steps: [
+                    { cmd: "mandate 100", note: "中华天命拉满至 100", taggable: true },
+                    { cmd: "stability 3", note: "稳定度拉满 +3", taggable: true },
+                    { cmd: "corrupt 0", note: "腐败度清零", taggable: true },
+                    { cmd: "event 11102", note: "传国玉玺：提升正统/天命与威望", taggable: true },
+                    { cmd: "event 11100", note: "科举大考：获取行政点数或贤能", taggable: true },
+                    { cmd: "event flavor_mng.41", note: "大明盛世：延长黄金时代 10 年或获丰厚三围点数（统御 DLC）", taggable: true }
+                ]
+            },
+            {
+                id: "hre_emperor",
+                name: "神罗皇帝极速统合",
+                desc: "拉满帝国权威、威望与正统性，配合 yesman 可在选帝侯与帝国改革表决中一键全票通过。",
+                steps: [
+                    { cmd: "imperial_authority 100", note: "神罗帝国权威拉满 100", taggable: true },
+                    { cmd: "prestige 100", note: "威望拉满 100", taggable: true },
+                    { cmd: "legitimacy 100", note: "正统性拉满 100", taggable: true },
+                    { cmd: "yesman", note: "AI 无条件同意改革与外交提案（用完再输一次关闭）" }
+                ]
+            },
+            {
+                id: "wreck_rival",
+                name: "定向搞崩宿敌（需填 Tag）",
+                desc: "给宿敌定向砸彗星、引爆内战并送走君主/继承人；必须填写目标国家 Tag 以免误伤本国。",
+                requireTag: true,
+                steps: [
+                    { cmd: "event 5060", note: "彗星掠过：稳定度 -1（可反复连点狂砸）", taggable: true },
+                    { cmd: "event civil_war.1", note: "定向引爆通用内战灾难", taggable: true },
+                    { cmd: "die", note: "目标现任君主立刻暴毙（再掉 1 稳定）", taggable: true },
+                    { cmd: "kill_heir", note: "目标现任继承人立刻暴毙", taggable: true }
                 ]
             }
         ];
@@ -1821,6 +2051,61 @@
         const rawCustom = loadStorage(STORAGE_KEYS.custom, []);
         let customItems = Array.isArray(rawCustom)
             ? rawCustom.map((x, idx) => normalizeCustomItem(x, idx)).filter(Boolean).slice(0, MAX_CUSTOM_ITEMS)
+            : [];
+
+        const TAGGABLE_CMD_HEADS = new Set([
+            'event', 'testevent', 'die', 'kill_heir', 'cash', 'manpower', 'sailors',
+            'powerpoints', 'adm', 'dip', 'mil', 'stability', 'prestige', 'legitimacy',
+            'add_republican_tradition', 'horde_unity', 'devotion', 'corrupt', 'exhaust',
+            'inflation', 'mandate', 'imperial_authority', 'absolutism', 'reformprogress',
+            'army_professionalism', 'army_tradition', 'navy_tradition', 'innovativeness',
+            'splendor', 'army_drill', 'crownland', 'age_ruler', 'age_heir', 'leader',
+            'admiral', 'add_pi', 'add_pa', 'church_power', 'authority', 'ai',
+            'tag', 'integrate', 'vassalize', 'form_union', 'clearae', 'annex', 'create_march'
+        ]);
+
+        function inferStepTaggable(cmd) {
+            const clean = sanitizeArg(cmd);
+            if (!clean) return false;
+            if (/\{TAG\}/i.test(clean)) return true;
+            const head = clean.split(' ')[0].toLowerCase();
+            return TAGGABLE_CMD_HEADS.has(head);
+        }
+
+        function normalizeCustomCombo(raw, fallbackIdx) {
+            if (!raw || typeof raw !== 'object') return null;
+            const name = sanitizeArg(raw.name).slice(0, 28);
+            if (!name || !Array.isArray(raw.steps)) return null;
+            const steps = [];
+            for (let i = 0; i < raw.steps.length && steps.length < MAX_COMBO_STEPS; i++) {
+                const st = raw.steps[i];
+                if (!st || typeof st !== 'object') continue;
+                const cmd = sanitizeArg(st.cmd).slice(0, 120);
+                if (!cmd) continue;
+                const note = sanitizeArg(st.note || '').slice(0, 120);
+                steps.push({
+                    cmd,
+                    note,
+                    taggable: typeof st.taggable === 'boolean' ? st.taggable : inferStepTaggable(cmd)
+                });
+            }
+            if (!steps.length) return null;
+            const rawId = typeof raw.id === 'string' && SAFE_COMBO_ID_RE.test(raw.id)
+                ? raw.id
+                : `combo_${Date.now()}_${fallbackIdx}`;
+            return {
+                id: rawId,
+                name,
+                desc: sanitizeArg(raw.desc || '').slice(0, 80),
+                requireTag: Boolean(raw.requireTag),
+                steps,
+                isCustomCombo: true
+            };
+        }
+
+        const rawCombos = loadStorage(STORAGE_KEYS.combos, []);
+        let customCombos = Array.isArray(rawCombos)
+            ? rawCombos.map((x, idx) => normalizeCustomCombo(x, idx)).filter(Boolean).slice(0, MAX_CUSTOM_COMBOS)
             : [];
 
         let globalTag = '';
@@ -2702,6 +2987,7 @@
             function refreshGlobalLinkedPreviews() {
                 updateGlobalFieldStyles();
                 updateEventRunnerPreview();
+                renderComboDock();
                 for (let i = 0; i < cards.length; i++) {
                     const item = cards[i];
                     if (['tag', 'optional_tag', 'province', 'optional_prov', 'prov_pair', 'cot_pair'].includes(item.inputType) || item.isReligion) {
@@ -3130,90 +3416,580 @@
                 }
             });
 
-            // === Opening Combo Helper ===
-            let activeComboIdx = 0;
-            let activeStepIdx = 0;
+            // === Opening Combo Helper 2.0 (Custom Combos + Step Skip/Done + Target Tag + Mini Dock + Spacebar) ===
+            let activeComboId = COMBO_PRESETS[0].id;
+            let comboTargetTag = '';
+            let editingComboId = null;
+            const comboStates = new Map(); // id -> { cursor, done: Set<number>, skipped: Set<number> }
+
+            const comboModalOverlay = document.getElementById('comboModalOverlay');
+            const comboViewEl = document.getElementById('comboView');
+            const comboEditorForm = document.getElementById('comboEditorForm');
+            const comboEditorHeading = document.getElementById('comboEditorHeading');
             const comboTabsEl = document.getElementById('comboTabs');
+            const comboDescEl = document.getElementById('comboDesc');
+            const comboCloneEditBtn = document.getElementById('comboCloneEditBtn');
+            const comboDeleteCustomBtn = document.getElementById('comboDeleteCustomBtn');
+            const comboProgressFill = document.getElementById('comboProgressFill');
+            const comboProgressText = document.getElementById('comboProgressText');
+            const comboTargetRow = document.getElementById('comboTargetRow');
+            const comboTargetInput = document.getElementById('comboTargetInput');
+            const comboTargetBadge = document.getElementById('comboTargetBadge');
             const comboStepsEl = document.getElementById('comboSteps');
             const comboNextLabel = document.getElementById('comboNextLabel');
+            const comboPrevBtn = document.getElementById('comboPrevBtn');
+            const comboDock = document.getElementById('comboDock');
+            const comboDockTitle = document.getElementById('comboDockTitle');
+            const comboDockCmd = document.getElementById('comboDockCmd');
+            const comboDockBtnText = document.getElementById('comboDockBtnText');
 
-            function renderCombo() {
-                const preset = COMBO_PRESETS[activeComboIdx];
+            function getAllCombos() {
+                return [...customCombos, ...COMBO_PRESETS];
+            }
+
+            function getActiveCombo() {
+                const all = getAllCombos();
+                const found = all.find((c) => c.id === activeComboId);
+                if (found) return found;
+                activeComboId = all[0].id;
+                return all[0];
+            }
+
+            function getComboState(preset) {
+                if (!comboStates.has(preset.id)) {
+                    const skipped = new Set();
+                    preset.steps.forEach((st, i) => {
+                        if (st.defaultEnabled === false) skipped.add(i);
+                    });
+                    const firstEnabled = preset.steps.findIndex((_, i) => !skipped.has(i));
+                    comboStates.set(preset.id, {
+                        cursor: firstEnabled >= 0 ? firstEnabled : 0,
+                        done: new Set(),
+                        skipped
+                    });
+                }
+                return comboStates.get(preset.id);
+            }
+
+            function getEffectiveComboTag() {
+                return sanitizeTag(comboTargetTag);
+            }
+
+            function resolveStepCommand(step, tagVal) {
+                const base = sanitizeArg(step.cmd);
+                const hasPlaceholder = /\{TAG\}/i.test(base);
+                if (hasPlaceholder) {
+                    if (!tagVal) return { full: base, appliedTag: '', missingPlaceholder: true };
+                    return { full: base.replace(/\{TAG\}/gi, tagVal), appliedTag: tagVal, missingPlaceholder: false };
+                }
+                if (tagVal && step.taggable) {
+                    return { full: `${base} ${tagVal}`, appliedTag: tagVal, missingPlaceholder: false };
+                }
+                return { full: base, appliedTag: '', missingPlaceholder: false };
+            }
+
+            function getStepNote(step, resolvedCmd) {
+                if (step.note) {
+                    const tagVal = getEffectiveComboTag();
+                    if (tagVal && (step.taggable || /\{TAG\}/i.test(step.cmd))) {
+                        return `${step.note} · ${formatTargetLabel(tagVal)}`;
+                    }
+                    return step.note;
+                }
+                return resolveCommandNote(resolvedCmd);
+            }
+
+            function findNextEnabledIndex(preset, st, fromIdx, preferUndone = true) {
+                const n = preset.steps.length;
+                if (preferUndone) {
+                    for (let i = Math.max(0, fromIdx); i < n; i++) {
+                        if (!st.skipped.has(i) && !st.done.has(i)) return i;
+                    }
+                    for (let i = 0; i < Math.min(fromIdx, n); i++) {
+                        if (!st.skipped.has(i) && !st.done.has(i)) return i;
+                    }
+                }
+                for (let i = Math.max(0, fromIdx); i < n; i++) {
+                    if (!st.skipped.has(i)) return i;
+                }
+                return -1;
+            }
+
+            function renderComboDock() {
+                if (!comboDock.classList.contains('is-open')) return;
+                const preset = getActiveCombo();
+                const st = getComboState(preset);
+                const enabledTotal = preset.steps.filter((_, i) => !st.skipped.has(i)).length;
+                const doneEnabled = preset.steps.filter((_, i) => !st.skipped.has(i) && st.done.has(i)).length;
+                const tagVal = getEffectiveComboTag();
+                const tagSuffix = tagVal ? ` [${tagVal}]` : '';
+                comboDockTitle.textContent = `${preset.name}${tagSuffix} · ${doneEnabled}/${enabledTotal}`;
+
+                if (enabledTotal === 0) {
+                    comboDockCmd.textContent = '已跳过全部步骤，请展开重新勾选';
+                    comboDockBtnText.textContent = '展开';
+                    return;
+                }
+                if (doneEnabled >= enabledTotal) {
+                    comboDockCmd.textContent = '✓ 本套连招已全部复制完成';
+                    comboDockBtnText.textContent = '重来';
+                    return;
+                }
+                const nextIdx = (!st.skipped.has(st.cursor) && !st.done.has(st.cursor) && st.cursor < preset.steps.length)
+                    ? st.cursor
+                    : findNextEnabledIndex(preset, st, st.cursor, true);
+                if (nextIdx >= 0) {
+                    st.cursor = nextIdx;
+                    const resolved = resolveStepCommand(preset.steps[nextIdx], tagVal);
+                    comboDockCmd.textContent = `${nextIdx + 1}. ${resolved.full}`;
+                    comboDockBtnText.textContent = `复制 #${nextIdx + 1}`;
+                }
+            }
+
+            function renderCombo(scrollCurrentIntoView = false) {
+                const all = getAllCombos();
+                const preset = getActiveCombo();
+                const st = getComboState(preset);
+                const tagVal = getEffectiveComboTag();
+
+                // 1. Tabs
                 const tabFrag = document.createDocumentFragment();
-                COMBO_PRESETS.forEach((p, idx) => {
+                all.forEach((p) => {
                     const b = document.createElement('button');
                     b.type = 'button';
-                    b.className = idx === activeComboIdx ? 'tool-btn is-accent' : 'tool-btn';
-                    b.textContent = p.name;
-                    b.dataset.comboIdx = String(idx);
+                    b.className = 'combo-tab-btn'
+                        + (p.id === preset.id ? ' is-active' : '')
+                        + (p.isCustomCombo ? ' is-custom-tab' : '');
+                    b.textContent = p.isCustomCombo ? `★ ${p.name}` : p.name;
+                    b.dataset.comboId = p.id;
                     tabFrag.appendChild(b);
                 });
                 comboTabsEl.replaceChildren(tabFrag);
 
+                // 2. Meta & Progress
+                comboDescEl.textContent = preset.desc || (preset.isCustomCombo ? '自定义连招：点击任意步骤单条复制，或按 Space 顺次推进。' : '');
+                comboCloneEditBtn.textContent = preset.isCustomCombo ? '编辑连招' : '基于此套微调';
+                comboDeleteCustomBtn.style.display = preset.isCustomCombo ? 'inline-flex' : 'none';
+
+                const total = preset.steps.length;
+                const enabledCount = preset.steps.filter((_, i) => !st.skipped.has(i)).length;
+                const doneCount = preset.steps.filter((_, i) => !st.skipped.has(i) && st.done.has(i)).length;
+                const skippedCount = total - enabledCount;
+                const pct = enabledCount > 0 ? Math.round((doneCount / enabledCount) * 100) : 0;
+                comboProgressFill.style.width = `${pct}%`;
+                comboProgressText.textContent = skippedCount > 0
+                    ? `已完成 ${doneCount} / ${enabledCount}（跳过 ${skippedCount}）`
+                    : `已完成 ${doneCount} / ${enabledCount}`;
+
+                // 3. Target Tag bar (only shown if at least 1 step supports tag or combo requires tag)
+                const hasAnyTaggable = Boolean(preset.requireTag) || preset.steps.some((s) => s.taggable || /\{TAG\}/i.test(s.cmd));
+                comboTargetRow.style.display = hasAnyTaggable ? 'flex' : 'none';
+                if (comboTargetInput.value !== tagVal) comboTargetInput.value = tagVal;
+                comboTargetInput.classList.toggle('is-required-empty', Boolean(preset.requireTag) && !tagVal);
+                comboTargetInput.placeholder = preset.requireTag ? '必填：如 TUR' : '留空=本国';
+                if (tagVal) {
+                    const cn = COUNTRY_TAG_MAP[tagVal] || describeDynamicTag(tagVal);
+                    comboTargetBadge.textContent = cn ? `当前目标：${cn}` : `当前目标：${tagVal}`;
+                } else {
+                    comboTargetBadge.textContent = preset.requireTag ? '⚠ 请先填写宿敌 Tag（防误伤本国）' : '未指定，默认作用于本国';
+                }
+
+                // Ensure cursor points to a valid step if possible
+                if (enabledCount > 0 && (st.cursor < 0 || st.cursor >= total || st.skipped.has(st.cursor))) {
+                    const nextIdx = findNextEnabledIndex(preset, st, 0, true);
+                    if (nextIdx >= 0) st.cursor = nextIdx;
+                }
+
+                // 4. Steps
                 const stepFrag = document.createDocumentFragment();
-                preset.steps.forEach((st, idx) => {
+                let currentRowEl = null;
+                preset.steps.forEach((step, idx) => {
+                    const isSkipped = st.skipped.has(idx);
+                    const isDone = !isSkipped && st.done.has(idx);
+                    const isCurrent = !isSkipped && idx === st.cursor && doneCount < enabledCount;
+                    const resolved = resolveStepCommand(step, tagVal);
+
                     const row = document.createElement('div');
-                    row.className = 'combo-step' + (idx === activeStepIdx ? ' is-current' : (idx < activeStepIdx ? ' is-done' : ''));
+                    row.className = 'combo-step'
+                        + (isSkipped ? ' is-skipped' : '')
+                        + (isDone ? ' is-done' : '')
+                        + (isCurrent ? ' is-current' : '');
                     row.dataset.stepIdx = String(idx);
-                    row.title = '点击可直接从该步开始复制';
-                    const left = document.createElement('div');
-                    const cmd = document.createElement('div');
-                    cmd.className = 'combo-step-cmd';
-                    cmd.textContent = `${idx + 1}. ${st.cmd}`;
-                    const note = document.createElement('div');
-                    note.className = 'combo-step-note';
-                    note.textContent = st.note;
-                    left.append(cmd, note);
-                    row.appendChild(left);
+                    if (isCurrent) currentRowEl = row;
+
+                    const chk = document.createElement('input');
+                    chk.type = 'checkbox';
+                    chk.className = 'combo-step-check';
+                    chk.checked = !isSkipped;
+                    chk.dataset.toggleStep = String(idx);
+                    chk.setAttribute('aria-label', isSkipped ? `启用第 ${idx + 1} 步` : `跳过第 ${idx + 1} 步`);
+                    chk.title = isSkipped ? '勾选以启用该步骤' : '取消勾选以跳过该步骤';
+
+                    const body = document.createElement('div');
+                    body.className = 'combo-step-body';
+
+                    const head = document.createElement('div');
+                    head.className = 'combo-step-head';
+                    const num = document.createElement('span');
+                    num.className = 'combo-step-num';
+                    num.textContent = isDone ? '✓' : String(idx + 1);
+
+                    const cmdEl = document.createElement('code');
+                    cmdEl.className = 'combo-step-cmd';
+                    if (resolved.appliedTag && resolved.full.endsWith(` ${resolved.appliedTag}`)) {
+                        const prefix = resolved.full.slice(0, -(resolved.appliedTag.length));
+                        const tagSpan = document.createElement('span');
+                        tagSpan.className = 'combo-step-tag-hl';
+                        tagSpan.textContent = resolved.appliedTag;
+                        cmdEl.append(document.createTextNode(prefix), tagSpan);
+                    } else {
+                        cmdEl.textContent = resolved.full;
+                    }
+                    head.append(num, cmdEl);
+
+                    const noteEl = document.createElement('div');
+                    noteEl.className = 'combo-step-note';
+                    noteEl.textContent = step.note || resolveCommandNote(resolved.full);
+
+                    body.append(head, noteEl);
+
+                    const actions = document.createElement('div');
+                    actions.className = 'combo-step-actions';
+                    if (isDone) {
+                        const badge = document.createElement('span');
+                        badge.className = 'combo-step-done-badge';
+                        badge.textContent = '已复制';
+                        actions.appendChild(badge);
+                    }
+                    const cpBtn = document.createElement('button');
+                    cpBtn.type = 'button';
+                    cpBtn.className = 'event-copy-btn';
+                    cpBtn.dataset.copyStep = String(idx);
+                    cpBtn.title = `单独复制第 ${idx + 1} 条`;
+                    cpBtn.setAttribute('aria-label', `复制 ${resolved.full}`);
+                    cpBtn.appendChild(createIcon('#i-copy'));
+                    actions.appendChild(cpBtn);
+
+                    row.append(chk, body, actions);
                     stepFrag.appendChild(row);
                 });
                 comboStepsEl.replaceChildren(stepFrag);
-                comboNextLabel.textContent = activeStepIdx < preset.steps.length
-                    ? `复制第 ${activeStepIdx + 1} 条 (${preset.steps[activeStepIdx].cmd})`
-                    : '全部完成 · 点击重新从第 1 条开始';
+                if (scrollCurrentIntoView && currentRowEl) {
+                    currentRowEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                }
+
+                // 5. Footer Buttons
+                comboPrevBtn.disabled = enabledCount === 0;
+                if (enabledCount === 0) {
+                    comboNextLabel.textContent = '请至少勾选 1 个步骤';
+                } else if (doneCount >= enabledCount) {
+                    comboNextLabel.textContent = '全部完成 · 点击重新从头开始';
+                } else {
+                    const nextIdx = (!st.skipped.has(st.cursor) && !st.done.has(st.cursor))
+                        ? st.cursor
+                        : findNextEnabledIndex(preset, st, st.cursor, true);
+                    st.cursor = nextIdx;
+                    const resolved = resolveStepCommand(preset.steps[nextIdx], tagVal);
+                    const shortCmd = resolved.full.length > 26 ? `${resolved.full.slice(0, 25)}…` : resolved.full;
+                    comboNextLabel.textContent = `复制第 ${nextIdx + 1} 条 (${shortCmd})`;
+                }
+
+                renderComboDock();
+            }
+
+            async function executeComboStep(idx, advanceCursor = true) {
+                const preset = getActiveCombo();
+                const st = getComboState(preset);
+                const step = preset.steps[idx];
+                if (!step) return;
+                const tagVal = getEffectiveComboTag();
+                const resolved = resolveStepCommand(step, tagVal);
+
+                if ((preset.requireTag || resolved.missingPlaceholder) && !tagVal) {
+                    if (!comboModalOverlay.classList.contains('is-open')) {
+                        openComboEditorMode(false);
+                        openModal('comboModalOverlay', openComboModalBtn);
+                    }
+                    comboTargetInput.focus();
+                    showToast('请先填写目标国家 Tag（如 TUR），以免误伤本国', true);
+                    return;
+                }
+
+                try {
+                    await copyText(resolved.full);
+                    pushHistory(resolved.full, getStepNote(step, resolved.full));
+                    st.skipped.delete(idx);
+                    st.done.add(idx);
+                    if (advanceCursor) {
+                        const next = findNextEnabledIndex(preset, st, idx + 1, true);
+                        st.cursor = next >= 0 ? next : idx;
+                    } else {
+                        st.cursor = idx;
+                    }
+                    const enabledTotal = preset.steps.filter((_, i) => !st.skipped.has(i)).length;
+                    const doneEnabled = preset.steps.filter((_, i) => !st.skipped.has(i) && st.done.has(i)).length;
+                    showToast(`已复制 (${doneEnabled}/${enabledTotal})：${resolved.full}`);
+                    renderCombo(true);
+                } catch (_) {
+                    showToast('复制失败，请检查剪贴板权限', true);
+                }
+            }
+
+            async function triggerComboNext() {
+                const preset = getActiveCombo();
+                const st = getComboState(preset);
+                const enabledCount = preset.steps.filter((_, i) => !st.skipped.has(i)).length;
+                if (enabledCount === 0) {
+                    showToast('当前套餐所有步骤均已跳过，请先勾选至少 1 步', true);
+                    return;
+                }
+                const doneCount = preset.steps.filter((_, i) => !st.skipped.has(i) && st.done.has(i)).length;
+                if (doneCount >= enabledCount) {
+                    st.done.clear();
+                    const first = findNextEnabledIndex(preset, st, 0, true);
+                    st.cursor = first >= 0 ? first : 0;
+                }
+                const idx = (!st.skipped.has(st.cursor) && !st.done.has(st.cursor))
+                    ? st.cursor
+                    : findNextEnabledIndex(preset, st, st.cursor, true);
+                if (idx >= 0) await executeComboStep(idx, true);
+            }
+
+            function openComboEditorMode(showEditor, seedPreset = null, isEditingExisting = false) {
+                comboViewEl.classList.toggle('is-hidden', showEditor);
+                comboEditorForm.classList.toggle('is-open', showEditor);
+                if (!showEditor) {
+                    editingComboId = null;
+                    return;
+                }
+                editingComboId = isEditingExisting && seedPreset ? seedPreset.id : null;
+                comboEditorHeading.textContent = isEditingExisting
+                    ? `编辑自定义连招：${seedPreset.name}`
+                    : (seedPreset ? `基于「${seedPreset.name}」新建连招` : '新建自定义连招');
+                document.getElementById('ceName').value = seedPreset
+                    ? (isEditingExisting ? seedPreset.name : `${seedPreset.name} (自定)`.slice(0, 28))
+                    : '';
+                document.getElementById('ceDesc').value = seedPreset ? (seedPreset.desc || '') : '';
+                document.getElementById('ceRequireTag').checked = Boolean(seedPreset && seedPreset.requireTag);
+                document.getElementById('ceSteps').value = seedPreset
+                    ? seedPreset.steps.map((s) => (s.note ? `${s.cmd} # ${s.note}` : s.cmd)).join('\n')
+                    : '';
+                document.getElementById('ceName').focus();
             }
 
             const openComboModalBtn = document.getElementById('openComboModalBtn');
             openComboModalBtn.addEventListener('click', () => {
+                if (!comboTargetTag && globalLinkEnabled && globalTag) {
+                    comboTargetTag = globalTag;
+                }
+                comboDock.classList.remove('is-open');
+                openComboEditorMode(false);
                 renderCombo();
                 openModal('comboModalOverlay', openComboModalBtn);
             });
+
+            document.getElementById('comboMinimizeBtn').addEventListener('click', () => {
+                closeAllModals();
+                comboDock.classList.add('is-open');
+                renderComboDock();
+                showToast('已收起为底部连招条，点「复制」即可连按');
+            });
+            document.getElementById('comboDockExpandBtn').addEventListener('click', () => {
+                comboDock.classList.remove('is-open');
+                openComboEditorMode(false);
+                renderCombo();
+                openModal('comboModalOverlay', openComboModalBtn);
+            });
+            document.getElementById('comboDockCloseBtn').addEventListener('click', () => {
+                comboDock.classList.remove('is-open');
+            });
+            document.getElementById('comboDockCopyBtn').addEventListener('click', () => {
+                const preset = getActiveCombo();
+                const st = getComboState(preset);
+                const enabledCount = preset.steps.filter((_, i) => !st.skipped.has(i)).length;
+                if (enabledCount === 0) {
+                    document.getElementById('comboDockExpandBtn').click();
+                    return;
+                }
+                triggerComboNext();
+            });
+
+            document.getElementById('comboNewBtn').addEventListener('click', () => openComboEditorMode(true, null, false));
+            document.getElementById('comboEditorCancelBtn').addEventListener('click', () => openComboEditorMode(false));
+            document.getElementById('comboEditorCancelBtn2').addEventListener('click', () => openComboEditorMode(false));
+
+            comboCloneEditBtn.addEventListener('click', () => {
+                const preset = getActiveCombo();
+                openComboEditorMode(true, preset, Boolean(preset.isCustomCombo));
+            });
+
+            comboDeleteCustomBtn.addEventListener('click', () => {
+                const preset = getActiveCombo();
+                if (!preset.isCustomCombo) return;
+                customCombos = customCombos.filter((c) => c.id !== preset.id);
+                comboStates.delete(preset.id);
+                saveStorage(STORAGE_KEYS.combos, customCombos);
+                activeComboId = getAllCombos()[0].id;
+                renderCombo();
+                showToast(`已删除自定义连招「${preset.name}」`);
+            });
+
+            comboEditorForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!editingComboId && customCombos.length >= MAX_CUSTOM_COMBOS) {
+                    showToast(`自定义连招已达上限 (${MAX_CUSTOM_COMBOS} 套)`, true);
+                    return;
+                }
+                const name = sanitizeArg(document.getElementById('ceName').value).slice(0, 28);
+                const desc = sanitizeArg(document.getElementById('ceDesc').value).slice(0, 80);
+                const requireTag = document.getElementById('ceRequireTag').checked;
+                const rawLines = document.getElementById('ceSteps').value.split(/\r?\n/);
+                const parsedSteps = [];
+                for (let i = 0; i < rawLines.length && parsedSteps.length < MAX_COMBO_STEPS; i++) {
+                    const line = rawLines[i].trim();
+                    if (!line || line.startsWith('#')) continue;
+                    const hashIdx = line.indexOf('#');
+                    const cmd = sanitizeArg(hashIdx >= 0 ? line.slice(0, hashIdx) : line).slice(0, 120);
+                    const note = sanitizeArg(hashIdx >= 0 ? line.slice(hashIdx + 1) : '').slice(0, 120);
+                    if (!cmd) continue;
+                    parsedSteps.push({
+                        cmd,
+                        note,
+                        taggable: inferStepTaggable(cmd)
+                    });
+                }
+                if (!name || parsedSteps.length === 0) {
+                    showToast('请填写连招名称并输入至少 1 条有效指令', true);
+                    return;
+                }
+                const entry = normalizeCustomCombo({
+                    id: editingComboId || `combo_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                    name,
+                    desc,
+                    requireTag,
+                    steps: parsedSteps
+                }, 0);
+                if (!entry) {
+                    showToast('连招格式无效，请检查输入', true);
+                    return;
+                }
+                if (editingComboId) {
+                    customCombos = customCombos.map((c) => (c.id === editingComboId ? entry : c));
+                    comboStates.delete(editingComboId);
+                } else {
+                    customCombos.unshift(entry);
+                }
+                saveStorage(STORAGE_KEYS.combos, customCombos);
+                activeComboId = entry.id;
+                openComboEditorMode(false);
+                renderCombo();
+                showToast(`已保存自定义连招「${entry.name}」（共 ${entry.steps.length} 步）`);
+            });
+
             comboTabsEl.addEventListener('click', (e) => {
-                const btn = e.target.closest('[data-combo-idx]');
+                const btn = e.target.closest('[data-combo-id]');
                 if (!btn) return;
-                activeComboIdx = Number(btn.dataset.comboIdx);
-                activeStepIdx = 0;
+                activeComboId = btn.dataset.comboId;
                 renderCombo();
             });
+
+            comboTargetInput.addEventListener('input', () => {
+                const clean = sanitizeTag(comboTargetInput.value);
+                if (comboTargetInput.value !== clean) comboTargetInput.value = clean;
+                comboTargetTag = clean;
+                renderCombo();
+            });
+            document.getElementById('comboSyncGlobalBtn').addEventListener('click', () => {
+                if (!globalTag) {
+                    showToast('顶部尚未设置全局国家 Tag', true);
+                    return;
+                }
+                comboTargetTag = globalTag;
+                renderCombo();
+                showToast(`已同步全局目标：${formatTargetLabel(globalTag)}`);
+            });
+            document.getElementById('comboClearTargetBtn').addEventListener('click', () => {
+                comboTargetTag = '';
+                renderCombo();
+            });
+
+            comboStepsEl.addEventListener('change', (e) => {
+                const chk = e.target.closest('[data-toggle-step]');
+                if (!chk) return;
+                const idx = Number(chk.dataset.toggleStep);
+                const preset = getActiveCombo();
+                const st = getComboState(preset);
+                if (chk.checked) {
+                    st.skipped.delete(idx);
+                } else {
+                    st.skipped.add(idx);
+                    st.done.delete(idx);
+                }
+                renderCombo();
+            });
+
             comboStepsEl.addEventListener('click', async (e) => {
+                if (e.target.closest('.combo-step-check')) return;
+                const cpBtn = e.target.closest('[data-copy-step]');
+                if (cpBtn) {
+                    await executeComboStep(Number(cpBtn.dataset.copyStep), true);
+                    return;
+                }
                 const row = e.target.closest('[data-step-idx]');
                 if (!row) return;
-                activeStepIdx = Number(row.dataset.stepIdx);
-                const step = COMBO_PRESETS[activeComboIdx].steps[activeStepIdx];
-                try {
-                    await copyText(step.cmd);
-                    pushHistory(step.cmd, step.note);
-                    showToast(`已复制第 ${activeStepIdx + 1} 条：${step.cmd}`);
-                    activeStepIdx++;
-                    renderCombo();
-                } catch (_) { showToast('复制失败', true); }
+                await executeComboStep(Number(row.dataset.stepIdx), true);
             });
+
+            comboPrevBtn.addEventListener('click', () => {
+                const preset = getActiveCombo();
+                const st = getComboState(preset);
+                for (let i = st.cursor - 1; i >= 0; i--) {
+                    if (!st.skipped.has(i)) {
+                        st.cursor = i;
+                        st.done.delete(i);
+                        renderCombo(true);
+                        return;
+                    }
+                }
+                showToast('已经在第一条启用步骤了');
+            });
+
             document.getElementById('comboResetBtn').addEventListener('click', () => {
-                activeStepIdx = 0;
+                const preset = getActiveCombo();
+                comboStates.delete(preset.id);
                 renderCombo();
+                showToast(`已重置「${preset.name}」的进度与勾选状态`);
             });
-            document.getElementById('comboNextBtn').addEventListener('click', async () => {
-                const preset = COMBO_PRESETS[activeComboIdx];
-                if (activeStepIdx >= preset.steps.length) activeStepIdx = 0;
-                const step = preset.steps[activeStepIdx];
+
+            document.getElementById('comboCopyAllBtn').addEventListener('click', async () => {
+                const preset = getActiveCombo();
+                const st = getComboState(preset);
+                const tagVal = getEffectiveComboTag();
+                const enabledSteps = preset.steps.filter((_, i) => !st.skipped.has(i));
+                if (enabledSteps.length === 0) {
+                    showToast('没有已勾选的步骤可复制', true);
+                    return;
+                }
+                if (preset.requireTag && !tagVal) {
+                    comboTargetInput.focus();
+                    showToast('请先填写目标国家 Tag 再复制清单', true);
+                    return;
+                }
+                const lines = enabledSteps.map((step) => {
+                    const resolved = resolveStepCommand(step, tagVal);
+                    const note = step.note || resolveCommandNote(resolved.full);
+                    return `${resolved.full}  # ${note}`;
+                });
+                const text = `# ${preset.name}${tagVal ? ` (${formatTargetLabel(tagVal)})` : ''}\n${lines.join('\n')}`;
                 try {
-                    await copyText(step.cmd);
-                    pushHistory(step.cmd, step.note);
-                    showToast(`已复制 (${activeStepIdx + 1}/${preset.steps.length})：${step.cmd}`);
-                    activeStepIdx++;
-                    renderCombo();
-                } catch (_) { showToast('复制失败，请检查剪贴板权限', true); }
+                    await copyText(text);
+                    showToast(`已复制整套清单（${enabledSteps.length} 条；游戏控制台请逐条粘贴）`);
+                } catch (_) {
+                    showToast('复制失败，请检查剪贴板权限', true);
+                }
             });
+
+            document.getElementById('comboNextBtn').addEventListener('click', triggerComboNext);
 
             // === Custom Command & Hardened JSON Backup ===
             const customForm = document.getElementById('customForm');
@@ -3250,7 +4026,7 @@
             });
 
             document.getElementById('exportJsonBtn').addEventListener('click', () => {
-                const payload = { version: 3, exportedAt: new Date().toISOString(), favs: Array.from(favSet), custom: customItems };
+                const payload = { version: 4, exportedAt: new Date().toISOString(), favs: Array.from(favSet), custom: customItems, combos: customCombos };
                 const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
@@ -3260,7 +4036,7 @@
                 a.click();
                 a.remove();
                 setTimeout(() => URL.revokeObjectURL(url), 1000);
-                showToast('已导出收藏夹与自定义指令备份');
+                showToast('已导出收藏夹、自定义指令与连招备份');
             });
 
             const importFileInput = document.getElementById('importFileInput');
@@ -3298,9 +4074,23 @@
                         customItems = nextCustom;
                         saveStorage(STORAGE_KEYS.custom, customItems);
                     }
+                    if (Array.isArray(parsed.combos)) {
+                        const seenComboIds = new Set();
+                        const nextCombos = [];
+                        for (let i = 0; i < parsed.combos.length && nextCombos.length < MAX_CUSTOM_COMBOS; i++) {
+                            const norm = normalizeCustomCombo(parsed.combos[i], i);
+                            if (norm && !seenComboIds.has(norm.id)) {
+                                seenComboIds.add(norm.id);
+                                nextCombos.push(norm);
+                            }
+                        }
+                        customCombos = nextCombos;
+                        saveStorage(STORAGE_KEYS.combos, customCombos);
+                    }
                     rebuildGrid();
+                    renderCombo();
                     closeAllModals();
-                    showToast(`备份导入成功 (自定义 ${customItems.length} 条，收藏 ${favSet.size} 条)`);
+                    showToast(`备份导入成功 (指令 ${customItems.length}、连招 ${customCombos.length}、收藏 ${favSet.size})`);
                 } catch (_) {
                     showToast('导入失败：JSON 文件损坏或格式无效', true);
                 }
@@ -3332,7 +4122,10 @@
             document.addEventListener('keydown', (e) => {
                 const tag = document.activeElement ? document.activeElement.tagName : '';
                 const isEditable = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
-                if (e.key === '/' && !isEditable && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                if (e.key === ' ' && !isEditable && !e.ctrlKey && !e.metaKey && !e.altKey && comboModalOverlay.classList.contains('is-open') && !comboEditorForm.classList.contains('is-open')) {
+                    e.preventDefault();
+                    triggerComboNext();
+                } else if (e.key === '/' && !isEditable && !e.ctrlKey && !e.metaKey && !e.altKey) {
                     e.preventDefault();
                     searchInput.focus();
                 } else if (e.key === 'Escape') {
