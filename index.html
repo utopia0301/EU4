@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer">
     <meta name="color-scheme" content="dark">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://i.ibb.co data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
-    <title>EU4 控制台指令全收录 | 特质·转教·破局</title>
+    <title>EU4 控制台指令全收录 | 特质·转教·破局·速查</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,7 @@
             --red: #FF453A;
             --purple: #BF5AF2;
             --yellow: #FFD60A;
-            --indigo: #5E5CE6;
+            --indigo: #7D7AFF;
             --text-main: #FFFFFF;
             --text-muted: rgba(235, 235, 245, 0.65);
             --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
@@ -30,20 +30,12 @@
             --font-title: "Cinzel", "Palatino Linotype", "Book Antiqua", Georgia, serif;
         }
 
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-
-        html {
-            background-color: var(--bg);
-            color: var(--text-main);
-            scroll-behavior: smooth;
-        }
-
+        *, *::before, *::after { box-sizing: border-box; }
+        html { background: var(--bg); color: var(--text-main); scroll-behavior: smooth; }
         body {
             margin: 0;
-            padding-bottom: 6rem;
-            background-color: var(--bg);
+            padding-bottom: 6.5rem;
+            background: var(--bg);
             color: var(--text-main);
             font-family: var(--font-sans);
             -webkit-font-smoothing: antialiased;
@@ -51,802 +43,428 @@
             overflow-x: hidden;
             touch-action: manipulation;
         }
-
-        ::selection {
-            background-color: var(--blue);
-            color: #ffffff;
-        }
-
-        /* Scrollbar */
+        body.modal-open { overflow: hidden; }
+        ::selection { background: var(--blue); color: #fff; }
         ::-webkit-scrollbar { width: 0; height: 0; background: transparent; }
         .hide-scrollbar { scrollbar-width: none; }
         .hide-scrollbar::-webkit-scrollbar { display: none; }
-
         @media (min-width: 768px) {
             ::-webkit-scrollbar { width: 8px; height: 8px; }
             ::-webkit-scrollbar-track { background: transparent; }
-            ::-webkit-scrollbar-thumb {
-                background: rgba(235, 235, 245, 0.2);
-                border-radius: 10px;
-                border: 2px solid #000;
-            }
-            ::-webkit-scrollbar-thumb:hover { background: rgba(235, 235, 245, 0.4); }
+            ::-webkit-scrollbar-thumb { background: rgba(235,235,245,0.2); border-radius: 10px; border: 2px solid #000; }
+            ::-webkit-scrollbar-thumb:hover { background: rgba(235,235,245,0.4); }
         }
 
-        /* Icon base */
-        .ico {
-            width: 1em;
-            height: 1em;
-            display: inline-block;
-            vertical-align: middle;
-            fill: currentColor;
-            flex-shrink: 0;
-            pointer-events: none;
-        }
+        .ico { width: 1em; height: 1em; display: inline-block; vertical-align: middle; fill: currentColor; flex-shrink: 0; pointer-events: none; }
 
         /* Ambient background lights */
-        .ambient-light {
-            position: fixed;
-            border-radius: 50%;
-            z-index: 0;
-            pointer-events: none;
-            contain: strict;
-            transform: translate3d(0, 0, 0);
-            transition: transform 0.35s ease-out;
-        }
-        .light-blue {
-            width: 600px;
-            height: 600px;
-            top: -200px;
-            left: -200px;
-            background: radial-gradient(circle, rgba(10, 132, 255, 0.22) 0%, rgba(10, 132, 255, 0) 70%);
-        }
-        .light-orange {
-            width: 500px;
-            height: 500px;
-            top: 20%;
-            right: -150px;
-            background: radial-gradient(circle, rgba(255, 159, 10, 0.18) 0%, rgba(255, 159, 10, 0) 70%);
-        }
-        @media (min-width: 1024px) {
-            .light-blue { width: 800px; height: 800px; top: -250px; left: -250px; }
-            .light-orange { width: 700px; height: 700px; right: -200px; }
-        }
+        .ambient-light { position: fixed; border-radius: 50%; z-index: 0; pointer-events: none; contain: strict; transform: translate3d(0,0,0); transition: transform 0.35s ease-out; }
+        .light-blue { width: 650px; height: 650px; top: -220px; left: -220px; background: radial-gradient(circle, rgba(10,132,255,0.22) 0%, rgba(10,132,255,0) 70%); }
+        .light-orange { width: 550px; height: 550px; top: 20%; right: -180px; background: radial-gradient(circle, rgba(255,159,10,0.18) 0%, rgba(255,159,10,0) 70%); }
 
-        /* Glass surface (only used on top 3 containers to keep GPU ultra-light) */
         .glass {
-            background: rgba(28, 28, 30, 0.72);
+            background: rgba(28, 28, 30, 0.78);
             backdrop-filter: blur(18px) saturate(160%);
             -webkit-backdrop-filter: blur(18px) saturate(160%);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-top-color: rgba(255, 255, 255, 0.13);
         }
 
-        /* EU4 Title Styling */
         .eu4-title-text {
             font-family: var(--font-title);
             background: linear-gradient(to bottom, #FFFFFF 0%, #FBE597 35%, #D49D26 55%, #935E15 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: transparent;
-            letter-spacing: 0.04em;
-            line-height: 1.1;
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            letter-spacing: 0.04em; line-height: 1.1;
         }
         .eu4-subtitle {
             font-family: var(--font-title);
             background: linear-gradient(to bottom, #FFFDF2 0%, #E6C568 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: transparent;
-            letter-spacing: 0.03em;
-            line-height: 1.15;
-            margin: 0;
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            letter-spacing: 0.03em; line-height: 1.15; margin: 0;
         }
 
-        /* Top Navigation */
+        /* Focus visible */
+        button:focus-visible, input:focus-visible, select:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 2px;
+        }
+
+        /* Nav */
         .top-nav {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            padding: max(env(safe-area-inset-top), 0.9rem) 1rem 0.85rem;
+            position: sticky; top: 0; z-index: 50;
+            padding: max(env(safe-area-inset-top), 0.85rem) 1rem 0.85rem;
             margin-bottom: 1.5rem;
-            border-left: none;
-            border-right: none;
-            border-top: none;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            border-left: none; border-right: none; border-top: none;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
         }
-        @media (min-width: 640px) {
-            .top-nav { padding-left: 2rem; padding-right: 2rem; padding-bottom: 1rem; margin-bottom: 2.25rem; }
-        }
-        .nav-inner {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-        @media (min-width: 1024px) {
-            .nav-inner { flex-direction: row; align-items: center; justify-content: space-between; }
-        }
+        @media (min-width: 640px) { .top-nav { padding-left: 2rem; padding-right: 2rem; } }
+        .nav-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.75rem; }
+        .nav-row-top { display: flex; flex-direction: column; gap: 0.8rem; }
+        @media (min-width: 1024px) { .nav-row-top { flex-direction: row; align-items: center; justify-content: space-between; } }
 
         .brand-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            background: none;
-            border: none;
-            padding: 0;
-            cursor: pointer;
-            flex-shrink: 0;
-            font-size: 1.55rem;
-            font-weight: 700;
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem;
+            background: none; border: none; padding: 0; cursor: pointer; flex-shrink: 0; font-size: 1.5rem; font-weight: 700;
         }
-        .brand-btn:focus-visible {
-            outline: 2px solid var(--blue);
-            outline-offset: 6px;
-            border-radius: 10px;
-        }
-        .brand-logo {
-            height: 2.5rem;
-            width: auto;
-            object-fit: contain;
-            user-select: none;
-            flex-shrink: 0;
-        }
-        @media (min-width: 640px) {
-            .brand-btn { font-size: 1.9rem; gap: 1rem; }
-            .brand-logo { height: 3rem; }
-        }
-        @media (min-width: 1024px) {
-            .brand-btn { font-size: 2.15rem; justify-content: flex-start; }
-        }
+        .brand-logo { height: 2.4rem; width: auto; object-fit: contain; user-select: none; }
+        @media (min-width: 640px) { .brand-btn { font-size: 1.85rem; } .brand-logo { height: 2.8rem; } }
 
-        .nav-controls {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.75rem;
-            flex: 1;
-            width: 100%;
-        }
-        @media (min-width: 768px) {
-            .nav-controls { flex-direction: row; justify-content: flex-end; gap: 1rem; }
-        }
+        .nav-controls { display: flex; flex-direction: column; align-items: center; gap: 0.65rem; flex: 1; width: 100%; }
+        @media (min-width: 768px) { .nav-controls { flex-direction: row; justify-content: flex-end; flex-wrap: wrap; } }
 
-        /* Search Input */
-        .search-wrap {
-            position: relative;
-            width: 100%;
-        }
-        @media (min-width: 768px) { .search-wrap { max-width: 24rem; } }
-        @media (min-width: 1024px) { .search-wrap { width: 320px; } }
-
-        .search-icon {
-            position: absolute;
-            left: 0.875rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            font-size: 16px;
-            pointer-events: none;
-            transition: color 0.2s ease;
-        }
+        .search-wrap { position: relative; width: 100%; }
+        @media (min-width: 768px) { .search-wrap { width: 270px; } }
+        @media (min-width: 1280px) { .search-wrap { width: 320px; } }
+        .search-icon { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 15px; pointer-events: none; }
         .search-wrap:focus-within .search-icon { color: var(--blue); }
-
         .search-input {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.055);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
-            border-radius: 16px;
-            padding: 0.58rem 2.5rem 0.58rem 2.5rem;
-            font-size: 15px;
-            color: #ffffff;
-            font-family: inherit;
-            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px; padding: 0.54rem 2.3rem; font-size: 14.5px; color: #fff; font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
         }
         .search-input::placeholder { color: var(--text-muted); }
-        .search-input:focus {
-            outline: none;
-            background: rgba(255, 255, 255, 0.085);
-            border-color: rgba(10, 132, 255, 0.6);
-            box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.25), inset 0 2px 5px rgba(0, 0, 0, 0.3);
-        }
+        .search-input:focus { outline: none; background: rgba(255,255,255,0.09); border-color: rgba(10,132,255,0.65); box-shadow: 0 0 0 3px rgba(10,132,255,0.22); }
 
         .clear-btn {
-            position: absolute;
-            right: 0.5rem;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 28px;
-            height: 28px;
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-            border-radius: 50%;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 17px;
-            transition: color 0.18s ease, background-color 0.18s ease;
+            position: absolute; right: 0.45rem; top: 50%; transform: translateY(-50%);
+            width: 26px; height: 26px; border: none; background: transparent; color: var(--text-muted);
+            border-radius: 50%; display: none; align-items: center; justify-content: center; cursor: pointer; font-size: 16px;
         }
         .clear-btn.is-visible { display: inline-flex; }
-        .clear-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+        .clear-btn:hover { color: #fff; background: rgba(255,255,255,0.1); }
 
-        /* Segmented Control */
         .segmented-control {
-            display: flex;
-            justify-content: space-between;
-            width: 100%;
-            flex-shrink: 0;
-            overflow-x: auto;
-            border-radius: 16px;
-            padding: 4px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+            display: flex; gap: 3px; width: 100%; overflow-x: auto; border-radius: 14px; padding: 3px;
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06);
         }
-        @media (min-width: 768px) { .segmented-control { width: 480px; } }
-        @media (min-width: 1024px) { .segmented-control { width: 520px; } }
-
+        @media (min-width: 768px) { .segmented-control { width: auto; } }
         .segment-btn {
-            flex: 1;
-            padding: 0.45rem 0.5rem;
-            border-radius: 12px;
-            border: 1px solid transparent;
-            background: transparent;
-            color: var(--text-muted);
-            font-size: 13px;
-            font-weight: 500;
-            font-family: inherit;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            flex: 1 0 auto; padding: 0.42rem 0.72rem; border-radius: 11px; border: 1px solid transparent;
+            background: transparent; color: var(--text-muted); font-size: 12.5px; font-weight: 500; font-family: inherit;
+            white-space: nowrap; cursor: pointer; transition: background-color 0.2s, color 0.2s;
+            display: inline-flex; align-items: center; justify-content: center; gap: 4px;
         }
-        .segment-btn:hover:not(.active) {
-            background: rgba(255, 255, 255, 0.06);
-            color: #ffffff;
-        }
-        .segment-btn.active {
-            background: rgba(255, 255, 255, 0.15);
-            border-color: rgba(255, 255, 255, 0.12);
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-            color: #ffffff;
-        }
+        .segment-btn:hover:not(.active) { background: rgba(255,255,255,0.07); color: #fff; }
+        .segment-btn.active { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.12); color: #fff; }
+        .fav-badge { font-size: 11px; padding: 0 5px; border-radius: 999px; background: rgba(255,214,10,0.2); color: var(--yellow); }
 
-        /* Main Container */
-        .main-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 1rem;
-            position: relative;
-            z-index: 10;
+        /* Quick Utility Bar */
+        .utility-bar {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+            padding-top: 0.65rem; border-top: 1px solid rgba(255,255,255,0.06);
         }
+        .global-param-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; flex: 1; min-width: 240px; }
+        .global-field {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); border-radius: 11px; padding: 0.28rem 0.55rem;
+            transition: border-color 0.2s, opacity 0.2s;
+        }
+        .global-field.is-active { border-color: rgba(255,214,10,0.5); }
+        .global-field.is-paused { opacity: 0.48; }
+        .global-field label { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+        .global-field input {
+            width: 74px; background: transparent; border: none; color: #fff; font-family: var(--font-mono); font-size: 12.5px; font-weight: 600;
+        }
+        .global-field input:focus { outline: none; }
+        .global-field input::placeholder { color: rgba(235,235,245,0.32); font-weight: 400; }
+
+        .tool-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+        .tool-btn {
+            display: inline-flex; align-items: center; gap: 0.35rem;
+            padding: 0.38rem 0.72rem; border-radius: 11px; font-size: 12.5px; font-weight: 500; font-family: inherit;
+            background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); color: #fff; cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
+        }
+        .tool-btn:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.22); }
+        .tool-btn:active { transform: scale(0.96); }
+        .tool-btn.is-accent { background: rgba(10,132,255,0.18); border-color: rgba(10,132,255,0.42); color: #8AC8FF; }
+        .tool-btn.is-accent:hover { background: rgba(10,132,255,0.32); color: #fff; }
+        .tool-btn.is-orange { background: rgba(255,159,10,0.16); border-color: rgba(255,159,10,0.38); color: #FFD082; }
+        .tool-btn.is-orange:hover { background: rgba(255,159,10,0.28); color: #fff; }
+        .tool-btn.is-warn { background: rgba(255,214,10,0.15); border-color: rgba(255,214,10,0.42); color: var(--yellow); }
+        .tool-btn.is-ghost { background: transparent; border-color: rgba(255,255,255,0.09); color: var(--text-muted); }
+        .tool-btn.is-ghost:hover { color: #fff; background: rgba(255,255,255,0.08); }
+
+        /* Main */
+        .main-container { max-width: 1440px; margin: 0 auto; padding: 0 1rem; position: relative; z-index: 10; }
         @media (min-width: 640px) { .main-container { padding: 0 1.5rem; } }
         @media (min-width: 1024px) { .main-container { padding: 0 2rem; } }
 
-        /* Hero Sections */
-        .hero-section {
-            max-width: 1024px;
-            margin: 0 auto 2.5rem;
-        }
-        @media (min-width: 640px) { .hero-section { margin-bottom: 3rem; } }
+        .hero-section { max-width: 1100px; margin: 0 auto 1.85rem; }
+        .hero-panel { border-radius: 26px; padding: 1.35rem; box-shadow: 0 8px 24px rgba(0,0,0,0.4); position: relative; overflow: hidden; }
+        @media (min-width: 640px) { .hero-panel { padding: 1.7rem; } }
 
-        .hero-panel {
-            border-radius: 30px;
-            padding: 1.5rem;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-            position: relative;
-            overflow: hidden;
-        }
-        @media (min-width: 640px) { .hero-panel { padding: 2rem; } }
+        .guide-layout { display: flex; flex-direction: column; gap: 1.25rem; }
+        @media (min-width: 768px) { .guide-layout { flex-direction: row; align-items: center; justify-content: space-between; } }
 
-        .guide-layout {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-        @media (min-width: 768px) {
-            .guide-layout { flex-direction: row; align-items: center; justify-content: space-between; }
-        }
+        .section-head { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; margin-bottom: 0.85rem; flex-wrap: wrap; }
+        .section-head-left { display: flex; align-items: center; gap: 0.6rem; }
+        .badge-circle { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 16px; flex-shrink: 0; }
+        .badge-circle.is-blue { background: var(--blue); box-shadow: 0 0 14px rgba(10,132,255,0.4); }
+        .badge-circle.is-orange { background: var(--orange); box-shadow: 0 0 14px rgba(255,159,10,0.4); }
 
-        .section-head {
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-            margin-bottom: 1rem;
-        }
-        .badge-circle {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            color: #ffffff;
-            font-size: 17px;
-            flex-shrink: 0;
-        }
-        .badge-circle.is-blue { background: var(--blue); box-shadow: 0 0 15px rgba(10, 132, 255, 0.4); }
-        .badge-circle.is-orange { background: var(--orange); box-shadow: 0 0 15px rgba(255, 159, 10, 0.4); }
-
-        .guide-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-            font-size: 14.5px;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-        .guide-item { display: flex; gap: 0.7rem; align-items: flex-start; }
-        .guide-item strong { color: #ffffff; font-weight: 600; }
         .guide-subbox {
-            margin-top: 0.6rem;
-            padding: 0.95rem 1rem;
-            border-radius: 16px;
-            background: rgba(0, 0, 0, 0.34);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
-            display: flex;
-            flex-direction: column;
-            gap: 0.65rem;
-            font-size: 13.5px;
+            padding: 0.85rem 1rem; border-radius: 15px; background: rgba(0,0,0,0.34); border: 1px solid rgba(255,255,255,0.06);
+            display: flex; flex-direction: column; gap: 0.5rem; font-size: 13.5px; color: var(--text-muted); line-height: 1.55;
         }
-        .guide-subrow { display: flex; align-items: flex-start; gap: 0.55rem; margin: 0; }
+        .guide-subrow { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0; }
+        .guide-subrow strong { color: #fff; }
+        .inline-code { font-family: var(--font-mono); font-size: 0.88em; color: #e2e8f0; background: rgba(255,255,255,0.08); padding: 0.08rem 0.36rem; border-radius: 5px; }
+        .inline-code.is-red { color: var(--red); background: rgba(255,69,58,0.12); border: 1px solid rgba(255,69,58,0.25); }
 
-        .inline-code {
-            font-family: var(--font-mono);
-            font-size: 0.9em;
-            color: #e2e8f0;
-            background: rgba(255, 255, 255, 0.07);
-            padding: 0.1rem 0.4rem;
-            border-radius: 6px;
-        }
-        .inline-code.is-red {
-            color: var(--red);
-            background: rgba(255, 69, 58, 0.12);
-            border: 1px solid rgba(255, 69, 58, 0.25);
-        }
-
-        .debug-box {
-            background: rgba(0, 0, 0, 0.26);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 1.25rem;
-            border-radius: 22px;
-            width: 100%;
-            flex-shrink: 0;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
+        .debug-box { background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.1); padding: 1.1rem; border-radius: 20px; width: 100%; flex-shrink: 0; }
         @media (min-width: 768px) { .debug-box { width: 235px; } }
-        .debug-box:hover { transform: translateY(-3px); border-color: rgba(10, 132, 255, 0.35); }
-        .debug-code {
-            display: inline-block;
-            font-family: var(--font-mono);
-            font-weight: 600;
-            color: var(--blue);
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-radius: 8px;
-            padding: 0.35rem 0.65rem;
-            margin: 0.45rem 0 0.55rem;
-            font-size: 13.5px;
-        }
+        .debug-code { display: inline-block; font-family: var(--font-mono); font-weight: 600; color: var(--blue); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 0.3rem 0.6rem; margin: 0.4rem 0; font-size: 13px; }
 
         /* Events Panel */
-        .events-panel { border-color: rgba(255, 159, 10, 0.28); }
-        .events-glow {
-            position: absolute;
-            top: -96px;
-            right: -96px;
-            width: 210px;
-            height: 210px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 159, 10, 0.24) 0%, rgba(255, 159, 10, 0) 70%);
-            pointer-events: none;
-        }
-        .events-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1rem;
-            position: relative;
-            z-index: 2;
-        }
+        .events-panel { border-color: rgba(255,159,10,0.28); }
+        .events-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
         @media (min-width: 768px) { .events-grid { grid-template-columns: repeat(3, 1fr); } }
-
+        .events-extra { margin-top: 0.9rem; display: none; }
+        .events-extra.is-open { display: grid; }
         .event-card {
-            background: rgba(0, 0, 0, 0.34);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 20px;
-            padding: 1rem;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+            background: rgba(0,0,0,0.34); border: 1px solid rgba(255,255,255,0.06); border-radius: 18px; padding: 0.9rem;
+            display: flex; flex-direction: column; transition: border-color 0.2s, transform 0.2s;
         }
-        .event-card:hover {
-            border-color: rgba(255, 159, 10, 0.42);
-            background: rgba(255, 255, 255, 0.04);
-            transform: translateY(-3px);
-        }
-        .event-title {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin: 0 0 0.45rem;
-            font-size: 15px;
-            font-weight: 600;
-            color: #ffffff;
-        }
-        .event-desc {
-            margin: 0 0 1rem;
-            font-size: 12.5px;
-            color: var(--text-muted);
-            line-height: 1.5;
-            flex: 1;
-        }
-        .event-codebar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-            background: rgba(0, 0, 0, 0.52);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 12px;
-            padding: 0.35rem 0.35rem 0.35rem 0.75rem;
-        }
-        .event-code {
-            font-family: var(--font-mono);
-            font-size: 13px;
-            color: #A6E22E;
-            word-break: break-all;
-        }
+        .event-card:hover { border-color: rgba(255,159,10,0.45); transform: translateY(-2px); }
+        .event-title { display: flex; align-items: center; gap: 0.45rem; margin: 0 0 0.35rem; font-size: 14.5px; font-weight: 600; color: #fff; }
+        .event-desc { margin: 0 0 0.85rem; font-size: 12.2px; color: var(--text-muted); line-height: 1.45; flex: 1; }
+        .event-codebar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; background: rgba(0,0,0,0.52); border: 1px solid rgba(255,255,255,0.07); border-radius: 11px; padding: 0.3rem 0.3rem 0.3rem 0.7rem; }
+        .event-code { font-family: var(--font-mono); font-size: 12.5px; color: #A6E22E; word-break: break-all; }
         .event-copy-btn {
-            width: 32px;
-            height: 32px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--text-muted);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 15px;
-            flex-shrink: 0;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+            width: 30px; height: 30px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.06);
+            color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; flex-shrink: 0;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
         }
-        .event-copy-btn:hover:not(.is-copied):not(.is-error) {
-            background: var(--orange);
-            border-color: var(--orange);
-            color: #ffffff;
-        }
-        .event-copy-btn:active { transform: scale(0.94); }
+        .event-copy-btn:hover:not(.is-copied):not(.is-error) { background: var(--orange); color: #fff; border-color: var(--orange); }
 
-        /* Result Meta Bar */
-        .results-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 1rem;
-            padding: 0 0.25rem;
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-        .results-count strong { color: #ffffff; font-weight: 600; }
+        /* Results Bar */
+        .results-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; padding: 0 0.25rem; font-size: 13px; color: var(--text-muted); }
+        .results-count strong { color: #fff; }
 
         /* Cards Grid */
-        .traits-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.25rem;
-        }
-        @media (min-width: 640px) { .traits-grid { grid-template-columns: repeat(2, 1fr); gap: 1.4rem; } }
+        .traits-grid { display: grid; grid-template-columns: 1fr; gap: 1.15rem; }
+        @media (min-width: 640px) { .traits-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (min-width: 1024px) { .traits-grid { grid-template-columns: repeat(3, 1fr); } }
         @media (min-width: 1280px) { .traits-grid { grid-template-columns: repeat(4, 1fr); } }
         @media (min-width: 1536px) { .traits-grid { grid-template-columns: repeat(5, 1fr); } }
 
-        /* Trait Card: High-FPS translucent dark glass WITHOUT heavy per-card backdrop-filter */
         .trait-card {
-            background: linear-gradient(145deg, rgba(36, 36, 40, 0.92) 0%, rgba(20, 20, 23, 0.96) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-top-color: rgba(255, 255, 255, 0.15);
-            border-left-color: rgba(255, 255, 255, 0.09);
-            border-radius: 26px;
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-            content-visibility: auto;
-            contain-intrinsic-size: auto 295px;
-            contain: layout style paint;
-            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+            background: linear-gradient(145deg, rgba(36,36,40,0.94) 0%, rgba(20,20,23,0.97) 100%);
+            border: 1px solid rgba(255,255,255,0.06); border-top-color: rgba(255,255,255,0.14); border-left-color: rgba(255,255,255,0.09);
+            border-radius: 24px; padding: 1.15rem; display: flex; flex-direction: column;
+            box-shadow: 0 10px 24px -10px rgba(0,0,0,0.65);
+            content-visibility: auto; contain-intrinsic-size: auto 315px; contain: layout style paint;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
         }
         .trait-card.is-hidden { display: none; }
-
         @media (min-width: 768px) {
-            .trait-card:hover {
-                transform: translateY(-5px);
-                border-top-color: rgba(255, 255, 255, 0.26);
-                border-left-color: rgba(255, 255, 255, 0.16);
-                box-shadow: 0 22px 36px -12px rgba(0, 0, 0, 0.75), 0 0 18px rgba(255, 255, 255, 0.05);
-            }
+            .trait-card:hover { transform: translateY(-4px); border-top-color: rgba(255,255,255,0.25); box-shadow: 0 20px 34px -12px rgba(0,0,0,0.75); }
         }
 
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 0.5rem;
-            margin-bottom: 0.35rem;
-        }
-        .card-name {
-            margin: 0;
-            font-size: 17.5px;
-            font-weight: 600;
-            color: #ffffff;
-            letter-spacing: -0.01em;
-            line-height: 1.3;
-            transition: color 0.2s ease;
-        }
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.45rem; margin-bottom: 0.3rem; }
+        .card-name { margin: 0; font-size: 16.5px; font-weight: 600; color: #fff; line-height: 1.3; }
         .trait-card:hover .card-name { color: var(--blue); }
 
-        .pill-group { display: flex; gap: 0.35rem; flex-shrink: 0; }
-        .pill {
-            font-size: 11px;
-            font-weight: 600;
-            padding: 0.18rem 0.5rem;
-            border-radius: 999px;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.22rem;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            line-height: 1.35;
+        .card-top-right { display: flex; align-items: center; gap: 0.3rem; flex-shrink: 0; }
+        .pill { font-size: 10.5px; font-weight: 600; padding: 0.16rem 0.45rem; border-radius: 999px; display: inline-flex; align-items: center; gap: 0.2rem; border: 1px solid rgba(255,255,255,0.06); }
+        .icon-action-btn {
+            width: 24px; height: 24px; border-radius: 50%; border: none; background: transparent;
+            color: rgba(235,235,245,0.38); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px;
+            transition: color 0.18s, background-color 0.18s;
         }
+        .icon-action-btn:hover { background: rgba(255,255,255,0.09); color: #fff; }
+        .icon-action-btn.is-fav { color: var(--yellow); }
+        .icon-action-btn.is-del:hover { color: var(--red); background: rgba(255,69,58,0.14); }
 
-        .card-effect {
-            margin: 0.25rem 0 0.8rem;
-            padding-left: 0.65rem;
-            border-left: 2px solid currentColor;
-            font-size: 13px;
-            font-weight: 500;
-            line-height: 1.4;
-            opacity: 0.88;
-        }
+        .card-effect { margin: 0.2rem 0 0.7rem; padding-left: 0.6rem; border-left: 2px solid currentColor; font-size: 12.6px; font-weight: 500; line-height: 1.4; opacity: 0.88; }
 
-        /* Terminal Code Box */
         .terminal-box {
-            margin-bottom: 1rem;
-            background: rgba(0, 0, 0, 0.45);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            padding: 0.75rem;
-            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
-            position: relative;
-            overflow: hidden;
+            margin-bottom: 0.8rem; background: rgba(0,0,0,0.46); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px; padding: 0.7rem; position: relative; overflow: hidden;
         }
         .terminal-bar {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 22px;
-            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.06), transparent);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 0 11px;
+            position: absolute; top: 0; left: 0; width: 100%; height: 22px; background: rgba(255,255,255,0.04);
+            border-bottom: 1px solid rgba(255,255,255,0.04); display: flex; align-items: center; justify-content: space-between; padding: 0 10px;
         }
-        .dot { width: 9px; height: 9px; border-radius: 50%; }
-        .dot-red { background: #FF5F56; }
-        .dot-yellow { background: #FFBD2E; }
-        .dot-green { background: #27C93F; }
+        .terminal-dots { display: flex; align-items: center; gap: 5px; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; }
+        .dot-red { background: #FF5F56; } .dot-yellow { background: #FFBD2E; } .dot-green { background: #27C93F; }
+        .global-link-badge {
+            display: none; font-size: 10px; font-family: var(--font-mono); font-weight: 600;
+            color: var(--yellow); background: rgba(255,214,10,0.14); border: 1px solid rgba(255,214,10,0.32);
+            padding: 0 6px; border-radius: 999px; line-height: 1.45;
+        }
+        .global-link-badge.is-show { display: inline-block; }
 
-        .cmd-preview {
-            display: block;
-            margin-top: 1.2rem;
-            font-family: var(--font-mono);
-            font-size: 12.5px;
-            line-height: 1.45;
-            word-break: break-all;
-        }
-        .cmd-arg-hl { color: #ffffff; font-weight: 700; }
+        .cmd-preview { display: block; margin-top: 1.15rem; font-family: var(--font-mono); font-size: 12.3px; line-height: 1.45; word-break: break-all; }
+        .cmd-arg-hl { color: #fff; font-weight: 700; }
+        .cmd-arg-global { color: var(--yellow); font-weight: 700; }
 
-        /* Input + Action */
-        .card-footer {
-            margin-top: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 0.7rem;
+        /* Preset Chips */
+        .preset-row { display: flex; flex-wrap: wrap; gap: 0.32rem; margin-bottom: 0.45rem; }
+        .preset-chip {
+            padding: 0.18rem 0.5rem; border-radius: 8px; font-size: 11px; font-family: inherit; font-weight: 500;
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.09); color: var(--text-muted); cursor: pointer;
+            transition: background-color 0.16s, color 0.16s, border-color 0.16s;
         }
+        .preset-chip:hover { background: rgba(10,132,255,0.22); border-color: rgba(10,132,255,0.45); color: #fff; }
+        .preset-chip.is-active { background: rgba(10,132,255,0.32); border-color: var(--blue); color: #fff; }
+
+        .card-footer { margin-top: auto; display: flex; flex-direction: column; gap: 0.52rem; }
         .input-wrap { position: relative; }
-        .input-icon {
-            position: absolute;
-            left: 0.75rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: rgba(255, 255, 255, 0.34);
-            font-size: 15px;
-            pointer-events: none;
-        }
+        .input-icon { position: absolute; left: 0.7rem; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.34); font-size: 14px; pointer-events: none; }
         .target-id-input {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.035);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 14px;
-            padding: 0.62rem 0.75rem 0.62rem 2.25rem;
-            font-size: 13px;
-            color: #ffffff;
-            font-family: var(--font-mono);
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.22);
-            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px; padding: 0.54rem 0.7rem 0.54rem 2.1rem; font-size: 12.5px; color: #fff; font-family: var(--font-mono);
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
         }
-        .target-id-input::placeholder { color: var(--text-muted); font-family: var(--font-sans); font-size: 12.5px; }
-        .target-id-input:hover:not(:disabled) { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.16); }
-        .target-id-input:focus {
-            outline: none;
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(10, 132, 255, 0.65);
-            box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.28);
-        }
-        .target-id-input:disabled {
-            background: rgba(0, 0, 0, 0.22);
-            border-color: transparent;
-            color: rgba(235, 235, 245, 0.35);
-            cursor: not-allowed;
-        }
-        .target-id-input.is-invalid {
-            border-color: var(--red);
-            box-shadow: 0 0 0 2px rgba(255, 69, 58, 0.32);
-            animation: input-shake 0.32s ease;
-        }
-
-        @keyframes input-shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-4px); }
-            75% { transform: translateX(4px); }
-        }
+        .target-id-input::placeholder { color: var(--text-muted); font-family: var(--font-sans); font-size: 12px; }
+        .target-id-input:focus { outline: none; background: rgba(255,255,255,0.08); border-color: rgba(10,132,255,0.65); box-shadow: 0 0 0 2px rgba(10,132,255,0.26); }
+        .target-id-input:disabled { background: rgba(0,0,0,0.22); border-color: transparent; color: rgba(235,235,245,0.35); cursor: not-allowed; }
+        .target-id-input.is-invalid { border-color: var(--red); box-shadow: 0 0 0 2px rgba(255,69,58,0.32); animation: input-shake 0.3s ease; }
+        @keyframes input-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 
         .copy-btn {
-            width: 100%;
-            padding: 0.62rem 0.9rem;
-            border-radius: 14px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            color: #ffffff;
-            font-size: 14.5px;
-            font-weight: 600;
-            font-family: inherit;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-            cursor: pointer;
-            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+            width: 100%; padding: 0.56rem 0.85rem; border-radius: 12px;
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #fff;
+            font-size: 14px; font-weight: 600; font-family: inherit;
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
         }
         @media (min-width: 768px) {
-            .copy-btn:hover:not(.is-copied):not(.is-error) {
-                background-color: var(--blue);
-                border-color: var(--blue);
-                box-shadow: 0 6px 20px rgba(10, 132, 255, 0.38);
-                transform: translateY(-1px);
-            }
+            .copy-btn:hover:not(.is-copied):not(.is-error) { background: var(--blue); border-color: var(--blue); box-shadow: 0 6px 18px rgba(10,132,255,0.36); }
         }
         .copy-btn:active { transform: scale(0.97); }
+        .copy-btn.is-copied, .event-copy-btn.is-copied { background: var(--green); border-color: var(--green); color: #fff; }
+        .copy-btn.is-error, .event-copy-btn.is-error { background: var(--red); border-color: var(--red); color: #fff; }
 
-        /* Copy status states (higher specificity without !important bugs) */
-        .copy-btn.is-copied,
-        .event-copy-btn.is-copied {
-            background-color: var(--green);
-            border-color: var(--green);
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(50, 215, 75, 0.4);
-        }
-        .copy-btn.is-error,
-        .event-copy-btn.is-error {
-            background-color: var(--red);
-            border-color: var(--red);
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(255, 69, 58, 0.4);
-        }
-
-        /* Polarity & Subtype Color Tokens */
-        .c-pos { color: #32D74B; }
-        .bg-pos { background: rgba(50, 215, 75, 0.15); }
-        .code-pos { color: #A6E22E; }
-
-        .c-neg { color: #FF453A; }
-        .bg-neg { background: rgba(255, 69, 58, 0.15); }
-        .code-neg { color: #FF6961; }
-
-        .c-neutral { color: #64D2FF; }
-        .bg-neutral { background: rgba(100, 210, 255, 0.15); }
-        .code-neutral { color: #64D2FF; }
-
-        .c-monarch { color: #FF9F0A; } .bg-monarch { background: rgba(255, 159, 10, 0.16); }
-        .c-army { color: #34C759; } .bg-army { background: rgba(52, 199, 89, 0.16); }
-        .c-navy { color: #64D2FF; } .bg-navy { background: rgba(100, 210, 255, 0.16); }
-        .c-religion { color: #0A84FF; } .bg-religion { background: rgba(10, 132, 255, 0.16); }
-        .c-magic { color: #BF5AF2; } .bg-magic { background: rgba(191, 90, 242, 0.16); }
-        .c-resource { color: #FFD60A; } .bg-resource { background: rgba(255, 214, 10, 0.16); }
-        .c-breakthrough { color: #7D7AFF; } .bg-breakthrough { background: rgba(94, 92, 230, 0.2); }
+        /* Color tokens */
+        .c-pos { color: #32D74B; } .bg-pos { background: rgba(50,215,75,0.15); } .code-pos { color: #A6E22E; }
+        .c-neg { color: #FF453A; } .bg-neg { background: rgba(255,69,58,0.15); } .code-neg { color: #FF6961; }
+        .c-neutral { color: #64D2FF; } .bg-neutral { background: rgba(100,210,255,0.15); } .code-neutral { color: #64D2FF; }
+        .c-monarch { color: #FF9F0A; } .bg-monarch { background: rgba(255,159,10,0.16); }
+        .c-army { color: #34C759; } .bg-army { background: rgba(52,199,89,0.16); }
+        .c-navy { color: #64D2FF; } .bg-navy { background: rgba(100,210,255,0.16); }
+        .c-religion { color: #0A84FF; } .bg-religion { background: rgba(10,132,255,0.16); }
+        .c-magic { color: #BF5AF2; } .bg-magic { background: rgba(191,90,242,0.16); }
+        .c-resource { color: #FFD60A; } .bg-resource { background: rgba(255,214,10,0.16); }
+        .c-breakthrough { color: #7D7AFF; } .bg-breakthrough { background: rgba(94,92,230,0.2); }
+        .c-custom { color: #FF6482; } .bg-custom { background: rgba(255,100,130,0.18); }
 
         /* Empty State */
-        .empty-state {
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 5rem 1rem;
-            text-align: center;
-        }
+        .empty-state { display: none; flex-direction: column; align-items: center; justify-content: center; padding: 4.5rem 1rem; text-align: center; }
         .empty-state.is-visible { display: flex; }
-        .empty-icon {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
-            color: var(--text-muted);
-            margin-bottom: 1rem;
-        }
 
-        /* Non-blocking Toast */
+        /* Modal & Drawer */
+        .overlay {
+            position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.7);
+            display: none; align-items: center; justify-content: center; padding: 1rem;
+        }
+        .overlay.is-open { display: flex; }
+        .overlay.is-drawer { justify-content: flex-end; padding: 0; }
+        .modal-box {
+            width: 100%; max-width: 560px; max-height: 86vh; overflow-y: auto; overscroll-behavior: contain;
+            background: #18181b; border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 1.35rem;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+        }
+        .drawer-box {
+            width: 100%; max-width: 440px; height: 100vh; overflow-y: auto; overscroll-behavior: contain;
+            background: #141417; border-left: 1px solid rgba(255,255,255,0.12); padding: 1.35rem;
+            display: flex; flex-direction: column; gap: 0.9rem;
+        }
+        .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.9rem; }
+        .modal-title { margin: 0; font-size: 18px; font-weight: 700; color: #fff; }
+        .close-modal-btn {
+            width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.06); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px;
+        }
+        .close-modal-btn:hover { background: rgba(255,255,255,0.16); }
+
+        /* Tag Drawer List */
+        .tag-list { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
+        .tag-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+            padding: 0.6rem 0.75rem; border-radius: 13px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+        }
+        .tag-item:hover { background: rgba(255,255,255,0.08); border-color: rgba(10,132,255,0.38); }
+        .tag-code { font-family: var(--font-mono); font-weight: 700; font-size: 13.5px; color: var(--yellow); min-width: 42px; }
+        .tag-info { flex: 1; min-width: 0; }
+        .tag-cn { font-size: 13.5px; font-weight: 600; color: #fff; }
+        .tag-meta { font-size: 11.5px; color: var(--text-muted); }
+        .tag-btns { display: flex; gap: 0.35rem; }
+
+        /* Combo Modal */
+        .combo-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
+        .combo-steps { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+        .combo-step {
+            display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+            padding: 0.6rem 0.75rem; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+            cursor: pointer;
+        }
+        .combo-step:hover { border-color: rgba(255,255,255,0.18); }
+        .combo-step.is-current { background: rgba(10,132,255,0.16); border-color: var(--blue); }
+        .combo-step.is-done { opacity: 0.55; }
+        .combo-step-cmd { font-family: var(--font-mono); font-size: 12.8px; color: #A6E22E; }
+        .combo-step-note { font-size: 11.5px; color: var(--text-muted); }
+
+        /* Custom Form */
+        .form-grid { display: flex; flex-direction: column; gap: 0.75rem; }
+        .form-row label { display: block; font-size: 12.5px; color: var(--text-muted); margin-bottom: 0.3rem; }
+        .form-hint { font-size: 11.5px; color: var(--text-muted); margin: 0.25rem 0 0; }
+        .form-control {
+            width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 11px; padding: 0.55rem 0.75rem; color: #fff; font-size: 13.5px; font-family: inherit;
+        }
+        .form-control:focus { outline: none; border-color: var(--blue); }
+        select.form-control option { background: #18181b; color: #fff; }
+        .form-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; margin-top: 0.5rem; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.08); }
+
+        /* Recent History Floating Widget */
+        .history-fab {
+            position: fixed; right: 1.25rem; bottom: max(env(safe-area-inset-bottom), 1.25rem); z-index: 65;
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            padding: 0.62rem 0.95rem; border-radius: 999px;
+            background: rgba(28,28,32,0.92); border: 1px solid rgba(255,255,255,0.16); color: #fff;
+            font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+        }
+        .history-fab:hover { border-color: var(--blue); background: #20242d; }
+        .history-panel {
+            position: fixed; right: 1.25rem; bottom: calc(max(env(safe-area-inset-bottom), 1.25rem) + 3.2rem); z-index: 66;
+            width: min(360px, calc(100vw - 2rem)); max-height: 360px; overflow-y: auto; overscroll-behavior: contain;
+            background: rgba(22,22,26,0.97); border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; padding: 0.9rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7); display: none; flex-direction: column; gap: 0.55rem;
+        }
+        .history-panel.is-open { display: flex; }
+        .history-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+            padding: 0.45rem 0.6rem; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+        }
+        .history-cmd { font-family: var(--font-mono); font-size: 12px; color: #A6E22E; word-break: break-all; }
+
+        /* Toast */
         .toast {
-            position: fixed;
-            left: 50%;
-            bottom: max(env(safe-area-inset-bottom), 1.5rem);
-            transform: translateX(-50%) translateY(20px);
-            opacity: 0;
-            pointer-events: none;
-            z-index: 100;
-            padding: 0.65rem 1.15rem;
-            border-radius: 14px;
-            background: rgba(34, 34, 38, 0.96);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: #ffffff;
-            font-size: 13.5px;
-            font-weight: 500;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-            transition: opacity 0.22s ease, transform 0.22s ease;
+            position: fixed; left: 50%; bottom: max(env(safe-area-inset-bottom), 1.5rem);
+            transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none; z-index: 120;
+            padding: 0.62rem 1.1rem; border-radius: 14px; background: rgba(34,34,38,0.96); border: 1px solid rgba(255,255,255,0.15);
+            color: #fff; font-size: 13.5px; font-weight: 500; box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+            transition: opacity 0.2s, transform 0.2s;
         }
-        .toast.is-show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-        .toast.is-warn {
-            border-color: rgba(255, 69, 58, 0.5);
-            color: #FFD1CE;
-        }
+        .toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .toast.is-warn { border-color: rgba(255,69,58,0.5); color: #FFD1CE; }
 
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
         }
     </style>
 </head>
 <body>
-    <!-- Inline SVG Sprite: Zero external icon font requests -->
+    <!-- Inline SVG Sprite -->
     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
         <symbol id="i-search" viewBox="0 0 24 24"><path d="M11 2a9 9 0 1 0 5.618 16.032l3.675 3.675 1.414-1.414-3.675-3.675A9 9 0 0 0 11 2zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14z"/></symbol>
         <symbol id="i-close" viewBox="0 0 24 24"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-11.414L9.172 7.757 7.757 9.172 10.586 12l-2.829 2.828 1.415 1.415L12 13.414l2.828 2.829 1.415-1.415L13.414 12l2.829-2.828-1.415-1.415L12 10.586z"/></symbol>
         <symbol id="i-compass" viewBox="0 0 24 24"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm3.5-13.5l-5 2-2 5 5-2 2-5zM12 13a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></symbol>
-        <symbol id="i-radar" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-2.343-5.657l-1.414 1.414A6 6 0 1 0 18 12h-2a4 4 0 1 1-1.172-2.828L12 12l7.071-7.071A9.969 9.969 0 0 0 12 2z"/></symbol>
-        <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 1l9.5 5.5v11L12 23l-9.5-5.5v-11L12 1zm0 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol>
         <symbol id="i-flash" viewBox="0 0 24 24"><path d="M13 10h7l-9 13v-9H4l9-13v9z"/></symbol>
         <symbol id="i-crown" viewBox="0 0 24 24"><path d="M2 19h20v2H2v-2zM2 5l5 3 5-6 5 6 5-3v12H2V5z"/></symbol>
         <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14.5 13.5L21 7V3h-4l-6.5 6.5-2.1-2.1-1.4 1.4 1.8 1.8L3 16.4V21h4.6l5.8-5.8 1.8 1.8 1.4-1.4-2.1-2.1z"/></symbol>
@@ -854,44 +472,84 @@
         <symbol id="i-focus" viewBox="0 0 24 24"><path d="M11 2h2v3.07A7.002 7.002 0 0 1 18.93 11H22v2h-3.07A7.002 7.002 0 0 1 13 18.93V22h-2v-3.07A7.002 7.002 0 0 1 5.07 13H2v-2h3.07A7.002 7.002 0 0 1 11 5.07V2zm1 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></symbol>
         <symbol id="i-award" viewBox="0 0 24 24"><path d="M12 2a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm-4.5 14.5L6 23l6-3 6 3-1.5-6.5A8.96 8.96 0 0 1 12 18a8.96 8.96 0 0 1-4.5-1.5z"/></symbol>
         <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
-        <symbol id="i-user-star" viewBox="0 0 24 24"><path d="M12 14v8H4a8 8 0 0 1 8-8zm0-1c-3.315 0-6-2.685-6-6s2.685-6 6-6 6 2.685 6 6-2.685 6-6 6zm6 2l1.2 2.4 2.8.4-2 1.9.5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-1.9 2.8-.4L18 15z"/></symbol>
+        <symbol id="i-star-line" viewBox="0 0 24 24"><path d="M12 18.26l-7.053 3.948 1.575-7.928L.587 8.792l8.027-.952L12 .5l3.386 7.34 8.027.952-5.935 5.488 1.575 7.928L12 18.26zm0-2.292l4.247 2.377-.949-4.773 3.573-3.305-4.833-.573L12 5.275l-2.038 4.42-4.833.572 3.573 3.305-.949 4.773L12 15.968z"/></symbol>
         <symbol id="i-copy" viewBox="0 0 24 24"><path d="M7 4V2h10v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zm0 2H5v14h14V6h-2v2H7V6zm2-2v2h6V4H9z"/></symbol>
         <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 2h6v2h5a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5V2zm7.707 8.293l-5.657 5.657-3.535-3.536 1.414-1.414 2.121 2.121 4.243-4.242 1.414 1.414z"/></symbol>
-        <symbol id="i-ship" viewBox="0 0 24 24"><path d="M4 10.4V4a1 1 0 0 1 1-1h5V1h4v2h5a1 1 0 0 1 1 1v6.4l1.086.326a1 1 0 0 1 .682 1.2l-1.516 6.068A4.992 4.992 0 0 1 16 16 4.992 4.992 0 0 1 12 18a4.992 4.992 0 0 1-4-2 4.992 4.992 0 0 1-4.252 1.994L2.232 11.926a1 1 0 0 1 .682-1.2L4 10.4zM6 9.8L12 8l6 1.8V5H6v4.8zM4 20a5.978 5.978 0 0 0 4-1.528A5.978 5.978 0 0 0 12 20a5.978 5.978 0 0 0 4-1.528A5.978 5.978 0 0 0 20 20h2v2h-2a7.963 7.963 0 0 1-4-1.07A7.963 7.963 0 0 1 12 22a7.963 7.963 0 0 1-4-1.07A7.963 7.963 0 0 1 4 22H2v-2h2z"/></symbol>
-        <symbol id="i-magic" viewBox="0 0 24 24"><path d="M15.246 14.114l6.364 6.364-1.414 1.414-6.364-6.364-1.414 1.414-1.414-1.414 1.414-1.414-1.768-1.768 1.414-1.414 1.768 1.768 1.414-1.414 1.414 1.414-1.414 1.414zM10 2l1.5 3.5L15 7l-3.5 1.5L10 12 8.5 8.5 5 7l3.5-1.5L10 2zM5 13l1 2.2L8.2 16 6 17l-1 2.2L4 17l-2.2-1L4 15.2 5 13z"/></symbol>
+        <symbol id="i-ship" viewBox="0 0 24 24"><path d="M4 10.4V4a1 1 0 0 1 1-1h5V1h4v2h5a1 1 0 0 1 1 1v6.4l1.086.326a1 1 0 0 1 .682 1.2l-1.516 6.068A4.992 4.992 0 0 1 16 16a4.992 4.992 0 0 1-4 2 4.992 4.992 0 0 1-4-2 4.992 4.992 0 0 1-4.252 1.994L2.232 11.926a1 1 0 0 1 .682-1.2L4 10.4zM6 9.8L12 8l6 1.8V5H6v4.8zM4 20a5.978 5.978 0 0 0 4-1.528A5.978 5.978 0 0 0 12 20a5.978 5.978 0 0 0 4-1.528A5.978 5.978 0 0 0 20 20h2v2h-2a7.963 7.963 0 0 1-4-1.07A7.963 7.963 0 0 1 12 22a7.963 7.963 0 0 1-4-1.07A7.963 7.963 0 0 1 4 22H2v-2h2z"/></symbol>
+        <symbol id="i-magic" viewBox="0 0 24 24"><path d="M15.246 14.114l6.364 6.364-1.414 1.414-6.364-6.364-1.414 1.414-1.414-1.414 1.414-1.414-1.768-1.768 1.414-1.414 1.768 1.768 1.414-1.414 1.414 1.414-1.414 1.414zM10 2l1.5 3.5L15 7l-3.5 1.5L10 12 8.5 8.5 5 7l3.5-1.5L10 2z"/></symbol>
         <symbol id="i-coin" viewBox="0 0 24 24"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-14.243L7.757 12 12 16.243 16.243 12 12 7.757z"/></symbol>
         <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm1 10h3l-4-4-4 4h3v4h2v-4z"/></symbol>
         <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm1 10V8h-2v4H8l4 4 4-4h-3z"/></symbol>
         <symbol id="i-term-box" viewBox="0 0 24 24"><path d="M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm9 12v2h6v-2h-6zm-3.586-3l-2.828 2.828L7 16.243 11.243 12 7 7.757 5.586 9.172 8.414 12z"/></symbol>
         <symbol id="i-term" viewBox="0 0 24 24"><path d="M11 12l-7.071 7.071-1.414-1.414L8.172 12 2.515 6.343 3.929 4.93 11 12zm0 7h10v2H11v-2z"/></symbol>
-        <symbol id="i-empty" viewBox="0 0 24 24"><path d="M11 2a9 9 0 1 0 5.618 16.032l3.675 3.675 1.414-1.414-3.675-3.675A9 9 0 0 0 11 2zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm-3 6h6v2H8v-2z"/></symbol>
+        <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 3h14a1 1 0 0 1 .8 1.6L16.25 8l2.55 3.4A1 1 0 0 1 18 13H6v9H4V3z"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M11 11V5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></symbol>
+        <symbol id="i-history" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1-9.54 12.97l1.9-.62A8 8 0 1 0 6.34 6.34L9 9H2V2l2.93 2.93A9.96 9.96 0 0 1 12 2zm1 5v4.58l3.2 3.2-1.42 1.42L11 12.42V7h2z"/></symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M7 4V2h10v2h5v2h-2v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6H2V4h5zM6 6v14h12V6H6zm3 3h2v8H9V9zm4 0h2v8h-2V9z"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M18.364 15.536L16.95 14.12l1.414-1.414a5 5 0 1 0-7.071-7.071L9.879 7.05 8.464 5.636 9.88 4.222a7 7 0 0 1 9.9 9.9l-1.415 1.414zm-2.828 2.828l-1.415 1.414a7 7 0 0 1-9.9-9.9l1.415-1.414L7.05 9.88l-1.414 1.414a5 5 0 1 0 7.071 7.071l1.414-1.414 1.415 1.414zm-.708-10.607l1.415 1.415-7.071 7.07-1.415-1.414 7.071-7.07z"/></symbol>
     </svg>
 
     <div class="ambient-light light-blue" id="lightBlue" aria-hidden="true"></div>
     <div class="ambient-light light-orange" id="lightOrange" aria-hidden="true"></div>
 
-    <nav class="glass top-nav" aria-label="主导航与筛选">
+    <nav class="glass top-nav" aria-label="主导航与快捷工具栏">
         <div class="nav-inner">
-            <button type="button" class="brand-btn" id="scrollTopBtn" aria-label="返回页面顶部">
-                <img id="eu4Logo" src="https://i.ibb.co/k2PdmTQr/IMG-6517.png" alt="EU4 Logo" width="48" height="48" decoding="async" referrerpolicy="no-referrer" class="brand-logo">
-                <span class="eu4-title-text">EU4 快捷控制台</span>
-            </button>
+            <div class="nav-row-top">
+                <button type="button" class="brand-btn" id="scrollTopBtn" aria-label="返回页面顶部">
+                    <img id="eu4Logo" src="https://i.ibb.co/k2PdmTQr/IMG-6517.png" alt="EU4 Logo" width="45" height="45" decoding="async" referrerpolicy="no-referrer" class="brand-logo">
+                    <span class="eu4-title-text">EU4 快捷控制台</span>
+                </button>
 
-            <div class="nav-controls">
-                <div class="search-wrap">
-                    <svg class="ico search-icon" aria-hidden="true"><use href="#i-search"/></svg>
-                    <input id="searchInput" type="search" autocomplete="off" spellcheck="false" aria-label="搜索 EU4 控制台指令" placeholder="搜索指令 (模糊匹配 / 快捷键 /)" class="search-input">
-                    <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="清除搜索" title="清除搜索 (Esc)">
-                        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+                <div class="nav-controls">
+                    <div class="search-wrap">
+                        <svg class="ico search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+                        <input id="searchInput" type="search" autocomplete="off" spellcheck="false" aria-label="搜索指令或黑话别名" placeholder="搜索指令/黑话/拼音 (快捷键 /)" class="search-input">
+                        <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="清除搜索" title="清除搜索 (Esc)">
+                            <svg class="ico"><use href="#i-close"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="segmented-control hide-scrollbar" id="filterContainer" role="group" aria-label="按指令分类筛选">
+                        <button type="button" class="segment-btn active" data-filter="all" aria-pressed="true">全部</button>
+                        <button type="button" class="segment-btn" data-filter="favorites" aria-pressed="false">
+                            <svg class="ico" style="color:var(--yellow)"><use href="#i-star"/></svg>收藏<span class="fav-badge" id="favCountBadge">0</span>
+                        </button>
+                        <button type="button" class="segment-btn" data-filter="breakthrough" aria-pressed="false">实用破局</button>
+                        <button type="button" class="segment-btn" data-filter="monarch" aria-pressed="false">君主特质</button>
+                        <button type="button" class="segment-btn" data-filter="general" aria-pressed="false">将领特质</button>
+                        <button type="button" class="segment-btn" data-filter="religion" aria-pressed="false">宗教转教</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Target Parameters + Utility Controls -->
+            <div class="utility-bar">
+                <div class="global-param-group">
+                    <div class="global-field" id="globalTagWrap" title="自动联动所有需要国家代码的卡片 (仅限字母数字)">
+                        <label for="globalTagInput">全局国家 Tag</label>
+                        <input id="globalTagInput" type="text" maxlength="6" autocomplete="off" spellcheck="false" placeholder="如 TUR">
+                    </div>
+                    <div class="global-field" id="globalProvWrap" title="自动联动所有需要省份ID的卡片 (仅限数字)">
+                        <label for="globalProvInput">全局省份 ID</label>
+                        <input id="globalProvInput" type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" placeholder="如 151">
+                    </div>
+                    <button type="button" id="toggleGlobalLinkBtn" class="tool-btn is-warn" aria-pressed="true" title="一键暂停/恢复全局参数联动，无需清空输入框">
+                        <svg class="ico"><use href="#i-link"/></svg> <span id="globalLinkText">联动开启</span>
                     </button>
+                    <button type="button" id="clearGlobalBtn" class="tool-btn is-ghost" title="清空全局目标参数">清空</button>
                 </div>
 
-                <div class="segmented-control hide-scrollbar" id="filterContainer" role="group" aria-label="按指令分类筛选">
-                    <button type="button" class="segment-btn active" data-filter="all" aria-pressed="true">全部</button>
-                    <button type="button" class="segment-btn" data-filter="breakthrough" aria-pressed="false">实用破局</button>
-                    <button type="button" class="segment-btn" data-filter="monarch" aria-pressed="false">君主特质</button>
-                    <button type="button" class="segment-btn" data-filter="general" aria-pressed="false">将领特质</button>
-                    <button type="button" class="segment-btn" data-filter="religion" aria-pressed="false">宗教转教</button>
+                <div class="tool-actions">
+                    <button type="button" id="openTagDrawerBtn" class="tool-btn is-accent">
+                        <svg class="ico"><use href="#i-flag"/></svg> 国家 Tag 速查
+                    </button>
+                    <button type="button" id="openComboModalBtn" class="tool-btn is-orange">
+                        <svg class="ico"><use href="#i-play"/></svg> 开局连招
+                    </button>
+                    <button type="button" id="openCustomModalBtn" class="tool-btn">
+                        <svg class="ico"><use href="#i-plus"/></svg> 自定义 / 备份
+                    </button>
                 </div>
             </div>
         </div>
@@ -902,104 +560,110 @@
             <div class="glass hero-panel guide-layout">
                 <div style="flex:1; min-width:0;">
                     <div class="section-head">
-                        <span class="badge-circle is-blue" aria-hidden="true"><svg class="ico"><use href="#i-compass"/></svg></span>
-                        <h2 id="guideHeading" class="eu4-subtitle" style="font-size:23px;">使用说明</h2>
+                        <div class="section-head-left">
+                            <span class="badge-circle is-blue" aria-hidden="true"><svg class="ico"><use href="#i-compass"/></svg></span>
+                            <h2 id="guideHeading" class="eu4-subtitle" style="font-size:21px;">使用说明与联动机制</h2>
+                        </div>
                     </div>
-                    <ul class="guide-list">
-                        <li class="guide-item">
-                            <svg class="ico" style="color:var(--blue);margin-top:4px;font-size:17px" aria-hidden="true"><use href="#i-radar"/></svg>
-                            <span><strong>智能检索：</strong>支持多关键词空格检索与有序模糊匹配。按快捷键 <code class="inline-code">/</code> 可快速激活搜索框，按 <code class="inline-code">Esc</code> 清除。</span>
-                        </li>
-                        <li class="guide-item">
-                            <svg class="ico" style="color:var(--red);margin-top:4px;font-size:17px" aria-hidden="true"><use href="#i-settings"/></svg>
-                            <div style="flex:1; min-width:0;">
-                                <strong>各模块机制补充说明：</strong>
-                                <div class="guide-subbox">
-                                    <p class="guide-subrow">
-                                        <svg class="ico" style="color:var(--purple);margin-top:3px;font-size:14px" aria-hidden="true"><use href="#i-flash"/></svg>
-                                        <span><strong>实用破局：</strong>无统一前缀，大部分直接生效；标记为“必填”的指令需填写国家代码或省份 ID 后再复制。</span>
-                                    </p>
-                                    <p class="guide-subrow">
-                                        <svg class="ico" style="color:var(--orange);margin-top:3px;font-size:14px" aria-hidden="true"><use href="#i-crown"/></svg>
-                                        <span><strong>君主特质：</strong>前缀 <code class="inline-code">add_trait</code>。不填参数默认作用当前君主；给继承人加填 <code class="inline-code">heir</code>，给配偶加填 <code class="inline-code">consort</code>。</span>
-                                    </p>
-                                    <p class="guide-subrow">
-                                        <svg class="ico" style="color:var(--green);margin-top:3px;font-size:14px" aria-hidden="true"><use href="#i-sword"/></svg>
-                                        <span><strong>将领特质：</strong>前缀 <code class="inline-code">set_leader_trait</code>。<strong>无需 ID</strong>，游戏中左键选中军队后输入指令即可生效。</span>
-                                    </p>
-                                    <p class="guide-subrow">
-                                        <svg class="ico" style="color:var(--cyan);margin-top:3px;font-size:14px" aria-hidden="true"><use href="#i-book"/></svg>
-                                        <span><strong>宗教转教：</strong>前缀 <code class="inline-code">change_religion</code>。不填参数改本国国教；填省份 ID 改单省宗教，填国家代码改他国国教。</span>
-                                    </p>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
+                    <div class="guide-subbox">
+                        <p class="guide-subrow">
+                            <svg class="ico" style="color:var(--yellow);margin-top:3px" aria-hidden="true"><use href="#i-flash"/></svg>
+                            <span><strong>全局联动与防误触：</strong>顶部填入国家 Tag 或省份 ID 后，联动卡片终端栏会显示金色 <code class="inline-code">联动</code> 徽标；想临时仅作用于本国，点「联动开启」即可一键暂停。</span>
+                        </p>
+                        <p class="guide-subrow">
+                            <svg class="ico" style="color:var(--orange);margin-top:3px" aria-hidden="true"><use href="#i-crown"/></svg>
+                            <span><strong>君主特质：</strong>前缀 <code class="inline-code">add_trait</code>，可用卡片上的胶囊按钮一键切换 <code class="inline-code">君主 / heir / consort</code>。</span>
+                        </p>
+                        <p class="guide-subrow">
+                            <svg class="ico" style="color:var(--green);margin-top:3px" aria-hidden="true"><use href="#i-sword"/></svg>
+                            <span><strong>将领特质：</strong>前缀 <code class="inline-code">set_leader_trait</code>，收齐原版全部 22 条（11 陆军 + 11 海军），游戏中左键选中军队后输入即可。</span>
+                        </p>
+                        <p class="guide-subrow">
+                            <svg class="ico" style="color:var(--cyan);margin-top:3px" aria-hidden="true"><use href="#i-book"/></svg>
+                            <span><strong>思潮与宗教：</strong><code class="inline-code">embrace 省份ID</code> 不填思潮名即接纳全部思潮；<code class="inline-code">change_religion</code> 留空改本国国教，填省份 ID 或国家代码改单省/他国。</span>
+                        </p>
+                    </div>
                 </div>
 
                 <aside class="debug-box" aria-label="获取省份 ID 与国家代码方法">
-                    <p style="margin:0 0 0.4rem;font-size:14px;color:#ffffff;font-weight:600;display:flex;align-items:center;gap:0.4rem;">
-                        <svg class="ico" style="color:var(--blue);font-size:16px" aria-hidden="true"><use href="#i-focus"/></svg>
-                        如何获取 ID / 国家代码？
+                    <p style="margin:0 0 0.35rem;font-size:13.5px;color:#fff;font-weight:600;display:flex;align-items:center;gap:0.35rem;">
+                        <svg class="ico" style="color:var(--blue);font-size:15px"><use href="#i-focus"/></svg>如何获取 ID / Tag？
                     </p>
-                    <p style="margin:0;font-size:13.5px;color:var(--text-muted);">游戏中打开控制台，输入：</p>
+                    <p style="margin:0;font-size:12.5px;color:var(--text-muted);">控制台输入：</p>
                     <code class="debug-code">debug_mode</code>
-                    <p style="margin:0;font-size:12px;color:var(--text-muted);line-height:1.45;">悬停省份即可查看省份 ID 与国家代码 (Tag)。</p>
+                    <p style="margin:0;font-size:12px;color:var(--text-muted);line-height:1.45;">悬停省份即显省份 ID 与国家代码，或点击上方「国家 Tag 速查」。</p>
                 </aside>
             </div>
         </section>
 
+        <!-- Events Section -->
         <section class="hero-section" aria-labelledby="eventsHeading">
             <div class="glass hero-panel events-panel">
-                <div class="events-glow" aria-hidden="true"></div>
-                <div class="section-head" style="position:relative;z-index:2;">
-                    <span class="badge-circle is-orange" aria-hidden="true"><svg class="ico"><use href="#i-award"/></svg></span>
-                    <h2 id="eventsHeading" class="eu4-subtitle" style="font-size:22px;">极品继承人 (6/6/6) 专属事件</h2>
+                <div class="section-head">
+                    <div class="section-head-left">
+                        <span class="badge-circle is-orange" aria-hidden="true"><svg class="ico"><use href="#i-award"/></svg></span>
+                        <h2 id="eventsHeading" class="eu4-subtitle" style="font-size:20px;">极品神君 & 经典破局事件</h2>
+                    </div>
+                    <button type="button" id="toggleMoreEventsBtn" class="tool-btn is-orange" aria-expanded="false">展开更多经典事件 (3)</button>
                 </div>
-                <p style="margin:0 0 1.25rem;font-size:14px;color:var(--text-muted);position:relative;z-index:2;">
-                    无需寻找 ID，使用以下事件即可直接触发。新神君就位后，可使用下方破局分类里的 <code class="inline-code is-red">die</code> 送走现任君主。
+                <p style="margin:0 0 1rem;font-size:13.5px;color:var(--text-muted);">
+                    神君继承人就位后，可用 <code class="inline-code is-red">die</code> 送走现任君主直接登基。
                 </p>
 
-                <div class="events-grid" id="eventsGrid">
+                <div class="events-grid" id="eventsGridPrimary">
                     <article class="event-card">
-                        <h3 class="event-title">
-                            <svg class="ico" style="color:var(--orange);font-size:16px" aria-hidden="true"><use href="#i-crown"/></svg>
-                            最直接：完美继承人
-                        </h3>
-                        <p class="event-desc">触发特定理念组事件，直接获得一个 6/6/6 完美继承人。</p>
+                        <h3 class="event-title"><svg class="ico" style="color:var(--orange)"><use href="#i-crown"/></svg>最直接：完美继承人 (6/6/6)</h3>
+                        <p class="event-desc">触发理念组事件，直接获得一个 6/6/6 完美继承人。</p>
                         <div class="event-codebar">
                             <code class="event-code">event ideagroups.506</code>
-                            <button type="button" class="event-copy-btn" data-copy="event ideagroups.506" aria-label="复制 event ideagroups.506" title="复制代码">
-                                <svg class="ico"><use href="#i-copy"/></svg>
-                            </button>
+                            <button type="button" class="event-copy-btn" data-copy="event ideagroups.506" aria-label="复制 event ideagroups.506"><svg class="ico"><use href="#i-copy"/></svg></button>
                         </div>
                     </article>
 
                     <article class="event-card">
-                        <h3 class="event-title">
-                            <svg class="ico" style="color:var(--orange);font-size:16px" aria-hidden="true"><use href="#i-star"/></svg>
-                            最经典：闪耀的星
-                        </h3>
-                        <p class="event-desc">著名的 Lux Stella 经典三选一事件，必定提供极高属性继承人。</p>
+                        <h3 class="event-title"><svg class="ico" style="color:var(--orange)"><use href="#i-star"/></svg>最经典：闪耀的星 (Lux Stella)</h3>
+                        <p class="event-desc">经典三选一事件，必定提供极高属性继承人。</p>
                         <div class="event-codebar">
                             <code class="event-code">event 9469</code>
-                            <button type="button" class="event-copy-btn" data-copy="event 9469" aria-label="复制 event 9469" title="复制代码">
-                                <svg class="ico"><use href="#i-copy"/></svg>
-                            </button>
+                            <button type="button" class="event-copy-btn" data-copy="event 9469" aria-label="复制 event 9469"><svg class="ico"><use href="#i-copy"/></svg></button>
                         </div>
                     </article>
 
                     <article class="event-card">
-                        <h3 class="event-title">
-                            <svg class="ico" style="color:var(--orange);font-size:16px" aria-hidden="true"><use href="#i-user-star"/></svg>
-                            最惊喜：野心勃勃的女儿
-                        </h3>
-                        <p class="event-desc">触发才华横溢的女继承人事件，大概率获得满属性的后代。</p>
+                        <h3 class="event-title"><svg class="ico" style="color:var(--orange)"><use href="#i-award"/></svg>最惊喜：野心勃勃的女儿</h3>
+                        <p class="event-desc">触发才华横溢的女继承人事件，高概率获极品属性后代。</p>
                         <div class="event-codebar">
                             <code class="event-code">event dynastic_events.3</code>
-                            <button type="button" class="event-copy-btn" data-copy="event dynastic_events.3" aria-label="复制 event dynastic_events.3" title="复制代码">
-                                <svg class="ico"><use href="#i-copy"/></svg>
-                            </button>
+                            <button type="button" class="event-copy-btn" data-copy="event dynastic_events.3" aria-label="复制 event dynastic_events.3"><svg class="ico"><use href="#i-copy"/></svg></button>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="events-grid events-extra" id="eventsGridExtra">
+                    <article class="event-card">
+                        <h3 class="event-title"><svg class="ico" style="color:var(--cyan)"><use href="#i-flag"/></svg>伊比利亚婚礼</h3>
+                        <p class="event-desc">卡斯蒂利亚联统阿拉贡的经典历史事件。</p>
+                        <div class="event-codebar">
+                            <code class="event-code">event flavor_spa.3716</code>
+                            <button type="button" class="event-copy-btn" data-copy="event flavor_spa.3716" aria-label="复制 event flavor_spa.3716"><svg class="ico"><use href="#i-copy"/></svg></button>
+                        </div>
+                    </article>
+
+                    <article class="event-card">
+                        <h3 class="event-title"><svg class="ico" style="color:var(--cyan)"><use href="#i-flag"/></svg>勃艮第继承危机</h3>
+                        <p class="event-desc">建议先 <code class="inline-code">tag BUR</code> 切换勃艮第后再触发，以决定联统归属。</p>
+                        <div class="event-codebar">
+                            <code class="event-code">event incidents_bur_inheritance.1</code>
+                            <button type="button" class="event-copy-btn" data-copy="event incidents_bur_inheritance.1" aria-label="复制 event incidents_bur_inheritance.1"><svg class="ico"><use href="#i-copy"/></svg></button>
+                        </div>
+                    </article>
+
+                    <article class="event-card">
+                        <h3 class="event-title"><svg class="ico" style="color:var(--cyan)"><use href="#i-crown"/></svg>官僚阴谋</h3>
+                        <p class="event-desc">经典政体变更事件（Scheming Bureaucracy）。</p>
+                        <div class="event-codebar">
+                            <code class="event-code">event 9462</code>
+                            <button type="button" class="event-copy-btn" data-copy="event 9462" aria-label="复制 event 9462"><svg class="ico"><use href="#i-copy"/></svg></button>
                         </div>
                     </article>
                 </div>
@@ -1008,16 +672,114 @@
 
         <div class="results-bar">
             <span class="results-count" id="resultsCount" aria-live="polite"></span>
+            <span style="font-size:12px;">支持搜索「蓝点 / 红点 / 绿点 / 包围网 / 天命 / 换国 / 思潮 / 联统」等社区黑话</span>
         </div>
 
         <section class="traits-grid" id="traitsGrid" aria-label="控制台指令列表"></section>
 
         <div id="noResult" class="empty-state" role="status" aria-live="polite">
-            <div class="empty-icon" aria-hidden="true"><svg class="ico"><use href="#i-empty"/></svg></div>
-            <h3 style="margin:0 0 0.35rem;font-size:18px;font-weight:600;color:#ffffff;">未发现任何结果</h3>
-            <p style="margin:0;font-size:14.5px;color:var(--text-muted);max-width:22rem;">请尝试精简关键词或更换检索词。</p>
+            <h3 style="margin:0 0 0.35rem;font-size:18px;color:#fff;">未发现匹配指令</h3>
+            <p style="margin:0;font-size:14px;color:var(--text-muted);">请尝试精简关键词，或切换到「全部」分类。</p>
         </div>
     </main>
+
+    <!-- Country Tag Quick Drawer -->
+    <div id="tagDrawerOverlay" class="overlay is-drawer" role="dialog" aria-modal="true" aria-labelledby="tagDrawerTitle">
+        <div class="drawer-box">
+            <div class="modal-head" style="margin-bottom:0;">
+                <h2 id="tagDrawerTitle" class="modal-title">热门国家代码 (Tag) 速查</h2>
+                <button type="button" class="close-modal-btn" data-close="tagDrawerOverlay" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button>
+            </div>
+            <input id="tagSearchInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜国家名 / 英文 / Tag / 地区 (回车选首项)" class="form-control">
+            <div id="tagList" class="tag-list"></div>
+        </div>
+    </div>
+
+    <!-- Opening Combo Modal -->
+    <div id="comboModalOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="comboModalTitle">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h2 id="comboModalTitle" class="modal-title">开局连招 · 逐条复制助手</h2>
+                <button type="button" class="close-modal-btn" data-close="comboModalOverlay" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button>
+            </div>
+            <div id="comboTabs" class="combo-tabs"></div>
+            <div id="comboSteps" class="combo-steps"></div>
+            <div style="display:flex;gap:0.6rem;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+                <button type="button" id="comboResetBtn" class="tool-btn is-ghost">重置进度</button>
+                <button type="button" id="comboNextBtn" class="tool-btn is-accent" style="padding:0.55rem 1.1rem;font-size:13.5px;">
+                    <svg class="ico"><use href="#i-copy"/></svg> <span id="comboNextLabel">复制第 1 条</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Command & Backup Modal -->
+    <div id="customModalOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h2 id="customModalTitle" class="modal-title">自定义指令 & 数据备份 (兼容 Mod)</h2>
+                <button type="button" class="close-modal-btn" data-close="customModalOverlay" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button>
+            </div>
+            <form id="customForm" class="form-grid">
+                <div class="form-row">
+                    <label for="cName">显示名称 *</label>
+                    <input id="cName" type="text" required maxlength="40" placeholder="如：安本纳尔魔法研究" class="form-control">
+                </div>
+                <div class="form-row">
+                    <label for="cCmd">完整控制台指令前缀 *</label>
+                    <input id="cCmd" type="text" required maxlength="80" placeholder="如：event magic_study.1 或 add_trait custom_trait" class="form-control" style="font-family:var(--font-mono)">
+                    <p class="form-hint">自定义指令将严格按此处原样输出，不自动附加前缀。</p>
+                </div>
+                <div class="form-row">
+                    <label for="cEffect">效果说明 *</label>
+                    <input id="cEffect" type="text" required maxlength="100" placeholder="简述该指令的作用" class="form-control">
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
+                    <div class="form-row">
+                        <label for="cType">所属分类</label>
+                        <select id="cType" class="form-control">
+                            <option value="breakthrough">实用破局</option>
+                            <option value="monarch">君主特质</option>
+                            <option value="general">将领特质</option>
+                            <option value="religion">宗教转教</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="cInputType">参数类型</label>
+                        <select id="cInputType" class="form-control">
+                            <option value="none">无需参数</option>
+                            <option value="number">可选数值</option>
+                            <option value="tag">必填国家代码 (联动全局Tag)</option>
+                            <option value="optional_tag">可选国家代码 (联动全局Tag)</option>
+                            <option value="province">必填省份ID (联动全局省份)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <div style="display:flex;gap:0.45rem;">
+                        <button type="button" id="exportJsonBtn" class="tool-btn">导出备份</button>
+                        <button type="button" id="importJsonBtn" class="tool-btn">导入备份</button>
+                        <input id="importFileInput" type="file" accept=".json,application/json" style="display:none">
+                    </div>
+                    <button type="submit" class="tool-btn is-accent" style="padding:0.5rem 1rem;">添加到列表</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Recent History -->
+    <div id="historyPanel" class="history-panel" role="region" aria-label="最近复制记录">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+            <strong style="font-size:13.5px;color:#fff;">最近复制记录</strong>
+            <button type="button" id="clearHistoryBtn" class="tool-btn is-ghost" style="padding:0.2rem 0.5rem;font-size:11.5px;">清空</button>
+        </div>
+        <div id="historyList" style="display:flex;flex-direction:column;gap:0.4rem;"></div>
+    </div>
+    <button type="button" id="historyFab" class="history-fab" aria-expanded="false" aria-controls="historyPanel">
+        <svg class="ico" style="color:var(--cyan)"><use href="#i-history"/></svg>
+        <span>最近复制</span>
+        <span id="historyCount" style="color:var(--text-muted);font-size:12px;">(0)</span>
+    </button>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -1025,120 +787,254 @@
     (() => {
         'use strict';
 
-        const traitsData = [
-            // 实用与破局
-            { name: "AI无条件接受", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "要求附庸、要地、和谈等AI强制同意", cmd: "yesman", inputType: "none" },
-            { name: "极速殖民", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "殖民者到达次日直接变为核心省份 (注意：对AI同样生效)", cmd: "fast_colonize", inputType: "none" },
-            { name: "消除未探索区域", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "驱散全地图战争迷雾外面的黑云(全图)", cmd: "ti", inputType: "none" },
-            { name: "消除战争迷雾", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "开启后看清全世界所有军队动向", cmd: "fow", inputType: "none" },
-            { name: "满战争分数", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "你参与的所有战争分数直接锁定100%", cmd: "winwars", inputType: "none" },
-            { name: "获取金钱", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "获得指定数量的金钱(默认给极多)", cmd: "cash", inputType: "number" },
-            { name: "获取人力", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "获得人力，注意单位是“千”", cmd: "manpower", inputType: "number" },
-            { name: "获取水手", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "获得指定数量水手", cmd: "sailors", inputType: "number" },
-            { name: "三围点数满", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "行政、外交、军事点数全满", cmd: "powerpoints", inputType: "number" },
-            { name: "增加威望", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "获得指定数值的威望", cmd: "prestige", inputType: "number" },
-            { name: "设置正统", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "设置君主制正统性数值 (共和/游牧/神权无效)", cmd: "legitimacy", inputType: "number" },
-            { name: "设置腐败", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "直接设置腐败度数值 (清零请输入 0)", cmd: "corrupt", inputType: "number" },
-            { name: "瞬间吞并", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "连皮带肉吞并目标国家并获得核心", cmd: "integrate", inputType: "tag" },
-            { name: "清空包围网", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "清空全世界对指定国家的侵略扩张AE (必填国家代码)", cmd: "clearae", inputType: "tag" },
-            { name: "同化省份", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "瞬间转为主流文化与宗教并加核心", cmd: "assimilate", inputType: "province" },
-            { name: "添加核心", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "为指定省份立刻添加你的核心", cmd: "add_core", inputType: "province" },
-            { name: "转变文化", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "目标省份瞬间转变为你的主流文化", cmd: "culture", inputType: "province" },
-            { name: "君主暴毙", type: "breakthrough", subtype: "breakthrough", polarity: "neutral", effect: "现任君主立刻死亡 (可选填国家代码，如 TUR)", cmd: "die", inputType: "optional_tag" },
-            { name: "继承人暴毙", type: "breakthrough", subtype: "breakthrough", polarity: "neutral", effect: "现任继承人立刻死亡 (可选填国家代码，清除垃圾)", cmd: "kill_heir", inputType: "optional_tag" },
+        const STORAGE_KEYS = {
+            favs: 'eu4_console_favs_v3',
+            history: 'eu4_console_history_v3',
+            custom: 'eu4_console_custom_v3'
+        };
+        const MAX_IMPORT_BYTES = 512 * 1024;
+        const MAX_CUSTOM_ITEMS = 200;
+        const MAX_FAV_ITEMS = 500;
+        const VALID_TYPES = new Set(['breakthrough', 'monarch', 'general', 'religion']);
+        const VALID_INPUTS = new Set(['none', 'number', 'tag', 'optional_tag', 'province']);
+        const SAFE_CUSTOM_ID_RE = /^custom_[a-zA-Z0-9_-]{1,40}$/;
 
-            // 君主特质
-            { name: "建筑学远见者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "建筑花费：-10.0%", cmd: "architectural_visionary_personality" },
-            { name: "宽宏大量", type: "monarch", subtype: "monarch", polarity: "pos", effect: "附庸国独立倾向：-5.0%", cmd: "benevolent_personality" },
-            { name: "无畏战将", type: "monarch", subtype: "monarch", polarity: "pos", effect: "陆军将领冲击：+1", cmd: "bold_fighter_personality" },
-            { name: "冷静", type: "monarch", subtype: "monarch", polarity: "pos", effect: "提升稳定度花费：-10.0%", cmd: "calm_personality" },
-            { name: "谨慎", type: "monarch", subtype: "monarch", polarity: "pos", effect: "侵略扩张影响：-10.0%", cmd: "careful_personality" },
-            { name: "魅力非凡的谈判者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "外交声誉：+1.00", cmd: "charismatic_negotiator_personality" },
-            { name: "征服者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "分离主义年数：-5.0", cmd: "conqueror_personality" },
-            { name: "企业家", type: "monarch", subtype: "monarch", polarity: "pos", effect: "贸易效率：+10.0%", cmd: "entrepreneur_personality" },
-            { name: "扩张主义者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "全局殖民地增长：+15", cmd: "expansionist_personality" },
-            { name: "多产", type: "monarch", subtype: "monarch", polarity: "pos", effect: "获得新继承人的几率：+50.0%", cmd: "fertile_personality" },
-            { name: "态度强硬的谈判者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "雇佣兵维护费：-25.0%", cmd: "fierce_negotiator_personality" },
-            { name: "自由思想家", type: "monarch", subtype: "monarch", polarity: "pos", effect: "理念花费：-5.0%", cmd: "free_thinker_personality" },
-            { name: "仁道", type: "monarch", subtype: "monarch", polarity: "pos", effect: "异端容忍：+1.00", cmd: "humane_personality" },
-            { name: "长生不老", type: "monarch", subtype: "monarch", polarity: "pos", effect: "统治者长生不老", cmd: "immortal_personality" },
-            { name: "廉洁奉公", type: "monarch", subtype: "monarch", polarity: "pos", effect: "每年腐败度：-0.05", cmd: "incorruptible_personality" },
-            { name: "勤勉", type: "monarch", subtype: "monarch", polarity: "pos", effect: "全国商品产出修正：+10.0%", cmd: "industrious_personality" },
-            { name: "鼓舞人心的领袖", type: "monarch", subtype: "monarch", polarity: "pos", effect: "陆军士气：+5.0%", cmd: "inspiring_leader_personality" },
-            { name: "蛛网编织者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "间谍网络建设：+20.0%", cmd: "intricate_web_weaver_personality" },
-            { name: "公正", type: "monarch", subtype: "monarch", polarity: "pos", effect: "全国叛乱度：-1.00", cmd: "just_personality" },
-            { name: "好心肠", type: "monarch", subtype: "monarch", polarity: "pos", effect: "每月厌战度：-0.05", cmd: "kind_hearted_personality" },
-            { name: "立法者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "每月自治度变化：-0.05", cmd: "lawgiver_personality" },
-            { name: "军事教育家", type: "monarch", subtype: "monarch", polarity: "pos", effect: "每年陆军传统衰减：-1.0%", cmd: "martial_educator_personality" },
-            { name: "点石成金", type: "monarch", subtype: "monarch", polarity: "pos", effect: "全国税收修正：+10.0%", cmd: "midas_touched_personality" },
-            { name: "航海家", type: "monarch", subtype: "monarch", polarity: "pos", effect: "海军将领机动：+1", cmd: "navigator_personality" },
-            { name: "虔诚", type: "monarch", subtype: "monarch", polarity: "pos", effect: "传教力量：+1.0%", cmd: "pious_personality" },
-            { name: "正直", type: "monarch", subtype: "monarch", polarity: "pos", effect: "每年正统性：+1.00", cmd: "righteous_personality" },
-            { name: "学者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "科技花费：-5.0%", cmd: "scholar_personality" },
-            { name: "深藏不露", type: "monarch", subtype: "monarch", polarity: "pos", effect: "敌方间谍发现率：+20.0%", cmd: "secretive_personality" },
-            { name: "巧舌如簧", type: "monarch", subtype: "monarch", polarity: "pos", effect: "改善关系：+20.0%", cmd: "silver_tongue_personality" },
-            { name: "严厉", type: "monarch", subtype: "monarch", polarity: "pos", effect: "训练度：+5.0%", cmd: "strict_personality" },
-            { name: "战术天才", type: "monarch", subtype: "monarch", polarity: "pos", effect: "陆军将领火力：+1", cmd: "tactical_genius_personality" },
-            { name: "宽容", type: "monarch", subtype: "monarch", polarity: "pos", effect: "异教容忍：+1.00", cmd: "tolerant_personality" },
-            { name: "从善如流", type: "monarch", subtype: "monarch", polarity: "pos", effect: "可选顾问：+1", cmd: "well_advised_personality" },
-            { name: "人脉广阔", type: "monarch", subtype: "monarch", polarity: "pos", effect: "顾问花费：-20.0%", cmd: "well_connected_personality" },
-            { name: "狂热分子", type: "monarch", subtype: "monarch", polarity: "pos", effect: "传教力量：+1.0%, 异端容忍：-1.00", cmd: "zealot_personality" },
-            { name: "喋喋不休的蠢蛋", type: "monarch", subtype: "monarch", polarity: "neg", effect: "外交声誉：-1.00", cmd: "babbling_buffoon_personality" },
-            { name: "懦弱", type: "monarch", subtype: "monarch", polarity: "neg", effect: "陆军士气：-5.0%", cmd: "craven_personality" },
-            { name: "残忍", type: "monarch", subtype: "monarch", polarity: "neg", effect: "全国叛乱度：+2.00", cmd: "cruel_personality" },
-            { name: "贪污者", type: "monarch", subtype: "monarch", polarity: "neg", effect: "每年腐败度：+0.05", cmd: "embezzler_personality" },
-            { name: "贪婪", type: "monarch", subtype: "monarch", polarity: "neg", effect: "全国税收修正：-10.0%", cmd: "greedy_personality" },
-            { name: "不育", type: "monarch", subtype: "monarch", polarity: "neg", effect: "获得新继承人的几率：-50.0%", cmd: "infertile_personality" },
-            { name: "大嘴巴", type: "monarch", subtype: "monarch", polarity: "neg", effect: "敌方间谍发现率：-20.0%", cmd: "loose_lips_personality" },
-            { name: "恶毒", type: "monarch", subtype: "monarch", polarity: "neg", effect: "附庸国独立倾向：+5.0%", cmd: "malevolent_personality" },
-            { name: "天真烂漫", type: "monarch", subtype: "monarch", polarity: "neg", effect: "侵略扩张影响：+20.0%", cmd: "naive_personality" },
-            { name: "偏执的完美主义者", type: "monarch", subtype: "monarch", polarity: "neg", effect: "建筑花费：+10.0%", cmd: "obsessive_perfectionist_personality" },
-            { name: "小肚鸡肠", type: "monarch", subtype: "monarch", polarity: "neg", effect: "外交声誉：-1.00", cmd: "petty_personality" },
-            { name: "罪人", type: "monarch", subtype: "monarch", polarity: "neg", effect: "正统信仰容忍：-1.00", cmd: "sinner_personality" },
-            
-            // 将领特质
-            { name: "天生骑兵", type: "general", subtype: "army", polarity: "pos", effect: "骑兵侧翼攻击范围：+50.0%", cmd: "born_to_the_saddle_personality" },
-            { name: "渴求荣耀", type: "general", subtype: "army", polarity: "pos", effect: "战斗获得的威望：+100.0%", cmd: "glory_seeker_personality" },
-            { name: "目标明确", type: "general", subtype: "army", polarity: "pos", effect: "陆军移动速度：+10.0%", cmd: "goal_oriented_personality" },
-            { name: "坚毅的战士", type: "general", subtype: "army", polarity: "pos", effect: "陆军损耗：-20.0%", cmd: "hardy_warrior_personality" },
-            { name: "鼓舞人心的领袖", type: "general", subtype: "army", polarity: "pos", effect: "陆军士气恢复速度：+10.0%", cmd: "inspirational_leader_general_personality" },
-            { name: "围城专家", type: "general", subtype: "army", polarity: "pos", effect: "围城能力：+15.0%", cmd: "siege_specialist_personality" },
-            { name: "老练的水手", type: "general", subtype: "navy", polarity: "pos", effect: "海军损耗：-20.0%", cmd: "accomplished_sailor_personality" },
-            { name: "战利品猎手 (跳帮)", type: "general", subtype: "navy", polarity: "pos", effect: "敌船捕获几率：+10.0%", cmd: "prize_hunter_personality" },
-            { name: "海盗", type: "general", subtype: "navy", polarity: "pos", effect: "私掠效率：+25.0%", cmd: "buccaneer_personality" },
-            { name: "敲诈勒索者", type: "general", subtype: "navy", polarity: "pos", effect: "轻型船只贸易力量：+15.0%", cmd: "extortioner_personality" },
-            { name: "铁甲舰长", type: "general", subtype: "navy", polarity: "pos", effect: "船只耐久度：+5.0%", cmd: "ironside_personality" },
-            { name: "海军表演家", type: "general", subtype: "navy", polarity: "pos", effect: "海战威望获取：+100.0%", cmd: "naval_showman_personality" },
-            
-            // 宗教转教
-            { name: "天主教", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "catholic" },
-            { name: "新教", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "protestant" },
-            { name: "改革宗", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "reformed" },
-            { name: "东正教", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "orthodox" },
-            { name: "科普特", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "coptic" },
-            { name: "圣公宗", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "anglican" },
-            { name: "胡斯派", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "hussite" },
-            { name: "逊尼派", type: "religion", subtype: "religion", polarity: "neutral", effect: "伊斯兰教组", cmd: "sunni" },
-            { name: "什叶派", type: "religion", subtype: "religion", polarity: "neutral", effect: "伊斯兰教组", cmd: "shiite" },
-            { name: "伊巴德派", type: "religion", subtype: "religion", polarity: "neutral", effect: "伊斯兰教组", cmd: "ibadi" },
-            { name: "上座部佛教", type: "religion", subtype: "religion", polarity: "neutral", effect: "东方宗教组", cmd: "buddhism" },
-            { name: "大乘佛教", type: "religion", subtype: "religion", polarity: "neutral", effect: "东方宗教组", cmd: "mahayana" },
-            { name: "金刚乘佛教", type: "religion", subtype: "religion", polarity: "neutral", effect: "东方宗教组", cmd: "vajrayana" },
-            { name: "儒教", type: "religion", subtype: "religion", polarity: "neutral", effect: "东方宗教组", cmd: "confucianism" },
-            { name: "神道教", type: "religion", subtype: "religion", polarity: "neutral", effect: "东方宗教组", cmd: "shinto" },
-            { name: "印度教", type: "religion", subtype: "religion", polarity: "neutral", effect: "达摩宗教组", cmd: "hinduism" },
-            { name: "锡克教", type: "religion", subtype: "religion", polarity: "neutral", effect: "达摩宗教组", cmd: "sikhism" },
-            { name: "泛灵论", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "animism" },
-            { name: "拜物教", type: "religion", subtype: "religion", polarity: "neutral", effect: "底层代码实为shamanism", cmd: "shamanism" },
-            { name: "图腾崇拜", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "totemism" },
-            { name: "印地教", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "inti" },
-            { name: "纳瓦特尔", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "nahuatl" },
-            { name: "玛雅教", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "mesoamerican_religion" },
-            { name: "长生天", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "tengri_pagan_reformed" },
-            { name: "澳洲梦幻", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "dreamtime" },
-            { name: "北欧泛灵", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组 (隐藏)", cmd: "norse_pagan_reformed" },
-            { name: "祆教 (拜火)", type: "religion", subtype: "religion", polarity: "neutral", effect: "祆教组", cmd: "zoroastrian" },
-            { name: "犹太教", type: "religion", subtype: "religion", polarity: "neutral", effect: "犹太教组", cmd: "jewish" }
+        const BUILTIN_DATA = [
+            // === 实用破局 & 资源（43条，按官方 Wiki 核对）===
+            { name: "AI无条件接受", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "附庸、要地、联统、和谈等 AI 强制同意 (再次输入关闭)", cmd: "yesman", inputType: "none", alias: "ym 同意 和谈 附庸" },
+            { name: "极速殖民", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "殖民者到达次日直接完工并加核 (注意：对 AI 同样生效)", cmd: "fast_colonize", inputType: "none", alias: "fc 殖民 秒殖" },
+            { name: "消除未探索区域", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "驱散全地图黑云，开启/关闭全图视野", cmd: "ti", inputType: "none", alias: "全图 开图 地图 黑云" },
+            { name: "消除战争迷雾", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "开启后看清全世界所有军队与舰队动向", cmd: "fow", inputType: "none", alias: "迷雾 视野 透视" },
+            { name: "满战争分数", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "你参与的所有战争分数直接锁定 100%", cmd: "winwars", inputType: "none", alias: "ww 100 战分 必胜" },
+            { name: "获取金钱", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加杜卡特金钱 (不填默认给 5000)", cmd: "cash", inputType: "number", presets: ["5000", "20000", "100000"], alias: "钱 金币 杜卡特 jq" },
+            { name: "获取人力", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加人力，单位为“千”(如填 50 即 5 万人力)", cmd: "manpower", inputType: "number", presets: ["50", "200", "1000"], alias: "rl 兵力 兵源" },
+            { name: "获取水手", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加水手数量", cmd: "sailors", inputType: "number", presets: ["5000", "50000"], alias: "ss 海军" },
+            { name: "三围点数全满", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "行政、外交、军事点数同时增加 (留空直接拉满)", cmd: "powerpoints", inputType: "number", presets: ["999"], alias: "pp 君主点数 蓝点 红点 绿点 全满" },
+            { name: "增加行政点数", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加行政点数 (留空默认 999)", cmd: "adm", inputType: "number", presets: ["500", "999"], alias: "绿点 造核 纸点" },
+            { name: "增加外交点数", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加外交点数 (留空默认 999)", cmd: "dip", inputType: "number", presets: ["500", "999"], alias: "蓝点 鸟点 鸽子点" },
+            { name: "增加军事点数", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加军事点数 (留空默认 999)", cmd: "mil", inputType: "number", presets: ["500", "999"], alias: "红点 剑点" },
+            { name: "增加稳定度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增减稳定度 (可填负数，留空默认拉满 +3)", cmd: "stability", inputType: "number", presets: ["1", "3", "-1"], alias: "stab 稳定 wd" },
+            { name: "增加威望", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加威望 (留空默认 +5)", cmd: "prestige", inputType: "number", presets: ["50", "100"], alias: "ww 声望" },
+            { name: "设置正统性", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "设置君主制正统性数值 (共和/游牧/神权无效)", cmd: "legitimacy", inputType: "number", presets: ["100"], alias: "zt 正统" },
+            { name: "增加共和传统", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加共和国的共和传统", cmd: "add_republican_tradition", inputType: "number", presets: ["50", "100"], alias: "共和 传统 rt" },
+            { name: "设置游牧团结", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "直接设置游牧政体的游牧团结度", cmd: "horde_unity", inputType: "number", presets: ["100"], alias: "游牧 团结 烧地" },
+            { name: "设置神权虔诚度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "直接设置神权制国家的虔诚度", cmd: "devotion", inputType: "number", presets: ["100"], alias: "虔诚 神权 教皇" },
+            { name: "设置腐败度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "直接设置腐败度数值 (清零请填 0)", cmd: "corrupt", inputType: "number", presets: ["0"], alias: "腐败 清零 fb" },
+            { name: "调整厌战度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增减厌战度 (清厌战请填负数如 -20)", cmd: "exhaust", inputType: "number", presets: ["-10", "-20"], alias: "厌战 we yz" },
+            { name: "调整通货膨胀", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增减通货膨胀 (降通胀请填负数如 -10)", cmd: "inflation", inputType: "number", presets: ["-5", "-10", "-20"], alias: "通胀 通货 tz" },
+            { name: "增减天命", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增减中华皇帝的天命值 (大明/大清等)", cmd: "mandate", inputType: "number", presets: ["50", "100"], alias: "tm 中华 大明 大清 天朝" },
+            { name: "增加帝国权威", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加神圣罗马帝国皇帝的帝国权威", cmd: "imperial_authority", inputType: "number", presets: ["50", "100"], alias: "ia 神罗 皇帝 改革" },
+            { name: "增减专制度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加专制度 (支持填负数)", cmd: "absolutism", inputType: "number", presets: ["50", "100"], alias: "zzd 专制 行政效率" },
+            { name: "增加政府改革进度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加政府改革进度点数 (留空默认 +500)", cmd: "reformprogress", inputType: "number", presets: ["200", "500"], alias: "zfgg 改革进度 政府改革" },
+            { name: "设置陆军职业度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "设置陆军职业度 (留空默认 100)", cmd: "army_professionalism", inputType: "number", presets: ["100"], alias: "职业度 练兵 操练" },
+            { name: "增加陆军传统", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加陆军传统 (留空默认 50)", cmd: "army_tradition", inputType: "number", presets: ["50", "100"], alias: "陆军传统 刷将" },
+            { name: "增加海军传统", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加海军传统", cmd: "navy_tradition", inputType: "number", presets: ["50", "100"], alias: "海军传统" },
+            { name: "增减革新度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加革新度 (留空默认 100)", cmd: "innovativeness", inputType: "number", presets: ["50", "100"], alias: "革新 gxd" },
+            { name: "增加时代辉煌", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加时代辉煌点数 (留空默认给 1000，需天命 DLC)", cmd: "splendor", inputType: "number", presets: ["800", "1000"], alias: "辉煌 时代能力" },
+            { name: "提升科技等级", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "在当前基础上同时提升三项科技等级", cmd: "tech", inputType: "number", presets: ["1", "3", "5"], alias: "科技 升级 kj" },
+            { name: "切换操控国家", type: "breakthrough", subtype: "breakthrough", polarity: "neutral", effect: "切换到指定国家代码操控 (必填国家代码)", cmd: "tag", inputType: "tag", alias: "换国 切国 切换" },
+            { name: "瞬间吞并", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "瞬间吞并目标国家并自动获得全部核心", cmd: "integrate", inputType: "tag", alias: "吞并 吃地 合并" },
+            { name: "瞬间附庸", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "立刻将目标国家变为你的附庸国", cmd: "vassalize", inputType: "tag", alias: "附庸 属国 小弟" },
+            { name: "瞬间联统", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "立刻与目标国家建立联合统治 (目标为小弟)", cmd: "form_union", inputType: "tag", alias: "联统 pu 联合统治" },
+            { name: "清空包围网 (AE)", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "清空全世界对指定国家的侵略扩张 AE (必填国家代码)", cmd: "clearae", inputType: "tag", alias: "ae 包围网 消ae 侵略扩张" },
+            { name: "直接割地并加核", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "获得指定省份所有权并立刻添加核心 (保留原文化宗教)", cmd: "own_core", inputType: "province", alias: "割地 占领 加核" },
+            { name: "同化省份", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "直接获得省份并转为本国主流文化、国教及核心", cmd: "assimilate", inputType: "province", alias: "同化 洗地 核心" },
+            { name: "添加核心", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "为指定省份立刻添加本国核心", cmd: "add_core", inputType: "province", alias: "核心 造核" },
+            { name: "转变文化", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "目标省份瞬间转变为你的主流文化", cmd: "culture", inputType: "province", alias: "洗文化 文化" },
+            { name: "省份接纳思潮", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "使指定省份接纳思潮 (仅填省份ID即接纳全部；殖民主义为 new_world_i)", cmd: "embrace", inputType: "province", allowExtraArgs: true, alias: "思潮 刷思潮 文艺复兴 殖民 印刷" },
+            { name: "君主暴毙", type: "breakthrough", subtype: "breakthrough", polarity: "neutral", effect: "现任君主立刻死亡 (可选填国家代码，如 TUR)", cmd: "die", inputType: "optional_tag", alias: "杀君主 退位 换君主" },
+            { name: "继承人暴毙", type: "breakthrough", subtype: "breakthrough", polarity: "neutral", effect: "现任继承人立刻死亡 (可选填国家代码，清除弱智)", cmd: "kill_heir", inputType: "optional_tag", alias: "杀继承人 狩猎事故" },
+
+            // === 君主特质（47条，已按官方 Wiki 校准）===
+            { name: "建筑学远见者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "建筑花费：-10.0%", cmd: "architectural_visionary_personality", alias: "建房 建筑" },
+            { name: "宽宏大量", type: "monarch", subtype: "monarch", polarity: "pos", effect: "附庸国独立倾向：-5.0%", cmd: "benevolent_personality", alias: "独立倾向 附庸" },
+            { name: "无畏战将", type: "monarch", subtype: "monarch", polarity: "pos", effect: "陆军将领冲击：+1", cmd: "bold_fighter_personality", alias: "冲击 将领" },
+            { name: "冷静", type: "monarch", subtype: "monarch", polarity: "pos", effect: "提升稳定度花费：-10.0%", cmd: "calm_personality", alias: "稳定" },
+            { name: "谨慎", type: "monarch", subtype: "monarch", polarity: "pos", effect: "侵略扩张影响：-10.0%", cmd: "careful_personality", alias: "ae 包围网 减ae" },
+            { name: "魅力非凡的谈判者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "外交声誉：+1.00", cmd: "charismatic_negotiator_personality", alias: "外誉 外交声誉" },
+            { name: "征服者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "分离主义年数：-5.0", cmd: "conqueror_personality", alias: "分离主义 叛乱" },
+            { name: "企业家", type: "monarch", subtype: "monarch", polarity: "pos", effect: "贸易效率：+10.0%", cmd: "entrepreneur_personality", alias: "贸易 赚钱" },
+            { name: "扩张主义者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "全局殖民地增长：+15", cmd: "expansionist_personality", alias: "殖民" },
+            { name: "多产", type: "monarch", subtype: "monarch", polarity: "pos", effect: "获得新继承人的几率：+50.0%", cmd: "fertile_personality", alias: "继承人 生娃" },
+            { name: "态度强硬的谈判者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "雇佣兵维护费：-25.0%", cmd: "fierce_negotiator_personality", alias: "雇佣兵 佣兵" },
+            { name: "自由思想家", type: "monarch", subtype: "monarch", polarity: "pos", effect: "理念花费：-5.0%", cmd: "free_thinker_personality", alias: "理念 省点" },
+            { name: "仁道", type: "monarch", subtype: "monarch", polarity: "pos", effect: "异端容忍：+1.00", cmd: "humane_personality", alias: "容忍" },
+            { name: "长生不老", type: "monarch", subtype: "monarch", polarity: "pos", effect: "统治者长生不老 (不会自然老死)", cmd: "immortal_personality", alias: "永生 不死 永恒" },
+            { name: "廉洁奉公", type: "monarch", subtype: "monarch", polarity: "pos", effect: "每年腐败度：-0.05", cmd: "incorruptible_personality", alias: "腐败" },
+            { name: "勤勉", type: "monarch", subtype: "monarch", polarity: "pos", effect: "全国商品产出修正：+10.0%", cmd: "industrious_personality", alias: "商品 产出 经济" },
+            { name: "鼓舞人心的领袖", type: "monarch", subtype: "monarch", polarity: "pos", effect: "陆军士气：+5.0%", cmd: "inspiring_leader_personality", alias: "士气 打仗" },
+            { name: "蛛网编织者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "间谍网络建设：+30.0%", cmd: "intricate_web_weaver_personality", alias: "间谍 造宣称" },
+            { name: "公正", type: "monarch", subtype: "monarch", polarity: "pos", effect: "全国叛乱度：-2.00", cmd: "just_personality", alias: "叛乱 稳定" },
+            { name: "好心肠", type: "monarch", subtype: "monarch", polarity: "pos", effect: "每月厌战度：-0.05", cmd: "kind_hearted_personality", alias: "厌战" },
+            { name: "立法者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "每月自治度变化：-0.05", cmd: "lawgiver_personality", alias: "自治度" },
+            { name: "军事教育家", type: "monarch", subtype: "monarch", polarity: "pos", effect: "每年陆军传统衰减：-1.0%", cmd: "martial_educator_personality", alias: "陆军传统" },
+            { name: "点石成金", type: "monarch", subtype: "monarch", polarity: "pos", effect: "全国税收修正：+10.0%", cmd: "midas_touched_personality", alias: "税收 赚钱" },
+            { name: "航海家", type: "monarch", subtype: "monarch", polarity: "pos", effect: "海军将领机动：+1", cmd: "navigator_personality", alias: "海军 机动" },
+            { name: "虔诚", type: "monarch", subtype: "monarch", polarity: "pos", effect: "传教力量：+1.0%", cmd: "pious_personality", alias: "传教 洗地" },
+            { name: "正直", type: "monarch", subtype: "monarch", polarity: "pos", effect: "每年正统性：+1.00 / 共和传统：+0.50", cmd: "righteous_personality", alias: "正统 共和" },
+            { name: "学者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "科技花费：-5.0%", cmd: "scholar_personality", alias: "科技 省点" },
+            { name: "深藏不露", type: "monarch", subtype: "monarch", polarity: "pos", effect: "敌方间谍发现率：+20.0%", cmd: "secretive_personality", alias: "反间谍" },
+            { name: "巧舌如簧", type: "monarch", subtype: "monarch", polarity: "pos", effect: "改善关系：+20.0%", cmd: "silver_tongue_personality", alias: "改善关系 消ae" },
+            { name: "严厉", type: "monarch", subtype: "monarch", polarity: "pos", effect: "训练度：+5.0%", cmd: "strict_personality", alias: "训练度 纪律 战神" },
+            { name: "战术天才", type: "monarch", subtype: "monarch", polarity: "pos", effect: "陆军将领火力：+1", cmd: "tactical_genius_personality", alias: "火力 将领" },
+            { name: "宽容", type: "monarch", subtype: "monarch", polarity: "pos", effect: "异端容忍：+1.00，异教容忍：+1.00", cmd: "tolerant_personality", alias: "容忍 人文" },
+            { name: "从善如流", type: "monarch", subtype: "monarch", polarity: "pos", effect: "可选顾问：+1", cmd: "well_advised_personality", alias: "顾问" },
+            { name: "人脉广阔", type: "monarch", subtype: "monarch", polarity: "pos", effect: "顾问花费：-20.0%", cmd: "well_connected_personality", alias: "顾问 省钱" },
+            { name: "狂热分子", type: "monarch", subtype: "monarch", polarity: "pos", effect: "传教力量：+1.0%", cmd: "zealot_personality", alias: "传教" },
+            { name: "喋喋不休的蠢蛋", type: "monarch", subtype: "monarch", polarity: "neg", effect: "外交声誉：-1.00", cmd: "babbling_buffoon_personality", alias: "负面 外誉" },
+            { name: "懦弱", type: "monarch", subtype: "monarch", polarity: "neg", effect: "陆军士气：-5.0%", cmd: "craven_personality", alias: "负面 士气" },
+            { name: "残忍", type: "monarch", subtype: "monarch", polarity: "neg", effect: "全国叛乱度：+2.00", cmd: "cruel_personality", alias: "负面 叛乱" },
+            { name: "贪污者", type: "monarch", subtype: "monarch", polarity: "neg", effect: "每年腐败度：+0.05", cmd: "embezzler_personality", alias: "负面 腐败" },
+            { name: "贪婪", type: "monarch", subtype: "monarch", polarity: "neg", effect: "全国税收修正：-10.0%", cmd: "greedy_personality", alias: "负面 税收" },
+            { name: "不育", type: "monarch", subtype: "monarch", polarity: "neg", effect: "获得新继承人的几率：-50.0%", cmd: "infertile_personality", alias: "负面 继承人" },
+            { name: "大嘴巴", type: "monarch", subtype: "monarch", polarity: "neg", effect: "敌方间谍发现率：-20.0%", cmd: "loose_lips_personality", alias: "负面 间谍" },
+            { name: "恶毒", type: "monarch", subtype: "monarch", polarity: "neg", effect: "附庸国独立倾向：+5.0%", cmd: "malevolent_personality", alias: "负面 附庸" },
+            { name: "天真烂漫", type: "monarch", subtype: "monarch", polarity: "neg", effect: "侵略扩张影响：+20.0%", cmd: "naive_personality", alias: "负面 ae" },
+            { name: "偏执的完美主义者", type: "monarch", subtype: "monarch", polarity: "neg", effect: "建筑花费：+10.0%", cmd: "obsessive_perfectionist_personality", alias: "负面 建筑" },
+            { name: "小肚鸡肠", type: "monarch", subtype: "monarch", polarity: "neg", effect: "外交声誉：-1.00", cmd: "petty_personality", alias: "负面 外誉" },
+            { name: "罪人", type: "monarch", subtype: "monarch", polarity: "neg", effect: "正统信仰容忍：-1.00", cmd: "sinner_personality", alias: "负面 容忍" },
+
+            // === 将领特质（原版全 22 条：11 陆军 + 11 海军）===
+            { name: "渴求荣耀", type: "general", subtype: "army", polarity: "pos", effect: "陆战威望：+50.0%，陆军传统获取：+50.0%", cmd: "glory_seeker_personality", alias: "威望 陆军传统" },
+            { name: "天生骑兵", type: "general", subtype: "army", polarity: "pos", effect: "骑兵侧翼攻击范围：+50.0%", cmd: "born_to_the_saddle_personality", alias: "骑兵 侧翼 游牧" },
+            { name: "防御大师", type: "general", subtype: "army", polarity: "pos", effect: "受到冲击伤害：-10.0%", cmd: "defensive_planner_personality", alias: "减伤 冲击 防御" },
+            { name: "战地医生", type: "general", subtype: "army", polarity: "pos", effect: "补员速度：+33.0%", cmd: "battlefield_medic_personality", alias: "补员 医疗 恢复" },
+            { name: "无情", type: "general", subtype: "army", polarity: "pos", effect: "造成火力伤害：+10.0%", cmd: "ruthless_personality", alias: "火力 伤害 输出" },
+            { name: "鼓舞人心的领袖", type: "general", subtype: "army", polarity: "pos", effect: "陆军士气恢复速度：+10.0%", cmd: "inspirational_leader_general_personality", alias: "士气" },
+            { name: "武器大师", type: "general", subtype: "army", polarity: "pos", effect: "步兵作战能力：+10.0%", cmd: "master_of_arms_personality", alias: "步兵 步战 战力" },
+            { name: "目标明确", type: "general", subtype: "army", polarity: "pos", effect: "陆军移动速度：+10.0%", cmd: "goal_oriented_personality", alias: "移速 跑得快" },
+            { name: "坚毅的战士", type: "general", subtype: "army", polarity: "pos", effect: "陆军损耗：-20.0%", cmd: "hardy_warrior_personality", alias: "损耗 补给" },
+            { name: "围城专家", type: "general", subtype: "army", polarity: "pos", effect: "围城能力：+15.0%", cmd: "siege_specialist_personality", alias: "围城 攻城 拆堡" },
+            { name: "炮手", type: "general", subtype: "army", polarity: "pos", effect: "炮兵作战能力：+10.0%", cmd: "cannoneer_personality", alias: "炮兵 炮战 战力" },
+            { name: "敲诈勒索者", type: "general", subtype: "navy", polarity: "pos", effect: "船只贸易力量：+15.0%", cmd: "extortioner_personality", alias: "贸易 轻船" },
+            { name: "无情封锁者", type: "general", subtype: "navy", polarity: "pos", effect: "封锁效率：+25.0%", cmd: "ruthless_blockader_personality", alias: "封锁 海军" },
+            { name: "海盗", type: "general", subtype: "navy", polarity: "pos", effect: "私掠效率：+15.0%", cmd: "buccaneer_personality", alias: "私掠 海盗" },
+            { name: "战利品猎手", type: "general", subtype: "navy", polarity: "pos", effect: "敌船捕获几率：+20.0%", cmd: "prize_hunter_personality", alias: "抓船 俘获 跳帮" },
+            { name: "铁甲舰长", type: "general", subtype: "navy", polarity: "pos", effect: "船只耐久度：+5.0%", cmd: "ironside_personality", alias: "耐久 船体" },
+            { name: "海军工程师", type: "general", subtype: "navy", polarity: "pos", effect: "船只修理速度：+25.0%", cmd: "naval_engineer_personality", alias: "修船 修理" },
+            { name: "海军表演家", type: "general", subtype: "navy", polarity: "pos", effect: "海战威望：+50.0%，海军传统获取：+50.0%", cmd: "naval_showman_personality", alias: "海战 威望 传统" },
+            { name: "撞角突袭者", type: "general", subtype: "navy", polarity: "pos", effect: "桨帆船作战能力：+10.0%", cmd: "ram_raider_personality", alias: "桨帆船 地中海 战力" },
+            { name: "海军炮手", type: "general", subtype: "navy", polarity: "pos", effect: "重型船作战能力：+10.0%", cmd: "naval_gunner_personality", alias: "重船 大船 战力" },
+            { name: "老练的水手", type: "general", subtype: "navy", polarity: "pos", effect: "舰队移动速度：+10.0%", cmd: "accomplished_sailor_personality", alias: "航速 移速" },
+            { name: "冷静沉着", type: "general", subtype: "navy", polarity: "pos", effect: "船只沉没时士气打击：-10.0%", cmd: "level_headed_personality", alias: "士气 海战" },
+
+            // === 宗教转教（28条）===
+            { name: "天主教", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "catholic", alias: "教皇 十字军" },
+            { name: "新教", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "protestant", alias: "路德" },
+            { name: "改革宗", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "reformed", alias: "加尔文" },
+            { name: "东正教", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "orthodox", alias: "毛子 拜占庭" },
+            { name: "科普特", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "coptic", alias: "埃塞俄比亚" },
+            { name: "圣公宗", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "anglican", alias: "英国" },
+            { name: "胡斯派", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "hussite", alias: "波希米亚" },
+            { name: "逊尼派", type: "religion", subtype: "religion", polarity: "neutral", effect: "伊斯兰教组", cmd: "sunni", alias: "奥斯曼 绿教" },
+            { name: "什叶派", type: "religion", subtype: "religion", polarity: "neutral", effect: "伊斯兰教组", cmd: "shiite", alias: "波斯" },
+            { name: "伊巴德派", type: "religion", subtype: "religion", polarity: "neutral", effect: "伊斯兰教组", cmd: "ibadi", alias: "阿曼" },
+            { name: "上座部佛教", type: "religion", subtype: "religion", polarity: "neutral", effect: "东方宗教组", cmd: "buddhism", alias: "小乘 佛教" },
+            { name: "大乘佛教", type: "religion", subtype: "religion", polarity: "neutral", effect: "东方宗教组", cmd: "mahayana", alias: "佛教" },
+            { name: "金刚乘佛教", type: "religion", subtype: "religion", polarity: "neutral", effect: "东方宗教组", cmd: "vajrayana", alias: "藏传 佛教" },
+            { name: "儒教", type: "religion", subtype: "religion", polarity: "neutral", effect: "东方宗教组", cmd: "confucianism", alias: "大明 儒家 和谐" },
+            { name: "神道教", type: "religion", subtype: "religion", polarity: "neutral", effect: "东方宗教组", cmd: "shinto", alias: "日本" },
+            { name: "印度教", type: "religion", subtype: "religion", polarity: "neutral", effect: "达摩宗教组", cmd: "hinduism", alias: "印度" },
+            { name: "锡克教", type: "religion", subtype: "religion", polarity: "neutral", effect: "达摩宗教组", cmd: "sikhism", alias: "印度" },
+            { name: "泛灵论", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "animism", alias: "原始" },
+            { name: "拜物教", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组 (底层代码为 shamanism)", cmd: "shamanism", alias: "非洲 拜物" },
+            { name: "图腾崇拜", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "totemism", alias: "北美" },
+            { name: "印地教", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "inti", alias: "印加" },
+            { name: "纳瓦特尔", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "nahuatl", alias: "阿兹特克" },
+            { name: "玛雅教", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "mesoamerican_religion", alias: "玛雅" },
+            { name: "长生天", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "tengri_pagan_reformed", alias: "游牧 蒙古 满洲" },
+            { name: "澳洲梦幻", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组 (阿切林加)", cmd: "dreamtime", alias: "澳洲" },
+            { name: "北欧泛灵", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组 (隐藏)", cmd: "norse_pagan_reformed", alias: "维京 北欧" },
+            { name: "祆教 (拜火)", type: "religion", subtype: "religion", polarity: "neutral", effect: "祆教组", cmd: "zoroastrian", alias: "拜火教 波斯" },
+            { name: "犹太教", type: "religion", subtype: "religion", polarity: "neutral", effect: "犹太教组", cmd: "jewish", alias: "以色列" }
+        ];
+
+        const COUNTRY_TAGS = [
+            { tag: "MNG", cn: "大明", en: "Ming", region: "东亚" },
+            { tag: "QNG", cn: "大清", en: "Qing", region: "东亚 · 成立国" },
+            { tag: "MCH", cn: "满洲", en: "Manchu", region: "东亚 · 成立国" },
+            { tag: "YUA", cn: "大元", en: "Yuan", region: "东亚 · 成立国" },
+            { tag: "OIR", cn: "瓦剌", en: "Oirat", region: "东亚" },
+            { tag: "JAP", cn: "日本", en: "Japan", region: "东亚 · 成立国" },
+            { tag: "ASH", cn: "足利", en: "Ashikaga", region: "东亚" },
+            { tag: "ODA", cn: "织田", en: "Oda", region: "东亚" },
+            { tag: "KOR", cn: "朝鲜", en: "Korea", region: "东亚" },
+            { tag: "TUR", cn: "奥斯曼", en: "Ottomans", region: "安纳托利亚" },
+            { tag: "BYZ", cn: "拜占庭", en: "Byzantium", region: "巴尔干" },
+            { tag: "FRA", cn: "法兰西", en: "France", region: "西欧" },
+            { tag: "ENG", cn: "英格兰", en: "England", region: "西欧" },
+            { tag: "GBR", cn: "大不列颠", en: "Great Britain", region: "西欧 · 成立国" },
+            { tag: "CAS", cn: "卡斯蒂利亚", en: "Castile", region: "伊比利亚" },
+            { tag: "ARA", cn: "阿拉贡", en: "Aragon", region: "伊比利亚" },
+            { tag: "SPA", cn: "西班牙", en: "Spain", region: "伊比利亚 · 成立国" },
+            { tag: "POR", cn: "葡萄牙", en: "Portugal", region: "伊比利亚" },
+            { tag: "HAB", cn: "奥地利", en: "Austria", region: "中欧 · 神罗" },
+            { tag: "BOH", cn: "波希米亚", en: "Bohemia", region: "中欧 · 神罗" },
+            { tag: "BRA", cn: "勃兰登堡", en: "Brandenburg", region: "中欧 · 神罗" },
+            { tag: "PRU", cn: "普鲁士", en: "Prussia", region: "中欧 · 成立国" },
+            { tag: "GER", cn: "德意志", en: "Germany", region: "中欧 · 成立国" },
+            { tag: "HLR", cn: "神圣罗马帝国", en: "Holy Roman Empire", region: "中欧 · 成立国" },
+            { tag: "BUR", cn: "勃艮第", en: "Burgundy", region: "西欧" },
+            { tag: "NED", cn: "尼德兰", en: "Netherlands", region: "西欧 · 成立国" },
+            { tag: "POL", cn: "波兰", en: "Poland", region: "东欧" },
+            { tag: "LIT", cn: "立陶宛", en: "Lithuania", region: "东欧" },
+            { tag: "PLC", cn: "波兰立陶宛联邦", en: "Commonwealth", region: "东欧 · 成立国" },
+            { tag: "HUN", cn: "匈牙利", en: "Hungary", region: "东欧" },
+            { tag: "MOS", cn: "莫斯科", en: "Muscovy", region: "东欧" },
+            { tag: "RUS", cn: "俄罗斯", en: "Russia", region: "东欧 · 成立国" },
+            { tag: "SWE", cn: "瑞典", en: "Sweden", region: "北欧" },
+            { tag: "DEN", cn: "丹麦", en: "Denmark", region: "北欧" },
+            { tag: "SCA", cn: "斯堪的纳维亚", en: "Scandinavia", region: "北欧 · 成立国" },
+            { tag: "VEN", cn: "威尼斯", en: "Venice", region: "意大利" },
+            { tag: "PAP", cn: "教皇国", en: "Papal State", region: "意大利" },
+            { tag: "MLO", cn: "米兰", en: "Milan", region: "意大利" },
+            { tag: "NAP", cn: "那不勒斯", en: "Naples", region: "意大利" },
+            { tag: "ITA", cn: "意大利", en: "Italy", region: "意大利 · 成立国" },
+            { tag: "ROM", cn: "罗马帝国", en: "Roman Empire", region: "终极成立国" },
+            { tag: "MAM", cn: "马穆鲁克", en: "Mamluks", region: "中东" },
+            { tag: "TIM", cn: "帖木儿", en: "Timurids", region: "中亚/波斯" },
+            { tag: "PER", cn: "波斯", en: "Persia", region: "波斯 · 成立国" },
+            { tag: "MUG", cn: "莫卧儿", en: "Mughals", region: "印度 · 成立国" },
+            { tag: "VIJ", cn: "毗奢耶那伽罗", en: "Vijayanagar", region: "印度" },
+            { tag: "BAH", cn: "巴赫曼尼", en: "Bahmanis", region: "印度" },
+            { tag: "BHA", cn: "婆罗多", en: "Bharat", region: "印度 · 成立国" },
+            { tag: "ETH", cn: "埃塞俄比亚", en: "Ethiopia", region: "非洲" },
+            { tag: "USA", cn: "美利坚合众国", en: "United States", region: "北美 · 成立国" }
+        ];
+
+        const COMBO_PRESETS = [
+            {
+                id: "god_ruler",
+                name: "6/6/6 完美神君开局",
+                steps: [
+                    { cmd: "event ideagroups.506", note: "刷出 6/6/6 完美继承人" },
+                    { cmd: "die", note: "送走现任君主，让神君立刻登基" },
+                    { cmd: "add_trait immortal_personality", note: "赋予长生不老特质" },
+                    { cmd: "add_trait strict_personality", note: "训练度 +5%" },
+                    { cmd: "add_trait careful_personality", note: "侵略扩张 -10%" }
+                ]
+            },
+            {
+                id: "fast_start",
+                name: "资源拉满极速起步",
+                steps: [
+                    { cmd: "cash 10000", note: "10000 杜卡特起步资金" },
+                    { cmd: "manpower 100", note: "10 万预备人力" },
+                    { cmd: "powerpoints", note: "三围点数全拉满" },
+                    { cmd: "stability 3", note: "稳定度拉满 +3" },
+                    { cmd: "corrupt 0", note: "腐败清零" }
+                ]
+            },
+            {
+                id: "god_mode",
+                name: "全图上帝视角 + 强制和谈",
+                steps: [
+                    { cmd: "ti", note: "开启全地图视野" },
+                    { cmd: "fow", note: "关闭战争迷雾" },
+                    { cmd: "yesman", note: "AI 无条件接受外交提案" },
+                    { cmd: "winwars", note: "所有战争分数直接 100%" }
+                ]
+            }
         ];
 
         const STYLE_CONFIG = {
@@ -1149,7 +1045,8 @@
                 religion:     { label: '转教', icon: '#i-book', colorClass: 'c-religion', bgClass: 'bg-religion' },
                 magic:        { label: '魔法', icon: '#i-magic', colorClass: 'c-magic', bgClass: 'bg-magic' },
                 resource:     { label: '资源', icon: '#i-coin', colorClass: 'c-resource', bgClass: 'bg-resource' },
-                breakthrough: { label: '破局', icon: '#i-flash', colorClass: 'c-breakthrough', bgClass: 'bg-breakthrough' }
+                breakthrough: { label: '破局', icon: '#i-flash', colorClass: 'c-breakthrough', bgClass: 'bg-breakthrough' },
+                custom:       { label: '自定', icon: '#i-plus', colorClass: 'c-custom', bgClass: 'bg-custom' }
             },
             polarity: {
                 pos:     { label: '正面', icon: '#i-up', colorClass: 'c-pos', bgClass: 'bg-pos', codeClass: 'code-pos' },
@@ -1159,28 +1056,30 @@
         };
 
         const SVG_NS = 'http://www.w3.org/2000/svg';
-
-        function createIcon(symbolId, extraClass) {
+        function createIcon(id, cls) {
             const svg = document.createElementNS(SVG_NS, 'svg');
-            svg.setAttribute('class', extraClass ? `ico ${extraClass}` : 'ico');
+            svg.setAttribute('class', cls ? `ico ${cls}` : 'ico');
             svg.setAttribute('aria-hidden', 'true');
             const use = document.createElementNS(SVG_NS, 'use');
-            use.setAttribute('href', symbolId);
+            use.setAttribute('href', id);
             svg.appendChild(use);
             return svg;
         }
-
-        function setIcon(svgEl, symbolId) {
-            const use = svgEl && svgEl.querySelector('use');
-            if (use) use.setAttribute('href', symbolId);
+        function setIcon(svg, id) {
+            const use = svg && svg.querySelector('use');
+            if (use) use.setAttribute('href', id);
         }
 
-        // Sanitize user argument: collapse whitespace & strip control/newline chars to prevent multi-line console injection
         function sanitizeArg(raw) {
-            return raw.replace(/[\r\n\t\u0000-\u001F\u007F]+/g, ' ').replace(/\s+/g, ' ').trim();
+            return String(raw || '').replace(/[\r\n\t\u0000-\u001F\u007F]+/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+        function sanitizeTag(raw) {
+            return sanitizeArg(raw).replace(/[^a-zA-Z0-9_]/g, '').toUpperCase().slice(0, 6);
+        }
+        function sanitizeProv(raw) {
+            return sanitizeArg(raw).replace(/[^0-9]/g, '').slice(0, 6);
         }
 
-        // Ordered subsequence match (prevents unrelated unordered char scattering)
         function isSubsequence(needle, haystack) {
             let i = 0;
             for (let j = 0; j < haystack.length && i < needle.length; j++) {
@@ -1189,7 +1088,6 @@
             return i === needle.length;
         }
 
-        // Toast feedback (non-blocking replacement for alert)
         const toastEl = document.getElementById('toast');
         let toastTimer = 0;
         function showToast(msg, isWarn = false) {
@@ -1197,7 +1095,45 @@
             toastEl.classList.toggle('is-warn', isWarn);
             toastEl.classList.add('is-show');
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2200);
+            toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2300);
+        }
+
+        function loadStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (_) { return fallback; }
+        }
+        function saveStorage(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+                return true;
+            } catch (_) {
+                showToast('本地存储空间不足或已禁用，本次更改未持久化', true);
+                return false;
+            }
+        }
+
+        function normalizeCustomItem(raw, fallbackIdx) {
+            if (!raw || typeof raw !== 'object') return null;
+            const name = sanitizeArg(raw.name).slice(0, 40);
+            const cmd = sanitizeArg(raw.cmd).slice(0, 80);
+            const effect = sanitizeArg(raw.effect).slice(0, 100);
+            if (!name || !cmd || !effect) return null;
+            const rawId = typeof raw.id === 'string' && SAFE_CUSTOM_ID_RE.test(raw.id)
+                ? raw.id
+                : `custom_${Date.now()}_${fallbackIdx}`;
+            return {
+                id: rawId,
+                name,
+                cmd,
+                effect,
+                type: VALID_TYPES.has(raw.type) ? raw.type : 'breakthrough',
+                subtype: 'custom',
+                polarity: 'neutral',
+                inputType: VALID_INPUTS.has(raw.inputType) ? raw.inputType : 'none',
+                isCustom: true
+            };
         }
 
         async function copyText(text) {
@@ -1216,137 +1152,324 @@
                 ta.focus({ preventScroll: true });
                 ta.select();
                 ta.setSelectionRange(0, text.length);
-                const ok = document.execCommand('copy');
-                if (!ok) throw new Error('execCommand returned false');
-            } finally {
-                ta.remove();
-            }
+                if (!document.execCommand('copy')) throw new Error('copy failed');
+            } finally { ta.remove(); }
         }
 
+        // Initialized state with strict validation
+        const rawFavs = loadStorage(STORAGE_KEYS.favs, []);
+        let favSet = new Set(Array.isArray(rawFavs) ? rawFavs.filter((x) => typeof x === 'string' && x.length <= 120).slice(0, MAX_FAV_ITEMS) : []);
+
+        const rawHist = loadStorage(STORAGE_KEYS.history, []);
+        let copyHistory = Array.isArray(rawHist) ? rawHist.filter((x) => typeof x === 'string').map(sanitizeArg).filter(Boolean).slice(0, 12) : [];
+
+        const rawCustom = loadStorage(STORAGE_KEYS.custom, []);
+        let customItems = Array.isArray(rawCustom)
+            ? rawCustom.map((x, idx) => normalizeCustomItem(x, idx)).filter(Boolean).slice(0, MAX_CUSTOM_ITEMS)
+            : [];
+
+        let globalTag = '';
+        let globalProv = '';
+        let globalLinkEnabled = true;
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let cards = [];
+        const cardMap = new WeakMap();
         const btnTimers = new WeakMap();
+
+        function getCardKey(trait) {
+            return trait.isCustom ? trait.id : `${trait.type}:${trait.cmd}`;
+        }
+
+        // History UI
+        const historyPanel = document.getElementById('historyPanel');
+        const historyList = document.getElementById('historyList');
+        const historyCount = document.getElementById('historyCount');
+        const historyFab = document.getElementById('historyFab');
+
+        function renderHistory() {
+            historyCount.textContent = `(${copyHistory.length})`;
+            if (copyHistory.length === 0) {
+                const empty = document.createElement('p');
+                empty.style.cssText = 'margin:0.4rem 0;font-size:12.5px;color:var(--text-muted);text-align:center;';
+                empty.textContent = '暂无复制记录';
+                historyList.replaceChildren(empty);
+                return;
+            }
+            const frag = document.createDocumentFragment();
+            copyHistory.forEach((cmd) => {
+                const row = document.createElement('div');
+                row.className = 'history-item';
+                const code = document.createElement('code');
+                code.className = 'history-cmd';
+                code.textContent = cmd;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'event-copy-btn';
+                btn.title = '再次复制';
+                btn.setAttribute('aria-label', `复制 ${cmd}`);
+                btn.dataset.copy = cmd;
+                btn.appendChild(createIcon('#i-copy'));
+                row.append(code, btn);
+                frag.appendChild(row);
+            });
+            historyList.replaceChildren(frag);
+        }
+
+        function pushHistory(cmd) {
+            const clean = sanitizeArg(cmd);
+            if (!clean) return;
+            copyHistory = [clean, ...copyHistory.filter((x) => x !== clean)].slice(0, 12);
+            saveStorage(STORAGE_KEYS.history, copyHistory);
+            renderHistory();
+        }
 
         async function handleCopyButton(text, btn) {
             const svg = btn.querySelector('svg');
             const textSpan = btn.querySelector('.btn-text');
-
-            if (btnTimers.has(btn)) {
-                clearTimeout(btnTimers.get(btn));
-                btnTimers.delete(btn);
-            }
-
+            if (btnTimers.has(btn)) clearTimeout(btnTimers.get(btn));
             try {
                 await copyText(text);
+                pushHistory(text);
                 btn.classList.remove('is-error');
                 btn.classList.add('is-copied');
                 setIcon(svg, '#i-check');
                 if (textSpan) textSpan.textContent = '已复制';
-                if (navigator.vibrate) navigator.vibrate(35);
+                if (navigator.vibrate) navigator.vibrate(30);
             } catch (_) {
                 btn.classList.remove('is-copied');
                 btn.classList.add('is-error');
                 if (textSpan) textSpan.textContent = '复制失败';
-                showToast('剪贴板受限，请手动选中上方代码复制', true);
+                showToast('剪贴板受限，请手动选中代码复制', true);
             }
-
-            const timer = setTimeout(() => {
+            const t = setTimeout(() => {
                 btn.classList.remove('is-copied', 'is-error');
                 setIcon(svg, '#i-copy');
                 if (textSpan) textSpan.textContent = '复制代码';
                 btnTimers.delete(btn);
-            }, 1500);
-            btnTimers.set(btn, timer);
+            }, 1400);
+            btnTimers.set(btn, t);
+        }
+
+        function getEffectiveArg(item) {
+            const localVal = sanitizeArg(item.input.value);
+            if (localVal) return { val: localVal, isGlobal: false };
+            if (!globalLinkEnabled) return { val: '', isGlobal: false };
+
+            if ((item.inputType === 'tag' || item.inputType === 'optional_tag') && globalTag) {
+                return { val: globalTag, isGlobal: true };
+            }
+            if (item.inputType === 'province' && globalProv) {
+                return { val: globalProv, isGlobal: true };
+            }
+            if (item.isReligion) {
+                if (globalProv) return { val: globalProv, isGlobal: true };
+                if (globalTag) return { val: globalTag, isGlobal: true };
+            }
+            return { val: '', isGlobal: false };
+        }
+
+        // Zero-allocation preview update using pre-allocated child nodes
+        function updatePreview(item) {
+            const { val, isGlobal } = getEffectiveArg(item);
+            const parts = item.previewNodes;
+            if (!val) {
+                parts.before.nodeValue = item.baseCommand;
+                parts.arg.textContent = '';
+                parts.arg.hidden = true;
+                parts.after.nodeValue = '';
+                item.linkBadge.classList.remove('is-show');
+                return;
+            }
+            item.input.classList.remove('is-invalid');
+            parts.arg.hidden = false;
+            parts.arg.className = isGlobal ? 'cmd-arg-global' : 'cmd-arg-hl';
+            parts.arg.textContent = val;
+
+            if (item.isReligion) {
+                parts.before.nodeValue = `${item.religionParts[0]} `;
+                parts.after.nodeValue = ` ${item.religionParts[1]}`;
+            } else {
+                parts.before.nodeValue = `${item.baseCommand} `;
+                parts.after.nodeValue = '';
+            }
+
+            if (isGlobal) {
+                item.linkBadge.textContent = `联动: ${val}`;
+                item.linkBadge.classList.add('is-show');
+            } else {
+                item.linkBadge.classList.remove('is-show');
+            }
+        }
+
+        function syncPresetChips(item) {
+            if (!item.presetChips.length) return;
+            const cur = sanitizeArg(item.input.value);
+            item.presetChips.forEach((c) => c.classList.toggle('is-active', c.dataset.val === cur));
+        }
+
+        function validateCardArg(item, val) {
+            if (item.required && !val) {
+                return `「${item.name}」需要填写必填参数 (或在顶部开启全局联动)`;
+            }
+            if (!val) return '';
+            if (item.inputType === 'number' && !/^-?\d+(\.\d+)?$/.test(val)) {
+                return `「${item.name}」的参数应为数字 (如 100 或 -10)`;
+            }
+            if ((item.inputType === 'tag' || item.inputType === 'optional_tag') && !/^[a-zA-Z0-9_]{2,6}$/.test(val)) {
+                return `「${item.name}」的国家代码格式无效 (应为 3 位字母/数字，如 FRA)`;
+            }
+            if (item.inputType === 'province') {
+                const re = item.allowExtraArgs ? /^\d+(\s+[a-zA-Z0-9_]+)?$/ : /^\d+$/;
+                if (!re.test(val)) {
+                    return item.allowExtraArgs
+                        ? `「${item.name}」格式应为“省份ID”或“省份ID 思潮名”`
+                        : `「${item.name}」的省份 ID 应为纯数字 (如 151)`;
+                }
+            }
+            return '';
         }
 
         function buildCard(trait) {
-            const typeCfg = STYLE_CONFIG.type[trait.subtype];
-            const polCfg = STYLE_CONFIG.polarity[trait.polarity];
-            const typeKeyword = trait.type === 'general' ? '将领' : (trait.type === 'monarch' ? '君主' : (trait.type === 'religion' ? '宗教' : '破局 魔法 资源'));
-            const searchData = `${trait.name} ${trait.cmd} ${typeCfg.label} ${polCfg.label} ${trait.effect} ${typeKeyword}`.toLowerCase();
+            const isCustom = Boolean(trait.isCustom);
+            const subtypeKey = isCustom ? 'custom' : (STYLE_CONFIG.type[trait.subtype] ? trait.subtype : 'breakthrough');
+            const typeCfg = STYLE_CONFIG.type[subtypeKey];
+            const polCfg = STYLE_CONFIG.polarity[trait.polarity] || STYLE_CONFIG.polarity.neutral;
+            const typeKw = trait.type === 'general' ? '将领' : (trait.type === 'monarch' ? '君主' : (trait.type === 'religion' ? '宗教 转教' : '破局 魔法 资源'));
+            const searchData = `${trait.name} ${trait.cmd} ${typeCfg.label} ${polCfg.label} ${trait.effect} ${typeKw} ${trait.alias || ''}`.toLowerCase();
+            const cardKey = getCardKey(trait);
 
             let baseCommand = trait.cmd;
             let inputDisabled = false;
             let inputRequired = false;
-            let placeholder = '无需参数，点击按钮直接生效';
+            let placeholder = '无需参数，直接复制生效';
+            let presets = Array.isArray(trait.presets) ? trait.presets : [];
+            let isReligion = false;
 
-            if (trait.type === 'monarch') {
+            if (!isCustom && trait.type === 'monarch') {
                 baseCommand = `add_trait ${trait.cmd}`;
-                placeholder = '可选：填 heir (继承人) 或 consort (配偶)';
-            } else if (trait.type === 'general') {
+                placeholder = '可选：点上方胶囊或填 heir / consort';
+                presets = [
+                    { label: '当前君主', val: '' },
+                    { label: '继承人 heir', val: 'heir' },
+                    { label: '配偶 consort', val: 'consort' }
+                ];
+            } else if (!isCustom && trait.type === 'general') {
                 baseCommand = `set_leader_trait ${trait.cmd}`;
                 inputDisabled = true;
-                placeholder = '将领无需ID，请选中军队';
-            } else if (trait.type === 'religion') {
+                placeholder = '无需参数，游戏中选中军队即可';
+            } else if (!isCustom && trait.type === 'religion') {
                 baseCommand = `change_religion ${trait.cmd}`;
-                placeholder = '可选：填省份ID或国家代码';
-            } else if (trait.type === 'breakthrough') {
-                if (trait.inputType === 'none') {
+                isReligion = true;
+                placeholder = '可选：填省份ID或国家代码 (支持全局联动)';
+            } else {
+                const it = trait.inputType || 'none';
+                if (it === 'none') {
                     inputDisabled = true;
-                } else if (trait.inputType === 'number') {
-                    placeholder = '可选：填数值 (留空按默认值生效)';
-                } else if (trait.inputType === 'tag') {
+                } else if (it === 'number') {
+                    placeholder = '可选：填数值 (或点上方快捷胶囊)';
+                } else if (it === 'tag') {
                     inputRequired = true;
-                    placeholder = '必填：填国家代码 (如 FRA)';
-                } else if (trait.inputType === 'province') {
+                    placeholder = '必填：国家代码 (如 FRA，支持全局联动)';
+                } else if (it === 'province') {
                     inputRequired = true;
-                    placeholder = '必填：填省份ID (如 1)';
-                } else {
-                    placeholder = '可选：填国家代码 (如 FRA，不填默认本国)';
+                    placeholder = trait.allowExtraArgs ? '必填：省份ID (可追加思潮名)' : '必填：省份ID (如 151，支持全局联动)';
+                } else if (it === 'optional_tag') {
+                    placeholder = '可选：国家代码 (支持全局联动)';
                 }
             }
 
             const card = document.createElement('article');
             card.className = 'trait-card';
-            card.dataset.category = trait.type;
 
             // Header
             const header = document.createElement('div');
             header.className = 'card-header';
-
             const title = document.createElement('h3');
             title.className = 'card-name';
             title.textContent = trait.name;
 
-            const pillGroup = document.createElement('div');
-            pillGroup.className = 'pill-group';
-
-            const polPill = document.createElement('span');
-            polPill.className = `pill ${polCfg.bgClass} ${polCfg.colorClass}`;
-            polPill.append(createIcon(polCfg.icon), document.createTextNode(polCfg.label));
+            const topRight = document.createElement('div');
+            topRight.className = 'card-top-right';
 
             const typePill = document.createElement('span');
             typePill.className = `pill ${typeCfg.bgClass} ${typeCfg.colorClass}`;
             typePill.append(createIcon(typeCfg.icon), document.createTextNode(typeCfg.label));
 
-            pillGroup.append(polPill, typePill);
-            header.append(title, pillGroup);
+            const isFav = favSet.has(cardKey);
+            const favBtn = document.createElement('button');
+            favBtn.type = 'button';
+            favBtn.className = isFav ? 'icon-action-btn fav-btn is-fav' : 'icon-action-btn fav-btn';
+            favBtn.title = isFav ? '取消收藏' : '加入收藏';
+            favBtn.setAttribute('aria-label', isFav ? `取消收藏 ${trait.name}` : `收藏 ${trait.name}`);
+            favBtn.setAttribute('aria-pressed', String(isFav));
+            favBtn.appendChild(createIcon(isFav ? '#i-star' : '#i-star-line'));
+
+            topRight.append(typePill, favBtn);
+            if (isCustom) {
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'icon-action-btn is-del del-custom-btn';
+                delBtn.title = '删除自定义指令';
+                delBtn.setAttribute('aria-label', `删除自定义指令 ${trait.name}`);
+                delBtn.appendChild(createIcon('#i-trash'));
+                topRight.appendChild(delBtn);
+            }
+            header.append(title, topRight);
 
             // Effect
             const effect = document.createElement('p');
             effect.className = `card-effect ${polCfg.colorClass}`;
             effect.textContent = trait.effect;
 
-            // Terminal preview box
+            // Terminal Box with pre-allocated preview nodes + Global Link Badge
             const termBox = document.createElement('div');
             termBox.className = 'terminal-box';
 
             const termBar = document.createElement('div');
             termBar.className = 'terminal-bar';
-            termBar.setAttribute('aria-hidden', 'true');
+            const dotsWrap = document.createElement('div');
+            dotsWrap.className = 'terminal-dots';
+            dotsWrap.setAttribute('aria-hidden', 'true');
             ['dot-red', 'dot-yellow', 'dot-green'].forEach((cls) => {
                 const d = document.createElement('span');
                 d.className = `dot ${cls}`;
-                termBar.appendChild(d);
+                dotsWrap.appendChild(d);
             });
+            const linkBadge = document.createElement('span');
+            linkBadge.className = 'global-link-badge';
+            termBar.append(dotsWrap, linkBadge);
 
             const preview = document.createElement('code');
             preview.className = `cmd-preview ${polCfg.codeClass}`;
-            preview.textContent = baseCommand;
-
+            const beforeNode = document.createTextNode(baseCommand);
+            const argSpan = document.createElement('span');
+            argSpan.hidden = true;
+            const afterNode = document.createTextNode('');
+            preview.append(beforeNode, argSpan, afterNode);
             termBox.append(termBar, preview);
 
-            // Footer: input + copy button
+            // Footer
             const footer = document.createElement('div');
             footer.className = 'card-footer';
+
+            const presetChips = [];
+            if (presets.length > 0 && !inputDisabled) {
+                const presetRow = document.createElement('div');
+                presetRow.className = 'preset-row';
+                presets.forEach((p) => {
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'preset-chip';
+                    const isObj = typeof p !== 'string';
+                    chip.textContent = isObj ? p.label : p;
+                    chip.dataset.val = isObj ? p.val : p;
+                    if (chip.dataset.val === '') chip.classList.add('is-active');
+                    presetRow.appendChild(chip);
+                    presetChips.push(chip);
+                });
+                footer.appendChild(presetRow);
+            }
 
             const inputWrap = document.createElement('div');
             inputWrap.className = 'input-wrap';
@@ -1358,7 +1481,7 @@
             input.placeholder = placeholder;
             input.autocomplete = 'off';
             input.spellcheck = false;
-            input.setAttribute('aria-label', `${trait.name} 参数输入`);
+            input.setAttribute('aria-label', `${trait.name} 参数`);
             if (inputDisabled) input.disabled = true;
             if (inputRequired) input.required = true;
             inputWrap.appendChild(input);
@@ -1374,44 +1497,29 @@
             footer.append(inputWrap, copyBtn);
             card.append(header, effect, termBox, footer);
 
-            return {
+            const item = {
                 el: card,
+                key: cardKey,
+                name: trait.name,
                 category: trait.type,
+                inputType: trait.inputType || 'none',
+                allowExtraArgs: Boolean(trait.allowExtraArgs),
                 searchData,
                 baseCommand,
-                isReligion: trait.type === 'religion',
+                isReligion,
+                religionParts: isReligion ? baseCommand.split(' ') : null,
+                isCustom,
                 required: inputRequired,
                 input,
                 preview,
+                previewNodes: { before: beforeNode, arg: argSpan, after: afterNode },
+                linkBadge,
+                presetChips,
+                favBtn,
                 visible: true
             };
-        }
-
-        // Safe DOM-based command preview update (zero innerHTML)
-        function updatePreview(item) {
-            const val = sanitizeArg(item.input.value);
-            if (!val) {
-                item.preview.textContent = item.baseCommand;
-                return;
-            }
-            item.input.classList.remove('is-invalid');
-            const argSpan = document.createElement('span');
-            argSpan.className = 'cmd-arg-hl';
-            argSpan.textContent = val;
-
-            if (item.isReligion) {
-                const parts = item.baseCommand.split(' ');
-                item.preview.replaceChildren(
-                    document.createTextNode(`${parts[0]} `),
-                    argSpan,
-                    document.createTextNode(` ${parts[1]}`)
-                );
-            } else {
-                item.preview.replaceChildren(
-                    document.createTextNode(`${item.baseCommand} `),
-                    argSpan
-                );
-            }
+            updatePreview(item);
+            return item;
         }
 
         function init() {
@@ -1420,93 +1528,137 @@
             const clearSearchBtn = document.getElementById('clearSearchBtn');
             const filterContainer = document.getElementById('filterContainer');
             const filterBtns = Array.from(filterContainer.querySelectorAll('.segment-btn'));
+            const favCountBadge = document.getElementById('favCountBadge');
             const noResult = document.getElementById('noResult');
             const resultsCount = document.getElementById('resultsCount');
-            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            const globalTagInput = document.getElementById('globalTagInput');
+            const globalProvInput = document.getElementById('globalProvInput');
+            const globalTagWrap = document.getElementById('globalTagWrap');
+            const globalProvWrap = document.getElementById('globalProvWrap');
+            const toggleGlobalLinkBtn = document.getElementById('toggleGlobalLinkBtn');
+            const globalLinkText = document.getElementById('globalLinkText');
+            const clearGlobalBtn = document.getElementById('clearGlobalBtn');
             const eu4Logo = document.getElementById('eu4Logo');
-            const eventsGrid = document.getElementById('eventsGrid');
 
-            // Graceful fallback if external logo image fails to load
-            eu4Logo.addEventListener('error', () => {
-                eu4Logo.style.display = 'none';
-            }, { once: true });
+            eu4Logo.addEventListener('error', () => { eu4Logo.style.display = 'none'; }, { once: true });
+            document.getElementById('scrollTopBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-            scrollTopBtn.addEventListener('click', () => {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+            // Expandable Extra Events
+            const toggleMoreEventsBtn = document.getElementById('toggleMoreEventsBtn');
+            const eventsGridExtra = document.getElementById('eventsGridExtra');
+            toggleMoreEventsBtn.addEventListener('click', () => {
+                const open = eventsGridExtra.classList.toggle('is-open');
+                toggleMoreEventsBtn.setAttribute('aria-expanded', String(open));
+                toggleMoreEventsBtn.textContent = open ? '收起扩展事件' : '展开更多经典事件 (3)';
             });
 
-            // Event cards copy delegation
-            eventsGrid.addEventListener('click', (e) => {
-                const btn = e.target.closest('.event-copy-btn');
-                if (!btn) return;
-                const code = btn.dataset.copy;
-                if (code) handleCopyButton(code, btn);
+            // Events & History copy delegation
+            [document.getElementById('eventsGridPrimary'), eventsGridExtra, historyList].forEach((el) => {
+                el.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.event-copy-btn');
+                    if (btn && btn.dataset.copy) handleCopyButton(btn.dataset.copy, btn);
+                });
             });
 
-            // Build all cards once via DocumentFragment
-            const frag = document.createDocumentFragment();
-            const cardMap = new WeakMap();
-            const cards = traitsData.map((trait) => {
-                const item = buildCard(trait);
-                cardMap.set(item.el, item);
-                frag.appendChild(item.el);
-                return item;
-            });
-            grid.appendChild(frag);
+            function updateFavBadge() {
+                favCountBadge.textContent = String(favSet.size);
+            }
 
-            const totalCount = cards.length;
-            let currentFilter = 'all';
-            let currentSearch = '';
+            function updateGlobalFieldStyles() {
+                globalTagWrap.classList.toggle('is-active', globalLinkEnabled && Boolean(globalTag));
+                globalProvWrap.classList.toggle('is-active', globalLinkEnabled && Boolean(globalProv));
+                globalTagWrap.classList.toggle('is-paused', !globalLinkEnabled);
+                globalProvWrap.classList.toggle('is-paused', !globalLinkEnabled);
+                toggleGlobalLinkBtn.classList.toggle('is-warn', globalLinkEnabled);
+                toggleGlobalLinkBtn.classList.toggle('is-ghost', !globalLinkEnabled);
+                toggleGlobalLinkBtn.setAttribute('aria-pressed', String(globalLinkEnabled));
+                globalLinkText.textContent = globalLinkEnabled ? '联动开启' : '联动暂停';
+            }
 
-            function updateCount(visibleCount) {
-                const strong = document.createElement('strong');
-                strong.textContent = String(visibleCount);
-                if (visibleCount === totalCount && !currentSearch && currentFilter === 'all') {
-                    resultsCount.replaceChildren(
-                        document.createTextNode('共收录 '),
-                        strong,
-                        document.createTextNode(' 条控制台指令')
-                    );
-                } else {
-                    resultsCount.replaceChildren(
-                        document.createTextNode('当前显示 '),
-                        strong,
-                        document.createTextNode(` / ${totalCount} 条指令`)
-                    );
+            function refreshGlobalLinkedPreviews() {
+                updateGlobalFieldStyles();
+                for (let i = 0; i < cards.length; i++) {
+                    const item = cards[i];
+                    if (item.inputType === 'tag' || item.inputType === 'optional_tag' || item.inputType === 'province' || item.isReligion) {
+                        updatePreview(item);
+                    }
                 }
             }
 
             function updateDisplay() {
                 let visibleCount = 0;
                 const terms = currentSearch ? currentSearch.split(/\s+/).filter(Boolean) : [];
-
                 for (let i = 0; i < cards.length; i++) {
                     const item = cards[i];
-                    let match = (currentFilter === 'all' || item.category === currentFilter);
+                    let match = currentFilter === 'all'
+                        || (currentFilter === 'favorites' ? favSet.has(item.key) : item.category === currentFilter);
                     if (match && terms.length > 0) {
                         for (let t = 0; t < terms.length; t++) {
                             const term = terms[t];
                             if (!item.searchData.includes(term) && !isSubsequence(term, item.searchData)) {
-                                match = false;
-                                break;
+                                match = false; break;
                             }
                         }
                     }
                     if (match) visibleCount++;
-                    // Diff check: mutate DOM only when visibility actually changes
                     if (match !== item.visible) {
                         item.visible = match;
                         item.el.classList.toggle('is-hidden', !match);
                     }
                 }
-
                 noResult.classList.toggle('is-visible', visibleCount === 0);
-                updateCount(visibleCount);
+                const strong = document.createElement('strong');
+                strong.textContent = String(visibleCount);
+                resultsCount.replaceChildren(
+                    document.createTextNode('当前显示 '),
+                    strong,
+                    document.createTextNode(` / ${cards.length} 条控制台指令`)
+                );
             }
 
-            updateCount(totalCount);
+            function rebuildGrid() {
+                const allData = [...customItems, ...BUILTIN_DATA];
+                const frag = document.createDocumentFragment();
+                cards = allData.map((trait) => {
+                    const item = buildCard(trait);
+                    cardMap.set(item.el, item);
+                    frag.appendChild(item.el);
+                    return item;
+                });
+                grid.replaceChildren(frag);
+                updateFavBadge();
+                updateGlobalFieldStyles();
+                updateDisplay();
+            }
 
-            // Debounced search
+            // Global Tag / Province inputs with automatic sanitization
+            globalTagInput.addEventListener('input', () => {
+                const clean = sanitizeTag(globalTagInput.value);
+                if (globalTagInput.value !== clean) globalTagInput.value = clean;
+                globalTag = clean;
+                refreshGlobalLinkedPreviews();
+            });
+            globalProvInput.addEventListener('input', () => {
+                const clean = sanitizeProv(globalProvInput.value);
+                if (globalProvInput.value !== clean) globalProvInput.value = clean;
+                globalProv = clean;
+                refreshGlobalLinkedPreviews();
+            });
+            toggleGlobalLinkBtn.addEventListener('click', () => {
+                globalLinkEnabled = !globalLinkEnabled;
+                refreshGlobalLinkedPreviews();
+                showToast(globalLinkEnabled ? '已开启全局目标联动' : '已暂停全局联动（所有卡片默认仅作用本国）');
+            });
+            clearGlobalBtn.addEventListener('click', () => {
+                globalTagInput.value = '';
+                globalProvInput.value = '';
+                globalTag = '';
+                globalProv = '';
+                refreshGlobalLinkedPreviews();
+                showToast('已清空全局目标参数');
+            });
+
+            // Search & Filter
             let searchTimer = 0;
             searchInput.addEventListener('input', () => {
                 const raw = searchInput.value;
@@ -1515,9 +1667,8 @@
                 searchTimer = setTimeout(() => {
                     currentSearch = raw.trim().toLowerCase();
                     updateDisplay();
-                }, 100);
+                }, 90);
             });
-
             clearSearchBtn.addEventListener('click', () => {
                 clearTimeout(searchTimer);
                 searchInput.value = '';
@@ -1527,30 +1678,428 @@
                 searchInput.focus();
             });
 
-            // Filter delegation
             filterContainer.addEventListener('click', (e) => {
                 const btn = e.target.closest('.segment-btn');
                 if (!btn) return;
-                const nextFilter = btn.dataset.filter;
-                if (nextFilter === currentFilter) return;
+                const next = btn.dataset.filter;
+                if (next === currentFilter) return;
                 filterBtns.forEach((b) => {
-                    const isActive = b === btn;
-                    b.classList.toggle('active', isActive);
-                    b.setAttribute('aria-pressed', String(isActive));
+                    const active = b === btn;
+                    b.classList.toggle('active', active);
+                    b.setAttribute('aria-pressed', String(active));
                 });
-                currentFilter = nextFilter;
+                currentFilter = next;
                 updateDisplay();
             });
 
-            // Keyboard shortcuts (does not hijack browser native Ctrl+F)
+            // Grid Event Delegation
+            grid.addEventListener('input', (e) => {
+                if (!e.target.classList.contains('target-id-input')) return;
+                const item = cardMap.get(e.target.closest('.trait-card'));
+                if (!item) return;
+                updatePreview(item);
+                syncPresetChips(item);
+            });
+
+            grid.addEventListener('keydown', (e) => {
+                if (e.key !== 'Enter' || !e.target.classList.contains('target-id-input')) return;
+                e.preventDefault();
+                const btn = e.target.closest('.trait-card').querySelector('.copy-btn');
+                if (btn) btn.click();
+            });
+
+            grid.addEventListener('click', (e) => {
+                const cardEl = e.target.closest('.trait-card');
+                if (!cardEl) return;
+                const item = cardMap.get(cardEl);
+                if (!item) return;
+
+                // Preset chip
+                const chip = e.target.closest('.preset-chip');
+                if (chip) {
+                    item.input.value = chip.dataset.val || '';
+                    updatePreview(item);
+                    syncPresetChips(item);
+                    return;
+                }
+
+                // Favorite toggle
+                const favBtn = e.target.closest('.fav-btn');
+                if (favBtn) {
+                    const nowFav = !favSet.has(item.key);
+                    if (nowFav) favSet.add(item.key);
+                    else favSet.delete(item.key);
+                    favBtn.classList.toggle('is-fav', nowFav);
+                    favBtn.title = nowFav ? '取消收藏' : '加入收藏';
+                    favBtn.setAttribute('aria-label', nowFav ? `取消收藏 ${item.name}` : `收藏 ${item.name}`);
+                    favBtn.setAttribute('aria-pressed', String(nowFav));
+                    setIcon(favBtn.querySelector('svg'), nowFav ? '#i-star' : '#i-star-line');
+                    saveStorage(STORAGE_KEYS.favs, Array.from(favSet));
+                    updateFavBadge();
+                    if (currentFilter === 'favorites') updateDisplay();
+                    return;
+                }
+
+                // Delete custom card
+                const delBtn = e.target.closest('.del-custom-btn');
+                if (delBtn && item.isCustom) {
+                    customItems = customItems.filter((x) => x.id !== item.key);
+                    favSet.delete(item.key);
+                    saveStorage(STORAGE_KEYS.custom, customItems);
+                    saveStorage(STORAGE_KEYS.favs, Array.from(favSet));
+                    rebuildGrid();
+                    showToast(`已删除自定义指令「${item.name}」`);
+                    return;
+                }
+
+                // Copy button with validation
+                const copyBtn = e.target.closest('.copy-btn');
+                if (copyBtn) {
+                    const { val } = getEffectiveArg(item);
+                    const errMsg = validateCardArg(item, val);
+                    if (errMsg) {
+                        item.input.classList.remove('is-invalid');
+                        void item.input.offsetWidth;
+                        item.input.classList.add('is-invalid');
+                        item.input.focus();
+                        showToast(errMsg, true);
+                        return;
+                    }
+                    handleCopyButton(item.preview.textContent, copyBtn);
+                }
+            });
+
+            // === Accessible Modal & Drawer Management (Scroll Lock + Focus Restore) ===
+            let lastTriggerEl = null;
+            function openModal(id, triggerEl) {
+                lastTriggerEl = triggerEl || document.activeElement;
+                document.getElementById(id).classList.add('is-open');
+                document.body.classList.add('modal-open');
+            }
+            function closeAllModals() {
+                const opened = document.querySelectorAll('.overlay.is-open');
+                if (!opened.length) return;
+                opened.forEach((el) => el.classList.remove('is-open'));
+                document.body.classList.remove('modal-open');
+                if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+                    lastTriggerEl.focus();
+                    lastTriggerEl = null;
+                }
+            }
+            document.querySelectorAll('[data-close]').forEach((btn) => {
+                btn.addEventListener('click', closeAllModals);
+            });
+            document.querySelectorAll('.overlay').forEach((ov) => {
+                ov.addEventListener('click', (e) => { if (e.target === ov) closeAllModals(); });
+            });
+
+            // === Country Tag Drawer ===
+            const tagListEl = document.getElementById('tagList');
+            const tagSearchInput = document.getElementById('tagSearchInput');
+            let currentFilteredTags = COUNTRY_TAGS;
+
+            function renderTagList(query) {
+                const q = (query || '').trim().toLowerCase();
+                currentFilteredTags = COUNTRY_TAGS.filter((c) => {
+                    if (!q) return true;
+                    const s = `${c.tag} ${c.cn} ${c.en} ${c.region}`.toLowerCase();
+                    return s.includes(q) || isSubsequence(q, s);
+                });
+                if (currentFilteredTags.length === 0) {
+                    const p = document.createElement('p');
+                    p.style.cssText = 'text-align:center;color:var(--text-muted);font-size:13px;padding:1.5rem 0;';
+                    p.textContent = '未找到匹配国家，可在游戏中输入 debug_mode 悬停查看';
+                    tagListEl.replaceChildren(p);
+                    return;
+                }
+                const frag = document.createDocumentFragment();
+                currentFilteredTags.forEach((c) => {
+                    const row = document.createElement('div');
+                    row.className = 'tag-item';
+                    const code = document.createElement('span');
+                    code.className = 'tag-code';
+                    code.textContent = c.tag;
+                    const info = document.createElement('div');
+                    info.className = 'tag-info';
+                    const cn = document.createElement('div');
+                    cn.className = 'tag-cn';
+                    cn.textContent = c.cn;
+                    const meta = document.createElement('div');
+                    meta.className = 'tag-meta';
+                    meta.textContent = `${c.en} · ${c.region}`;
+                    info.append(cn, meta);
+
+                    const btns = document.createElement('div');
+                    btns.className = 'tag-btns';
+                    const setBtn = document.createElement('button');
+                    setBtn.type = 'button';
+                    setBtn.className = 'tool-btn is-accent';
+                    setBtn.style.cssText = 'padding:0.28rem 0.55rem;font-size:11.5px;';
+                    setBtn.textContent = '设为目标';
+                    setBtn.dataset.setTag = c.tag;
+
+                    const cpBtn = document.createElement('button');
+                    cpBtn.type = 'button';
+                    cpBtn.className = 'tool-btn';
+                    cpBtn.style.cssText = 'padding:0.28rem 0.55rem;font-size:11.5px;';
+                    cpBtn.textContent = '复制';
+                    cpBtn.dataset.copyTag = c.tag;
+
+                    btns.append(setBtn, cpBtn);
+                    row.append(code, info, btns);
+                    frag.appendChild(row);
+                });
+                tagListEl.replaceChildren(frag);
+            }
+
+            function applyGlobalTag(tagCode) {
+                globalTagInput.value = tagCode;
+                globalTag = tagCode;
+                globalLinkEnabled = true;
+                refreshGlobalLinkedPreviews();
+                closeAllModals();
+                showToast(`全局国家代码已设为 ${tagCode}`);
+            }
+
+            const openTagDrawerBtn = document.getElementById('openTagDrawerBtn');
+            openTagDrawerBtn.addEventListener('click', () => {
+                renderTagList(tagSearchInput.value);
+                openModal('tagDrawerOverlay', openTagDrawerBtn);
+                tagSearchInput.focus();
+            });
+            tagSearchInput.addEventListener('input', () => renderTagList(tagSearchInput.value));
+            tagSearchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && currentFilteredTags.length > 0) {
+                    e.preventDefault();
+                    applyGlobalTag(currentFilteredTags[0].tag);
+                }
+            });
+            tagListEl.addEventListener('click', async (e) => {
+                const setBtn = e.target.closest('[data-set-tag]');
+                if (setBtn) {
+                    applyGlobalTag(setBtn.dataset.setTag);
+                    return;
+                }
+                const cpBtn = e.target.closest('[data-copy-tag]');
+                if (cpBtn) {
+                    try {
+                        await copyText(cpBtn.dataset.copyTag);
+                        showToast(`已复制国家代码 ${cpBtn.dataset.copyTag}`);
+                    } catch (_) { showToast('复制失败', true); }
+                }
+            });
+
+            // === Opening Combo Helper ===
+            let activeComboIdx = 0;
+            let activeStepIdx = 0;
+            const comboTabsEl = document.getElementById('comboTabs');
+            const comboStepsEl = document.getElementById('comboSteps');
+            const comboNextLabel = document.getElementById('comboNextLabel');
+
+            function renderCombo() {
+                const preset = COMBO_PRESETS[activeComboIdx];
+                const tabFrag = document.createDocumentFragment();
+                COMBO_PRESETS.forEach((p, idx) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = idx === activeComboIdx ? 'tool-btn is-accent' : 'tool-btn';
+                    b.textContent = p.name;
+                    b.dataset.comboIdx = String(idx);
+                    tabFrag.appendChild(b);
+                });
+                comboTabsEl.replaceChildren(tabFrag);
+
+                const stepFrag = document.createDocumentFragment();
+                preset.steps.forEach((st, idx) => {
+                    const row = document.createElement('div');
+                    row.className = 'combo-step' + (idx === activeStepIdx ? ' is-current' : (idx < activeStepIdx ? ' is-done' : ''));
+                    row.dataset.stepIdx = String(idx);
+                    row.title = '点击可直接从该步开始复制';
+                    const left = document.createElement('div');
+                    const cmd = document.createElement('div');
+                    cmd.className = 'combo-step-cmd';
+                    cmd.textContent = `${idx + 1}. ${st.cmd}`;
+                    const note = document.createElement('div');
+                    note.className = 'combo-step-note';
+                    note.textContent = st.note;
+                    left.append(cmd, note);
+                    row.appendChild(left);
+                    stepFrag.appendChild(row);
+                });
+                comboStepsEl.replaceChildren(stepFrag);
+                comboNextLabel.textContent = activeStepIdx < preset.steps.length
+                    ? `复制第 ${activeStepIdx + 1} 条 (${preset.steps[activeStepIdx].cmd})`
+                    : '全部完成 · 点击重新从第 1 条开始';
+            }
+
+            const openComboModalBtn = document.getElementById('openComboModalBtn');
+            openComboModalBtn.addEventListener('click', () => {
+                renderCombo();
+                openModal('comboModalOverlay', openComboModalBtn);
+            });
+            comboTabsEl.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-combo-idx]');
+                if (!btn) return;
+                activeComboIdx = Number(btn.dataset.comboIdx);
+                activeStepIdx = 0;
+                renderCombo();
+            });
+            comboStepsEl.addEventListener('click', async (e) => {
+                const row = e.target.closest('[data-step-idx]');
+                if (!row) return;
+                activeStepIdx = Number(row.dataset.stepIdx);
+                const step = COMBO_PRESETS[activeComboIdx].steps[activeStepIdx];
+                try {
+                    await copyText(step.cmd);
+                    pushHistory(step.cmd);
+                    showToast(`已复制第 ${activeStepIdx + 1} 条：${step.cmd}`);
+                    activeStepIdx++;
+                    renderCombo();
+                } catch (_) { showToast('复制失败', true); }
+            });
+            document.getElementById('comboResetBtn').addEventListener('click', () => {
+                activeStepIdx = 0;
+                renderCombo();
+            });
+            document.getElementById('comboNextBtn').addEventListener('click', async () => {
+                const preset = COMBO_PRESETS[activeComboIdx];
+                if (activeStepIdx >= preset.steps.length) activeStepIdx = 0;
+                const step = preset.steps[activeStepIdx];
+                try {
+                    await copyText(step.cmd);
+                    pushHistory(step.cmd);
+                    showToast(`已复制 (${activeStepIdx + 1}/${preset.steps.length})：${step.cmd}`);
+                    activeStepIdx++;
+                    renderCombo();
+                } catch (_) { showToast('复制失败，请检查剪贴板权限', true); }
+            });
+
+            // === Custom Command & Hardened JSON Backup ===
+            const customForm = document.getElementById('customForm');
+            const openCustomModalBtn = document.getElementById('openCustomModalBtn');
+            openCustomModalBtn.addEventListener('click', () => {
+                openModal('customModalOverlay', openCustomModalBtn);
+                document.getElementById('cName').focus();
+            });
+
+            customForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (customItems.length >= MAX_CUSTOM_ITEMS) {
+                    showToast(`自定义指令已达上限 (${MAX_CUSTOM_ITEMS} 条)`, true);
+                    return;
+                }
+                const entry = normalizeCustomItem({
+                    id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                    name: document.getElementById('cName').value,
+                    cmd: document.getElementById('cCmd').value,
+                    effect: document.getElementById('cEffect').value,
+                    type: document.getElementById('cType').value,
+                    inputType: document.getElementById('cInputType').value
+                }, 0);
+                if (!entry) {
+                    showToast('请完整填写有效内容', true);
+                    return;
+                }
+                customItems.unshift(entry);
+                saveStorage(STORAGE_KEYS.custom, customItems);
+                customForm.reset();
+                closeAllModals();
+                rebuildGrid();
+                showToast(`已添加自定义指令「${entry.name}」`);
+            });
+
+            document.getElementById('exportJsonBtn').addEventListener('click', () => {
+                const payload = { version: 3, exportedAt: new Date().toISOString(), favs: Array.from(favSet), custom: customItems };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'eu4_console_backup.json';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('已导出收藏夹与自定义指令备份');
+            });
+
+            const importFileInput = document.getElementById('importFileInput');
+            document.getElementById('importJsonBtn').addEventListener('click', () => importFileInput.click());
+            importFileInput.addEventListener('change', async () => {
+                const file = importFileInput.files && importFileInput.files[0];
+                importFileInput.value = '';
+                if (!file) return;
+                if (file.size > MAX_IMPORT_BYTES) {
+                    showToast('导入文件超过 512KB 上限，已拒绝读取', true);
+                    return;
+                }
+                try {
+                    const parsed = JSON.parse(await file.text());
+                    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                        throw new Error('Invalid root');
+                    }
+                    if (Array.isArray(parsed.favs)) {
+                        const safeFavs = parsed.favs
+                            .filter((x) => typeof x === 'string' && x.length > 0 && x.length <= 120)
+                            .slice(0, MAX_FAV_ITEMS);
+                        favSet = new Set(safeFavs);
+                        saveStorage(STORAGE_KEYS.favs, Array.from(favSet));
+                    }
+                    if (Array.isArray(parsed.custom)) {
+                        const seenIds = new Set();
+                        const nextCustom = [];
+                        for (let i = 0; i < parsed.custom.length && nextCustom.length < MAX_CUSTOM_ITEMS; i++) {
+                            const norm = normalizeCustomItem(parsed.custom[i], i);
+                            if (norm && !seenIds.has(norm.id)) {
+                                seenIds.add(norm.id);
+                                nextCustom.push(norm);
+                            }
+                        }
+                        customItems = nextCustom;
+                        saveStorage(STORAGE_KEYS.custom, customItems);
+                    }
+                    rebuildGrid();
+                    closeAllModals();
+                    showToast(`备份导入成功 (自定义 ${customItems.length} 条，收藏 ${favSet.size} 条)`);
+                } catch (_) {
+                    showToast('导入失败：JSON 文件损坏或格式无效', true);
+                }
+            });
+
+            // === Recent History Floating Panel (with click-outside close) ===
+            function closeHistory() {
+                if (!historyPanel.classList.contains('is-open')) return;
+                historyPanel.classList.remove('is-open');
+                historyFab.setAttribute('aria-expanded', 'false');
+            }
+            historyFab.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const open = historyPanel.classList.toggle('is-open');
+                historyFab.setAttribute('aria-expanded', String(open));
+            });
+            document.addEventListener('click', (e) => {
+                if (historyPanel.classList.contains('is-open') && !historyPanel.contains(e.target) && !historyFab.contains(e.target)) {
+                    closeHistory();
+                }
+            });
+            document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+                copyHistory = [];
+                saveStorage(STORAGE_KEYS.history, copyHistory);
+                renderHistory();
+            });
+
+            // Global Keyboard Shortcuts
             document.addEventListener('keydown', (e) => {
                 const tag = document.activeElement ? document.activeElement.tagName : '';
-                const isEditable = tag === 'INPUT' || tag === 'TEXTAREA' || (document.activeElement && document.activeElement.isContentEditable);
+                const isEditable = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
                 if (e.key === '/' && !isEditable && !e.ctrlKey && !e.metaKey && !e.altKey) {
                     e.preventDefault();
                     searchInput.focus();
                 } else if (e.key === 'Escape') {
-                    if (document.activeElement === searchInput && searchInput.value) {
+                    if (document.querySelector('.overlay.is-open')) {
+                        closeAllModals();
+                    } else if (historyPanel.classList.contains('is-open')) {
+                        closeHistory();
+                    } else if (document.activeElement === searchInput && searchInput.value) {
                         clearSearchBtn.click();
                     } else if (document.activeElement && document.activeElement.blur) {
                         document.activeElement.blur();
@@ -1558,66 +2107,29 @@
                 }
             });
 
-            // Card interactions via single grid delegation
-            grid.addEventListener('input', (e) => {
-                if (!e.target.classList.contains('target-id-input')) return;
-                const cardEl = e.target.closest('.trait-card');
-                const item = cardEl && cardMap.get(cardEl);
-                if (item) updatePreview(item);
-            });
-
-            grid.addEventListener('keydown', (e) => {
-                if (e.key !== 'Enter' || !e.target.classList.contains('target-id-input')) return;
-                e.preventDefault();
-                const cardEl = e.target.closest('.trait-card');
-                const btn = cardEl && cardEl.querySelector('.copy-btn');
-                if (btn) btn.click();
-            });
-
-            grid.addEventListener('click', (e) => {
-                const btn = e.target.closest('.copy-btn');
-                if (!btn) return;
-                const cardEl = btn.closest('.trait-card');
-                const item = cardEl && cardMap.get(cardEl);
-                if (!item) return;
-
-                const argVal = sanitizeArg(item.input.value);
-                if (item.required && !argVal) {
-                    item.input.classList.remove('is-invalid');
-                    void item.input.offsetWidth; // restart shake animation
-                    item.input.classList.add('is-invalid');
-                    item.input.focus();
-                    showToast(`「${item.el.querySelector('.card-name').textContent}」需要填写必填参数后再复制`, true);
-                    return;
-                }
-
-                handleCopyButton(item.preview.textContent, btn);
-            });
-
-            // Ambient light parallax: desktop fine-pointer + no reduced-motion only, passive listener
-            const parallaxQuery = window.matchMedia('(pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference)');
-            if (parallaxQuery.matches) {
-                const lightBlue = document.getElementById('lightBlue');
-                const lightOrange = document.getElementById('lightOrange');
-                let rafId = 0;
-                let lastX = 0;
-                let lastY = 0;
-
+            // Subtle Desktop Parallax
+            const mq = window.matchMedia('(pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference)');
+            if (mq.matches) {
+                const lb = document.getElementById('lightBlue');
+                const lo = document.getElementById('lightOrange');
+                let raf = 0, lx = 0, ly = 0;
                 document.addEventListener('mousemove', (e) => {
-                    if (!parallaxQuery.matches) return;
-                    lastX = e.clientX;
-                    lastY = e.clientY;
-                    if (!rafId) {
-                        rafId = requestAnimationFrame(() => {
-                            const moveX = (lastX - window.innerWidth * 0.5) * 0.04;
-                            const moveY = (lastY - window.innerHeight * 0.5) * 0.04;
-                            lightBlue.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
-                            lightOrange.style.transform = `translate3d(${-moveX}px, ${-moveY}px, 0)`;
-                            rafId = 0;
+                    if (!mq.matches) return;
+                    lx = e.clientX; ly = e.clientY;
+                    if (!raf) {
+                        raf = requestAnimationFrame(() => {
+                            const mx = (lx - window.innerWidth * 0.5) * 0.04;
+                            const my = (ly - window.innerHeight * 0.5) * 0.04;
+                            lb.style.transform = `translate3d(${mx}px,${my}px,0)`;
+                            lo.style.transform = `translate3d(${-mx}px,${-my}px,0)`;
+                            raf = 0;
                         });
                     }
                 }, { passive: true });
             }
+
+            renderHistory();
+            rebuildGrid();
         }
 
         if (document.readyState === 'loading') {
