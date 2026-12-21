@@ -430,8 +430,33 @@
         }
         .close-modal-btn:hover { background: rgba(255,255,255,0.16); }
 
-        /* Tag Drawer List */
-        .tag-list { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
+        /* Tag Drawer List & Controls */
+        .tag-dyn-hint {
+            font-size: 11.5px; line-height: 1.5; color: var(--text-muted);
+            background: rgba(10,132,255,0.08); border: 1px solid rgba(10,132,255,0.22);
+            border-radius: 12px; padding: 0.52rem 0.72rem;
+        }
+        .tag-dyn-hint strong { color: #8AC8FF; font-weight: 600; }
+        .tag-dyn-hint code { font-family: var(--font-mono); color: var(--yellow); font-size: 11px; }
+        .tag-region-bar {
+            display: flex; flex-wrap: wrap; gap: 0.35rem;
+        }
+        .tag-region-btn {
+            padding: 0.25rem 0.58rem; border-radius: 999px; font-size: 11.5px; font-weight: 500; font-family: inherit;
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.09); color: var(--text-muted); cursor: pointer;
+            transition: background-color 0.16s, color 0.16s, border-color 0.16s;
+        }
+        .tag-region-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+        .tag-region-btn.active { background: rgba(10,132,255,0.25); border-color: rgba(10,132,255,0.55); color: #fff; }
+        .tag-stats { font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; }
+        .tag-stats strong { color: #fff; }
+        .tag-list { display: grid; grid-template-columns: 1fr; gap: 0.45rem; }
+        .tag-load-more {
+            width: 100%; padding: 0.55rem; border-radius: 12px; font-size: 12.5px; font-weight: 600; font-family: inherit;
+            background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: #8AC8FF; cursor: pointer;
+            transition: background-color 0.18s, border-color 0.18s;
+        }
+        .tag-load-more:hover { background: rgba(10,132,255,0.22); border-color: rgba(10,132,255,0.5); color: #fff; }
         .tag-item {
             display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
             padding: 0.6rem 0.75rem; border-radius: 13px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
@@ -597,7 +622,7 @@
 
                 <div class="tool-actions">
                     <button type="button" id="openTagDrawerBtn" class="tool-btn is-accent">
-                        <svg class="ico"><use href="#i-flag"/></svg> 国家 Tag 速查
+                        <svg class="ico"><use href="#i-flag"/></svg> 国家 Tag 速查 (976)
                     </button>
                     <button type="button" id="openComboModalBtn" class="tool-btn is-orange">
                         <svg class="ico"><use href="#i-play"/></svg> 开局连招
@@ -738,10 +763,27 @@
     <div id="tagDrawerOverlay" class="overlay is-drawer" role="dialog" aria-modal="true" aria-labelledby="tagDrawerTitle">
         <div class="drawer-box">
             <div class="modal-head" style="margin-bottom:0;">
-                <h2 id="tagDrawerTitle" class="modal-title">热门国家代码 (Tag) 速查</h2>
+                <h2 id="tagDrawerTitle" class="modal-title">全部国家代码 (Tag) 速查 · 976 国</h2>
                 <button type="button" class="close-modal-btn" data-close="tagDrawerOverlay" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button>
             </div>
-            <input id="tagSearchInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜国家名 / 英文 / Tag / 地区 (回车选首项)" class="form-control">
+            <div class="tag-dyn-hint">
+                <strong>动态国家代码规则：</strong><code>D00-D75</code> 自定义国 · <code>C00-C75</code> 殖民领 · <code>K00-K100</code> 仆从国 · <code>E00-E50</code> 阶层分离国 · <code>T00-T75</code> 贸易联盟市
+            </div>
+            <input id="tagSearchInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜中文名 / 英文名 / 3位Tag (回车直选首项)" class="form-control">
+            <div id="tagRegionBar" class="tag-region-bar" role="group" aria-label="按大区筛选国家">
+                <button type="button" class="tag-region-btn active" data-region="all">全部 (976)</button>
+                <button type="button" class="tag-region-btn" data-region="hot">热门大国 (58)</button>
+                <button type="button" class="tag-region-btn" data-region="eu_w">西欧/英/西 (68)</button>
+                <button type="button" class="tag-region-btn" data-region="eu_c">神罗/中欧/意 (118)</button>
+                <button type="button" class="tag-region-btn" data-region="eu_e">东欧/北欧/巴尔干 (82)</button>
+                <button type="button" class="tag-region-btn" data-region="mena">中东/北非/中亚 (95)</button>
+                <button type="button" class="tag-region-btn" data-region="asia_e">东亚/中华/日本 (95)</button>
+                <button type="button" class="tag-region-btn" data-region="asia_s">印度/东南亚 (185)</button>
+                <button type="button" class="tag-region-btn" data-region="africa">撒哈拉以南非洲 (106)</button>
+                <button type="button" class="tag-region-btn" data-region="americas">美洲/大洋洲/殖民 (217)</button>
+                <button type="button" class="tag-region-btn" data-region="special">特殊/彩蛋 (10)</button>
+            </div>
+            <div id="tagStats" class="tag-stats" aria-live="polite"></div>
             <div id="tagList" class="tag-list"></div>
         </div>
     </div>
@@ -1187,10 +1229,10 @@
             {"name": "第谷·布拉赫与开普勒", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "波希米亚天文大师齐聚，提供显著科技加成", "cmd": "flavor_boh.6", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "波希米亚 BOH", "val": "BOH"}], "alias": "波希米亚 科技 天文"},
             {"name": "胡斯派传统", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "波希米亚宗教传统强化事件", "cmd": "flavor_boh.7", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "波希米亚 BOH", "val": "BOH"}], "alias": "波希米亚 胡斯派"},
             {"name": "布拉格冬王", "type": "event", "subtype": "ev_euro", "polarity": "neutral", "effect": "三十年战争前夜波希米亚冬王历史事件", "cmd": "flavor_boh.8", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "波希米亚 BOH", "val": "BOH"}], "alias": "波希米亚 三十年战争"},
-            {"name": "克里斯蒂安二世多元改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "丹麦内政与社会改革事件", "cmd": "flavor_dan.3285", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "丹麦 DEN", "val": "DEN"}], "alias": "丹麦 改革"},
-            {"name": "斯堪的纳维亚宪法", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "丹麦/卡尔马联盟宪政强化事件", "cmd": "flavor_dan.3287", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "丹麦 DEN", "val": "DEN"}], "alias": "丹麦 斯堪的纳维亚 卡尔马"},
-            {"name": "丹麦海军大改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "丹麦海军战力与造船强化事件", "cmd": "flavor_dan.3288", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "丹麦 DEN", "val": "DEN"}], "alias": "丹麦 海军"},
-            {"name": "克里斯蒂安四世重商改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "丹麦贸易效率与重商主义增益事件", "cmd": "flavor_dan.3296", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "丹麦 DEN", "val": "DEN"}], "alias": "丹麦 贸易 重商"},
+            {"name": "克里斯蒂安二世多元改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "丹麦内政与社会改革事件", "cmd": "flavor_dan.3285", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "丹麦 DAN", "val": "DAN"}], "alias": "丹麦 改革"},
+            {"name": "斯堪的纳维亚宪法", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "丹麦/卡尔马联盟宪政强化事件", "cmd": "flavor_dan.3287", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "丹麦 DAN", "val": "DAN"}], "alias": "丹麦 斯堪的纳维亚 卡尔马"},
+            {"name": "丹麦海军大改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "丹麦海军战力与造船强化事件", "cmd": "flavor_dan.3288", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "丹麦 DAN", "val": "DAN"}], "alias": "丹麦 海军"},
+            {"name": "克里斯蒂安四世重商改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "丹麦贸易效率与重商主义增益事件", "cmd": "flavor_dan.3296", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "丹麦 DAN", "val": "DAN"}], "alias": "丹麦 贸易 重商"},
             {"name": "大明盛世 (延长黄金时代)", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "统御 DLC 大明专属：延长黄金时代 10 年或获得丰厚三围点数", "cmd": "flavor_mng.41", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 黄金时代 天朝 点数"},
             {"name": "宦官效劳", "type": "event", "subtype": "ev_asia", "polarity": "neutral", "effect": "中华帝国宦官派系互动与内政事件", "cmd": "11000", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 天朝 宦官"},
             {"name": "黄河贸易", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "天朝内河贸易繁荣与额外金币收益", "cmd": "11008", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 天朝 贸易 赚钱"},
@@ -1243,58 +1285,265 @@
             {"name": "俄罗斯混乱时代·爆发", "type": "event", "subtype": "ev_rel_dis", "polarity": "neg", "effect": "Time of Troubles，触发俄罗斯混乱时代灾难", "cmd": "time_of_troubles.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "莫斯科 MOS", "val": "MOS"}, {"label": "俄罗斯 RUS", "val": "RUS"}], "alias": "俄罗斯 莫斯科 混乱时代 灾难"}
         ];
 
-        const COUNTRY_TAGS = [
-            { tag: "MNG", cn: "大明", en: "Ming", region: "东亚" },
-            { tag: "QNG", cn: "大清", en: "Qing", region: "东亚 · 成立国" },
-            { tag: "MCH", cn: "满洲", en: "Manchu", region: "东亚 · 成立国" },
-            { tag: "YUA", cn: "大元", en: "Yuan", region: "东亚 · 成立国" },
-            { tag: "OIR", cn: "瓦剌", en: "Oirat", region: "东亚" },
-            { tag: "JAP", cn: "日本", en: "Japan", region: "东亚 · 成立国" },
-            { tag: "ASH", cn: "足利", en: "Ashikaga", region: "东亚" },
-            { tag: "ODA", cn: "织田", en: "Oda", region: "东亚" },
-            { tag: "KOR", cn: "朝鲜", en: "Korea", region: "东亚" },
-            { tag: "TUR", cn: "奥斯曼", en: "Ottomans", region: "安纳托利亚" },
-            { tag: "BYZ", cn: "拜占庭", en: "Byzantium", region: "巴尔干" },
-            { tag: "FRA", cn: "法兰西", en: "France", region: "西欧" },
-            { tag: "ENG", cn: "英格兰", en: "England", region: "西欧" },
-            { tag: "GBR", cn: "大不列颠", en: "Great Britain", region: "西欧 · 成立国" },
-            { tag: "CAS", cn: "卡斯蒂利亚", en: "Castile", region: "伊比利亚" },
-            { tag: "ARA", cn: "阿拉贡", en: "Aragon", region: "伊比利亚" },
-            { tag: "SPA", cn: "西班牙", en: "Spain", region: "伊比利亚 · 成立国" },
-            { tag: "POR", cn: "葡萄牙", en: "Portugal", region: "伊比利亚" },
-            { tag: "HAB", cn: "奥地利", en: "Austria", region: "中欧 · 神罗" },
-            { tag: "BOH", cn: "波希米亚", en: "Bohemia", region: "中欧 · 神罗" },
-            { tag: "BRA", cn: "勃兰登堡", en: "Brandenburg", region: "中欧 · 神罗" },
-            { tag: "PRU", cn: "普鲁士", en: "Prussia", region: "中欧 · 成立国" },
-            { tag: "GER", cn: "德意志", en: "Germany", region: "中欧 · 成立国" },
-            { tag: "HLR", cn: "神圣罗马帝国", en: "Holy Roman Empire", region: "中欧 · 成立国" },
-            { tag: "BUR", cn: "勃艮第", en: "Burgundy", region: "西欧" },
-            { tag: "NED", cn: "尼德兰", en: "Netherlands", region: "西欧 · 成立国" },
-            { tag: "POL", cn: "波兰", en: "Poland", region: "东欧" },
-            { tag: "LIT", cn: "立陶宛", en: "Lithuania", region: "东欧" },
-            { tag: "PLC", cn: "波兰立陶宛联邦", en: "Commonwealth", region: "东欧 · 成立国" },
-            { tag: "HUN", cn: "匈牙利", en: "Hungary", region: "东欧" },
-            { tag: "MOS", cn: "莫斯科", en: "Muscovy", region: "东欧" },
-            { tag: "RUS", cn: "俄罗斯", en: "Russia", region: "东欧 · 成立国" },
-            { tag: "SWE", cn: "瑞典", en: "Sweden", region: "北欧" },
-            { tag: "DEN", cn: "丹麦", en: "Denmark", region: "北欧" },
-            { tag: "SCA", cn: "斯堪的纳维亚", en: "Scandinavia", region: "北欧 · 成立国" },
-            { tag: "VEN", cn: "威尼斯", en: "Venice", region: "意大利" },
-            { tag: "PAP", cn: "教皇国", en: "Papal State", region: "意大利" },
-            { tag: "MLO", cn: "米兰", en: "Milan", region: "意大利" },
-            { tag: "NAP", cn: "那不勒斯", en: "Naples", region: "意大利" },
-            { tag: "ITA", cn: "意大利", en: "Italy", region: "意大利 · 成立国" },
-            { tag: "ROM", cn: "罗马帝国", en: "Roman Empire", region: "终极成立国" },
-            { tag: "MAM", cn: "马穆鲁克", en: "Mamluks", region: "中东" },
-            { tag: "TIM", cn: "帖木儿", en: "Timurids", region: "中亚/波斯" },
-            { tag: "PER", cn: "波斯", en: "Persia", region: "波斯 · 成立国" },
-            { tag: "MUG", cn: "莫卧儿", en: "Mughals", region: "印度 · 成立国" },
-            { tag: "VIJ", cn: "毗奢耶那伽罗", en: "Vijayanagar", region: "印度" },
-            { tag: "BAH", cn: "巴赫曼尼", en: "Bahmanis", region: "印度" },
-            { tag: "BHA", cn: "婆罗多", en: "Bharat", region: "印度 · 成立国" },
-            { tag: "ETH", cn: "埃塞俄比亚", en: "Ethiopia", region: "非洲" },
-            { tag: "USA", cn: "美利坚合众国", en: "United States", region: "北美 · 成立国" }
+        const REGION_LABELS = {"eu_w": "西欧 / 不列颠 / 伊比利亚", "eu_c": "神罗 / 中欧 / 意大利", "eu_e": "东欧 / 北欧 / 巴尔干", "mena": "中东 / 北非 / 中亚", "asia_e": "东亚 / 中华 / 日本", "asia_s": "印度 / 东南亚", "africa": "撒哈拉以南非洲", "americas": "美洲 / 大洋洲 / 殖民领", "special": "特殊 / 彩蛋"};
+        const HOT_COUNTRY_SET = new Set(["ARA", "ASK", "AUH", "AVE", "AZT", "BAH", "BHA", "BOH", "BRA", "BUR", "BYZ", "CAS", "DAN", "DLH", "EIC", "ENG", "ERS", "ETH", "FRA", "GBR", "GER", "HAB", "HLR", "HUN", "INC", "ITA", "JAP", "KOR", "LAE", "LIT", "MAM", "MCH", "MLO", "MNG", "MOS", "MUG", "NAP", "NED", "ODA", "OIR", "PAP", "PER", "PLC", "POL", "POR", "PRU", "QNG", "ROM", "RUS", "SCA", "SPA", "SWE", "TIM", "TUR", "USA", "VEN", "VIJ", "YUA"]);
+        const COUNTRY_TAGS_RAW = [
+            ["REB", "叛军", "Rebels", "special"], ["PIR", "海盗", "Pirates", "special"], ["NAT", "土著", "Natives", "special"], ["JMN", "扬·马延", "Jan Mayen", "special"],
+            ["SYN", "合成人", "Synthetics", "special"], ["ROM", "罗马帝国", "Roman Empire", "special"], ["JOM", "约姆斯维京", "Jomsvikings", "special"], ["HAH", "阿萨辛", "Hashashin", "special"],
+            ["TEM", "圣殿骑士团", "Knights Templar", "special"], ["TRL", "特拉帕兰达", "Trapalanda", "special"], ["SWE", "瑞典", "Sweden", "eu_e"], ["DAN", "丹麦", "Denmark", "eu_e"],
+            ["FIN", "芬兰", "Finland", "eu_e"], ["GOT", "哥得兰", "Gotland", "eu_e"], ["NOR", "挪威", "Norway", "eu_e"], ["SHL", "荷尔斯泰因", "Holstein", "eu_e"],
+            ["SCA", "斯堪的纳维亚", "Scandinavia", "eu_e"], ["EST", "爱沙尼亚", "Estonia", "eu_e"], ["LVA", "利沃尼亚", "Livonia", "eu_e"], ["LTG", "拉特加尔", "Latgalia", "eu_e"],
+            ["SMI", "萨米", "Sápmi", "eu_e"], ["KRL", "卡累利阿", "Karelia", "eu_e"], ["ICE", "冰岛", "Iceland", "eu_e"], ["ACH", "亚该亚", "Achaea", "eu_e"],
+            ["ALB", "阿尔巴尼亚", "Albania", "eu_e"], ["ATH", "雅典", "Athens", "eu_e"], ["BOS", "波斯尼亚", "Bosnia", "eu_e"], ["BUL", "保加利亚", "Bulgaria", "eu_e"],
+            ["BYZ", "拜占庭", "Byzantium", "eu_e"], ["LAE", "拉丁帝国", "Latin Empire", "eu_e"], ["CEP", "科孚", "Corfu", "eu_e"], ["CRO", "克罗地亚", "Croatia", "eu_e"],
+            ["CRT", "克里特", "Crete", "eu_e"], ["CYP", "塞浦路斯", "Cyprus", "eu_e"], ["DAL", "达尔马提亚", "Dalmatia", "eu_e"], ["EPI", "伊庇鲁斯", "Epirus", "eu_e"],
+            ["GRE", "希腊", "Greece", "eu_e"], ["KNI", "医院骑士团", "The Knights", "eu_e"], ["MOE", "摩里亚", "Morea", "eu_e"], ["MOL", "摩尔达维亚", "Moldavia", "eu_e"],
+            ["MON", "黑山", "Montenegro", "eu_e"], ["NAX", "纳克索斯", "Naxos", "eu_e"], ["RAG", "拉古萨", "Ragusa", "eu_e"], ["RMN", "罗马尼亚", "Romania", "eu_e"],
+            ["SER", "塞尔维亚", "Serbia", "eu_e"], ["TRA", "特兰西瓦尼亚", "Transylvania", "eu_e"], ["WAL", "瓦拉几亚", "Wallachia", "eu_e"], ["HUN", "匈牙利", "Hungary", "eu_e"],
+            ["SLO", "尼特拉", "Nitra", "eu_e"], ["HRZ", "黑塞哥维那", "Herzegovina", "eu_e"], ["TUR", "奥斯曼", "Ottomans", "mena"], ["CNN", "克兰里卡德", "Clanricarde", "eu_w"],
+            ["CRN", "康沃尔", "Cornwall", "eu_w"], ["ENG", "英格兰", "England", "eu_w"], ["LEI", "伦斯特", "Leinster", "eu_w"], ["IRE", "爱尔兰", "Ireland", "eu_w"],
+            ["MNS", "托蒙德", "Thomond", "eu_w"], ["SCO", "苏格兰", "Scotland", "eu_w"], ["TYR", "蒂龙", "Tyrone", "eu_w"], ["WLS", "威尔士", "Wales", "eu_w"],
+            ["NOL", "诺森伯兰", "Northumberland", "eu_w"], ["GBR", "大不列颠", "Great Britain", "eu_w"], ["AVE", "安茹王国", "Angevin Kingdom", "eu_w"], ["MTH", "米斯", "Meath", "eu_w"],
+            ["ULS", "阿尔斯特", "Ulster", "eu_w"], ["DMS", "德斯蒙德", "Desmond", "eu_w"], ["SLN", "斯莱戈", "Sligo", "eu_w"], ["KID", "基尔代尔", "Kildare", "eu_w"],
+            ["HSC", "盖尔", "Gaeldom", "eu_w"], ["ORD", "奥蒙德", "Ormond", "eu_w"], ["TRY", "蒂康奈尔", "Tyrconnell", "eu_w"], ["FLY", "奥法利", "Offaly", "eu_w"],
+            ["MCM", "芒斯特", "Munster", "eu_w"], ["KOI", "马恩", "Mann", "eu_w"], ["LOI", "群岛", "The Isles", "eu_w"], ["EIC", "东印度公司", "East India Company", "asia_s"],
+            ["BRZ", "巴西", "Brazil", "americas"], ["CAN", "加拿大", "Canada", "americas"], ["CHL", "智利", "Chile", "americas"], ["COL", "哥伦比亚", "Colombia", "americas"],
+            ["HAT", "海地", "Haiti", "americas"], ["LAP", "拉普拉塔", "La Plata", "americas"], ["LOU", "路易斯安那", "Louisiana", "americas"], ["MEX", "墨西哥", "Mexico", "americas"],
+            ["PEU", "秘鲁", "Peru", "americas"], ["PRG", "巴拉圭", "Paraguay", "americas"], ["QUE", "魁北克", "Quebec", "americas"], ["CAM", "中美洲联邦", "United Central America", "americas"],
+            ["USA", "美利坚", "United States", "americas"], ["VNZ", "委内瑞拉", "Venezuela", "americas"], ["AUS", "澳大利亚", "Australia", "americas"], ["CAL", "加利福尼亚", "California", "americas"],
+            ["TEX", "得克萨斯", "Texas", "americas"], ["CSC", "卡斯卡迪亚", "Cascadia", "americas"], ["ALA", "阿拉斯加", "Alaska", "americas"], ["NZL", "西兰蒂亚", "Zealandia", "americas"],
+            ["ILI", "伊利诺伊", "Illinois", "americas"], ["FLO", "佛罗里达", "Florida", "americas"], ["VRM", "佛蒙特", "Vermont", "americas"], ["SNA", "索诺拉", "Sonora", "americas"],
+            ["WSI", "西印度群岛", "West Indies", "americas"], ["CUB", "古巴", "Cuba", "americas"], ["NSS", "新普罗维登斯", "New Providence", "americas"], ["PRY", "罗亚尔港", "Port Royal", "americas"],
+            ["TOR", "托尔图加", "Tortuga", "americas"], ["LIB", "利伯塔蒂亚", "Libertatia", "africa"], ["DNZ", "但泽", "Danzig", "eu_e"], ["KRA", "克拉科夫", "Krakow", "eu_e"],
+            ["LIT", "立陶宛", "Lithuania", "eu_e"], ["LIV", "利沃尼亚骑士团", "Livonian Order", "eu_e"], ["MAZ", "马佐夫舍", "Mazovia", "eu_e"], ["POL", "波兰", "Poland", "eu_e"],
+            ["PRU", "普鲁士", "Prussia", "eu_c"], ["KUR", "库尔兰", "Kurland", "eu_e"], ["RIG", "里加", "Riga", "eu_e"], ["TEU", "条顿骑士团", "Teutonic Order", "eu_e"],
+            ["PLC", "波兰立陶宛联邦", "Commonwealth", "eu_e"], ["VOL", "加利西亚-沃里尼亚", "Galicia-Volhynia", "eu_e"], ["KIE", "基辅", "Kiev", "eu_e"], ["CHR", "切尔尼戈夫", "Chernigov", "eu_e"],
+            ["OKA", "奥多耶夫", "Odoyev", "eu_e"], ["ARM", "亚美尼亚", "Armenia", "eu_e"], ["AST", "阿斯特拉罕", "Astrakhan", "eu_e"], ["CRI", "克里米亚", "Crimea", "eu_e"],
+            ["GEO", "格鲁吉亚", "Georgia", "eu_e"], ["KAZ", "喀山", "Kazan", "eu_e"], ["MOS", "莫斯科", "Muscovy", "eu_e"], ["NOV", "诺夫哥罗德", "Novgorod", "eu_e"],
+            ["PSK", "普斯科夫", "Pskov", "eu_e"], ["QAS", "卡西姆", "Qasim", "eu_e"], ["RUS", "俄罗斯", "Russia", "eu_e"], ["RYA", "梁赞", "Ryazan", "eu_e"],
+            ["TVE", "特维尔", "Tver", "eu_e"], ["UKR", "鲁塞尼亚", "Ruthenia", "eu_e"], ["YAR", "雅罗斯拉夫尔", "Yaroslavl", "eu_e"], ["ZAZ", "扎波罗热", "Zaporozhie", "eu_e"],
+            ["NOG", "诺盖", "Nogai", "eu_e"], ["SIB", "西伯利亚", "Sibir", "eu_e"], ["PLT", "波洛茨克", "Polotsk", "eu_e"], ["PRM", "彼尔姆", "Perm", "eu_e"],
+            ["FEO", "狄奥多罗", "Theodoro", "eu_e"], ["BSH", "巴什基尔", "Bashkiria", "eu_e"], ["BLO", "别洛焦尔斯克", "Beloozero", "eu_e"], ["RSO", "罗斯托夫", "Rostov", "eu_e"],
+            ["GOL", "大帐汗国", "Great Horde", "eu_e"], ["GLH", "金帐汗国", "Golden Horde", "eu_e"], ["SMO", "斯摩棱斯克", "Smolensk", "eu_e"], ["NZH", "下诺夫哥罗德", "Nizhny Novgorod", "eu_e"],
+            ["ALE", "阿朗松", "Alençon", "eu_w"], ["ALS", "斯特拉斯堡", "Strasbourg", "eu_c"], ["AMG", "阿马尼亚克", "Armagnac", "eu_w"], ["AUV", "奥弗涅", "Auvergne", "eu_w"],
+            ["AVI", "阿维尼翁", "Avignon", "eu_w"], ["BOU", "波旁", "Bourbonnais", "eu_w"], ["BRI", "布列塔尼", "Brittany", "eu_w"], ["BUR", "勃艮第", "Burgundy", "eu_w"],
+            ["CHP", "香槟", "Champagne", "eu_w"], ["COR", "科西嘉", "Corsica", "eu_c"], ["DAU", "多菲内", "Dauphiné", "eu_w"], ["FOI", "富瓦", "Foix", "eu_w"],
+            ["FRA", "法兰西", "France", "eu_w"], ["GUY", "加斯科涅", "Gascony", "eu_w"], ["NEV", "讷韦尔", "Nevers", "eu_w"], ["NRM", "诺曼底", "Normandy", "eu_w"],
+            ["ORL", "奥尔良", "Orléans", "eu_w"], ["PIC", "皮卡第", "Picardy", "eu_w"], ["PRO", "普罗旺斯", "Provence", "eu_w"], ["SPI", "撒丁-皮埃蒙特", "Sardinia-Piedmont", "eu_c"],
+            ["TOU", "图卢兹", "Toulouse", "eu_w"], ["BER", "贝里", "Berry", "eu_w"], ["BAR", "巴尔", "Bar", "eu_w"], ["LOT", "洛泰尔王国", "Lotharingia", "eu_w"],
+            ["BRB", "布拉班特", "Brabant", "eu_w"], ["FLA", "佛兰德斯", "Flanders", "eu_w"], ["FRI", "弗里斯兰", "Friesland", "eu_w"], ["GEL", "海尔德", "Gelre", "eu_w"],
+            ["HAI", "埃诺", "Hainaut", "eu_w"], ["HOL", "荷兰", "Holland", "eu_w"], ["LIE", "列日", "Liège", "eu_w"], ["LUX", "卢森堡", "Luxembourg", "eu_w"],
+            ["NED", "尼德兰", "Netherlands", "eu_w"], ["UTR", "乌得勒支", "Utrecht", "eu_w"], ["AAC", "亚琛", "Aachen", "eu_c"], ["ANH", "安哈尔特", "Anhalt", "eu_c"],
+            ["ANS", "安斯巴赫", "Ansbach", "eu_c"], ["AUG", "奥格斯堡", "Augsburg", "eu_c"], ["BAD", "巴登", "Baden", "eu_c"], ["BAV", "巴伐利亚", "Bavaria", "eu_c"],
+            ["BOH", "波希米亚", "Bohemia", "eu_c"], ["BRA", "勃兰登堡", "Brandenburg", "eu_c"], ["BRE", "不来梅", "Bremen", "eu_c"], ["BRU", "不伦瑞克", "Brunswick", "eu_c"],
+            ["EFR", "东弗里斯兰", "East Frisia", "eu_c"], ["FRN", "法兰克福", "Frankfurt", "eu_c"], ["GER", "德意志", "Germany", "eu_c"], ["HAB", "奥地利", "Austria", "eu_c"],
+            ["AUH", "奥匈帝国", "Austria-Hungary", "eu_c"], ["HAM", "汉堡", "Hamburg", "eu_c"], ["HAN", "汉诺威", "Hanover", "eu_c"], ["HES", "黑森", "Hesse", "eu_c"],
+            ["HLR", "神圣罗马帝国", "Holy Roman Empire", "eu_c"], ["KLE", "克莱沃", "Cleves", "eu_c"], ["KOL", "科隆", "Cologne", "eu_c"], ["LAU", "萨克森-劳恩堡", "Saxe-Lauenburg", "eu_c"],
+            ["LOR", "洛林", "Lorraine", "eu_c"], ["LUN", "吕讷堡", "Lüneburg", "eu_c"], ["MAG", "马格德堡", "Magdeburg", "eu_c"], ["MAI", "美因茨", "Mainz", "eu_c"],
+            ["MEI", "迈森", "Meissen", "eu_c"], ["MKL", "梅克伦堡", "Mecklenburg", "eu_c"], ["MUN", "明斯特", "Münster", "eu_c"], ["MVA", "摩拉维亚", "Moravia", "eu_c"],
+            ["OLD", "奥尔登堡", "Oldenburg", "eu_c"], ["PAL", "普法尔茨", "The Palatinate", "eu_c"], ["POM", "波美拉尼亚", "Pomerania", "eu_c"], ["SAX", "萨克森", "Saxony", "eu_c"],
+            ["SIL", "西里西亚", "Silesia", "eu_c"], ["SLZ", "萨尔茨堡", "Salzburg", "eu_c"], ["STY", "施蒂里亚", "Styria", "eu_c"], ["SWI", "瑞士", "Switzerland", "eu_c"],
+            ["THU", "图林根", "Thuringia", "eu_c"], ["TIR", "蒂罗尔", "Tirol", "eu_c"], ["TRI", "特里尔", "Trier", "eu_c"], ["ULM", "乌尔姆", "Ulm", "eu_c"],
+            ["WBG", "维尔茨堡", "Würzburg", "eu_c"], ["WES", "威斯特伐利亚", "Westphalia", "eu_c"], ["WUR", "符腾堡", "Württemberg", "eu_c"], ["NUM", "纽伦堡", "Nuremberg", "eu_c"],
+            ["MEM", "梅明根", "Memmingen", "eu_c"], ["VER", "费尔登", "Verden", "eu_c"], ["NSA", "拿骚", "Nassau", "eu_c"], ["RVA", "多特蒙德", "Dortmund", "eu_c"],
+            ["DTT", "迪特马尔申", "Dithmarschen", "eu_c"], ["HSA", "吕贝克", "Lübeck", "eu_c"], ["UBV", "慕尼黑", "Munich", "eu_c"], ["LBV", "兰茨胡特", "Landshut", "eu_c"],
+            ["ING", "因戈尔施塔特", "Ingolstadt", "eu_c"], ["PSS", "帕绍", "Passau", "eu_c"], ["MBZ", "布雷根茨", "Bregenz", "eu_c"], ["KNZ", "康斯坦茨", "Konstanz", "eu_c"],
+            ["ROT", "罗滕堡", "Rothenburg", "eu_c"], ["BYT", "拜罗伊特", "Bayreuth", "eu_c"], ["REG", "雷根斯堡", "Regensburg", "eu_c"], ["GNV", "日内瓦", "Geneva", "eu_c"],
+            ["TTL", "三同盟", "Three Leagues", "eu_c"], ["OPL", "奥波莱", "Opole", "eu_c"], ["GLG", "格沃古夫", "Glogow", "eu_c"], ["WOL", "沃尔加斯特", "Wolgast", "eu_c"],
+            ["STE", "斯德丁", "Stettin", "eu_c"], ["GOS", "戈斯拉尔", "Goslar", "eu_c"], ["SOR", "卢萨蒂亚", "Lusatia", "eu_c"], ["RUG", "吕根", "Rügen", "eu_c"],
+            ["CLI", "采列", "Cilli", "eu_c"], ["TNT", "特伦特", "Trent", "eu_c"], ["BRG", "贝格", "Berg", "eu_c"], ["MLH", "米卢斯", "Mulhouse", "eu_c"],
+            ["BAM", "班贝格", "Bamberg", "eu_c"], ["RUP", "鲁平", "Ruppin", "eu_c"], ["LPP", "利珀", "Lippe", "eu_c"], ["PAD", "帕德博恩", "Paderborn", "eu_c"],
+            ["CLB", "卡伦贝格", "Calenberg", "eu_c"], ["DWT", "多瑙沃特", "Donauwörth", "eu_c"], ["OSN", "奥斯纳布吕克", "Osnabrück", "eu_c"], ["COB", "科堡", "Coburg", "eu_c"],
+            ["FKN", "法兰克尼亚", "Franconia", "eu_c"], ["SWA", "施瓦本", "Swabia", "eu_c"], ["ARA", "阿拉贡", "Aragon", "eu_w"], ["CAS", "卡斯蒂利亚", "Castile", "eu_w"],
+            ["CAT", "加泰罗尼亚", "Catalonia", "eu_w"], ["GRA", "格拉纳达", "Granada", "eu_w"], ["NAV", "纳瓦拉", "Navarra", "eu_w"], ["POR", "葡萄牙", "Portugal", "eu_w"],
+            ["SPA", "西班牙", "Spain", "eu_w"], ["GAL", "加利西亚", "Galicia", "eu_w"], ["LON", "莱昂", "León", "eu_w"], ["ADU", "安达卢西亚", "Andalusia", "eu_w"],
+            ["VAL", "瓦伦西亚", "Valencia", "eu_w"], ["ASU", "阿斯图里亚斯", "Asturias", "eu_w"], ["MJO", "马略卡", "Majorca", "eu_w"], ["AQU", "阿奎莱亚", "Aquileia", "eu_c"],
+            ["ETR", "伊特鲁里亚", "Etruria", "eu_c"], ["FER", "费拉拉", "Ferrara", "eu_c"], ["GEN", "热那亚", "Genoa", "eu_c"], ["ITA", "意大利", "Italy", "eu_c"],
+            ["MAN", "曼图亚", "Mantua", "eu_c"], ["MLO", "米兰", "Milan", "eu_c"], ["MOD", "摩德纳", "Modena", "eu_c"], ["NAP", "那不勒斯", "Naples", "eu_c"],
+            ["PAP", "教皇国", "The Papal State", "eu_c"], ["PAR", "帕尔马", "Parma", "eu_c"], ["PIS", "比萨", "Pisa", "eu_c"], ["SAR", "撒丁", "Sardinia", "eu_c"],
+            ["SAV", "萨伏依", "Savoy", "eu_c"], ["SIC", "西西里", "Sicily", "eu_c"], ["SIE", "锡耶纳", "Siena", "eu_c"], ["TUS", "托斯卡纳", "Tuscany", "eu_c"],
+            ["URB", "乌尔比诺", "Urbino", "eu_c"], ["VEN", "威尼斯", "Venice", "eu_c"], ["MFA", "蒙费拉托", "Montferrat", "eu_c"], ["LUC", "卢卡", "Lucca", "eu_c"],
+            ["LAN", "佛罗伦萨", "Florence", "eu_c"], ["JAI", "马耳他", "Malta", "eu_c"], ["BLG", "博洛尼亚", "Bologna", "eu_c"], ["PDV", "帕多瓦", "Padua", "eu_c"],
+            ["SZO", "萨卢佐", "Saluzzo", "eu_c"], ["SPL", "斯波莱托", "Spoleto", "eu_c"], ["VRN", "维罗纳", "Verona", "eu_c"], ["PGA", "佩鲁贾", "Perugia", "eu_c"],
+            ["TTS", "两西西里", "Two Sicilies", "eu_c"], ["ADE", "亚丁", "Aden", "mena"], ["ALH", "哈萨", "Haasa", "mena"], ["ANZ", "阿奈扎", "Anizah", "mena"],
+            ["ARB", "阿拉伯", "Arabia", "mena"], ["ARD", "阿尔达兰", "Ardalan", "mena"], ["BHT", "索兰", "Soran", "mena"], ["DAW", "达瓦西尔", "Dawasir", "mena"],
+            ["ERE", "埃雷特纳", "Eretna", "mena"], ["FAD", "法德勒", "Fadl", "mena"], ["GRM", "格尔米扬", "Germiyan", "mena"], ["HDR", "哈德拉毛", "Hadramut", "mena"],
+            ["HED", "汉志", "Hejaz", "mena"], ["LEB", "黎巴嫩", "Lebanon", "mena"], ["MAK", "马库里亚", "Makuria", "africa"], ["MDA", "麦地那", "Medina", "mena"],
+            ["MFL", "米赫拉夫", "Mikhlaf", "mena"], ["MHR", "马赫拉", "Mahra", "mena"], ["NAJ", "内志", "Najd", "mena"], ["NJR", "奈季兰", "Najran", "mena"],
+            ["OMA", "阿曼", "Oman", "mena"], ["RAS", "拉西德", "Rassids", "mena"], ["SHM", "沙马尔", "Shammar", "mena"], ["SHR", "沙迦", "Sharjah", "mena"],
+            ["SRV", "希尔凡", "Shirvan", "mena"], ["YAS", "亚斯", "Yas", "mena"], ["YEM", "也门", "Yemen", "mena"], ["HSN", "哈桑凯伊夫", "Hisn Kayfa", "mena"],
+            ["BTL", "比特利斯", "Bitlis", "mena"], ["AKK", "白羊王朝", "Aq Qoyunlu", "mena"], ["AYD", "艾登", "Aydin", "mena"], ["CND", "钱达尔", "Candar", "mena"],
+            ["DUL", "杜勒卡迪尔", "Dulkadir", "mena"], ["IRQ", "伊拉克", "Iraq", "mena"], ["KAR", "卡拉曼", "Karaman", "mena"], ["SYR", "叙利亚", "Syria", "mena"],
+            ["TRE", "特拉比松", "Trebizond", "mena"], ["SRU", "萨鲁汗", "Saruhan", "mena"], ["MEN", "门泰谢", "Mentese", "mena"], ["RAM", "拉马赞", "Ramazan", "mena"],
+            ["AVR", "阿瓦利亚", "Avaria", "mena"], ["MLK", "卡拉巴赫", "Karabakh", "mena"], ["SME", "萨姆茨赫", "Samtskhe", "mena"], ["ARL", "阿尔达比勒", "Ardabil", "mena"],
+            ["MSY", "穆沙沙", "Mushasha", "mena"], ["RUM", "罗姆苏丹国", "Rûm", "mena"], ["KOJ", "耶路撒冷", "Jerusalem", "mena"], ["ISR", "以色列", "Israel", "mena"],
+            ["ALG", "阿尔及尔", "Algiers", "mena"], ["FEZ", "非斯", "Fez", "mena"], ["MAM", "马穆鲁克", "Mamluks", "mena"], ["MOR", "摩洛哥", "Morocco", "mena"],
+            ["TRP", "的黎波里", "Tripoli", "mena"], ["TUN", "突尼斯", "Tunis", "mena"], ["EGY", "埃及", "Egypt", "mena"], ["KBA", "卡比利亚", "Kabylia", "mena"],
+            ["TFL", "塔菲拉勒特", "Tafilalt", "mena"], ["SOS", "苏斯", "Sus", "mena"], ["TLC", "特莱姆森", "Tlemcen", "mena"], ["TGT", "图古尔特", "Touggourt", "mena"],
+            ["GHD", "杰里德", "Djerid", "mena"], ["FZA", "费赞", "Fezzan", "mena"], ["MZB", "姆扎卜", "Mzab", "mena"], ["SLE", "萨莱", "Salé", "mena"],
+            ["TET", "得土安", "Tétouan", "mena"], ["MRK", "马拉喀什", "Marrakesh", "mena"], ["KZH", "哈萨克", "Kazakh", "mena"], ["KHI", "希瓦", "Khiva", "mena"],
+            ["SHY", "乌兹别克", "Uzbek", "mena"], ["KOK", "浩罕", "Ferghana", "mena"], ["BUK", "布哈拉", "Bukhara", "mena"], ["AFG", "阿富汗", "Afghanistan", "mena"],
+            ["KHO", "呼罗珊", "Khorasan", "mena"], ["PER", "波斯", "Persia", "mena"], ["ERS", "埃兰沙赫尔", "Eranshahr", "mena"], ["QAR", "黑羊王朝", "Qara Qoyunlu", "mena"],
+            ["TIM", "帖木儿", "Timurids", "mena"], ["TRS", "河中", "Transoxiana", "mena"], ["KRY", "吉兰", "Gilan", "mena"], ["CIR", "切尔克斯", "Circassia", "mena"],
+            ["GAZ", "加齐库穆赫", "Gazikumukh", "mena"], ["IME", "伊梅列季", "Imereti", "mena"], ["TAB", "马赞德兰", "Mazandaran", "mena"], ["ORM", "霍尔木兹", "Hormuz", "mena"],
+            ["LRI", "卢里斯坦", "Luristan", "mena"], ["SIS", "锡斯坦", "Sistan", "mena"], ["BPI", "比亚帕斯", "Biapas", "mena"], ["FRS", "法尔斯", "Fars", "mena"],
+            ["KRM", "克尔曼", "Kerman", "mena"], ["YZD", "亚兹德", "Yazd", "mena"], ["ISF", "伊斯法罕", "Isfahan", "mena"], ["TBR", "大不里士", "Tabriz", "mena"],
+            ["BSR", "巴士拉", "Basra", "mena"], ["MGR", "马拉盖", "Maregheh", "mena"], ["QOM", "阿贾姆", "Ajam", "mena"], ["ILK", "伊尔汗国", "Ilkhanate", "mena"],
+            ["KLM", "卡尔梅克", "Kalmyk", "eu_e"], ["ASH", "阿散蒂", "Ashanti", "africa"], ["BEN", "贝宁", "Benin", "africa"], ["ETH", "埃塞俄比亚", "Ethiopia", "africa"],
+            ["KON", "刚果", "Kongo", "africa"], ["MAL", "马里", "Mali", "africa"], ["NUB", "丰吉", "Funj", "africa"], ["SON", "桑海", "Songhai", "africa"],
+            ["ZAN", "基尔瓦", "Kilwa", "africa"], ["ZIM", "穆塔帕", "Mutapa", "africa"], ["ADA", "阿达尔", "Adal", "africa"], ["HAU", "豪萨", "Hausa", "africa"],
+            ["KBO", "卡内姆-博尔努", "Kanem Bornu", "africa"], ["LOA", "洛安果", "Loango", "africa"], ["OYO", "奥约", "Oyo", "africa"], ["SOF", "塞古", "Segu", "africa"],
+            ["SOK", "索科托", "Sokoto", "africa"], ["JOL", "乔洛夫", "Jolof", "africa"], ["SFA", "索法拉", "Sofala", "africa"], ["MBA", "蒙巴萨", "Mombasa", "africa"],
+            ["MLI", "马林迪", "Malindi", "africa"], ["AJU", "阿朱兰", "Ajuuraan", "africa"], ["MDI", "摩加迪沙", "Mogadishu", "africa"], ["ENA", "恩纳雷亚", "Ennarea", "africa"],
+            ["WGD", "瓦加杜古", "Wagadugu", "africa"], ["ZND", "赞多马", "Zandoma", "africa"], ["GUR", "法达恩古尔马", "Fada N'gourma", "africa"], ["TEN", "滕科多戈", "Tenkodogo", "africa"],
+            ["OGD", "欧加登", "Ogaadeen", "africa"], ["ZUL", "祖鲁", "Zulu", "africa"], ["SOM", "索马里", "Somalia", "africa"], ["AKS", "阿克苏姆", "Aksum", "africa"],
+            ["GZI", "津巴布韦", "Zimbabwe", "africa"], ["NBI", "努比亚", "Nubia", "africa"], ["RZI", "罗兹维帝国", "Rozwi Empire", "africa"], ["KIT", "基塔拉", "Kitara", "africa"],
+            ["WAD", "瓦达伊", "Wadai", "africa"], ["AFA", "奥萨", "Aussa", "africa"], ["ALO", "阿洛迪亚", "Alodia", "africa"], ["DAR", "达尔富尔", "Darfur", "africa"],
+            ["GLE", "格勒迪", "Geledi", "africa"], ["HAR", "哈勒尔", "Harar", "africa"], ["HOB", "霍比奥", "Hobyo", "africa"], ["KAF", "卡法", "Kaffa", "africa"],
+            ["MED", "梅德里巴赫里", "Medri Bahri", "africa"], ["MJE", "马杰尔廷", "Majeerteen", "africa"], ["MRE", "马雷汉", "Marehan", "africa"], ["PTE", "帕特", "Pate", "africa"],
+            ["WAR", "瓦桑加利", "Warsangali", "africa"], ["BTI", "塞米恩", "Semien", "africa"], ["BEJ", "贝贾", "Beja", "africa"], ["JIM", "吉马", "Jimma", "africa"],
+            ["WLY", "沃莱塔", "Welayta", "africa"], ["DAM", "达莫特", "Damot", "africa"], ["HDY", "哈迪亚", "Hadiya", "africa"], ["SOA", "绍阿", "Shewa", "africa"],
+            ["JJI", "詹吉罗", "Janjiro", "africa"], ["ABB", "栋古拉", "Dongola", "africa"], ["TYO", "提奥", "Tyo", "africa"], ["SYO", "索约", "Soyo", "africa"],
+            ["KSJ", "卡桑杰", "Kasanje", "africa"], ["LUB", "卢巴", "Luba", "africa"], ["LND", "隆达", "Lunda", "africa"], ["CKW", "乔奎", "Chokwe", "africa"],
+            ["KIK", "基孔贾", "Kikondja", "africa"], ["KZB", "卡曾贝", "Kazembe", "africa"], ["YAK", "亚卡", "Yaka", "africa"], ["KLD", "卡隆德韦", "Kalundwe", "africa"],
+            ["KUB", "库巴", "Kuba", "africa"], ["RWA", "卢旺达", "Rwanda", "africa"], ["BUU", "布隆迪", "Burundi", "africa"], ["BUG", "布干达", "Buganda", "africa"],
+            ["NKO", "恩科雷", "Nkore", "africa"], ["KRW", "卡拉圭", "Karagwe", "africa"], ["BNY", "布尼奥罗", "Bunyoro", "africa"], ["BSG", "布索加", "Busoga", "africa"],
+            ["UBH", "布哈", "Buha", "africa"], ["MRA", "马拉维", "Maravi", "africa"], ["LDU", "隆杜", "Lundu", "africa"], ["TBK", "通布卡", "Tumbuka", "africa"],
+            ["MKU", "马库阿", "Makua", "africa"], ["RZW", "布图阿", "Butua", "africa"], ["MIR", "伊默里纳", "Imerina", "africa"], ["SKA", "萨卡拉瓦", "Sakalava", "africa"],
+            ["BTS", "贝齐米萨拉卡", "Betsimisaraka", "africa"], ["MFY", "马哈法利", "Mahafaly", "africa"], ["ANT", "安特莫罗", "Antemoro", "africa"], ["AIR", "阿伊尔", "Air", "africa"],
+            ["BON", "博诺曼", "Bonoman", "africa"], ["DAH", "达荷美", "Dahomey", "africa"], ["DGB", "达邦", "Dagbon", "africa"], ["FUL", "富洛", "Fulo", "africa"],
+            ["JNN", "杰内", "Jenné", "africa"], ["KAN", "卡诺", "Kano", "africa"], ["KBU", "卡布", "Kaabu", "africa"], ["KNG", "孔格", "Kong", "africa"],
+            ["KTS", "卡齐纳", "Katsina", "africa"], ["MSI", "莫西", "Mossi", "africa"], ["NUP", "努佩", "Nupe", "africa"], ["TMB", "廷巴克图", "Timbuktu", "africa"],
+            ["YAO", "尧", "Yao", "africa"], ["YAT", "亚滕加", "Yatenga", "africa"], ["ZAF", "马西纳", "Macina", "africa"], ["ZZZ", "扎扎乌", "Zazzau", "africa"],
+            ["NDO", "恩东戈", "Ndongo", "africa"], ["MNG", "大明", "Ming", "asia_e"], ["QNG", "大清", "Qing", "asia_e"], ["MCH", "满洲", "Manchu", "asia_e"],
+            ["YUA", "大元", "Yuan", "asia_e"], ["MGE", "蒙古帝国", "Mongol Empire", "asia_e"], ["OIR", "瓦剌", "Oirat", "asia_e"], ["KHA", "蒙古", "Mongolia", "asia_e"],
+            ["KOR", "朝鲜", "Korea", "asia_e"], ["RYU", "琉球", "Ryukyu", "asia_e"], ["FRM", "东宁", "Tungning", "asia_e"], ["CZH", "周", "Zhou", "asia_e"],
+            ["CSH", "顺", "Shun", "asia_e"], ["CXI", "西", "Xi", "asia_e"], ["CDL", "大理", "Dali", "asia_e"], ["CYI", "彝", "Yi", "asia_e"],
+            ["CMI", "苗", "Miao", "asia_e"], ["MIN", "闽", "Min", "asia_e"], ["YUE", "粤", "Yue", "asia_e"], ["SHU", "蜀", "Shu", "asia_e"],
+            ["NNG", "宁", "Ning", "asia_e"], ["CHC", "楚", "Chu", "asia_e"], ["TNG", "唐", "Tang", "asia_e"], ["WUU", "吴", "Wu", "asia_e"],
+            ["QIC", "齐", "Qi", "asia_e"], ["YAN", "燕", "Yan", "asia_e"], ["JIN", "晋", "Jin", "asia_e"], ["LNG", "梁", "Liang", "asia_e"],
+            ["QIN", "秦", "Qin", "asia_e"], ["HUA", "淮", "Huai", "asia_e"], ["CGS", "长生", "Changsheng", "asia_e"], ["MJZ", "建州女真", "Jianzhou", "asia_e"],
+            ["MHX", "海西女真", "Haixi", "asia_e"], ["MYR", "野人女真 / 锡伯", "Yeren / Xibe", "asia_e"], ["EJZ", "东海女真 / 赫哲", "Donghai / Nanai", "asia_e"], ["NHX", "乌德盖 / 鄂伦春", "Udege / Orochoni", "asia_e"],
+            ["NVK", "尼夫赫", "Nivkh", "asia_e"], ["SOL", "索伦", "Solon", "asia_e"], ["KRC", "科尔沁", "Korchin", "asia_e"], ["KLK", "喀尔喀", "Khalkha", "asia_e"],
+            ["HMI", "哈密 (喀喇迭里)", "Kara Del", "asia_e"], ["ZUN", "准噶尔", "Dzungar", "asia_e"], ["KAS", "叶尔羌", "Yarkand", "asia_e"], ["CHG", "察合台", "Chagatai", "asia_e"],
+            ["CHH", "察哈尔", "Chahar", "asia_e"], ["KSD", "和硕特", "Khoshuud", "asia_e"], ["SYG", "撒里畏兀儿", "Sarig Yogir", "asia_e"], ["TIB", "吐蕃", "Tibet", "asia_e"],
+            ["UTS", "后藏", "Tsang", "asia_e"], ["KAM", "康巴", "Kham", "asia_e"], ["GUG", "古格", "Guge", "asia_e"], ["PHA", "前藏 (帕竹)", "U", "asia_e"],
+            ["CHU", "楚科奇", "Chukchi", "asia_e"], ["HOD", "霍丁特", "Khodynt", "asia_e"], ["CHV", "恰夫丘文", "Chavchuveny", "asia_e"], ["KMC", "堪察加", "Kamchadals", "asia_e"],
+            ["BRT", "布里亚特", "Buryatia", "asia_e"], ["JAP", "日本", "Japan", "asia_e"], ["ASK", "足利", "Ashikaga", "asia_e"], ["AMA", "尼子", "Amago", "asia_e"],
+            ["ASA", "朝仓", "Asakura", "asia_e"], ["CSK", "长宗我部", "Chosokabe", "asia_e"], ["DTE", "伊达", "Date", "asia_e"], ["HJO", "北条", "Hojo", "asia_e"],
+            ["HSK", "细川", "Hosokawa", "asia_e"], ["HTK", "畠山", "Hatakeyama", "asia_e"], ["IKE", "池田", "Ikeda", "asia_e"], ["IMG", "今川", "Imagawa", "asia_e"],
+            ["MAE", "前田", "Maeda", "asia_e"], ["MRI", "毛利", "Mori", "asia_e"], ["ODA", "织田", "Oda", "asia_e"], ["OTM", "大友", "Otomo", "asia_e"],
+            ["OUC", "大内", "Ouchi", "asia_e"], ["SBA", "斯波", "Shiba", "asia_e"], ["SMZ", "岛津", "Shimazu", "asia_e"], ["TKD", "武田", "Takeda", "asia_e"],
+            ["TKG", "德川", "Tokugawa", "asia_e"], ["UES", "上杉", "Uesugi", "asia_e"], ["YMN", "山名", "Yamana", "asia_e"], ["RFR", "南部", "Nanbu", "asia_e"],
+            ["KTB", "北畠", "Kitabatake", "asia_e"], ["ANU", "阿伊努", "Ainu", "asia_e"], ["AKM", "赤松", "Akamatsu", "asia_e"], ["AKT", "安东", "Ando", "asia_e"],
+            ["CBA", "千叶", "Chiba", "asia_e"], ["ISK", "一色", "Isshiki", "asia_e"], ["ITO", "伊东", "Ito", "asia_e"], ["KKC", "菊池", "Kikuchi", "asia_e"],
+            ["KNO", "河野", "Kono", "asia_e"], ["OGS", "小笠原", "Ogasawara", "asia_e"], ["SHN", "少贰", "Shoni", "asia_e"], ["STK", "佐竹", "Satake", "asia_e"],
+            ["TKI", "土岐", "Toki", "asia_e"], ["UTN", "宇都宫", "Utsunomiya", "asia_e"], ["TTI", "筒井", "Tsutsui", "asia_e"], ["SOO", "宗", "So", "asia_e"],
+            ["ANN", "安南", "Annam", "asia_s"], ["ARK", "若开", "Arakan", "asia_s"], ["ATJ", "亚齐", "Aceh", "asia_s"], ["AYU", "阿瑜陀耶", "Ayutthaya", "asia_s"],
+            ["SIA", "暹罗", "Siam", "asia_s"], ["BLI", "巴厘", "Bali", "asia_s"], ["BAN", "万丹", "Banten", "asia_s"], ["BEI", "文莱", "Brunei", "asia_s"],
+            ["CHA", "占婆", "Champa", "asia_s"], ["CHK", "占巴塞", "Champasak", "asia_s"], ["DAI", "大越", "Dai Viet", "asia_s"], ["KHM", "高棉", "Khmer", "asia_s"],
+            ["LNA", "兰纳", "Lan Na", "asia_s"], ["LUA", "琅勃拉邦", "Luang Prabang", "asia_s"], ["LXA", "澜沧", "Lan Xang", "asia_s"], ["MAJ", "满者伯夷", "Majapahit", "asia_s"],
+            ["MKS", "望加锡", "Makassar", "asia_s"], ["MLC", "马六甲", "Malacca", "asia_s"], ["MSA", "马来亚", "Malaya", "asia_s"], ["MTR", "马打蓝", "Mataram", "asia_s"],
+            ["PAT", "北大年", "Pattani", "asia_s"], ["PEG", "勃固", "Pegu", "asia_s"], ["SST", "掸邦", "Shan", "asia_s"], ["SUK", "素可泰", "Sukhothai", "asia_s"],
+            ["SUL", "苏禄", "Sulu", "asia_s"], ["TAU", "东吁", "Taungu", "asia_s"], ["TOK", "东京 (郑氏)", "Tonkin", "asia_s"], ["VIE", "万象", "Vientiane", "asia_s"],
+            ["AVA", "阿瓦", "Ava", "asia_s"], ["HSE", "木邦", "Hsenwi", "asia_s"], ["JOH", "柔佛", "Johor", "asia_s"], ["KED", "吉打", "Kedah", "asia_s"],
+            ["LIG", "六坤", "Ligor", "asia_s"], ["MPH", "川圹", "Muang Phuan", "asia_s"], ["MYA", "孟养", "Mong Yang", "asia_s"], ["PRK", "霹雳", "Perak", "asia_s"],
+            ["MMA", "麓川 (孟卯)", "Mong Mao", "asia_s"], ["MKA", "孟拱", "Mong Kawng", "asia_s"], ["MPA", "孟白", "Mong Pai", "asia_s"], ["MNI", "孟乃", "Mong Nai", "asia_s"],
+            ["KAL", "格礼", "Kale", "asia_s"], ["HSI", "锡箔", "Hsipaw", "asia_s"], ["BPR", "卑谬", "Prome", "asia_s"], ["BLM", "布兰班安", "Blambangan", "asia_s"],
+            ["BTN", "布顿", "Buton", "asia_s"], ["CRB", "井里汶", "Cirebon", "asia_s"], ["DMK", "淡目", "Demak", "asia_s"], ["PGR", "帕加鲁荣", "Pagarruyung", "asia_s"],
+            ["PLB", "巨港", "Palembang", "asia_s"], ["PSA", "巴赛", "Pasai", "asia_s"], ["SAK", "锡亚克", "Siak", "asia_s"], ["SUN", "巽他", "Sunda", "asia_s"],
+            ["KUT", "库台", "Kutai", "asia_s"], ["BNJ", "马辰", "Banjar", "asia_s"], ["LFA", "兰芳", "Lanfang", "asia_s"], ["LNO", "拉瑙", "Lanao", "asia_s"],
+            ["LUW", "鲁乌", "Luwu", "asia_s"], ["MGD", "马京达瑙", "Maguindanao", "asia_s"], ["TER", "特尔纳特", "Ternate", "asia_s"], ["TID", "蒂多雷", "Tidore", "asia_s"],
+            ["MAS", "马迪亚斯", "Madyas", "asia_s"], ["PGS", "邦阿西楠", "Pangasinan", "asia_s"], ["TDO", "汤都", "Tondo", "asia_s"], ["MNA", "马尼拉", "Maynila", "asia_s"],
+            ["CEB", "宿务", "Cebu", "asia_s"], ["BTU", "武端", "Butuan", "asia_s"], ["BNE", "博尼", "Bone", "asia_s"], ["BEU", "贝劳", "Berau", "asia_s"],
+            ["SMB", "三发", "Sambas", "asia_s"], ["BRS", "巴鲁斯", "Barus", "asia_s"], ["DLI", "日里", "Deli", "asia_s"], ["JMB", "占碑", "Jambi", "asia_s"],
+            ["PAH", "彭亨", "Pahang", "asia_s"], ["KEL", "吉兰丹", "Kelantan", "asia_s"], ["IND", "因德拉普拉", "Indrapura", "asia_s"], ["JAR", "嘉莱", "Jarai", "asia_s"],
+            ["RHA", "埃德", "Rhade", "asia_s"], ["KOH", "戈豪", "Koho", "asia_s"], ["BAL", "俾路支", "Baluchistan", "asia_s"], ["BNG", "孟加拉", "Bengal", "asia_s"],
+            ["BIJ", "比贾布尔", "Bijapur", "asia_s"], ["BAH", "巴赫曼尼", "Bahmanis", "asia_s"], ["DLH", "德里", "Delhi", "asia_s"], ["GOC", "戈尔康达", "Golkonda", "asia_s"],
+            ["DEC", "德干", "Deccan", "asia_s"], ["MAR", "马拉塔", "Marathas", "asia_s"], ["MUG", "莫卧儿", "Mughals", "asia_s"], ["MYS", "迈索尔", "Mysore", "asia_s"],
+            ["VIJ", "毗奢耶那伽罗", "Vijayanagar", "asia_s"], ["AHM", "艾哈迈德讷格尔", "Ahmednagar", "asia_s"], ["ASS", "阿萨姆", "Assam", "asia_s"], ["GUJ", "古吉拉特", "Gujarat", "asia_s"],
+            ["JNP", "章普尔", "Jaunpur", "asia_s"], ["MAD", "马杜赖", "Madurai", "asia_s"], ["MLW", "马尔瓦", "Malwa", "asia_s"], ["MAW", "马尔瓦尔", "Marwar", "asia_s"],
+            ["MER", "梅瓦尔", "Mewar", "asia_s"], ["MUL", "木尔坦", "Multan", "asia_s"], ["NAG", "那格浦尔", "Nagpur", "asia_s"], ["NPL", "尼泊尔", "Nepal", "asia_s"],
+            ["ORI", "奥里萨", "Orissa", "asia_s"], ["PUN", "旁遮普", "Punjab", "asia_s"], ["SND", "信德", "Sindh", "asia_s"], ["BRR", "贝拉尔", "Berar", "asia_s"],
+            ["JAN", "江格拉德什", "Jangladesh", "asia_s"], ["KRK", "卡纳提克", "Carnatic", "asia_s"], ["GDW", "加尔哈", "Garha", "asia_s"], ["GRJ", "加尔贾特", "Garjat", "asia_s"],
+            ["GWA", "瓜廖尔", "Gwalior", "asia_s"], ["DHU", "敦达尔", "Dhundhar", "asia_s"], ["KSH", "克什米尔", "Kashmir", "asia_s"], ["KLN", "克拉迪", "Keladi", "asia_s"],
+            ["KHD", "坎德什", "Khandesh", "asia_s"], ["ODH", "奥德", "Oudh", "asia_s"], ["VND", "韦纳德", "Venad", "asia_s"], ["MAB", "卡利卡特", "Calicut", "asia_s"],
+            ["MEW", "梅瓦特", "Mewat", "asia_s"], ["BDA", "巴罗达", "Baroda", "asia_s"], ["BST", "巴斯塔尔", "Bastar", "asia_s"], ["BHU", "不丹", "Bhutan", "asia_s"],
+            ["BND", "本德尔坎德", "Bundelkhand", "asia_s"], ["CEY", "科提", "Kotte", "asia_s"], ["JSL", "杰伊瑟尔梅尔", "Jaisalmer", "asia_s"], ["KAC", "卡查尔", "Kachar", "asia_s"],
+            ["KMT", "科奇", "Koch", "asia_s"], ["KGR", "坎格拉", "Kangra", "asia_s"], ["KAT", "卡奇", "Kutch", "asia_s"], ["KOC", "科钦", "Kochin", "asia_s"],
+            ["MLB", "曼尼普尔", "Manipur", "asia_s"], ["HAD", "哈多蒂", "Hadoti", "asia_s"], ["NGA", "纳高尔", "Nagaur", "asia_s"], ["RMP", "罗希尔坎德", "Rohilkhand", "asia_s"],
+            ["LDK", "拉达克", "Ladakh", "asia_s"], ["BGL", "巴格尔坎德", "Baghelkhand", "asia_s"], ["JFN", "贾夫纳", "Jaffna", "asia_s"], ["PTA", "帕蒂亚拉", "Patiala", "asia_s"],
+            ["GHR", "加尔瓦尔", "Garhwal", "asia_s"], ["CHD", "昌达", "Chanda", "asia_s"], ["NGP", "贾坎德", "Jharkhand", "asia_s"], ["JAJ", "哈布桑", "Habsan", "asia_s"],
+            ["TRT", "蒂尔胡特", "Tirhut", "asia_s"], ["CMP", "雷瓦坎塔", "Rewa Kantha", "asia_s"], ["BGA", "巴格拉纳", "Baglana", "asia_s"], ["TPR", "特里普拉", "Tripura", "asia_s"],
+            ["SDY", "萨迪亚", "Sadiya", "asia_s"], ["BHA", "婆罗多", "Bharat", "asia_s"], ["HIN", "印度斯坦", "Hindustan", "asia_s"], ["RJP", "拉杰普塔纳", "Rajputana", "asia_s"],
+            ["YOR", "安得拉", "Andhra", "asia_s"], ["DGL", "马尔代夫", "Maldives", "asia_s"], ["MBL", "比什努布尔", "Bishnupur", "asia_s"], ["SKK", "锡金", "Sikkim", "asia_s"],
+            ["IDR", "伊达尔", "Idar", "asia_s"], ["JLV", "贾拉瓦德", "Jhalavad", "asia_s"], ["PTL", "帕利塔纳", "Palitana", "asia_s"], ["NVR", "纳瓦讷格尔", "Navanagar", "asia_s"],
+            ["RJK", "拉杰果德", "Rajkot", "asia_s"], ["JGD", "朱纳格特", "Junagarh", "asia_s"], ["PRB", "波尔本德尔", "Porbandar", "asia_s"], ["PAN", "卡林贾尔", "Kalinjar", "asia_s"],
+            ["KLP", "卡尔皮", "Kalpi", "asia_s"], ["SBP", "森伯尔布尔", "Sambalpur", "asia_s"], ["PTT", "巴特那", "Patna", "asia_s"], ["RTT", "拉坦布尔", "Ratanpur", "asia_s"],
+            ["KLH", "卡拉汉迪", "Kalahandi", "asia_s"], ["KJH", "基翁贾尔", "Keonhjar", "asia_s"], ["PRD", "帕拉拉凯蒙迪", "Parlakhimidi", "asia_s"], ["JPR", "杰伊布尔", "Jeypore", "asia_s"],
+            ["SRG", "苏尔古贾", "Surguja", "asia_s"], ["KND", "康提", "Kandy", "asia_s"], ["TLG", "特伦甘纳", "Telingana", "asia_s"], ["KLT", "科拉图纳德", "Kolathunad", "asia_s"],
+            ["DNG", "当", "Dang", "asia_s"], ["DTI", "多蒂", "Doti", "asia_s"], ["GRK", "廓尔喀", "Gorkha", "asia_s"], ["JML", "久姆拉", "Jumla", "asia_s"],
+            ["LWA", "林布旺", "Limbuwan", "asia_s"], ["MKP", "马克万普尔", "Makwanpur", "asia_s"], ["SRM", "锡尔穆尔", "Sirmur", "asia_s"], ["KTU", "加德满都", "Kathmandu", "asia_s"],
+            ["KMN", "库马盎", "Kumaon", "asia_s"], ["GNG", "金吉", "Gingee", "asia_s"], ["TNJ", "坦贾武尔", "Tanjore", "asia_s"], ["SRH", "锡尔欣德", "Sirhind", "asia_s"],
+            ["AZT", "阿兹特克", "Aztec", "americas"], ["CHE", "切罗基", "Cherokee", "americas"], ["CHM", "奇穆", "Chimu", "americas"], ["CRE", "克里克", "Creek", "americas"],
+            ["HUR", "休伦", "Huron", "americas"], ["INC", "印加", "Inca", "americas"], ["IRO", "易洛魁", "Iroquois", "americas"], ["MAY", "玛雅", "Maya", "americas"],
+            ["SHA", "肖尼", "Shawnee", "americas"], ["ZAP", "萨波特克", "Zapotec", "americas"], ["ABE", "阿贝纳基", "Abenaki", "americas"], ["APA", "阿帕奇", "Apache", "americas"],
+            ["ASI", "阿西尼博因", "Assiniboine", "americas"], ["BLA", "黑脚", "Blackfoot", "americas"], ["CAD", "卡多", "Caddo", "americas"], ["CHI", "奇克索", "Chickasaw", "americas"],
+            ["CHO", "乔克托", "Choctaw", "americas"], ["CHY", "夏延", "Cheyenne", "americas"], ["COM", "科曼奇", "Comanche", "americas"], ["FOX", "福克斯", "Fox", "americas"],
+            ["ILL", "伊利尼维克", "Illiniwek", "americas"], ["LEN", "莱纳佩", "Lenape", "americas"], ["MAH", "马希坎", "Mahican", "americas"], ["MIK", "米克马克", "Mikmaq", "americas"],
+            ["MMI", "迈阿密", "Miami", "americas"], ["NAH", "纳瓦霍", "Navajo", "americas"], ["OJI", "奥吉布韦", "Ojibwe", "americas"], ["OSA", "奥塞奇", "Osage", "americas"],
+            ["OTT", "渥太华", "Ottawa", "americas"], ["PAW", "波尼", "Pawnee", "americas"], ["PEQ", "佩科特", "Pequot", "americas"], ["PIM", "皮马", "Pima", "americas"],
+            ["POT", "波塔瓦托米", "Potawatomi", "americas"], ["POW", "波瓦坦", "Powhatan", "americas"], ["PUE", "普韦布洛", "Pueblo", "americas"], ["SHO", "肖肖尼", "Shoshone", "americas"],
+            ["SIO", "苏族", "Sioux", "americas"], ["SUS", "萨斯奎汉诺克", "Susquehannock", "americas"], ["WCR", "克里", "Cree", "americas"], ["ARP", "阿拉帕霍", "Arapaho", "americas"],
+            ["CLM", "科利马", "Colima", "americas"], ["CNK", "奇努克", "Chinook", "americas"], ["COC", "科科梅", "Cocomes", "americas"], ["HDA", "海达", "Haida", "americas"],
+            ["ITZ", "伊察", "Itza", "americas"], ["KIC", "基切", "Kiche", "americas"], ["KIO", "基奥瓦", "Kiowa", "americas"], ["MIX", "米斯特克", "Mixtec", "americas"],
+            ["SAL", "萨利什", "Salish", "americas"], ["TAR", "塔拉斯坎", "Tarascan", "americas"], ["TLA", "特拉帕内克", "Tlapanec", "americas"], ["TLX", "特拉斯卡拉", "Tlaxcala", "americas"],
+            ["TOT", "托托纳克", "Totonac", "americas"], ["WIC", "威奇托", "Wichita", "americas"], ["XIU", "休", "Xiu", "americas"], ["CSU", "库斯科", "Cusco", "americas"],
+            ["CCQ", "卡尔查基", "Calchaqui", "americas"], ["MPC", "马普切", "Mapuche", "americas"], ["MCA", "穆伊斯卡", "Muisca", "americas"], ["QTO", "基多", "Quito", "americas"],
+            ["CJA", "卡哈马卡", "Cajamarca", "americas"], ["HJA", "瓦伊拉", "Huyla", "americas"], ["PTG", "波蒂瓜拉", "Potiguara", "americas"], ["TPQ", "图皮尼金", "Tupiniquim", "americas"],
+            ["TPA", "图皮南巴", "Tupinamba", "americas"], ["TUA", "塔普亚", "Tapuia", "americas"], ["GUA", "瓜拉尼", "Guarani", "americas"], ["CUA", "查鲁阿", "Charrua", "americas"],
+            ["WKA", "万卡", "Wanka", "americas"], ["CYA", "查查波亚", "Chachapoya", "americas"], ["CLA", "科利亚", "Colla", "americas"], ["CRA", "查尔卡", "Charca", "americas"],
+            ["PCJ", "帕卡赫斯", "Pacajes", "americas"], ["ARW", "阿拉瓦克", "Arawak", "americas"], ["CAB", "加勒比", "Carib", "americas"], ["ICM", "伊奇马", "Ichma", "americas"],
+            ["MAT", "马特拉钦卡", "Matlatzinca", "americas"], ["COI", "科伊斯特拉瓦卡", "Coixtlahuaca", "americas"], ["TEO", "特奥蒂特兰", "Teotitlan", "americas"], ["XAL", "哈利斯科", "Xalisco", "americas"],
+            ["GAM", "瓜马尔", "Guamar", "americas"], ["HST", "瓦斯特克", "Huastec", "americas"], ["CCM", "奇奇梅卡", "Chichimeca", "americas"], ["OTO", "奥托米", "Otomi", "americas"],
+            ["YOK", "约科坦", "Yokotan", "americas"], ["LAC", "索西尔", "Tzotzil", "americas"], ["KAQ", "卡克奇克尔", "Kaqchikel", "americas"], ["CTM", "查克特马尔", "Chactemal", "americas"],
+            ["KER", "齐亚 (凯雷斯)", "Zia / Keres", "americas"], ["ZNI", "祖尼", "Zuni", "americas"], ["MSC", "梅斯卡莱罗", "Mescalero", "americas"], ["LIP", "利潘", "Lipan", "americas"],
+            ["CHT", "乔尔蒂", "Chorti", "americas"], ["MIS", "米斯基托", "Miskito", "americas"], ["TAI", "泰罗纳", "Tairona", "americas"], ["CNP", "坎佩奇", "Can Pech", "americas"],
+            ["TON", "托纳拉", "Tonala", "americas"], ["YAQ", "亚基", "Yaqui", "americas"], ["YKT", "约库茨", "Yokuts", "americas"], ["ALT", "阿尔塔马哈", "Altamaha", "americas"],
+            ["ICH", "伊奇西", "Ichisi", "americas"], ["COF", "科菲塔切基", "Cofitachequi", "americas"], ["JOA", "乔阿拉", "Joara", "americas"], ["ETO", "埃托瓦", "Etowah", "americas"],
+            ["SAT", "萨塔波", "Satapo", "americas"], ["CIA", "奇亚哈", "Chiaha", "americas"], ["COO", "库萨", "Coosa", "americas"], ["ABI", "阿比卡", "Abihka", "americas"],
+            ["COW", "科韦塔", "Coweta", "americas"], ["NTZ", "纳奇兹", "Natchez", "americas"], ["CAQ", "卡斯基", "Casqui", "americas"], ["PCH", "帕卡哈", "Pacaha", "americas"],
+            ["QUI", "基兹基兹", "Quizquiz", "americas"], ["CCA", "奇斯卡", "Chisca", "americas"], ["ATA", "阿塔哈奇", "Atahachi", "americas"], ["KSI", "卡西塔", "Kasihta", "americas"],
+            ["OEO", "奥尼奥塔", "Oneota", "americas"], ["ANL", "阿尼尔科", "Anilco", "americas"], ["NTC", "纳基托什", "Natchitoches", "americas"], ["HNI", "哈西奈", "Hasinai", "americas"],
+            ["MOH", "莫霍克", "Mohawk", "americas"], ["ONE", "奥奈达", "Oneida", "americas"], ["ONO", "奥农达加", "Onondaga", "americas"], ["CAY", "卡尤加", "Cayuga", "americas"],
+            ["SEN", "塞内卡", "Seneca", "americas"], ["TAH", "塔洪塔恩拉特", "Tahontaenrat", "americas"], ["ATT", "阿蒂格纳万坦", "Attignawantan", "americas"], ["AGG", "阿蒂格宁农纳哈克", "Attigneenongnahac", "americas"],
+            ["ATW", "阿蒂万达龙", "Attiwandaron", "americas"], ["ARN", "阿伦达罗农", "Arendaronon", "americas"], ["TIO", "蒂奥农塔特", "Tionontate", "americas"], ["OSH", "奥谢加", "Osheaga", "americas"],
+            ["STA", "斯塔达科纳", "Stadacona", "americas"], ["ERI", "伊利", "Erie", "americas"], ["WEN", "温罗", "Wenro", "americas"], ["TSC", "塔斯卡罗拉", "Tuscarora", "americas"],
+            ["OHK", "奥凯奥温格", "Ohkay Owingeh", "americas"], ["ISL", "伊斯莱塔", "Isleta", "americas"], ["ACO", "阿科马", "Acoma", "americas"], ["CAO", "卡霍基亚", "Cahokia", "americas"],
+            ["PEO", "皮奥里亚", "Peoria", "americas"], ["KSK", "卡斯卡斯基亚", "Kaskaskia", "americas"], ["PEN", "佩诺布斯科特", "Penobscot", "americas"], ["MLS", "马利西特", "Maliseet", "americas"],
+            ["NEH", "内希亚乌", "Nehiyaw", "americas"], ["NAK", "纳卡韦", "Nakawe", "americas"], ["HWK", "哈萨韦凯拉", "Hathawekela", "americas"], ["CLG", "查拉高萨", "Chalaghawtha", "americas"],
+            ["KSP", "基斯波科", "Kispoko", "americas"], ["MSG", "密西沙加", "Mississage", "americas"], ["WCY", "维奇耶纳", "Wichiyena", "americas"], ["LAK", "拉科塔", "Lakota", "americas"],
+            ["INN", "因努", "Innu", "americas"], ["WAM", "万帕诺亚格", "Wampanoag", "americas"], ["AGQ", "阿尔冈昆", "Algonquin", "americas"], ["TIW", "蒂维", "Tiwi", "americas"],
+            ["LAR", "拉拉基亚", "Larrakia", "americas"], ["YOL", "约恩古", "Yolngu", "americas"], ["YNU", "亚努瓦", "Yanuwa", "americas"], ["AWN", "奥恩辛", "Awngthim", "americas"],
+            ["GMI", "卡米拉罗伊", "Kamilaroi", "americas"], ["MIA", "米安金", "Mianjin", "americas"], ["EOR", "艾奥拉", "Eora", "americas"], ["KUL", "库林", "Kulin", "americas"],
+            ["KAU", "考尔纳", "Kaurna", "americas"], ["PLW", "帕拉瓦", "Palawa", "americas"], ["WRU", "武伦杰里", "Wurundjeri", "americas"], ["NOO", "努恩加", "Nyoongah", "americas"],
+            ["MLG", "马尔加纳", "Malgana", "americas"], ["AOT", "奥特亚罗瓦", "Aotearoa", "americas"], ["MAA", "恩加蒂阿瓦", "Ngati Awa", "americas"], ["TAN", "泰努伊", "Tainui", "americas"],
+            ["TAK", "恩加蒂卡胡恩古努", "Ngati Kahungunu", "americas"], ["TNK", "恩加蒂托阿", "Ngati Toa", "americas"], ["TEA", "恩加蒂兰吉努伊", "Ngati Ranginui", "americas"], ["TTT", "恩加普希", "Ngapuhi", "americas"],
+            ["WAI", "怀塔哈", "Waitaha", "americas"], ["UHW", "夏威夷王国", "Hawai'i (United)", "americas"], ["HAW", "夏威夷", "Hawai'i", "americas"], ["MAU", "毛伊", "Maui", "americas"],
+            ["OAH", "瓦胡", "O'ahu", "americas"], ["KAA", "考艾", "Kaua'i", "americas"], ["TOG", "汤加", "Tonga", "americas"], ["SAM", "萨摩亚", "Samoa", "americas"],
+            ["VIT", "斐济", "Viti", "americas"], ["VIL", "维提岛", "Viti Levu", "americas"], ["VNL", "瓦努阿岛", "Vanua Levu", "americas"], ["LAI", "劳群岛", "Lau", "americas"]
         ];
+        const COUNTRY_TAGS = COUNTRY_TAGS_RAW.map(([tag, cn, en, rc]) => {
+            const region = REGION_LABELS[rc] || rc;
+            const isHot = HOT_COUNTRY_SET.has(tag);
+            return {
+                tag, cn, en, rc, region, isHot,
+                tagLower: tag.toLowerCase(),
+                cnLower: cn.toLowerCase(),
+                enLower: en.toLowerCase(),
+                searchStr: `${tag} ${cn} ${en} ${region}`.toLowerCase()
+            };
+        });
 
         const COMBO_PRESETS = [
             {
@@ -1619,12 +1868,25 @@
             return base.length <= 36 ? base : base.slice(0, 35) + '…';
         }
 
+        function describeDynamicTag(upper) {
+            if (/^C\d{2}$/.test(upper)) return `殖民领 (${upper})`;
+            if (/^D\d{2}$/.test(upper)) return `自定义国 (${upper})`;
+            if (/^K\d{2}$/.test(upper) || upper === 'K100') return `仆从国 (${upper})`;
+            if (/^E\d{2}$/.test(upper)) return `阶层分离国 (${upper})`;
+            if (/^T\d{2}$/.test(upper)) return `贸易联盟市 (${upper})`;
+            return '';
+        }
+
         function formatTargetLabel(raw, isProv = false) {
             const t = sanitizeArg(raw);
             if (!t) return '';
             if (/^\d+$/.test(t)) return `省份 ${t}`;
             const upper = t.toUpperCase();
             if (!isProv && COUNTRY_TAG_MAP[upper]) return `${COUNTRY_TAG_MAP[upper]} (${upper})`;
+            if (!isProv) {
+                const dyn = describeDynamicTag(upper);
+                if (dyn) return dyn;
+            }
             return isProv ? `省份 ${t}` : upper;
         }
 
@@ -2623,62 +2885,117 @@
                 ov.addEventListener('click', (e) => { if (e.target === ov) closeAllModals(); });
             });
 
-            // === Country Tag Drawer ===
+            // === Country Tag Drawer (Full 1.37 Database + Region Filter + Ranked Search + Chunked Render) ===
             const tagListEl = document.getElementById('tagList');
             const tagSearchInput = document.getElementById('tagSearchInput');
+            const tagRegionBar = document.getElementById('tagRegionBar');
+            const tagRegionBtns = Array.from(tagRegionBar.querySelectorAll('.tag-region-btn'));
+            const tagStatsEl = document.getElementById('tagStats');
+            const TAG_PAGE_SIZE = 100;
+            let currentTagRegion = 'all';
+            let currentTagLimit = TAG_PAGE_SIZE;
             let currentFilteredTags = COUNTRY_TAGS;
 
-            function renderTagList(query) {
+            function scoreTagMatch(c, q) {
+                if (c.tagLower === q) return 0;
+                if (c.cnLower === q || c.enLower === q) return 1;
+                if (c.tagLower.startsWith(q) || c.cnLower.startsWith(q) || c.enLower.startsWith(q)) return 2;
+                if (c.cnLower.includes(q) || c.enLower.includes(q) || c.tagLower.includes(q)) return 3;
+                if (c.searchStr.includes(q)) return 4;
+                if (q.length >= 2 && isSubsequence(q, c.searchStr)) return 5;
+                return -1;
+            }
+
+            function buildTagRow(c) {
+                const row = document.createElement('div');
+                row.className = 'tag-item';
+                const code = document.createElement('span');
+                code.className = 'tag-code';
+                code.textContent = c.tag;
+                const info = document.createElement('div');
+                info.className = 'tag-info';
+                const cn = document.createElement('div');
+                cn.className = 'tag-cn';
+                cn.textContent = c.cn;
+                const meta = document.createElement('div');
+                meta.className = 'tag-meta';
+                meta.textContent = `${c.en} · ${c.region}`;
+                info.append(cn, meta);
+
+                const btns = document.createElement('div');
+                btns.className = 'tag-btns';
+                const setBtn = document.createElement('button');
+                setBtn.type = 'button';
+                setBtn.className = 'tool-btn is-accent';
+                setBtn.style.cssText = 'padding:0.28rem 0.55rem;font-size:11.5px;';
+                setBtn.textContent = '设为目标';
+                setBtn.dataset.setTag = c.tag;
+
+                const cpBtn = document.createElement('button');
+                cpBtn.type = 'button';
+                cpBtn.className = 'tool-btn';
+                cpBtn.style.cssText = 'padding:0.28rem 0.55rem;font-size:11.5px;';
+                cpBtn.textContent = '复制';
+                cpBtn.dataset.copyTag = c.tag;
+
+                btns.append(setBtn, cpBtn);
+                row.append(code, info, btns);
+                return row;
+            }
+
+            function renderTagList(query, resetLimit = true) {
+                if (resetLimit) currentTagLimit = TAG_PAGE_SIZE;
                 const q = (query || '').trim().toLowerCase();
-                currentFilteredTags = COUNTRY_TAGS.filter((c) => {
-                    if (!q) return true;
-                    const s = `${c.tag} ${c.cn} ${c.en} ${c.region}`.toLowerCase();
-                    return s.includes(q) || isSubsequence(q, s);
-                });
-                if (currentFilteredTags.length === 0) {
+                const pool = currentTagRegion === 'all'
+                    ? COUNTRY_TAGS
+                    : (currentTagRegion === 'hot'
+                        ? COUNTRY_TAGS.filter((c) => c.isHot)
+                        : COUNTRY_TAGS.filter((c) => c.rc === currentTagRegion));
+
+                if (!q) {
+                    currentFilteredTags = currentTagRegion === 'all'
+                        ? [...pool.filter((c) => c.isHot), ...pool.filter((c) => !c.isHot)]
+                        : pool;
+                } else {
+                    const scored = [];
+                    for (let i = 0; i < pool.length; i++) {
+                        const s = scoreTagMatch(pool[i], q);
+                        if (s >= 0) scored.push([s, pool[i].isHot ? 0 : 1, i, pool[i]]);
+                    }
+                    scored.sort((a, b) => (a[0] - b[0]) || (a[1] - b[1]) || (a[2] - b[2]));
+                    currentFilteredTags = scored.map((x) => x[3]);
+                }
+
+                const total = currentFilteredTags.length;
+                const shown = Math.min(total, currentTagLimit);
+                const strong = document.createElement('strong');
+                strong.textContent = String(total);
+                tagStatsEl.replaceChildren(
+                    document.createTextNode('匹配国家：'),
+                    strong,
+                    document.createTextNode(total > shown ? ` 个（已展示前 ${shown} 个）` : ' 个')
+                );
+
+                if (total === 0) {
                     const p = document.createElement('p');
                     p.style.cssText = 'text-align:center;color:var(--text-muted);font-size:13px;padding:1.5rem 0;';
-                    p.textContent = '未找到匹配国家，可在游戏中输入 debug_mode 悬停查看';
+                    p.textContent = '未找到匹配国家（动态国家如 C01/D01/K01 可直接在顶部全局 Tag 输入）';
                     tagListEl.replaceChildren(p);
                     return;
                 }
+
                 const frag = document.createDocumentFragment();
-                currentFilteredTags.forEach((c) => {
-                    const row = document.createElement('div');
-                    row.className = 'tag-item';
-                    const code = document.createElement('span');
-                    code.className = 'tag-code';
-                    code.textContent = c.tag;
-                    const info = document.createElement('div');
-                    info.className = 'tag-info';
-                    const cn = document.createElement('div');
-                    cn.className = 'tag-cn';
-                    cn.textContent = c.cn;
-                    const meta = document.createElement('div');
-                    meta.className = 'tag-meta';
-                    meta.textContent = `${c.en} · ${c.region}`;
-                    info.append(cn, meta);
-
-                    const btns = document.createElement('div');
-                    btns.className = 'tag-btns';
-                    const setBtn = document.createElement('button');
-                    setBtn.type = 'button';
-                    setBtn.className = 'tool-btn is-accent';
-                    setBtn.style.cssText = 'padding:0.28rem 0.55rem;font-size:11.5px;';
-                    setBtn.textContent = '设为目标';
-                    setBtn.dataset.setTag = c.tag;
-
-                    const cpBtn = document.createElement('button');
-                    cpBtn.type = 'button';
-                    cpBtn.className = 'tool-btn';
-                    cpBtn.style.cssText = 'padding:0.28rem 0.55rem;font-size:11.5px;';
-                    cpBtn.textContent = '复制';
-                    cpBtn.dataset.copyTag = c.tag;
-
-                    btns.append(setBtn, cpBtn);
-                    row.append(code, info, btns);
-                    frag.appendChild(row);
-                });
+                for (let i = 0; i < shown; i++) {
+                    frag.appendChild(buildTagRow(currentFilteredTags[i]));
+                }
+                if (total > shown) {
+                    const moreBtn = document.createElement('button');
+                    moreBtn.type = 'button';
+                    moreBtn.className = 'tag-load-more';
+                    moreBtn.dataset.loadMoreTags = '1';
+                    moreBtn.textContent = `加载更多（剩余 ${total - shown} 个国家）`;
+                    frag.appendChild(moreBtn);
+                }
                 tagListEl.replaceChildren(frag);
             }
 
@@ -2688,16 +3005,30 @@
                 globalLinkEnabled = true;
                 refreshGlobalLinkedPreviews();
                 closeAllModals();
-                showToast(`全局国家代码已设为 ${tagCode}`);
+                const cn = COUNTRY_TAG_MAP[tagCode] || '';
+                showToast(cn ? `全局国家代码已设为 ${cn} (${tagCode})` : `全局国家代码已设为 ${tagCode}`);
             }
 
             const openTagDrawerBtn = document.getElementById('openTagDrawerBtn');
             openTagDrawerBtn.addEventListener('click', () => {
-                renderTagList(tagSearchInput.value);
+                renderTagList(tagSearchInput.value, true);
                 openModal('tagDrawerOverlay', openTagDrawerBtn);
                 tagSearchInput.focus();
             });
-            tagSearchInput.addEventListener('input', () => renderTagList(tagSearchInput.value));
+            tagRegionBar.addEventListener('click', (e) => {
+                const btn = e.target.closest('.tag-region-btn');
+                if (!btn) return;
+                const next = btn.dataset.region;
+                if (next === currentTagRegion) return;
+                tagRegionBtns.forEach((b) => b.classList.toggle('active', b === btn));
+                currentTagRegion = next;
+                renderTagList(tagSearchInput.value, true);
+            });
+            let tagSearchTimer = 0;
+            tagSearchInput.addEventListener('input', () => {
+                clearTimeout(tagSearchTimer);
+                tagSearchTimer = setTimeout(() => renderTagList(tagSearchInput.value, true), 80);
+            });
             tagSearchInput.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' && currentFilteredTags.length > 0) {
                     e.preventDefault();
@@ -2705,6 +3036,12 @@
                 }
             });
             tagListEl.addEventListener('click', async (e) => {
+                const moreBtn = e.target.closest('[data-load-more-tags]');
+                if (moreBtn) {
+                    currentTagLimit += 200;
+                    renderTagList(tagSearchInput.value, false);
+                    return;
+                }
                 const setBtn = e.target.closest('[data-set-tag]');
                 if (setBtn) {
                     applyGlobalTag(setBtn.dataset.setTag);
@@ -2714,7 +3051,8 @@
                 if (cpBtn) {
                     try {
                         await copyText(cpBtn.dataset.copyTag);
-                        showToast(`已复制国家代码 ${cpBtn.dataset.copyTag}`);
+                        const cn = COUNTRY_TAG_MAP[cpBtn.dataset.copyTag] || '';
+                        showToast(cn ? `已复制国家代码 ${cn} (${cpBtn.dataset.copyTag})` : `已复制国家代码 ${cpBtn.dataset.copyTag}`);
                     } catch (_) { showToast('复制失败', true); }
                 }
             });
