@@ -378,6 +378,13 @@
         }
         .preset-chip:hover { background: rgba(10,132,255,0.22); border-color: rgba(10,132,255,0.45); color: #fff; }
         .preset-chip.is-active { background: rgba(10,132,255,0.32); border-color: var(--blue); color: #fff; }
+        .preset-chip.is-extra-hidden { display: none; }
+        .preset-more-btn {
+            padding: 0.18rem 0.52rem; border-radius: 8px; font-size: 11px; font-family: inherit; font-weight: 600;
+            background: rgba(255,159,10,0.14); border: 1px dashed rgba(255,159,10,0.45); color: #FFD082; cursor: pointer;
+            transition: background-color 0.16s, color 0.16s;
+        }
+        .preset-more-btn:hover { background: rgba(255,159,10,0.28); color: #fff; }
 
         .card-footer { margin-top: auto; display: flex; flex-direction: column; gap: 0.52rem; }
         .input-wrap { position: relative; }
@@ -682,6 +689,92 @@
         .toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
         .toast.is-warn { border-color: rgba(255,69,58,0.5); color: #FFD1CE; }
 
+        /* Recent Targets Quick Bar */
+        .recent-targets-bar {
+            display: none; flex-wrap: wrap; align-items: center; gap: 0.4rem;
+            padding-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 11.5px; color: var(--text-muted);
+        }
+        .recent-targets-bar.is-visible { display: flex; }
+        .recent-targets-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
+        .recent-targets-label { font-size: 11px; color: var(--text-muted); margin-right: 0.1rem; white-space: nowrap; }
+        .recent-chip {
+            display: inline-flex; align-items: center; gap: 0.25rem;
+            padding: 0.18rem 0.52rem; border-radius: 999px; font-size: 11.5px; font-family: inherit;
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #e5e7eb; cursor: pointer;
+            transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+        }
+        .recent-chip:hover { background: rgba(10,132,255,0.22); border-color: rgba(10,132,255,0.48); color: #fff; }
+        .recent-chip.is-active { background: rgba(255,214,10,0.18); border-color: rgba(255,214,10,0.58); color: var(--yellow); }
+        .recent-chip code { font-family: var(--font-mono); font-size: 11px; color: var(--yellow); font-weight: 600; }
+        .recent-chip.is-prov code { color: var(--cyan); }
+        .recent-chip.is-prov.is-active { background: rgba(100,210,255,0.18); border-color: rgba(100,210,255,0.58); color: var(--cyan); }
+
+        /* Drawer Top Mode Switcher (Countries vs Provinces) */
+        .drawer-mode-tabs {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem;
+            padding: 3px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+        }
+        .drawer-mode-btn {
+            padding: 0.42rem 0.6rem; border-radius: 9px; border: 1px solid transparent;
+            background: transparent; color: var(--text-muted); font-size: 12.5px; font-weight: 600; font-family: inherit;
+            cursor: pointer; transition: background-color 0.16s, color 0.16s, border-color 0.16s;
+        }
+        .drawer-mode-btn:hover:not(.active) { color: #fff; background: rgba(255,255,255,0.06); }
+        .drawer-mode-btn.active { background: rgba(10,132,255,0.26); border-color: rgba(10,132,255,0.5); color: #fff; }
+        .tag-code.is-prov-code { color: var(--cyan); min-width: 48px; }
+
+        /* Compact List Mode (for dual-screen / narrow sidebar workflows) */
+        body.is-compact .hero-section { display: none; }
+        body.is-compact .top-nav { margin-bottom: 0.9rem; padding-top: max(env(safe-area-inset-top), 0.6rem); padding-bottom: 0.6rem; }
+        body.is-compact .results-bar { margin-bottom: 0.55rem; }
+        body.is-compact .traits-grid { grid-template-columns: minmax(0, 1fr); gap: 0.42rem; }
+        body.is-compact .trait-card {
+            border-radius: 14px; padding: 0.52rem 0.78rem;
+            display: grid; grid-template-columns: minmax(150px, 1.3fr) minmax(150px, 1.15fr) minmax(115px, 0.9fr) auto;
+            align-items: center; gap: 0.65rem;
+            box-shadow: none;
+        }
+        @media (min-width: 768px) {
+            body.is-compact .trait-card:hover { transform: none; border-color: rgba(10,132,255,0.42); box-shadow: none; }
+        }
+        body.is-compact .card-header { margin-bottom: 0; align-items: center; flex-wrap: nowrap; min-width: 0; }
+        body.is-compact .card-name { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        body.is-compact .card-effect {
+            grid-column: 1 / 2; margin: 0; padding-left: 0.45rem; font-size: 11px; line-height: 1.3;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.78;
+        }
+        body.is-compact .trait-card { grid-template-rows: auto auto; row-gap: 0.14rem; }
+        body.is-compact .card-header { grid-column: 1 / 2; grid-row: 1 / 2; }
+        body.is-compact .card-effect { grid-column: 1 / 2; grid-row: 2 / 3; }
+        body.is-compact .terminal-box {
+            grid-column: 2 / 3; grid-row: 1 / 3; margin-bottom: 0; padding: 0.36rem 0.58rem;
+            border-radius: 10px; display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
+        }
+        body.is-compact .terminal-bar { position: static; width: auto; height: auto; padding: 0; background: transparent; border: none; order: 2; }
+        body.is-compact .terminal-dots { display: none; }
+        body.is-compact .cmd-preview { margin-top: 0; font-size: 12px; order: 1; }
+        body.is-compact .card-footer {
+            grid-column: 3 / 5; grid-row: 1 / 3; margin-top: 0;
+            display: grid; grid-template-columns: minmax(115px, 1fr) auto; align-items: center; gap: 0.45rem;
+        }
+        body.is-compact .preset-row { display: none; }
+        body.is-compact .target-id-input { padding: 0.36rem 0.55rem 0.36rem 1.85rem; font-size: 12px; border-radius: 9px; }
+        body.is-compact .input-icon { left: 0.55rem; font-size: 12.5px; }
+        body.is-compact .copy-btn { width: auto; padding: 0.38rem 0.72rem; font-size: 12.5px; border-radius: 9px; white-space: nowrap; }
+        @media (max-width: 820px) {
+            body.is-compact .trait-card {
+                grid-template-columns: minmax(0, 1fr) auto;
+                grid-template-rows: auto auto auto;
+                row-gap: 0.32rem; column-gap: 0.5rem;
+            }
+            body.is-compact .card-header { grid-column: 1 / 3; grid-row: 1 / 2; }
+            body.is-compact .card-effect { display: none; }
+            body.is-compact .terminal-box { grid-column: 1 / 3; grid-row: 2 / 3; }
+            body.is-compact .card-footer { grid-column: 1 / 3; grid-row: 3 / 4; grid-template-columns: minmax(0, 1fr) auto; }
+            body.is-compact .target-id-input { font-size: 15px; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
         }
@@ -715,6 +808,7 @@
         <symbol id="i-plus" viewBox="0 0 24 24"><path d="M11 11V5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></symbol>
         <symbol id="i-history" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1-9.54 12.97l1.9-.62A8 8 0 1 0 6.34 6.34L9 9H2V2l2.93 2.93A9.96 9.96 0 0 1 12 2zm1 5v4.58l3.2 3.2-1.42 1.42L11 12.42V7h2z"/></symbol>
         <symbol id="i-trash" viewBox="0 0 24 24"><path d="M7 4V2h10v2h5v2h-2v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6H2V4h5zM6 6v14h12V6H6zm3 3h2v8H9V9zm4 0h2v8h-2V9z"/></symbol>
+        <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/></symbol>
         <symbol id="i-link" viewBox="0 0 24 24"><path d="M18.364 15.536L16.95 14.12l1.414-1.414a5 5 0 1 0-7.071-7.071L9.879 7.05 8.464 5.636 9.88 4.222a7 7 0 0 1 9.9 9.9l-1.415 1.414zm-2.828 2.828l-1.415 1.414a7 7 0 0 1-9.9-9.9l1.415-1.414L7.05 9.88l-1.414 1.414a5 5 0 1 0 7.071 7.071l1.414-1.414 1.415 1.414zm-.708-10.607l1.415 1.415-7.071 7.07-1.415-1.414 7.071-7.07z"/></symbol>
     </svg>
 
@@ -773,7 +867,7 @@
 
                 <div class="tool-actions">
                     <button type="button" id="openTagDrawerBtn" class="tool-btn is-accent">
-                        <svg class="ico"><use href="#i-flag"/></svg> 国家 Tag 速查 (976)
+                        <svg class="ico"><use href="#i-flag"/></svg> 国家 / 省份速查
                     </button>
                     <button type="button" id="openComboModalBtn" class="tool-btn is-orange">
                         <svg class="ico"><use href="#i-play"/></svg> 开局连招 (9+)
@@ -781,8 +875,12 @@
                     <button type="button" id="openCustomModalBtn" class="tool-btn">
                         <svg class="ico"><use href="#i-plus"/></svg> 自定义 / 备份
                     </button>
+                    <button type="button" id="toggleCompactBtn" class="tool-btn" aria-pressed="false" title="双屏/窄窗适用：隐藏顶部说明并压缩为单行紧凑列表">
+                        <svg class="ico"><use href="#i-list"/></svg> <span id="compactBtnText">紧凑列表</span>
+                    </button>
                 </div>
             </div>
+            <div id="recentTargetsBar" class="recent-targets-bar" aria-label="最近使用的国家代码与省份ID"></div>
         </div>
     </nav>
 
@@ -910,14 +1008,18 @@
         </div>
     </main>
 
-    <!-- Country Tag Quick Drawer -->
+    <!-- Country Tag & Hot Provinces Quick Drawer -->
     <div id="tagDrawerOverlay" class="overlay is-drawer" role="dialog" aria-modal="true" aria-labelledby="tagDrawerTitle">
         <div class="drawer-box">
             <div class="modal-head" style="margin-bottom:0;">
-                <h2 id="tagDrawerTitle" class="modal-title">全部国家代码 (Tag) 速查 · 976 国</h2>
+                <h2 id="tagDrawerTitle" class="modal-title">国家代码 &amp; 热门省份速查</h2>
                 <button type="button" class="close-modal-btn" data-close="tagDrawerOverlay" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button>
             </div>
-            <div class="tag-dyn-hint">
+            <div id="drawerModeTabs" class="drawer-mode-tabs" role="tablist" aria-label="速查类型切换">
+                <button type="button" class="drawer-mode-btn active" data-drawer-mode="country" role="tab" aria-selected="true">国家代码 (976)</button>
+                <button type="button" class="drawer-mode-btn" data-drawer-mode="province" role="tab" aria-selected="false">热门省份 (70)</button>
+            </div>
+            <div id="tagDynHint" class="tag-dyn-hint">
                 <strong>动态国家代码规则：</strong><code>D00-D75</code> 自定义国 · <code>C00-C75</code> 殖民领 · <code>K00-K100</code> 仆从国 · <code>E00-E50</code> 阶层分离国 · <code>T00-T75</code> 贸易联盟市
             </div>
             <input id="tagSearchInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜中文名 / 英文名 / 3位Tag (回车直选首项)" class="form-control">
@@ -933,6 +1035,13 @@
                 <button type="button" class="tag-region-btn" data-region="africa">撒哈拉以南非洲 (106)</button>
                 <button type="button" class="tag-region-btn" data-region="americas">美洲/大洋洲/殖民 (217)</button>
                 <button type="button" class="tag-region-btn" data-region="special">特殊/彩蛋 (10)</button>
+            </div>
+            <div id="provCatBar" class="tag-region-bar" role="group" aria-label="按类型筛选省份" style="display:none;">
+                <button type="button" class="tag-region-btn active" data-prov-cat="all">全部 (70)</button>
+                <button type="button" class="tag-region-btn" data-prov-cat="cap">首都/商港 (36)</button>
+                <button type="button" class="tag-region-btn" data-prov-cat="gold">金矿/名矿 (9)</button>
+                <button type="button" class="tag-region-btn" data-prov-cat="holy">圣城/奇观 (13)</button>
+                <button type="button" class="tag-region-btn" data-prov-cat="strat">运河/要冲 (12)</button>
             </div>
             <div id="tagStats" class="tag-stats" aria-live="polite"></div>
             <div id="tagList" class="tag-list"></div>
@@ -1126,7 +1235,9 @@
             favs: 'eu4_console_favs_v3',
             history: 'eu4_console_history_v3',
             custom: 'eu4_console_custom_v3',
-            combos: 'eu4_console_combos_v3'
+            combos: 'eu4_console_combos_v3',
+            recentTargets: 'eu4_console_recent_targets_v1',
+            compact: 'eu4_console_compact_v1'
         };
         const MAX_IMPORT_BYTES = 512 * 1024;
         const MAX_CUSTOM_ITEMS = 200;
@@ -1135,7 +1246,7 @@
         const SAFE_COMBO_ID_RE = /^combo_[a-zA-Z0-9_-]{1,40}$/;
         const MAX_FAV_ITEMS = 500;
         const VALID_TYPES = new Set(['breakthrough', 'monarch', 'general', 'religion', 'event']);
-        const VALID_INPUTS = new Set(['none', 'number', 'tag', 'optional_tag', 'province', 'optional_prov', 'prov_pair', 'cot_pair', 'cb_pair', 'num_opt_tag', 'estate_pair', 'idea_pair', 'leader_pips', 'date_str', 'text']);
+        const VALID_INPUTS = new Set(['none', 'number', 'tag', 'optional_tag', 'province', 'optional_prov', 'prov_pair', 'embrace_pair', 'cot_pair', 'cb_pair', 'num_opt_tag', 'estate_pair', 'idea_pair', 'leader_pips', 'date_str', 'text']);
         const SAFE_CUSTOM_ID_RE = /^custom_[a-zA-Z0-9_-]{1,40}$/;
 
         const BUILTIN_DATA = [
@@ -1180,7 +1291,7 @@
             { name: "同化省份", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "直接获得省份并转为本国主流文化、国教及核心", cmd: "assimilate", inputType: "province", alias: "同化 洗地 核心" },
             { name: "添加核心", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "为指定省份立刻添加本国核心", cmd: "add_core", inputType: "province", alias: "核心 造核" },
             { name: "转变文化", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "目标省份瞬间转变为你的主流文化", cmd: "culture", inputType: "province", alias: "洗文化 文化" },
-            { name: "省份接纳思潮", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "使指定省份接纳思潮 (仅填省份ID接纳全部；可追加 feudalism/renaissance/new_world_i/printing_press/global_trade/manufactories/enlightenment/industrialization)", cmd: "embrace", inputType: "province", allowExtraArgs: true, alias: "思潮 刷思潮 文艺复兴 殖民 印刷" },
+            { name: "省份接纳思潮", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "使指定省份接纳思潮 (仅填省份ID即接纳全部；点击思潮胶囊自动拼接当前/全局省份ID)", cmd: "embrace", inputType: "embrace_pair", allowExtraArgs: true, presets: [{ label: "全部思潮", val: "" }, { label: "封建制", val: "feudalism" }, { label: "文艺复兴", val: "renaissance" }, { label: "殖民主义", val: "new_world_i" }, { label: "印刷机", val: "printing_press" }, { label: "全球贸易", val: "global_trade" }, { label: "工厂制度", val: "manufactories" }, { label: "启蒙运动", val: "enlightenment" }, { label: "工业化", val: "industrialization" }], alias: "思潮 刷思潮 文艺复兴 殖民 印刷 全球贸易 工厂 启蒙 工业化" },
             { name: "君主暴毙", type: "breakthrough", subtype: "breakthrough", polarity: "neutral", effect: "现任君主立刻死亡 (可选填国家代码，如 TUR)", cmd: "die", inputType: "optional_tag", alias: "杀君主 退位 换君主" },
             { name: "继承人暴毙", type: "breakthrough", subtype: "breakthrough", polarity: "neutral", effect: "现任继承人立刻死亡 (可选填国家代码，清除弱智)", cmd: "kill_heir", inputType: "optional_tag", alias: "杀继承人 狩猎事故" },
 
@@ -1202,12 +1313,12 @@
             { name: "调整省份自治度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增减省份自治度 (格式：省份ID 数值，如 151 -100 降自治)", cmd: "add_local_autonomy", inputType: "prov_pair", pairDefault: "-100", presets: ["-100", "-50", "50"], alias: "自治度 降自治" },
             { name: "改变省份动乱度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "为省份增减基础动乱 (格式：省份ID 数值，如 151 -5)", cmd: "add_baseunrest", inputType: "prov_pair", pairDefault: "-5", presets: ["-5", "-10", "5"], alias: "叛乱 动乱" },
             { name: "刷满所有陆军操练度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "设置全国所有部队的操练度 (0.0~100.0；需文明的摇篮 DLC)", cmd: "army_drill", inputType: "number", minVal: 0, maxVal: 100, presets: ["100", "0"], alias: "操练度 练兵 drill" },
-            { name: "添加宣战理由 (CB)", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "格式：CB代码 目标Tag [可选发起国Tag] (如 cb_conquest FRA；点击胶囊自动拼接全局Tag)", cmd: "add_cb", inputType: "cb_pair", presets: [{ label: "征服", val: "cb_conquest" }, { label: "附庸", val: "cb_vassalize_mission" }, { label: "复辟联统", val: "cb_restore_personal_union" }], alias: "cb 宣战 借口 理由" },
+            { name: "添加宣战理由 (CB)", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "格式：CB代码 目标Tag [可选发起国Tag] (点击胶囊自动拼接全局Tag，已收录 10 条高频 CB)", cmd: "add_cb", inputType: "cb_pair", presets: [{ label: "征服", val: "cb_conquest" }, { label: "收复核心", val: "cb_core" }, { label: "附庸", val: "cb_vassalize_mission" }, { label: "复辟联统", val: "cb_restore_personal_union" }, { label: "帝国主义", val: "cb_imperial" }, { label: "圣战", val: "cb_crusade" }, { label: "夺取天命", val: "cb_take_mandate" }, { label: "传播革命", val: "cb_spread_the_revolution" }, { label: "贸易冲突", val: "cb_trade_war_triggered" }, { label: "羞辱宿敌", val: "cb_humiliate_rotw" }], alias: "cb 宣战 借口 理由 圣战 帝国主义 天命 革命 联统 收复核心" },
             { name: "增加好感度", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "增加好感度 (+100/次；格式：来源Tag [可选目标Tag，默认本国])", cmd: "add_opinion", inputType: "tag", allowExtraArgs: true, alias: "好感 关系 外交" },
             { name: "调整附庸独立倾向", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "格式：数值 [附庸Tag] (独立倾向存于附庸国自身，不填Tag仅改当前操控国)", cmd: "add_liberty_desire", inputType: "num_opt_tag", presets: ["-50", "-100", "100"], alias: "独立倾向 忠诚 ld" },
-            { name: "添加阶层忠诚度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "格式：阶层代码 数值 (其他阶层：estate_cossacks/dhimmi/brahmins/jains/rajput/maratha/vaisyas/janissaries/qizilbash/ghulams)", cmd: "add_loyalty", inputType: "estate_pair", presets: ["estate_nobles 50", "estate_burghers 50", "estate_church 50", "estate_eunuchs 50", "estate_cossacks 50", "estate_dhimmi 50"], alias: "阶层 忠诚 贵族 市民 教士 宦官" },
+            { name: "添加阶层忠诚度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "格式：阶层代码 数值 (已收录原版全 15 阶层，点胶囊自动沿用当前数值或默认 +50)", cmd: "add_loyalty", inputType: "estate_pair", presets: [{ label: "贵族", val: "estate_nobles" }, { label: "市民", val: "estate_burghers" }, { label: "教士", val: "estate_church" }, { label: "宦官", val: "estate_eunuchs" }, { label: "哥萨克", val: "estate_cossacks" }, { label: "齐米", val: "estate_dhimmi" }, { label: "游牧部落", val: "estate_nomadic_tribes" }, { label: "婆罗门", val: "estate_brahmins" }, { label: "马拉塔", val: "estate_maratha" }, { label: "吠舍", val: "estate_vaisyas" }, { label: "耆那教", val: "estate_jains" }, { label: "拉杰普特", val: "estate_rajput" }, { label: "耶尼切里", val: "estate_janissaries" }, { label: "红头军", val: "estate_qizilbash" }, { label: "古拉姆", val: "estate_ghulams" }], alias: "阶层 忠诚 贵族 市民 教士 宦官 哥萨克 齐米 游牧 婆罗门 马拉塔 吠舍 耆那 拉杰普特 耶尼切里 红头军 古拉姆" },
             { name: "调整王室领地占比", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "直接增加或减少王室领地百分比 (如 20)", cmd: "crownland", inputType: "number", presets: ["20", "50", "100"], alias: "王领 王室领地 土地" },
-            { name: "添加指定理念组", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "格式：理念组代码 [可选Tag] (添加该理念组槽位，内部理念仍需点数点出)", cmd: "add_idea_group", inputType: "idea_pair", presets: ["quantity_ideas", "quality_ideas", "offensive_ideas", "administrative_ideas", "diplomatic_ideas"], alias: "理念 解锁理念 理念组" },
+            { name: "添加指定理念组", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "格式：理念组代码 [可选Tag] (已收录原版全 25 理念组，点胶囊一键填入)", cmd: "add_idea_group", inputType: "idea_pair", presets: [{ label: "行政", val: "administrative_ideas" }, { label: "外交", val: "diplomatic_ideas" }, { label: "数量", val: "quantity_ideas" }, { label: "质量", val: "quality_ideas" }, { label: "进攻", val: "offensive_ideas" }, { label: "防御", val: "defensive_ideas" }, { label: "宗教", val: "religious_ideas" }, { label: "人文", val: "humanist_ideas" }, { label: "经济", val: "economic_ideas" }, { label: "创新", val: "innovativeness_ideas" }, { label: "基础设施", val: "infrastructure_ideas" }, { label: "扩张", val: "expansion_ideas" }, { label: "探索", val: "exploration_ideas" }, { label: "贸易", val: "trade_ideas" }, { label: "影响", val: "influence_ideas" }, { label: "谍报", val: "spy_ideas" }, { label: "宫廷", val: "court_ideas" }, { label: "海运", val: "maritime_ideas" }, { label: "海军", val: "naval_ideas" }, { label: "贵族", val: "aristocracy_ideas" }, { label: "财阀", val: "plutocracy_ideas" }, { label: "雇佣兵", val: "mercenary_ideas" }, { label: "神权", val: "theocracy_gov_ideas" }, { label: "游牧", val: "horde_gov_ideas" }, { label: "土著", val: "indigenous_ideas" }], alias: "理念 解锁理念 理念组 行政 外交 数量 质量 进攻 防御 宗教 人文 经济 创新 基础设施 扩张 探索 贸易 影响 谍报 宫廷 海运 海军 贵族 财阀 雇佣兵 神权 游牧 土著" },
             { name: "设置游戏时代", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "0=地理大发现, 1=宗教改革, 2=专制主义, 3=革命 (仅限 0~3)", cmd: "age", inputType: "number", minVal: 0, maxVal: 3, presets: ["0", "1", "2", "3"], alias: "时代 切换时代" },
             { name: "修改君主年龄", type: "breakthrough", subtype: "monarch", polarity: "neutral", effect: "直接设置当前君主的年龄 (如 15)", cmd: "age_ruler", inputType: "number", presets: ["15", "20", "30"], alias: "年龄 返老还童" },
             { name: "修改继承人年龄", type: "breakthrough", subtype: "monarch", polarity: "neutral", effect: "直接设置当前继承人的年龄 (填 15 立刻成年)", cmd: "age_heir", inputType: "number", presets: ["15", "18", "25"], alias: "成年 继承人年龄" },
@@ -1790,6 +1901,45 @@
             };
         });
 
+        const PROV_CAT_LABELS = {"cap": "首都 / 商港", "gold": "金矿 / 名矿", "holy": "圣城 / 奇观", "strat": "运河 / 要冲"};
+        const HOT_PROVINCES_RAW = [
+            ["151", "君士坦丁堡", "Constantinople", "cap", "奥斯曼/拜占庭首都 · 博斯普鲁斯商港"], ["118", "罗马", "Roma", "cap", "教皇国首都 · 圣彼得大教堂奇观"], ["183", "巴黎", "Paris", "cap", "法兰西首都 · 巴黎圣母院奇观"],
+            ["236", "伦敦", "London", "cap", "英格兰/大不列颠首都 · 伦敦塔奇观"], ["134", "维也纳", "Wien", "cap", "奥地利首都 · 神罗核心"], ["50", "柏林", "Berlin", "cap", "勃兰登堡/普鲁士首都 · 勃兰登堡门"],
+            ["217", "马德里", "Madrid", "cap", "西班牙核心 · 埃斯科里亚尔修道院"], ["227", "里斯本", "Lisboa", "cap", "葡萄牙首都 · 贝伦塔奇观"], ["112", "威尼斯", "Venezia", "cap", "威尼斯终端节点 · 总督宫奇观"],
+            ["101", "热那亚", "Genova", "cap", "热那亚终端节点"], ["97", "阿姆斯特丹", "Amsterdam", "cap", "尼德兰核心 · 英吉利海峡商港"], ["1", "斯德哥尔摩", "Stockholm", "cap", "瑞典首都 · 北欧商港"],
+            ["12", "哥本哈根", "Sjaelland", "cap", "丹麦首都 · 厄勒海峡收费站"], ["266", "布拉格", "Praha", "cap", "波希米亚首都 · 布拉格奇观"], ["262", "克拉科夫", "Krakow", "cap", "波兰开局首都 · 维利奇卡盐矿"],
+            ["257", "华沙", "Warszawa", "cap", "波兰/波立联邦首都"], ["295", "莫斯科", "Moskva", "cap", "莫斯科/俄罗斯首都 · 克里姆林宫"], ["310", "诺夫哥罗德", "Novgorod", "cap", "诺夫哥罗德商港"],
+            ["33", "涅瓦 (圣彼得堡)", "Neva", "cap", "俄罗斯波罗的海出海口 · 冬宫奇观"], ["45", "吕贝克", "Lübeck", "cap", "汉萨同盟核心商港"], ["1876", "法兰克福", "Frankfurt", "cap", "神罗自由市 · 内陆商港"],
+            ["104", "米兰", "Milano", "cap", "意大利北部核心 · 米兰大教堂"], ["116", "佛罗伦萨", "Firenze", "cap", "文艺复兴核心 · 圣母百花大教堂"], ["121", "那不勒斯", "Napoli", "cap", "那不勒斯首都 · 圣埃莫堡"],
+            ["361", "开罗", "Cairo", "cap", "马穆鲁克/埃及首都"], ["1816", "北京", "Beijing", "cap", "大明/大清首都 · 紫禁城奇观"], ["1821", "南京", "Nanjing", "cap", "大明南都 · 大报恩寺琉璃塔奇观"],
+            ["667", "广州", "Canton", "cap", "华南贸易节点"], ["1020", "京都", "Kyoto", "cap", "日本幕府首都 · 京都御所奇观"], ["1028", "武藏 (江户)", "Musashi", "cap", "关东核心 · 富士山奇观"],
+            ["735", "汉城", "Hanseong", "cap", "朝鲜首都 · 景福宫奇观"], ["522", "德里", "Delhi", "cap", "德里/莫卧儿首都 · 红堡奇观"], ["596", "马六甲", "Malacca", "cap", "马六甲海峡核心商港"],
+            ["600", "阿瑜陀耶", "Ayutthaya", "cap", "暹罗首都 · 曼谷大皇宫奇观"], ["852", "墨西哥城", "Mexico", "cap", "阿兹特克首都 · 特诺奇蒂特兰奇观"], ["808", "库斯科", "Cuzco", "cap", "印加首都 · 马丘比丘奇观"],
+            ["73", "蒂罗尔", "Tirol", "gold", "奥地利开局核心金矿"], ["1766", "科索沃", "Kosovo", "gold", "塞尔维亚/巴尔干金矿"], ["154", "洪特 (斯洛伐克)", "Hont", "gold", "匈牙利开局核心金矿"],
+            ["2754", "拉曼查", "La Mancha", "gold", "卡斯蒂利亚/西班牙核心金矿"], ["346", "塔菲拉勒特", "Tafilalt", "gold", "摩洛哥开局核心金矿"], ["795", "波托西", "Potosi", "gold", "秘鲁超级金矿 · 波托西银山奇观"],
+            ["1120", "班布克", "Bambuk", "gold", "西非马里核心金矿"], ["1121", "布雷", "Bure", "gold", "西非马里核心金矿"], ["8", "达拉纳 (大铜山)", "Dalaskogen", "gold", "瑞典大铜山 · 永久 +5 商品产出"],
+            ["223", "格拉纳达", "Granada", "holy", "阿尔罕布拉宫 (+5% 行政效率顶级奇观)"], ["126", "马耳他", "Malta", "holy", "马耳他要塞 (-15% 异教战争分数花费)"], ["379", "耶路撒冷", "Jerusalem", "holy", "宗教圣城 · 圣墓教堂奇观"],
+            ["385", "麦加", "Mecca", "holy", "伊斯兰圣城 · 天房奇观"], ["384", "麦地那", "Medina", "holy", "伊斯兰圣城 · 先知寺"], ["410", "巴格达", "Baghdad", "holy", "中东文化重镇 · 智慧宫"],
+            ["358", "亚历山大", "Alexandria", "holy", "五大牧首区之一 · 埃及商港"], ["2313", "安条克", "Antioch", "holy", "五大牧首区之一"], ["146", "雅典", "Athens", "holy", "帕特农神庙奇观"],
+            ["524", "阿格拉 (中央河间)", "Central Doab", "holy", "泰姬陵奇观所在省"], ["609", "吴哥", "Angkor", "holy", "吴哥窟奇观所在省"], ["429", "伊斯法罕", "Isfahan", "holy", "波斯核心 · 伊玛目广场"],
+            ["454", "撒马尔罕", "Samarkand", "holy", "帖木儿核心 · 雷吉斯坦广场"], ["226", "直布罗陀", "Gibraltar", "strat", "直布罗陀海峡要冲"], ["2315", "苏伊士", "Suez", "strat", "苏伊士运河建造省"],
+            ["835", "巴拿马", "Panama", "strat", "巴拿马运河建造省"], ["1775", "荷尔斯泰因 (基尔)", "Holstein", "strat", "基尔运河建造省"], ["149", "埃迪尔内", "Edirne", "strat", "奥斯曼 1444 开局首都"],
+            ["43", "但泽", "Danzig", "strat", "成立普鲁士/波罗的海关键省"], ["41", "柯尼斯堡", "Königsberg", "strat", "条顿/成立普鲁士核心省"], ["2999", "霍尔木兹", "Hormuz", "strat", "波斯湾海峡商港"],
+            ["224", "塞维利亚", "Sevilla", "strat", "塞维利亚贸易节点核心"], ["1177", "开普敦", "Cape", "strat", "好望角关键商港跳板"], ["321", "塞浦路斯", "Cyprus", "strat", "东地中海跳板岛屿"],
+            ["320", "罗得岛", "Rhodes", "strat", "医院骑士团开局驻地"]
+        ];
+        const HOT_PROVINCES = HOT_PROVINCES_RAW.map(([id, cn, en, cat, note]) => {
+            const catLabel = PROV_CAT_LABELS[cat] || cat;
+            return {
+                id, cn, en, cat, catLabel, note,
+                cnLower: cn.toLowerCase(),
+                enLower: en.toLowerCase(),
+                searchStr: `${id} ${cn} ${en} ${catLabel} ${note}`.toLowerCase()
+            };
+        });
+        const PROV_NAME_MAP = Object.create(null);
+        HOT_PROVINCES.forEach((p) => { PROV_NAME_MAP[p.id] = p.cn; });
+
         const COMBO_PRESETS = [
             {
                 id: "god_ruler",
@@ -2150,7 +2300,21 @@
             colonial_colombia: '哥伦比亚', colonial_la_plata: '拉普拉塔', colonial_louisiana: '路易斯安那'
         };
         const CB_LABEL_MAP = {
-            cb_conquest: '征服', cb_vassalize_mission: '附庸', cb_restore_personal_union: '复辟联统'
+            cb_conquest: '征服', cb_core: '收复核心', cb_vassalize_mission: '附庸',
+            cb_restore_personal_union: '复辟联统', cb_imperial: '帝国主义', cb_crusade: '圣战',
+            cb_take_mandate: '夺取天命', cb_spread_the_revolution: '传播革命',
+            cb_trade_war_triggered: '贸易冲突', cb_humiliate_rotw: '羞辱宿敌'
+        };
+        const IDEA_GROUP_MAP = {
+            administrative_ideas: '行政理念', diplomatic_ideas: '外交理念', quantity_ideas: '数量理念',
+            quality_ideas: '质量理念', offensive_ideas: '进攻理念', defensive_ideas: '防御理念',
+            religious_ideas: '宗教理念', humanist_ideas: '人文理念', economic_ideas: '经济理念',
+            innovativeness_ideas: '创新理念', infrastructure_ideas: '基础设施理念', expansion_ideas: '扩张理念',
+            exploration_ideas: '探索理念', trade_ideas: '贸易理念', influence_ideas: '影响理念',
+            spy_ideas: '谍报理念', court_ideas: '宫廷理念', maritime_ideas: '海运理念',
+            naval_ideas: '海军理念', aristocracy_ideas: '贵族理念', plutocracy_ideas: '财阀理念',
+            mercenary_ideas: '雇佣兵理念', theocracy_gov_ideas: '神权理念', horde_gov_ideas: '游牧理念',
+            indigenous_ideas: '土著理念'
         };
 
         const cmdIndex = {
@@ -2223,7 +2387,7 @@
         function formatTargetLabel(raw, isProv = false) {
             const t = sanitizeArg(raw);
             if (!t) return '';
-            if (/^\d+$/.test(t)) return `省份 ${t}`;
+            if (/^\d+$/.test(t)) return PROV_NAME_MAP[t] ? `${PROV_NAME_MAP[t]} (${t})` : `省份 ${t}`;
             const upper = t.toUpperCase();
             if (!isProv && COUNTRY_TAG_MAP[upper]) return `${COUNTRY_TAG_MAP[upper]} (${upper})`;
             if (!isProv) {
@@ -2282,14 +2446,14 @@
             }
             if (base === 'center_of_trade' && parts.length >= 2) {
                 const act = parts[0] === '0' ? '移除贸易中心' : `设为 ${parts[0]} 级`;
-                return compactNote(`${name} · 省份 ${parts[1]} ${act}`);
+                return compactNote(`${name} · ${formatTargetLabel(parts[1], true)} ${act}`);
             }
             if (['add_prosperity', 'add_devastation', 'add_local_autonomy', 'add_baseunrest'].includes(base) && parts.length >= 2) {
-                return compactNote(`${name} · 省份 ${parts[0]} (${parts[1]})`);
+                return compactNote(`${name} · ${formatTargetLabel(parts[0], true)} (${parts[1]})`);
             }
             if (base === 'embrace' && parts.length >= 1) {
                 const inst = parts[1] ? (INSTITUTION_MAP[parts[1].toLowerCase()] || parts[1]) : '全部思潮';
-                return compactNote(`${name} · 省份 ${parts[0]} · ${inst}`);
+                return compactNote(`${name} · ${formatTargetLabel(parts[0], true)} · ${inst}`);
             }
             if (base === 'colonize' && COLONIAL_REGION_MAP[rawArg.toLowerCase()]) {
                 return compactNote(`殖民大区 · ${COLONIAL_REGION_MAP[rawArg.toLowerCase()]}`);
@@ -2307,6 +2471,11 @@
                 const est = ESTATE_MAP[parts[0].toLowerCase()] || parts[0];
                 const numStr = /^\d+(\.\d+)?$/.test(parts[1]) ? `+${parts[1]}` : parts[1];
                 return compactNote(`${name} · ${est} (${numStr})`);
+            }
+            if (base === 'add_idea_group' && parts.length >= 1) {
+                const ideaName = IDEA_GROUP_MAP[parts[0].toLowerCase()] || parts[0];
+                const tgt = parts[1] ? ` · ${formatTargetLabel(parts[1])}` : '';
+                return compactNote(`${name} · ${ideaName}${tgt}`);
             }
             if (base === 'add_liberty_desire' && parts.length >= 1) {
                 const tgt = parts[1] ? ` · ${formatTargetLabel(parts[1])}` : '（本国）';
@@ -2506,7 +2675,7 @@
             if ((item.inputType === 'tag' || item.inputType === 'optional_tag') && globalTag) {
                 return { val: globalTag, isGlobal: true };
             }
-            if ((item.inputType === 'province' || item.inputType === 'optional_prov') && globalProv) {
+            if ((item.inputType === 'province' || item.inputType === 'optional_prov' || item.inputType === 'embrace_pair') && globalProv) {
                 return { val: globalProv, isGlobal: true };
             }
             if (item.inputType === 'prov_pair' && globalProv && item.pairDefault) {
@@ -2558,7 +2727,17 @@
         function syncPresetChips(item) {
             if (!item.presetChips.length) return;
             const cur = sanitizeArg(item.input.value);
-            item.presetChips.forEach((c) => c.classList.toggle('is-active', c.dataset.val === cur));
+            const parts = cur.split(' ').filter(Boolean);
+            item.presetChips.forEach((c) => {
+                const v = c.dataset.val || '';
+                let active = v === cur;
+                if (!active && (item.inputType === 'estate_pair' || item.inputType === 'cb_pair') && parts[0]) {
+                    active = parts[0].toLowerCase() === v.toLowerCase();
+                } else if (!active && item.inputType === 'embrace_pair' && parts[0]) {
+                    active = v === '' ? parts.length === 1 : (parts[1] || '').toLowerCase() === v.toLowerCase();
+                }
+                c.classList.toggle('is-active', active);
+            });
         }
 
         function validateCardArg(item, val) {
@@ -2592,7 +2771,7 @@
             if (item.inputType === 'optional_prov' && !/^\d+$/.test(val)) {
                 return `「${item.name}」需要填写纯数字省份 ID (如 151)`;
             }
-            if (item.inputType === 'province') {
+            if (item.inputType === 'province' || item.inputType === 'embrace_pair') {
                 const re = item.allowExtraArgs ? /^[a-zA-Z0-9_]+(\s+[a-zA-Z0-9_-]+)*$/ : /^\d+$/;
                 if (!re.test(val)) {
                     return item.allowExtraArgs
@@ -2680,6 +2859,9 @@
                     placeholder = '可选：国家代码 (支持全局联动)';
                 } else if (it === 'optional_prov') {
                     placeholder = '可选：省份ID (留空则随机生成)';
+                } else if (it === 'embrace_pair') {
+                    inputRequired = true;
+                    placeholder = '必填：省份ID [可选思潮名] (如 151 new_world_i)';
                 } else if (it === 'prov_pair') {
                     inputRequired = true;
                     placeholder = `必填：省份ID 数值 (如 151 ${trait.pairDefault || 100})`;
@@ -2710,6 +2892,7 @@
 
             const card = document.createElement('article');
             card.className = 'trait-card';
+            card.title = `${trait.name}：${trait.effect}`;
 
             // Header
             const header = document.createElement('div');
@@ -2786,17 +2969,30 @@
             if (presets.length > 0) {
                 const presetRow = document.createElement('div');
                 presetRow.className = 'preset-row';
-                presets.forEach((p) => {
+                const COLLAPSE_LIMIT = 6;
+                const shouldCollapse = presets.length > COLLAPSE_LIMIT;
+                presets.forEach((p, idx) => {
                     const chip = document.createElement('button');
                     chip.type = 'button';
-                    chip.className = 'preset-chip';
+                    chip.className = 'preset-chip' + (shouldCollapse && idx >= COLLAPSE_LIMIT ? ' is-extra-hidden' : '');
                     const isObj = typeof p !== 'string';
                     chip.textContent = isObj ? p.label : p;
                     chip.dataset.val = isObj ? p.val : p;
+                    if (shouldCollapse && idx >= COLLAPSE_LIMIT) chip.dataset.extraChip = '1';
                     if (chip.dataset.val === '') chip.classList.add('is-active');
                     presetRow.appendChild(chip);
                     presetChips.push(chip);
                 });
+                if (shouldCollapse) {
+                    const moreBtn = document.createElement('button');
+                    moreBtn.type = 'button';
+                    moreBtn.className = 'preset-more-btn';
+                    moreBtn.dataset.togglePresets = '1';
+                    moreBtn.dataset.total = String(presets.length);
+                    moreBtn.setAttribute('aria-expanded', 'false');
+                    moreBtn.textContent = `展开全部 (${presets.length})`;
+                    presetRow.appendChild(moreBtn);
+                }
                 footer.appendChild(presetRow);
             }
 
@@ -2990,7 +3186,7 @@
                 renderComboDock();
                 for (let i = 0; i < cards.length; i++) {
                     const item = cards[i];
-                    if (['tag', 'optional_tag', 'province', 'optional_prov', 'prov_pair', 'cot_pair'].includes(item.inputType) || item.isReligion) {
+                    if (['tag', 'optional_tag', 'province', 'optional_prov', 'prov_pair', 'embrace_pair', 'cot_pair'].includes(item.inputType) || item.isReligion) {
                         updatePreview(item);
                     }
                 }
@@ -3047,22 +3243,170 @@
                 updateDisplay();
             }
 
+            // === Compact List Mode ===
+            const toggleCompactBtn = document.getElementById('toggleCompactBtn');
+            const compactBtnText = document.getElementById('compactBtnText');
+            let isCompactMode = loadStorage(STORAGE_KEYS.compact, false) === true;
+
+            function applyCompactMode(enabled, persist = true) {
+                isCompactMode = Boolean(enabled);
+                document.body.classList.toggle('is-compact', isCompactMode);
+                toggleCompactBtn.classList.toggle('is-accent', isCompactMode);
+                toggleCompactBtn.setAttribute('aria-pressed', String(isCompactMode));
+                compactBtnText.textContent = isCompactMode ? '卡片视图' : '紧凑列表';
+                if (persist) saveStorage(STORAGE_KEYS.compact, isCompactMode);
+            }
+            toggleCompactBtn.addEventListener('click', () => {
+                applyCompactMode(!isCompactMode, true);
+                showToast(isCompactMode ? '已切换至紧凑列表模式（适合双屏/窄窗）' : '已切换回完整卡片视图');
+            });
+            applyCompactMode(isCompactMode, false);
+
+            // === Recent Used Targets (Tags & Provinces) Quick Switch Bar ===
+            const recentTargetsBar = document.getElementById('recentTargetsBar');
+            const rawRecent = loadStorage(STORAGE_KEYS.recentTargets, { tags: [], provs: [] });
+            let recentTargets = {
+                tags: Array.isArray(rawRecent && rawRecent.tags)
+                    ? rawRecent.tags.map(sanitizeTag).filter((x) => x.length >= 2).slice(0, 6)
+                    : [],
+                provs: Array.isArray(rawRecent && rawRecent.provs)
+                    ? rawRecent.provs.map(sanitizeProv).filter(Boolean).slice(0, 6)
+                    : []
+            };
+
+            function renderRecentTargets() {
+                const hasAny = recentTargets.tags.length > 0 || recentTargets.provs.length > 0;
+                recentTargetsBar.classList.toggle('is-visible', hasAny);
+                if (!hasAny) {
+                    recentTargetsBar.replaceChildren();
+                    return;
+                }
+                const frag = document.createDocumentFragment();
+                if (recentTargets.tags.length > 0) {
+                    const grp = document.createElement('div');
+                    grp.className = 'recent-targets-group';
+                    const lbl = document.createElement('span');
+                    lbl.className = 'recent-targets-label';
+                    lbl.textContent = '常用 Tag：';
+                    grp.appendChild(lbl);
+                    recentTargets.tags.forEach((t) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'recent-chip' + (globalLinkEnabled && globalTag === t ? ' is-active' : '');
+                        btn.dataset.quickTag = t;
+                        const cn = COUNTRY_TAG_MAP[t] || '';
+                        const code = document.createElement('code');
+                        code.textContent = t;
+                        if (cn) btn.append(document.createTextNode(cn + ' '), code);
+                        else btn.appendChild(code);
+                        grp.appendChild(btn);
+                    });
+                    frag.appendChild(grp);
+                }
+                if (recentTargets.provs.length > 0) {
+                    const grp = document.createElement('div');
+                    grp.className = 'recent-targets-group';
+                    const lbl = document.createElement('span');
+                    lbl.className = 'recent-targets-label';
+                    lbl.textContent = '常用省：';
+                    grp.appendChild(lbl);
+                    recentTargets.provs.forEach((p) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'recent-chip is-prov' + (globalLinkEnabled && globalProv === p ? ' is-active' : '');
+                        btn.dataset.quickProv = p;
+                        const cn = PROV_NAME_MAP[p] || '';
+                        const code = document.createElement('code');
+                        code.textContent = p;
+                        if (cn) btn.append(document.createTextNode(cn + ' '), code);
+                        else btn.appendChild(code);
+                        grp.appendChild(btn);
+                    });
+                    frag.appendChild(grp);
+                }
+                const clearBtn = document.createElement('button');
+                clearBtn.type = 'button';
+                clearBtn.className = 'tool-btn is-ghost';
+                clearBtn.style.cssText = 'padding:0.12rem 0.45rem;font-size:11px;margin-left:auto;';
+                clearBtn.dataset.clearRecent = '1';
+                clearBtn.textContent = '清除记录';
+                frag.appendChild(clearBtn);
+                recentTargetsBar.replaceChildren(frag);
+            }
+
+            function recordRecentTag(raw) {
+                const t = sanitizeTag(raw);
+                if (!/^[A-Z0-9_]{2,6}$/.test(t)) return;
+                recentTargets.tags = [t, ...recentTargets.tags.filter((x) => x !== t)].slice(0, 6);
+                saveStorage(STORAGE_KEYS.recentTargets, recentTargets);
+                renderRecentTargets();
+            }
+
+            function recordRecentProv(raw) {
+                const p = sanitizeProv(raw);
+                if (!/^\d+$/.test(p)) return;
+                recentTargets.provs = [p, ...recentTargets.provs.filter((x) => x !== p)].slice(0, 6);
+                saveStorage(STORAGE_KEYS.recentTargets, recentTargets);
+                renderRecentTargets();
+            }
+
+            recentTargetsBar.addEventListener('click', (e) => {
+                if (e.target.closest('[data-clear-recent]')) {
+                    recentTargets = { tags: [], provs: [] };
+                    saveStorage(STORAGE_KEYS.recentTargets, recentTargets);
+                    renderRecentTargets();
+                    return;
+                }
+                const tBtn = e.target.closest('[data-quick-tag]');
+                if (tBtn) {
+                    const t = tBtn.dataset.quickTag;
+                    globalTagInput.value = t;
+                    globalTag = t;
+                    globalLinkEnabled = true;
+                    refreshGlobalLinkedPreviews();
+                    renderRecentTargets();
+                    showToast(`全局国家已切为 ${formatTargetLabel(t)}`);
+                    return;
+                }
+                const pBtn = e.target.closest('[data-quick-prov]');
+                if (pBtn) {
+                    const p = pBtn.dataset.quickProv;
+                    globalProvInput.value = p;
+                    globalProv = p;
+                    globalLinkEnabled = true;
+                    refreshGlobalLinkedPreviews();
+                    renderRecentTargets();
+                    showToast(`全局省份已切为 ${formatTargetLabel(p, true)}`);
+                }
+            });
+
             // Global Tag / Province inputs with automatic sanitization
             globalTagInput.addEventListener('input', () => {
                 const clean = sanitizeTag(globalTagInput.value);
                 if (globalTagInput.value !== clean) globalTagInput.value = clean;
                 globalTag = clean;
                 refreshGlobalLinkedPreviews();
+                renderRecentTargets();
+            });
+            globalTagInput.addEventListener('blur', () => { if (globalTag.length >= 2) recordRecentTag(globalTag); });
+            globalTagInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && globalTag.length >= 2) { recordRecentTag(globalTag); globalTagInput.blur(); }
             });
             globalProvInput.addEventListener('input', () => {
                 const clean = sanitizeProv(globalProvInput.value);
                 if (globalProvInput.value !== clean) globalProvInput.value = clean;
                 globalProv = clean;
                 refreshGlobalLinkedPreviews();
+                renderRecentTargets();
+            });
+            globalProvInput.addEventListener('blur', () => { if (globalProv) recordRecentProv(globalProv); });
+            globalProvInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && globalProv) { recordRecentProv(globalProv); globalProvInput.blur(); }
             });
             toggleGlobalLinkBtn.addEventListener('click', () => {
                 globalLinkEnabled = !globalLinkEnabled;
                 refreshGlobalLinkedPreviews();
+                renderRecentTargets();
                 showToast(globalLinkEnabled ? '已开启全局目标联动' : '已暂停全局联动（所有卡片默认仅作用本国）');
             });
             clearGlobalBtn.addEventListener('click', () => {
@@ -3071,6 +3415,7 @@
                 globalTag = '';
                 globalProv = '';
                 refreshGlobalLinkedPreviews();
+                renderRecentTargets();
                 showToast('已清空全局目标参数');
             });
 
@@ -3130,6 +3475,19 @@
                 const item = cardMap.get(cardEl);
                 if (!item) return;
 
+                // Expand/collapse extra preset chips
+                const morePresetsBtn = e.target.closest('[data-toggle-presets]');
+                if (morePresetsBtn) {
+                    const expanded = morePresetsBtn.getAttribute('aria-expanded') === 'true';
+                    const next = !expanded;
+                    morePresetsBtn.setAttribute('aria-expanded', String(next));
+                    morePresetsBtn.textContent = next ? '收起' : `展开全部 (${morePresetsBtn.dataset.total})`;
+                    item.presetChips.forEach((c) => {
+                        if (c.dataset.extraChip === '1') c.classList.toggle('is-extra-hidden', !next);
+                    });
+                    return;
+                }
+
                 // Preset chip (supports smart pair assembly with global Tag / Province ID)
                 const chip = e.target.closest('.preset-chip');
                 if (chip) {
@@ -3143,6 +3501,17 @@
                             return;
                         }
                         item.input.value = `${prov} ${rawVal}`;
+                    } else if (item.inputType === 'embrace_pair') {
+                        const prov = (/^\d+$/.test(curParts[0] || '') ? curParts[0] : '') || (globalLinkEnabled ? globalProv : '');
+                        if (!prov) {
+                            item.input.focus();
+                            showToast('请先输入省份 ID（或在顶部设置全局省份 ID）', true);
+                            return;
+                        }
+                        item.input.value = rawVal ? `${prov} ${rawVal}` : prov;
+                    } else if (item.inputType === 'estate_pair') {
+                        const curNum = (curParts[1] && /^-?\d+(\.\d+)?$/.test(curParts[1])) ? curParts[1] : '50';
+                        item.input.value = `${rawVal} ${curNum}`;
                     } else if (item.inputType === 'cot_pair') {
                         const prov = (/^\d+$/.test(curParts[1] || '') ? curParts[1] : '') || (globalLinkEnabled ? globalProv : '');
                         if (!prov) {
@@ -3216,6 +3585,20 @@
                         showToast(errMsg, true);
                         return;
                     }
+                    if (val) {
+                        if (item.inputType === 'tag' || item.inputType === 'optional_tag') {
+                            recordRecentTag(val.split(' ')[0]);
+                        } else if (['province', 'optional_prov', 'prov_pair', 'embrace_pair'].includes(item.inputType)) {
+                            const pToken = val.split(' ')[0];
+                            if (/^\d+$/.test(pToken)) recordRecentProv(pToken);
+                        } else if (item.inputType === 'cot_pair') {
+                            const pToken = val.split(' ')[1];
+                            if (/^\d+$/.test(pToken || '')) recordRecentProv(pToken);
+                        } else if (item.isReligion) {
+                            if (/^\d+$/.test(val)) recordRecentProv(val);
+                            else recordRecentTag(val);
+                        }
+                    }
                     handleCopyButton(item.preview.textContent, copyBtn, formatItemNote(item, val));
                 }
             });
@@ -3244,16 +3627,24 @@
                 ov.addEventListener('click', (e) => { if (e.target === ov) closeAllModals(); });
             });
 
-            // === Country Tag Drawer (Full 1.37 Database + Region Filter + Ranked Search + Chunked Render) ===
+            // === Country Tag & Hot Provinces Dual-Tab Drawer ===
             const tagListEl = document.getElementById('tagList');
             const tagSearchInput = document.getElementById('tagSearchInput');
+            const drawerModeTabs = document.getElementById('drawerModeTabs');
+            const drawerModeBtns = Array.from(drawerModeTabs.querySelectorAll('.drawer-mode-btn'));
+            const tagDynHint = document.getElementById('tagDynHint');
             const tagRegionBar = document.getElementById('tagRegionBar');
             const tagRegionBtns = Array.from(tagRegionBar.querySelectorAll('.tag-region-btn'));
+            const provCatBar = document.getElementById('provCatBar');
+            const provCatBtns = Array.from(provCatBar.querySelectorAll('[data-prov-cat]'));
             const tagStatsEl = document.getElementById('tagStats');
             const TAG_PAGE_SIZE = 100;
+            let currentDrawerMode = 'country'; // 'country' | 'province'
             let currentTagRegion = 'all';
+            let currentProvCat = 'all';
             let currentTagLimit = TAG_PAGE_SIZE;
             let currentFilteredTags = COUNTRY_TAGS;
+            let currentFilteredProvs = HOT_PROVINCES;
 
             function scoreTagMatch(c, q) {
                 if (c.tagLower === q) return 0;
@@ -3262,6 +3653,16 @@
                 if (c.cnLower.includes(q) || c.enLower.includes(q) || c.tagLower.includes(q)) return 3;
                 if (c.searchStr.includes(q)) return 4;
                 if (q.length >= 2 && isSubsequence(q, c.searchStr)) return 5;
+                return -1;
+            }
+
+            function scoreProvMatch(p, q) {
+                if (p.id === q) return 0;
+                if (p.cnLower === q || p.enLower === q) return 1;
+                if (p.id.startsWith(q) || p.cnLower.startsWith(q) || p.enLower.startsWith(q)) return 2;
+                if (p.cnLower.includes(q) || p.enLower.includes(q) || p.note.toLowerCase().includes(q)) return 3;
+                if (p.searchStr.includes(q)) return 4;
+                if (q.length >= 2 && isSubsequence(q, p.searchStr)) return 5;
                 return -1;
             }
 
@@ -3302,9 +3703,100 @@
                 return row;
             }
 
-            function renderTagList(query, resetLimit = true) {
-                if (resetLimit) currentTagLimit = TAG_PAGE_SIZE;
+            function buildProvRow(p) {
+                const row = document.createElement('div');
+                row.className = 'tag-item';
+                const code = document.createElement('span');
+                code.className = 'tag-code is-prov-code';
+                code.textContent = p.id;
+                const info = document.createElement('div');
+                info.className = 'tag-info';
+                const cn = document.createElement('div');
+                cn.className = 'tag-cn';
+                cn.textContent = `${p.cn} (${p.en})`;
+                const meta = document.createElement('div');
+                meta.className = 'tag-meta';
+                meta.textContent = `${p.catLabel} · ${p.note}`;
+                info.append(cn, meta);
+
+                const btns = document.createElement('div');
+                btns.className = 'tag-btns';
+                const setBtn = document.createElement('button');
+                setBtn.type = 'button';
+                setBtn.className = 'tool-btn is-accent';
+                setBtn.style.cssText = 'padding:0.28rem 0.55rem;font-size:11.5px;';
+                setBtn.textContent = '设为省份';
+                setBtn.dataset.setProv = p.id;
+
+                const cpBtn = document.createElement('button');
+                cpBtn.type = 'button';
+                cpBtn.className = 'tool-btn';
+                cpBtn.style.cssText = 'padding:0.28rem 0.55rem;font-size:11.5px;';
+                cpBtn.textContent = '复制';
+                cpBtn.dataset.copyProv = p.id;
+
+                btns.append(setBtn, cpBtn);
+                row.append(code, info, btns);
+                return row;
+            }
+
+            function syncDrawerModeUI() {
+                const isProv = currentDrawerMode === 'province';
+                drawerModeBtns.forEach((b) => {
+                    const active = b.dataset.drawerMode === currentDrawerMode;
+                    b.classList.toggle('active', active);
+                    b.setAttribute('aria-selected', String(active));
+                });
+                tagDynHint.style.display = isProv ? 'none' : 'block';
+                tagRegionBar.style.display = isProv ? 'none' : 'flex';
+                provCatBar.style.display = isProv ? 'flex' : 'none';
+                tagSearchInput.placeholder = isProv
+                    ? '搜省份名 / 奇观 / 金矿 / 运河 / 数字ID (回车直选首项)'
+                    : '搜中文名 / 英文名 / 3位Tag (回车直选首项)';
+            }
+
+            function renderDrawerList(query, resetLimit = true) {
+                syncDrawerModeUI();
                 const q = (query || '').trim().toLowerCase();
+
+                if (currentDrawerMode === 'province') {
+                    const pool = currentProvCat === 'all'
+                        ? HOT_PROVINCES
+                        : HOT_PROVINCES.filter((p) => p.cat === currentProvCat);
+                    if (!q) {
+                        currentFilteredProvs = pool;
+                    } else {
+                        const scored = [];
+                        for (let i = 0; i < pool.length; i++) {
+                            const s = scoreProvMatch(pool[i], q);
+                            if (s >= 0) scored.push([s, i, pool[i]]);
+                        }
+                        scored.sort((a, b) => (a[0] - b[0]) || (a[1] - b[1]));
+                        currentFilteredProvs = scored.map((x) => x[2]);
+                    }
+                    const total = currentFilteredProvs.length;
+                    const strong = document.createElement('strong');
+                    strong.textContent = String(total);
+                    tagStatsEl.replaceChildren(
+                        document.createTextNode('匹配热门省份：'),
+                        strong,
+                        document.createTextNode(' 个（其余冷门省份可在游戏内 debug_mode 悬停查看）')
+                    );
+                    if (total === 0) {
+                        const p = document.createElement('p');
+                        p.style.cssText = 'text-align:center;color:var(--text-muted);font-size:13px;padding:1.5rem 0;';
+                        p.textContent = '未找到匹配省份，可在游戏中输入 debug_mode 悬停查看任意省份 ID';
+                        tagListEl.replaceChildren(p);
+                        return;
+                    }
+                    const frag = document.createDocumentFragment();
+                    currentFilteredProvs.forEach((p) => frag.appendChild(buildProvRow(p)));
+                    tagListEl.replaceChildren(frag);
+                    return;
+                }
+
+                // Country mode
+                if (resetLimit) currentTagLimit = TAG_PAGE_SIZE;
                 const pool = currentTagRegion === 'all'
                     ? COUNTRY_TAGS
                     : (currentTagRegion === 'hot'
@@ -3362,16 +3854,38 @@
                 globalTagInput.value = tagCode;
                 globalTag = tagCode;
                 globalLinkEnabled = true;
+                recordRecentTag(tagCode);
                 refreshGlobalLinkedPreviews();
                 closeAllModals();
                 const cn = COUNTRY_TAG_MAP[tagCode] || '';
                 showToast(cn ? `全局国家代码已设为 ${cn} (${tagCode})` : `全局国家代码已设为 ${tagCode}`);
             }
 
+            function applyGlobalProv(provId) {
+                globalProvInput.value = provId;
+                globalProv = provId;
+                globalLinkEnabled = true;
+                recordRecentProv(provId);
+                refreshGlobalLinkedPreviews();
+                closeAllModals();
+                const cn = PROV_NAME_MAP[provId] || '';
+                showToast(cn ? `全局省份已设为 ${cn} (${provId})` : `全局省份 ID 已设为 ${provId}`);
+            }
+
             const openTagDrawerBtn = document.getElementById('openTagDrawerBtn');
             openTagDrawerBtn.addEventListener('click', () => {
-                renderTagList(tagSearchInput.value, true);
+                renderDrawerList(tagSearchInput.value, true);
                 openModal('tagDrawerOverlay', openTagDrawerBtn);
+                tagSearchInput.focus();
+            });
+            drawerModeTabs.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-drawer-mode]');
+                if (!btn) return;
+                const nextMode = btn.dataset.drawerMode;
+                if (nextMode === currentDrawerMode) return;
+                currentDrawerMode = nextMode;
+                tagSearchInput.value = '';
+                renderDrawerList('', true);
                 tagSearchInput.focus();
             });
             tagRegionBar.addEventListener('click', (e) => {
@@ -3381,37 +3895,65 @@
                 if (next === currentTagRegion) return;
                 tagRegionBtns.forEach((b) => b.classList.toggle('active', b === btn));
                 currentTagRegion = next;
-                renderTagList(tagSearchInput.value, true);
+                renderDrawerList(tagSearchInput.value, true);
+            });
+            provCatBar.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-prov-cat]');
+                if (!btn) return;
+                const next = btn.dataset.provCat;
+                if (next === currentProvCat) return;
+                provCatBtns.forEach((b) => b.classList.toggle('active', b === btn));
+                currentProvCat = next;
+                renderDrawerList(tagSearchInput.value, true);
             });
             let tagSearchTimer = 0;
             tagSearchInput.addEventListener('input', () => {
                 clearTimeout(tagSearchTimer);
-                tagSearchTimer = setTimeout(() => renderTagList(tagSearchInput.value, true), 80);
+                tagSearchTimer = setTimeout(() => renderDrawerList(tagSearchInput.value, true), 80);
             });
             tagSearchInput.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && currentFilteredTags.length > 0) {
-                    e.preventDefault();
-                    applyGlobalTag(currentFilteredTags[0].tag);
+                if (e.key === 'Enter') {
+                    if (currentDrawerMode === 'province' && currentFilteredProvs.length > 0) {
+                        e.preventDefault();
+                        applyGlobalProv(currentFilteredProvs[0].id);
+                    } else if (currentDrawerMode === 'country' && currentFilteredTags.length > 0) {
+                        e.preventDefault();
+                        applyGlobalTag(currentFilteredTags[0].tag);
+                    }
                 }
             });
             tagListEl.addEventListener('click', async (e) => {
                 const moreBtn = e.target.closest('[data-load-more-tags]');
                 if (moreBtn) {
                     currentTagLimit += 200;
-                    renderTagList(tagSearchInput.value, false);
+                    renderDrawerList(tagSearchInput.value, false);
                     return;
                 }
-                const setBtn = e.target.closest('[data-set-tag]');
-                if (setBtn) {
-                    applyGlobalTag(setBtn.dataset.setTag);
+                const setTagBtn = e.target.closest('[data-set-tag]');
+                if (setTagBtn) {
+                    applyGlobalTag(setTagBtn.dataset.setTag);
                     return;
                 }
-                const cpBtn = e.target.closest('[data-copy-tag]');
-                if (cpBtn) {
+                const cpTagBtn = e.target.closest('[data-copy-tag]');
+                if (cpTagBtn) {
                     try {
-                        await copyText(cpBtn.dataset.copyTag);
-                        const cn = COUNTRY_TAG_MAP[cpBtn.dataset.copyTag] || '';
-                        showToast(cn ? `已复制国家代码 ${cn} (${cpBtn.dataset.copyTag})` : `已复制国家代码 ${cpBtn.dataset.copyTag}`);
+                        await copyText(cpTagBtn.dataset.copyTag);
+                        const cn = COUNTRY_TAG_MAP[cpTagBtn.dataset.copyTag] || '';
+                        showToast(cn ? `已复制国家代码 ${cn} (${cpTagBtn.dataset.copyTag})` : `已复制国家代码 ${cpTagBtn.dataset.copyTag}`);
+                    } catch (_) { showToast('复制失败', true); }
+                    return;
+                }
+                const setProvBtn = e.target.closest('[data-set-prov]');
+                if (setProvBtn) {
+                    applyGlobalProv(setProvBtn.dataset.setProv);
+                    return;
+                }
+                const cpProvBtn = e.target.closest('[data-copy-prov]');
+                if (cpProvBtn) {
+                    try {
+                        await copyText(cpProvBtn.dataset.copyProv);
+                        const cn = PROV_NAME_MAP[cpProvBtn.dataset.copyProv] || '';
+                        showToast(cn ? `已复制省份 ID ${cn} (${cpProvBtn.dataset.copyProv})` : `已复制省份 ID ${cpProvBtn.dataset.copyProv}`);
                     } catch (_) { showToast('复制失败', true); }
                 }
             });
@@ -4165,6 +4707,7 @@
             rebuildGrid();
             hydrateHistoryNotes();
             renderHistory();
+            renderRecentTargets();
             updateEventRunnerPreview();
         }
 
