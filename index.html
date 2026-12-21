@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer">
     <meta name="color-scheme" content="dark">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://i.ibb.co data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
-    <title>EU4 控制台指令全收录 | 特质·转教·破局·速查</title>
+    <title>EU4 控制台指令全收录 | 特质·转教·破局·事件速查</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -215,6 +215,55 @@
         .debug-box { background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.1); padding: 1.1rem; border-radius: 20px; width: 100%; flex-shrink: 0; }
         @media (min-width: 768px) { .debug-box { width: 235px; } }
         .debug-code { display: inline-block; font-family: var(--font-mono); font-weight: 600; color: var(--blue); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 0.3rem 0.6rem; margin: 0.4rem 0; font-size: 13px; }
+
+
+        /* Quick Event Runner inside Events Panel */
+        .event-runner {
+            margin-top: 1rem;
+            padding: 0.8rem 0.9rem;
+            border-radius: 16px;
+            background: rgba(0, 0, 0, 0.36);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .event-runner-label { font-size: 12.5px; font-weight: 600; color: #FFD082; white-space: nowrap; }
+        .event-runner-select {
+            background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px; padding: 0.42rem 0.6rem; color: #fff; font-family: var(--font-mono); font-size: 12.5px; cursor: pointer;
+        }
+        .event-runner-select option { background: #18181b; color: #fff; }
+        .event-runner-input {
+            flex: 1; min-width: 150px;
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px; padding: 0.44rem 0.7rem; color: #fff; font-family: var(--font-mono); font-size: 12.5px;
+        }
+        .event-runner-input:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 2px rgba(255,159,10,0.25); }
+        .event-runner-input::placeholder { color: var(--text-muted); font-family: var(--font-sans); }
+        .event-runner-preview {
+            font-family: var(--font-mono); font-size: 12px; color: #A6E22E;
+            background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.07);
+            padding: 0.42rem 0.65rem; border-radius: 10px; word-break: break-all;
+        }
+
+        /* Sub-filter bar (shown in Event tab for quick sub-category filtering) */
+        .subfilter-bar {
+            display: none;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+        .subfilter-bar.is-visible { display: flex; }
+        .subfilter-btn {
+            padding: 0.32rem 0.72rem; border-radius: 999px; font-size: 12px; font-weight: 500; font-family: inherit;
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.09); color: var(--text-muted); cursor: pointer;
+            transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+        }
+        .subfilter-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+        .subfilter-btn.active { background: rgba(255,159,10,0.22); border-color: rgba(255,159,10,0.55); color: #FFD082; }
 
         /* Events Panel */
         .events-panel { border-color: rgba(255,159,10,0.28); }
@@ -519,6 +568,7 @@
                         <button type="button" class="segment-btn" data-filter="monarch" aria-pressed="false">君主特质</button>
                         <button type="button" class="segment-btn" data-filter="general" aria-pressed="false">将领特质</button>
                         <button type="button" class="segment-btn" data-filter="religion" aria-pressed="false">宗教转教</button>
+                        <button type="button" class="segment-btn" data-filter="event" aria-pressed="false">经典事件</button>
                     </div>
                 </div>
             </div>
@@ -580,7 +630,7 @@
                         </p>
                         <p class="guide-subrow">
                             <svg class="ico" style="color:var(--cyan);margin-top:3px" aria-hidden="true"><use href="#i-book"/></svg>
-                            <span><strong>思潮与宗教：</strong><code class="inline-code">embrace 省份ID</code> 不填思潮名即接纳全部思潮；<code class="inline-code">change_religion</code> 留空改本国国教，填省份 ID 或国家代码改单省/他国。</span>
+                            <span><strong>事件与宗教：</strong><code class="inline-code">event</code> 支持留空对本国触发，或联动全局/单卡国家 Tag 定向对宿敌释放（如给奥斯曼砸彗星 <code class="inline-code">event 5060 TUR</code>）；<code class="inline-code">change_religion</code> 留空改本国国教，填 ID/Tag 改单省或他国。</span>
                         </p>
                     </div>
                 </div>
@@ -602,12 +652,12 @@
                 <div class="section-head">
                     <div class="section-head-left">
                         <span class="badge-circle is-orange" aria-hidden="true"><svg class="ico"><use href="#i-award"/></svg></span>
-                        <h2 id="eventsHeading" class="eu4-subtitle" style="font-size:20px;">极品神君 & 经典破局事件</h2>
+                        <h2 id="eventsHeading" class="eu4-subtitle" style="font-size:20px;">神君快捷入口 &amp; 任意事件触发器</h2>
                     </div>
-                    <button type="button" id="toggleMoreEventsBtn" class="tool-btn is-orange" aria-expanded="false">展开更多经典事件 (3)</button>
+                    <button type="button" id="jumpToEventsBtn" class="tool-btn is-orange">浏览全部 200 条经典事件 ↓</button>
                 </div>
                 <p style="margin:0 0 1rem;font-size:13.5px;color:var(--text-muted);">
-                    神君继承人就位后，可用 <code class="inline-code is-red">die</code> 送走现任君主直接登基。
+                    神君继承人就位后，可用 <code class="inline-code is-red">die</code> 送走现任君主直接登基；完整 200 条全 DLC 事件库（朝代神君 / 历史女性与伟人顾问 / 文化理念 / 31 条商品价格 / 欧美中东大国强力 Buff / 东亚天朝日本 / 宗改与灾难启停）已收录在下方「经典事件」分类中。
                 </p>
 
                 <div class="events-grid" id="eventsGridPrimary">
@@ -639,40 +689,36 @@
                     </article>
                 </div>
 
-                <div class="events-grid events-extra" id="eventsGridExtra">
-                    <article class="event-card">
-                        <h3 class="event-title"><svg class="ico" style="color:var(--cyan)"><use href="#i-flag"/></svg>伊比利亚婚礼</h3>
-                        <p class="event-desc">卡斯蒂利亚联统阿拉贡的经典历史事件。</p>
-                        <div class="event-codebar">
-                            <code class="event-code">event flavor_spa.3716</code>
-                            <button type="button" class="event-copy-btn" data-copy="event flavor_spa.3716" aria-label="复制 event flavor_spa.3716"><svg class="ico"><use href="#i-copy"/></svg></button>
-                        </div>
-                    </article>
-
-                    <article class="event-card">
-                        <h3 class="event-title"><svg class="ico" style="color:var(--cyan)"><use href="#i-flag"/></svg>勃艮第继承危机</h3>
-                        <p class="event-desc">建议先 <code class="inline-code">tag BUR</code> 切换勃艮第后再触发，以决定联统归属。</p>
-                        <div class="event-codebar">
-                            <code class="event-code">event incidents_bur_inheritance.1</code>
-                            <button type="button" class="event-copy-btn" data-copy="event incidents_bur_inheritance.1" aria-label="复制 event incidents_bur_inheritance.1"><svg class="ico"><use href="#i-copy"/></svg></button>
-                        </div>
-                    </article>
-
-                    <article class="event-card">
-                        <h3 class="event-title"><svg class="ico" style="color:var(--cyan)"><use href="#i-crown"/></svg>官僚阴谋</h3>
-                        <p class="event-desc">经典政体变更事件（Scheming Bureaucracy）。</p>
-                        <div class="event-codebar">
-                            <code class="event-code">event 9462</code>
-                            <button type="button" class="event-copy-btn" data-copy="event 9462" aria-label="复制 event 9462"><svg class="ico"><use href="#i-copy"/></svg></button>
-                        </div>
-                    </article>
+                <div class="event-runner" aria-label="任意事件快速拼接器">
+                    <span class="event-runner-label">任意事件速拼：</span>
+                    <select id="eventRunnerMode" class="event-runner-select" aria-label="选择触发或测试模式">
+                        <option value="event">event (强制触发)</option>
+                        <option value="testevent">testevent (仅测条件)</option>
+                    </select>
+                    <input id="eventRunnerId" type="text" autocomplete="off" spellcheck="false" maxlength="64" placeholder="输入事件 ID (如 flavor_spa.3716 或 5060)" class="event-runner-input">
+                    <input id="eventRunnerTarget" type="text" autocomplete="off" spellcheck="false" maxlength="10" placeholder="可选：Tag/省份ID (自动联动全局Tag)" class="event-runner-input" style="max-width:210px;">
+                    <code id="eventRunnerPreview" class="event-runner-preview">event &lt;事件ID&gt;</code>
+                    <button type="button" id="eventRunnerCopyBtn" class="tool-btn is-accent" style="padding:0.44rem 0.85rem;">
+                        <svg class="ico"><use href="#i-copy"/></svg> <span class="btn-text">复制指令</span>
+                    </button>
                 </div>
             </div>
         </section>
 
         <div class="results-bar">
             <span class="results-count" id="resultsCount" aria-live="polite"></span>
-            <span style="font-size:12px;">支持搜索「蓝点 / 红点 / 绿点 / 包围网 / 天命 / 换国 / 思潮 / 联统」等社区黑话</span>
+            <span style="font-size:12px;">支持搜索「蓝点 / 君主buff / 商品价格 / 希南 / 腓特烈 / 孝庄 / 彗星 / 宫廷与国家 / 炸明」等关键词</span>
+        </div>
+
+        <div id="eventSubfilterBar" class="subfilter-bar" role="group" aria-label="按事件子类型筛选">
+            <button type="button" class="subfilter-btn active" data-subfilter="all">全部事件 (200)</button>
+            <button type="button" class="subfilter-btn" data-subfilter="ev_ruler">神君与朝代 (26)</button>
+            <button type="button" class="subfilter-btn" data-subfilter="ev_great">女性与伟人顾问 (17)</button>
+            <button type="button" class="subfilter-btn" data-subfilter="ev_buff">通用·文化·理念 (32)</button>
+            <button type="button" class="subfilter-btn" data-subfilter="ev_price">商品价格变动 (31)</button>
+            <button type="button" class="subfilter-btn" data-subfilter="ev_euro">欧美中东大国 (44)</button>
+            <button type="button" class="subfilter-btn" data-subfilter="ev_asia">东亚特色 (24)</button>
+            <button type="button" class="subfilter-btn" data-subfilter="ev_rel_dis">宗改·殖民·灾难 (26)</button>
         </div>
 
         <section class="traits-grid" id="traitsGrid" aria-label="控制台指令列表"></section>
@@ -742,6 +788,7 @@
                             <option value="monarch">君主特质</option>
                             <option value="general">将领特质</option>
                             <option value="religion">宗教转教</option>
+                            <option value="event">经典事件</option>
                         </select>
                     </div>
                     <div class="form-row">
@@ -795,12 +842,12 @@
         const MAX_IMPORT_BYTES = 512 * 1024;
         const MAX_CUSTOM_ITEMS = 200;
         const MAX_FAV_ITEMS = 500;
-        const VALID_TYPES = new Set(['breakthrough', 'monarch', 'general', 'religion']);
-        const VALID_INPUTS = new Set(['none', 'number', 'tag', 'optional_tag', 'province']);
+        const VALID_TYPES = new Set(['breakthrough', 'monarch', 'general', 'religion', 'event']);
+        const VALID_INPUTS = new Set(['none', 'number', 'tag', 'optional_tag', 'province', 'text']);
         const SAFE_CUSTOM_ID_RE = /^custom_[a-zA-Z0-9_-]{1,40}$/;
 
         const BUILTIN_DATA = [
-            // === 实用破局 & 资源（81条，按官方 Wiki 核对）===
+            // === 实用破局 & 资源（80条，按官方 Wiki 核对）===
             { name: "AI无条件接受", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "附庸、要地、联统、和谈等 AI 强制同意 (再次输入关闭)", cmd: "yesman", inputType: "none", alias: "ym 同意 和谈 附庸" },
             { name: "极速殖民", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "殖民者到达次日直接完工并加核 (注意：对 AI 同样生效)", cmd: "fast_colonize", inputType: "none", alias: "fc 殖民 秒殖" },
             { name: "消除未探索区域", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "驱散全地图黑云，开启/关闭全图视野", cmd: "ti", inputType: "none", alias: "全图 开图 地图 黑云" },
@@ -851,8 +898,7 @@
             { name: "战争中占领省份", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "改变省份当前占领控制者 (不影响和平归属)", cmd: "control", inputType: "province", alias: "控制 占领 涂色" },
             { name: "添加宣称", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "为指定省份添加普通宣称", cmd: "add_claim", inputType: "province", alias: "宣称 假宣称 造宣称" },
             { name: "添加永久宣称", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "为指定省份添加永久宣称 (减造核花费与时间)", cmd: "add_permanent_claim", inputType: "province", alias: "永宣 永久宣称" },
-            { name: "殖民指定省份/大区", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "直接殖民并加核 (也可填殖民大区名如 colonial_canada)", cmd: "colonize", inputType: "province", allowExtraArgs: true, alias: "殖民 殖民领 新大陆" },
-            { name: "直接割走整个殖民区", type: "breakthrough", subtype: "breakthrough", polarity: "neutral", effect: "输入殖民大区代码一键殖民整片区域 (留空默认需手动填)", cmd: "colonize", inputType: "none", presets: ["colonial_eastern_america", "colonial_mexico", "colonial_brazil", "colonial_peru", "colonial_the_carribean", "colonial_canada"], alias: "殖民区 新大陆" },
+            { name: "殖民指定省份/大区", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "直接殖民并加核 (填省份ID，或点胶囊一键殖民整片殖民大区)", cmd: "colonize", inputType: "province", allowExtraArgs: true, presets: ["colonial_eastern_america", "colonial_mexico", "colonial_brazil", "colonial_peru", "colonial_the_carribean", "colonial_canada"], alias: "殖民 殖民领 殖民区 新大陆" },
             { name: "开启/关闭指定国 AI", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "冻结或恢复 AI 行动 (留空冻结全世界，填 Tag 针对单国)", cmd: "ai", inputType: "optional_tag", alias: "冻结 暂停ai 关ai" },
             { name: "AI 视野调试", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "开启后悬停可查看 AI 对外交提案的详细评分与想法", cmd: "aiview", inputType: "none", alias: "ai评分 调试" },
             { name: "吞并全世界 (整活)", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "一键直接吞并地球上所有国家 (极度卡顿，慎用)", cmd: "annex_all", inputType: "none", alias: "球长 wc 一统" },
@@ -864,17 +910,17 @@
             { name: "调整省份自治度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增减省份自治度 (填：省份ID 负数降自治，如 151 -100)", cmd: "add_local_autonomy", inputType: "province", allowExtraArgs: true, alias: "自治度 降自治" },
             { name: "改变省份动乱度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "为省份增减基础动乱 (填：省份ID 数值)", cmd: "add_baseunrest", inputType: "province", allowExtraArgs: true, alias: "叛乱 动乱" },
             { name: "刷满所有陆军操练度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "直接设置全国所有部队的操练度 (0~100)", cmd: "army_drill", inputType: "number", presets: ["100", "0"], alias: "操练度 练兵 drill" },
-            { name: "添加宣战理由 (CB)", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "格式：CB代码 目标Tag (如 cb_conquest FRA)", cmd: "add_cb", inputType: "optional_tag", alias: "cb 宣战 借口 理由" },
+            { name: "添加宣战理由 (CB)", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "格式：CB代码 目标Tag (如 cb_conquest FRA)", cmd: "add_cb", inputType: "text", presets: ["cb_conquest ", "cb_vassalize_mission ", "cb_restore_personal_union "], alias: "cb 宣战 借口 理由" },
             { name: "增加好感度", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "大幅增加目标国家对你的外交关系好感度", cmd: "add_opinion", inputType: "tag", alias: "好感 关系 外交" },
             { name: "减少附庸独立倾向", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "增减所有附庸的独立倾向 (填负数如 -100)", cmd: "add_liberty_desire", inputType: "number", presets: ["-50", "-100", "100"], alias: "独立倾向 忠诚 ld" },
-            { name: "添加阶层忠诚度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "格式：阶层代码 数值 (如 estate_nobles 50)", cmd: "add_loyalty", inputType: "none", presets: ["estate_nobles 50", "estate_burghers 50", "estate_church 50"], alias: "阶层 忠诚 贵族 市民 教士" },
+            { name: "添加阶层忠诚度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "格式：阶层代码 数值 (如 estate_nobles 50)", cmd: "add_loyalty", inputType: "text", presets: ["estate_nobles 50", "estate_burghers 50", "estate_church 50"], alias: "阶层 忠诚 贵族 市民 教士" },
             { name: "调整王室领地占比", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "直接增加或减少王室领地百分比 (如 20)", cmd: "crownland", inputType: "number", presets: ["20", "50", "100"], alias: "王领 王室领地 土地" },
-            { name: "瞬间解锁理念组", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "直接添加指定理念组 (如 quantity_ideas)", cmd: "add_idea_group", inputType: "none", presets: ["quantity_ideas", "quality_ideas", "offensive_ideas", "administrative_ideas", "diplomatic_ideas"], alias: "理念 解锁理念 理念组" },
+            { name: "瞬间解锁理念组", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "直接添加指定理念组 (如 quantity_ideas)", cmd: "add_idea_group", inputType: "text", presets: ["quantity_ideas", "quality_ideas", "offensive_ideas", "administrative_ideas", "diplomatic_ideas"], alias: "理念 解锁理念 理念组" },
             { name: "设置游戏时代", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "0=地理大发现, 1=宗教改革, 2=专制主义, 3=革命", cmd: "age", inputType: "number", presets: ["0", "1", "2", "3"], alias: "时代 切换时代" },
             { name: "修改君主年龄", type: "breakthrough", subtype: "monarch", polarity: "neutral", effect: "直接设置当前君主的年龄 (如 15)", cmd: "age_ruler", inputType: "number", presets: ["15", "20", "30"], alias: "年龄 返老还童" },
             { name: "修改继承人年龄", type: "breakthrough", subtype: "monarch", polarity: "neutral", effect: "直接设置当前继承人的年龄 (填 15 立刻成年)", cmd: "age_heir", inputType: "number", presets: ["15", "18", "25"], alias: "成年 继承人年龄" },
-            { name: "生成极品陆军将领", type: "breakthrough", subtype: "army", polarity: "pos", effect: "按 火力 冲击 机动 围城 顺序生成将领 (最高 6 6 6 6)", cmd: "leader", inputType: "none", presets: ["6 6 6 6", "6 6 6 2", "0 6 6 0"], alias: "将领 刷将 神将 6666" },
-            { name: "生成极品海军提督", type: "breakthrough", subtype: "navy", polarity: "pos", effect: "按 火力 冲击 机动 围城 顺序生成提督 (最高 6 6 6 6)", cmd: "admiral", inputType: "none", presets: ["6 6 6 6", "6 6 6 0"], alias: "提督 海军将领 刷将" },
+            { name: "生成极品陆军将领", type: "breakthrough", subtype: "army", polarity: "pos", effect: "按 火力 冲击 机动 围城 顺序生成将领 (最高 6 6 6 6)", cmd: "leader", inputType: "text", presets: ["6 6 6 6", "6 6 6 2", "0 6 6 0"], alias: "将领 刷将 神将 6666" },
+            { name: "生成极品海军提督", type: "breakthrough", subtype: "navy", polarity: "pos", effect: "按 火力 冲击 机动 围城 顺序生成提督 (最高 6 6 6 6)", cmd: "admiral", inputType: "text", presets: ["6 6 6 6", "6 6 6 0"], alias: "提督 海军将领 刷将" },
             { name: "锁定战斗骰子点数", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "填 0~9 锁定双方战斗骰子，填 -1 恢复正常随机", cmd: "combat_dice", inputType: "number", presets: ["9", "0", "-1"], alias: "骰子 战斗 必赢 9点" },
             { name: "增加天主教教廷影响力", type: "breakthrough", subtype: "religion", polarity: "pos", effect: "为天主教国家增加教廷影响力 (留空需填Tag)", cmd: "add_pi", inputType: "optional_tag", alias: "教廷 教宗 影响力" },
             { name: "添加红衣主教", type: "breakthrough", subtype: "religion", polarity: "pos", effect: "为天主教国家增加 1 名新的红衣主教", cmd: "add_cardinal", inputType: "none", alias: "红衣主教 主教 教廷" },
@@ -883,7 +929,7 @@
             { name: "增加神权/印地权威", type: "breakthrough", subtype: "religion", polarity: "pos", effect: "为印地教国家增加权威 (Inti)", cmd: "authority", inputType: "number", presets: ["100"], alias: "印地 印加 权威" },
             { name: "清空控制台屏幕", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "清空控制台窗口的历史输出文字", cmd: "clear", inputType: "none", alias: "清屏 cls" },
             { name: "触发自动存档", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "立刻执行一次游戏自动保存", cmd: "autosave", inputType: "none", alias: "存档 保存 save" },
-            { name: "修改当前游戏日期", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "格式 yyyy.mm.dd (如 1500.1.1，小心触发大量事件)", cmd: "date", inputType: "none", presets: ["1450.1.1", "1500.1.1", "1600.1.1", "1700.1.1"], alias: "时间 日期 穿越" },
+            { name: "修改当前游戏日期", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "格式 yyyy.mm.dd (如 1500.1.1，小心触发大量事件)", cmd: "date", inputType: "text", presets: ["1450.1.1", "1500.1.1", "1600.1.1", "1700.1.1"], alias: "时间 日期 穿越" },
             { name: "召唤扬·马延 (彩蛋)", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "警告！在指定省份刷出超级北极熊帝国扬·马延", cmd: "bearhaslanded", inputType: "province", alias: "彩蛋 北极熊 扬马延 熊" },
 
             // === 君主特质（47条，已按官方 Wiki 校准）===
@@ -987,7 +1033,209 @@
             { name: "澳洲梦幻", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组 (阿切林加)", cmd: "dreamtime", alias: "澳洲" },
             { name: "北欧泛灵", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组 (隐藏)", cmd: "norse_pagan_reformed", alias: "维京 北欧" },
             { name: "祆教 (拜火)", type: "religion", subtype: "religion", polarity: "neutral", effect: "祆教组", cmd: "zoroastrian", alias: "拜火教 波斯" },
-            { name: "犹太教", type: "religion", subtype: "religion", polarity: "neutral", effect: "犹太教组", cmd: "jewish", alias: "以色列" }
+            { name: "犹太教", type: "religion", subtype: "religion", polarity: "neutral", effect: "犹太教组", cmd: "jewish", alias: "以色列" },
+
+            // === 经典可复制事件库（200条全DLC，按 EU4 官方 Wiki 逐条核对）===
+            {"name": "闪耀的星 (Lux Stella)", "type": "event", "subtype": "ev_ruler", "polarity": "pos", "effect": "经典三选一神君事件，提供行政/外交/军事至少为 6 的极品继承人", "cmd": "9469", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "神君 继承人 666 星星"},
+            {"name": "才华横溢的女儿", "type": "event", "subtype": "ev_ruler", "polarity": "pos", "effect": "获得高三围女继承人 (Talented and Ambitious Daughter)，极易出 6/6/6", "cmd": "dynastic_events.3", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "神君 女继承人 女儿 666"},
+            {"name": "完美继承人 (理念组)", "type": "event", "subtype": "ev_ruler", "polarity": "pos", "effect": "触发特定理念组事件，直接送一个 6/6/6 完美继承人", "cmd": "ideagroups.506", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "神君 继承人 666"},
+            {"name": "官僚阴谋 (转共和)", "type": "event", "subtype": "ev_ruler", "polarity": "neutral", "effect": "Scheming Bureaucracy，可选官僚政变转为共和政体或处决叛徒", "cmd": "9462", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "共和 政体 官僚"},
+            {"name": "共和国换届大选", "type": "event", "subtype": "ev_ruler", "polarity": "pos", "effect": "立刻触发共和国换届大选，可连任现任执政官刷高三围", "cmd": "700", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "共和 选举 连任 刷点"},
+            {"name": "执政官去世重选", "type": "event", "subtype": "ev_ruler", "polarity": "neutral", "effect": "共和国执政官逝世触发的紧急新选举", "cmd": "701", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "共和 选举 换人"},
+            {"name": "继承人重病", "type": "event", "subtype": "ev_ruler", "polarity": "neg", "effect": "Heir Falls Ill，可选请名医(50%活)或祈祷(75%死)，常用于清低属性继承人", "cmd": "9456", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "杀继承人 病逝 名医"},
+            {"name": "肉欲之罪", "type": "event", "subtype": "ev_ruler", "polarity": "neg", "effect": "Carnal Sins，宫廷绯闻事件，影响威望与正统性", "cmd": "9450", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "绯闻 宫廷 正统"},
+            {"name": "挚爱继承人夭折", "type": "event", "subtype": "ev_ruler", "polarity": "neg", "effect": "A Beloved Heir Dies，现任继承人去世，可选修建纪念碑", "cmd": "9451", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "杀继承人 夭折 纪念碑"},
+            {"name": "宫廷政变", "type": "event", "subtype": "ev_ruler", "polarity": "neutral", "effect": "Palace Coup，宫廷权斗事件，可触发更换君主或朝代", "cmd": "9452", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "政变 换朝代 宫廷"},
+            {"name": "哀歌", "type": "event", "subtype": "ev_ruler", "polarity": "neutral", "effect": "The Weeping Song，宫廷朝代风味事件", "cmd": "9453", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "哀歌 宫廷 朝代"},
+            {"name": "春日时光", "type": "event", "subtype": "ev_ruler", "polarity": "pos", "effect": "Springtime，宫廷春日外交与声望事件", "cmd": "9454", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "春日 宫廷 声望"},
+            {"name": "宫廷晚宴 (Soirée)", "type": "event", "subtype": "ev_ruler", "polarity": "pos", "effect": "举办宫廷舞会，提升正统性/威望或改善外交关系", "cmd": "9455", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "晚宴 舞会 威望 正统"},
+            {"name": "芦苇丛中的孩子", "type": "event", "subtype": "ev_ruler", "polarity": "pos", "effect": "Child in the Reeds，无继承人时收养新继承人事件", "cmd": "9457", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "继承人 收养 芦苇"},
+            {"name": "骑士比武大会", "type": "event", "subtype": "ev_ruler", "polarity": "pos", "effect": "Tournament，举办比武大会，获得威望与陆军传统", "cmd": "9458", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "比武 威望 陆军传统"},
+            {"name": "狩猎事故", "type": "event", "subtype": "ev_ruler", "polarity": "neg", "effect": "Hunting Accident，经典玩梗事件，现任继承人意外身亡", "cmd": "9459", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "杀继承人 狩猎 梗"},
+            {"name": "继承人夜游", "type": "event", "subtype": "ev_ruler", "polarity": "neutral", "effect": "Heir Goes Out at Night，继承人成长与宫廷事件", "cmd": "9460", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "夜游 继承人 宫廷"},
+            {"name": "家族联姻", "type": "event", "subtype": "ev_ruler", "polarity": "pos", "effect": "The Family，通过联姻扩展王室家族影响力", "cmd": "9463", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "联姻 王室 朝代"},
+            {"name": "摄政篡位", "type": "event", "subtype": "ev_ruler", "polarity": "neutral", "effect": "Regent Usurps Throne，摄政委员会篡夺王位换朝代", "cmd": "9468", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "摄政 篡位 换朝代"},
+            {"name": "同宗继承人", "type": "event", "subtype": "ev_ruler", "polarity": "pos", "effect": "Heir is of our Dynasty，继承人归属本国王朝", "cmd": "9470", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "朝代 同宗 联统"},
+            {"name": "恐惧与厌恶 (1/3)", "type": "event", "subtype": "ev_ruler", "polarity": "neutral", "effect": "Fear and Loathing，朝代/省份特殊剧情链开端", "cmd": "9481", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "恐惧 厌恶 剧情"},
+            {"name": "婚礼钟声", "type": "event", "subtype": "ev_ruler", "polarity": "pos", "effect": "Wedding Bells，王室联姻关系加成事件", "cmd": "9484", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "婚礼 联姻 外交"},
+            {"name": "一个温和的提议", "type": "event", "subtype": "ev_ruler", "polarity": "neutral", "effect": "A Modest Proposal，朝代与外交提议事件", "cmd": "9485", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "提议 朝代 外交"},
+            {"name": "战败之耻", "type": "event", "subtype": "ev_ruler", "polarity": "neg", "effect": "Last War was a Failure，战后朝廷与统治者反应事件", "cmd": "9488", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "战败 朝廷"},
+            {"name": "赏月", "type": "event", "subtype": "ev_ruler", "polarity": "neutral", "effect": "The Moon，宫廷与省份朝代风味事件", "cmd": "9489", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "月亮 赏月 风味"},
+            {"name": "看清真实的你", "type": "event", "subtype": "ev_ruler", "polarity": "neutral", "effect": "Seeing the Real You，统治者宫廷性格与关系事件", "cmd": "9490", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "性格 宫廷 统治者"},
+            {"name": "伊丽莎白一世·都铎", "type": "event", "subtype": "ev_great", "polarity": "pos", "effect": "英格兰童贞女王登场，开启高属性女王时代 (历史女性 DLC)", "cmd": "women_history_events.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "英格兰 ENG", "val": "ENG"}], "alias": "女王 伊丽莎白 英国 神君"},
+            {"name": "艾莉萨·卢卡斯", "type": "event", "subtype": "ev_great", "polarity": "pos", "effect": "北美种植园经济历史女性人物事件 (历史女性 DLC)", "cmd": "women_history_events.10", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "美利坚 USA", "val": "USA"}], "alias": "女性 经济 北美"},
+            {"name": "塔拉拜", "type": "event", "subtype": "ev_great", "polarity": "pos", "effect": "马拉塔著名女摄政与军事领袖事件 (历史女性 DLC)", "cmd": "women_history_events.20", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "印度 马拉塔 女性 军事"},
+            {"name": "罗珊娜拉别姬", "type": "event", "subtype": "ev_great", "polarity": "pos", "effect": "莫卧儿宫廷女性权谋历史事件 (历史女性 DLC)", "cmd": "women_history_events.30", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "莫卧儿 MUG", "val": "MUG"}], "alias": "莫卧儿 印度 女性"},
+            {"name": "满都海哈屯", "type": "event", "subtype": "ev_great", "polarity": "pos", "effect": "蒙古女中豪杰历史人物事件 (历史女性 DLC)", "cmd": "women_history_events.37", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "瓦剌 OIR", "val": "OIR"}], "alias": "蒙古 游牧 女性"},
+            {"name": "阿初", "type": "event", "subtype": "ev_great", "polarity": "pos", "effect": "日本战国历史女性人物事件 (历史女性 DLC)", "cmd": "women_history_events.47", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "日本 JAP", "val": "JAP"}], "alias": "日本 战国 女性"},
+            {"name": "孝庄皇太后", "type": "event", "subtype": "ev_great", "polarity": "pos", "effect": "大清孝庄太后辅政历史人物事件 (历史女性 DLC)", "cmd": "women_history_events.48", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大清 QNG", "val": "QNG"}], "alias": "大清 满洲 太后 女性"},
+            {"name": "宫廷女性外交家", "type": "event", "subtype": "ev_great", "polarity": "pos", "effect": "获得宫廷女性外交声誉加成 (历史女性 DLC)", "cmd": "women_history_events.72", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "外交 女性 顾问"},
+            {"name": "哲学家伟人事件", "type": "event", "subtype": "ev_great", "polarity": "pos", "effect": "+1 稳定度 (满稳定改给 +50 行政点) 或 +50 威望；中国皇帝另 +5 贤能", "cmd": "4021", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "伟人 顾问 稳定 威望"},
+            {"name": "自然科学家伟人事件", "type": "event", "subtype": "ev_great", "polarity": "pos", "effect": "+1 稳定 / +50 威望，并获 6 年「学术进展」行政科技花费 -10%", "cmd": "4022", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "伟人 顾问 行政科技 省点"},
+            {"name": "陆军改革者伟人事件", "type": "event", "subtype": "ev_great", "polarity": "pos", "effect": "+1 稳定 / +50 威望，并获 6 年「陆军战术进展」军事科技花费 -10%", "cmd": "4023", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "伟人 顾问 军事科技 省点"},
+            {"name": "海军改革者伟人事件", "type": "event", "subtype": "ev_great", "polarity": "pos", "effect": "+1 稳定 / +50 威望，并获 6 年「海军战术进展」外交科技花费 -10%", "cmd": "4024", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "伟人 顾问 外交科技 省点"},
+            {"name": "艺术家伟人事件", "type": "event", "subtype": "ev_great", "polarity": "pos", "effect": "+1 稳定 / +50 威望，并获 6 年稳定度花费 -20%", "cmd": "4025", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "伟人 顾问 稳定度"},
+            {"name": "财务官伟人事件", "type": "event", "subtype": "ev_great", "polarity": "pos", "effect": "+1 稳定 / +50 威望，并获 6 年「金融进步」外交科技花费 -10%", "cmd": "4026", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "伟人 顾问 财务 国富论"},
+            {"name": "神学家伟人事件", "type": "event", "subtype": "ev_great", "polarity": "pos", "effect": "+1 稳定 / +50 威望，并获 6 年传教力量 +2%", "cmd": "4027", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "伟人 顾问 传教"},
+            {"name": "政治家伟人事件", "type": "event", "subtype": "ev_great", "polarity": "pos", "effect": "+1 稳定 / +50 威望，并获 6 年「行政进步」行政科技花费 -10%", "cmd": "4028", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "伟人 顾问 论法的精神 行政科技"},
+            {"name": "殖民总督伟人事件", "type": "event", "subtype": "ev_great", "polarity": "pos", "effect": "+1 稳定 / +50 威望，并获得殖民统治与殖民增长加成", "cmd": "4029", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "伟人 顾问 殖民"},
+            {"name": "杰出大臣", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "高性价比通用增益事件，获得稳定度与君主点数收益", "cmd": "5015", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "大臣 稳定 点数 通用"},
+            {"name": "国家政务事件", "type": "event", "subtype": "ev_buff", "polarity": "neutral", "effect": "经典国家行政随机事件", "cmd": "5014", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "政务 行政 通用"},
+            {"name": "军事动员事件", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "通用军事强化与动员事件", "cmd": "5022", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "军事 动员 通用"},
+            {"name": "商人蜂拥而至", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "商业繁荣与额外贸易/金钱收益", "cmd": "5023", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商人 贸易 赚钱"},
+            {"name": "彗星掠过 (砸稳定)", "type": "event", "subtype": "ev_buff", "polarity": "neg", "effect": "Comet Sighted，稳定度 -1；填宿敌国家 Tag 可定向狂砸对手！", "cmd": "5060", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "奥斯曼 TUR", "val": "TUR"}, {"label": "法兰西 FRA", "val": "FRA"}, {"label": "奥地利 HAB", "val": "HAB"}], "alias": "彗星 梗 扣稳定 搞事 宿敌"},
+            {"name": "大学落成", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "省份大学与学术加成事件", "cmd": "9464", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "大学 学术 思潮"},
+            {"name": "美术学院纹路大理石", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "省份艺术与宫廷威望加成", "cmd": "9465", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "美术 艺术 威望"},
+            {"name": "省会演说", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "省份动员与士气加成事件", "cmd": "9467", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "演说 士气"},
+            {"name": "教士臣服", "type": "event", "subtype": "ev_buff", "polarity": "neutral", "effect": "Submission of the Clergy，政教关系与稳定事件", "cmd": "9600", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "教士 宗教 稳定"},
+            {"name": "失去文艺复兴哲学", "type": "event", "subtype": "ev_buff", "polarity": "neg", "effect": "文艺复兴思潮与哲学相关修正变更事件", "cmd": "9610", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "文艺复兴 思潮"},
+            {"name": "新时代的黎明", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "The Dawn of a New Era，通用国家正向转型事件", "cmd": "1071", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "新时代 转型 通用"},
+            {"name": "经济改革", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "Economic Reform，通用国家经济增益事件", "cmd": "1074", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "经济 改革 赚钱"},
+            {"name": "繁荣时期", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "Prospering Times，通用国家繁荣与稳定收益", "cmd": "1075", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "繁荣 经济 稳定"},
+            {"name": "殖民冒险", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "Colonial Ventures，通用海外殖民增益事件", "cmd": "1076", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "殖民 海外"},
+            {"name": "支持即兴喜剧", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "Support Commedia dell'Arte，文化修正与稳定/威望收益", "cmd": "cultural_event.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "喜剧 文化 威望"},
+            {"name": "自由、平等、博爱", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "Liberté, Égalité, Fraternité，大幅降低科技与理念花费 (注意叛乱)", "cmd": "cultural_event.2", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "自由 平等 博爱 科技减费 理念减费"},
+            {"name": "拜占庭难民", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "Byzantine Refugees，经典科技花费减免事件", "cmd": "cultural_event.3", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "拜占庭 难民 科技 省点"},
+            {"name": "支持佛罗伦萨画派", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "Support the Florentine School，文化与威望加成", "cmd": "cultural_event.4", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "佛罗伦萨 艺术 威望"},
+            {"name": "最后的骑士比武", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "The Last Jousting Tournament，超强军事 Buff：陆军士气 +10%、传统与威望", "cmd": "cultural_event.5", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "骑士 比武 士气 战神 军事"},
+            {"name": "特许圣路加行会", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "Charter a Guild of St. Luke，艺术行会与威望/行政加成", "cmd": "cultural_event.6", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "行会 艺术 威望"},
+            {"name": "荷兰绘画黄金时代", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "Golden Age of Dutch Painting，荷兰/低地文化繁荣增益", "cmd": "cultural_event.7", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "尼德兰 NED", "val": "NED"}], "alias": "荷兰 尼德兰 绘画 文化"},
+            {"name": "迪瓦尼字体", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "Diwani Script，奥斯曼/穆斯林宫廷行政增益", "cmd": "cultural_event.8", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "奥斯曼 TUR", "val": "TUR"}], "alias": "奥斯曼 书法 行政"},
+            {"name": "茶道文化", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "The Way of Tea，东亚文化与威望增益", "cmd": "cultural_event.9", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "日本 JAP", "val": "JAP"}], "alias": "茶道 日本 文化"},
+            {"name": "支持文艺复兴哲学", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "Endorse Renaissance Philosophy，文艺复兴学术与科技减费", "cmd": "cultural_event.10", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "文艺复兴 科技 省点"},
+            {"name": "南德管风琴传统", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "The South German Organ Tradition，德意志地区文化增益", "cmd": "cultural_event.11", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "德意志 文化 音乐"},
+            {"name": "支持巴洛克音乐", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "Support Baroque Music，文化与宫廷威望增益", "cmd": "cultural_event.12", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "巴洛克 音乐 威望"},
+            {"name": "民族史诗", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "National Epic，凝聚国家认同与军事/威望增益", "cmd": "cultural_event.13", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "史诗 威望 文化"},
+            {"name": "贵族理念：特权动荡", "type": "event", "subtype": "ev_buff", "polarity": "neutral", "effect": "贵族理念组经典脉冲事件", "cmd": "ideagroups.100", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "贵族 理念"},
+            {"name": "贵族理念：陆军中的贵族", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "贵族理念组军事增益脉冲事件", "cmd": "ideagroups.102", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "贵族 理念 陆军"},
+            {"name": "财阀理念：商业脉冲", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "财阀理念组商业增益事件", "cmd": "ideagroups.200", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "财阀 理念 商业"},
+            {"name": "海运理念：造船加速", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "海运理念组脉冲事件，获得造船加速国家修正", "cmd": "ideagroups.1000", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "海运 海军 造船 理念"},
+            {"name": "人文理念：自由思想家", "type": "event", "subtype": "ev_buff", "polarity": "pos", "effect": "人文理念组脉冲事件，获得自由思想家国家修正", "cmd": "ideagroups.1900", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "人文 自由思想 理念"},
+            {"name": "三角贸易", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "永久：奴隶价格 +50%，威望 +20，获得 +25% 年收入金币", "cmd": "prices.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 奴隶 赚钱"},
+            {"name": "中国的欧洲商人", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "永久：瓷器价格 +50%，威望 +20，获得 +25% 年收入金币", "cmd": "prices.2", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 瓷器 大明 赚钱"},
+            {"name": "迈森瓷", "type": "event", "subtype": "ev_price", "polarity": "neutral", "effect": "德累斯顿转产瓷器且基础生产 +4，威望 +20，全局瓷器价格 -50%", "cmd": "prices.3", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 瓷器 萨克森 德累斯顿"},
+            {"name": "根深蒂固的新教", "type": "event", "subtype": "ev_price", "polarity": "neg", "effect": "永久：鱼类商品价格 -10%", "cmd": "prices.4", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 鱼 新教"},
+            {"name": "咖啡热潮", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "永久：咖啡价格 +50%，威望 +20，获得 +25% 年收入金币", "cmd": "prices.5", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 咖啡 赚钱"},
+            {"name": "棉花进口", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "可选自由贸易：棉花价格 +20%、羊毛 -10% (或重商主义保护)", "cmd": "prices.6", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 棉花 羊毛"},
+            {"name": "关于茶与糖", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "永久：茶叶 +25%、蔗糖 +25%，威望 +20，+25% 年收入", "cmd": "prices.7", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 茶 糖 赚钱"},
+            {"name": "香料贸易", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "永久：香料价格 +50%，威望 +20，获得 +25% 年收入金币", "cmd": "prices.8", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 香料 赚钱"},
+            {"name": "废奴主义", "type": "event", "subtype": "ev_price", "polarity": "neutral", "effect": "永久：奴隶价格 -40%，威望 +10", "cmd": "prices.9", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 奴隶 废奴"},
+            {"name": "埃纳普蒂纳火山爆发", "type": "event", "subtype": "ev_price", "polarity": "neg", "effect": "持续 2 年：全局谷物 -75%、酒类 -75%", "cmd": "prices.10", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 火山 谷物 酒"},
+            {"name": "小冰期最冷时期", "type": "event", "subtype": "ev_price", "polarity": "neutral", "effect": "持续 10 年：盐/毛皮 +25%，谷物/牲畜/酒/鱼 -25%", "cmd": "prices.11", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 小冰期 盐 毛皮"},
+            {"name": "软木瓶塞", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "永久：酒类价格 +25%，玻璃价格 +15%", "cmd": "prices.12", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 酒 玻璃"},
+            {"name": "新布料", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "永久：布料价格 +20%，羊毛价格 -20%", "cmd": "prices.13", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 布料 羊毛"},
+            {"name": "统一军服", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "永久：染料 +25%，布料 +15%，羊毛 +10%", "cmd": "prices.14", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 染料 布料 羊毛"},
+            {"name": "大浅滩渔场", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "纽芬兰获永久渔场修正，永久：盐 +10%，鱼 -10%", "cmd": "prices.15", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 渔场 盐 鱼 殖民"},
+            {"name": "印花棉布 (Calicoes)", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "永久：棉花价格 +45%", "cmd": "prices.16", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 棉花 赚钱"},
+            {"name": "欧洲河狸枯竭", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "永久：毛皮价格 +40%", "cmd": "prices.17", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 毛皮 俄罗斯"},
+            {"name": "毛毡帽", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "永久：毛皮价格 +35%", "cmd": "prices.18", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 毛皮 北美"},
+            {"name": "常备海军", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "永久：海军补给 +50%，玻璃 +15%，牲畜 +10%", "cmd": "prices.19", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 海军补给 玻璃"},
+            {"name": "青铜炮", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "永久：铜价格 +50%", "cmd": "prices.20", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 铜 瑞典"},
+            {"name": "日本茶道文化", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "永久：茶叶 +25%，香料 +10%", "cmd": "prices.21", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "日本 JAP", "val": "JAP"}], "alias": "商品 价格 茶 香料 日本"},
+            {"name": "香料贸易衰退", "type": "event", "subtype": "ev_price", "polarity": "neg", "effect": "永久：香料价格 -40%", "cmd": "prices.22", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 香料"},
+            {"name": "消费形态变化", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "蔗糖普及与消费品全球需求变动事件", "cmd": "prices.23", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 糖 消费"},
+            {"name": "丝绸大众化", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "永久：丝绸全球价格上涨", "cmd": "prices.24", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 丝绸 赚钱"},
+            {"name": "孟加拉染料种植园", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "染料产能扩张与价格变动事件", "cmd": "prices.25", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 染料 印度"},
+            {"name": "镶木薄板工艺", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "热带木材需求与价格上涨事件", "cmd": "prices.26", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 热带木材"},
+            {"name": "东南亚大象减少", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "象牙资源稀缺带动象牙价格上涨", "cmd": "prices.27", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 象牙"},
+            {"name": "铁加工技术进步", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "铁炮普及带动铁价上涨、铜价回落", "cmd": "prices.28", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 铁 铜"},
+            {"name": "荷兰式打浆机", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "造纸工艺革命，推动纸张价格与出版繁荣", "cmd": "prices.34", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 纸张 印刷"},
+            {"name": "帝国行政管理", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "官僚体系扩张大幅拉升纸张需求与价格", "cmd": "prices.35", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 纸张 赚钱"},
+            {"name": "宝石切面 / 钻石工艺", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "经典宝石/钻石价格变动事件，大幅拉升宝石收益", "cmd": "prices.39", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 宝石 钻石 赚钱"},
+            {"name": "伊比利亚婚礼", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "The Iberian Wedding，卡斯蒂利亚联统阿拉贡的经典历史事件", "cmd": "flavor_spa.3716", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "卡斯蒂利亚 CAS", "val": "CAS"}], "alias": "西班牙 卡斯蒂利亚 阿拉贡 联统"},
+            {"name": "海洋领事馆", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "阿拉贡地中海贸易强力加成事件", "cmd": "flavor_ara.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "阿拉贡 ARA", "val": "ARA"}], "alias": "阿拉贡 贸易 地中海"},
+            {"name": "海洋领事馆法典", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "阿拉贡海商法典经济增益事件", "cmd": "flavor_ara.2", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "阿拉贡 ARA", "val": "ARA"}], "alias": "阿拉贡 贸易 经济"},
+            {"name": "诗人安东尼奥·贝卡德利", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "阿拉贡宫廷文艺复兴人物事件", "cmd": "flavor_ara.3", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "阿拉贡 ARA", "val": "ARA"}], "alias": "阿拉贡 文艺复兴"},
+            {"name": "约维亚努斯·蓬塔努斯", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "阿拉贡人文主义学者人物事件", "cmd": "flavor_ara.4", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "阿拉贡 ARA", "val": "ARA"}], "alias": "阿拉贡 学者"},
+            {"name": "圣玛丽亚修道院", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "阿拉贡宗教修道院建筑事件", "cmd": "flavor_ara.5", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "阿拉贡 ARA", "val": "ARA"}], "alias": "阿拉贡 宗教"},
+            {"name": "雷门萨农民行会", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "阿拉贡超人气事件，可选全图极强商品产出修正", "cmd": "flavor_ara.6", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "阿拉贡 ARA", "val": "ARA"}], "alias": "阿拉贡 农民 共和 商品产出"},
+            {"name": "勃艮第的玛丽", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "Marie of Burgundy，勃艮第获得 4/5/3 女继承人玛丽并开启继承链", "cmd": "incidents_bur_inheritance.0", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃艮第 BUR", "val": "BUR"}], "alias": "勃艮第 玛丽 继承"},
+            {"name": "勃艮第继承危机", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "The Burgundian Succession，触发勃艮第继承归属选择 (推荐指定 BUR)", "cmd": "incidents_bur_inheritance.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃艮第 BUR", "val": "BUR"}], "alias": "勃艮第 大勃 联统 遗产"},
+            {"name": "勃艮第公爵逝世", "type": "event", "subtype": "ev_euro", "polarity": "neutral", "effect": "Ruler of Burgundy Dies，勃艮第旧版继承触发事件", "cmd": "flavor_bur.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃艮第 BUR", "val": "BUR"}], "alias": "勃艮第 继承"},
+            {"name": "尼德兰宣告独立", "type": "event", "subtype": "ev_euro", "polarity": "neutral", "effect": "Netherlands Declare Independence，触发尼德兰建国事件", "cmd": "flavor_bur.10", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃艮第 BUR", "val": "BUR"}], "alias": "尼德兰 荷兰 独立"},
+            {"name": "荷兰贵族要求三级会议", "type": "event", "subtype": "ev_euro", "polarity": "neutral", "effect": "低地政治自治与三级会议事件", "cmd": "flavor_bur.13", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "荷兰 勃艮第 低地"},
+            {"name": "沙罗莱伯爵与血腥敕令", "type": "event", "subtype": "ev_euro", "polarity": "neutral", "effect": "勃艮第低地高压统治历史事件", "cmd": "flavor_bur.14", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃艮第 BUR", "val": "BUR"}], "alias": "勃艮第 低地"},
+            {"name": "荷兰邦国加入尼德兰", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "低地小国自愿并入尼德兰事件", "cmd": "flavor_bur.16", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "尼德兰 NED", "val": "NED"}], "alias": "尼德兰 荷兰 吞并"},
+            {"name": "德·维特 (强力君主Buff)", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "荷兰名臣德·维特：君主生命周期内 外交声誉 +1、外交关系上限 +1", "cmd": "flavor_hol.3713", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "尼德兰 NED", "val": "NED"}], "alias": "荷兰 尼德兰 君主buff 外交关系"},
+            {"name": "勃兰登堡合并普鲁士", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "勃兰登堡联统/合并普鲁士公国历史事件", "cmd": "flavor_brapru.3636", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃兰登堡 BRA", "val": "BRA"}], "alias": "勃兰登堡 普鲁士 联统 合并"},
+            {"name": "勃兰登堡陆军改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "勃兰登堡早期陆军军事改革事件", "cmd": "flavor_brapru.3518", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃兰登堡 BRA", "val": "BRA"}], "alias": "勃兰登堡 普鲁士 军事"},
+            {"name": "勃兰登堡非洲贸易公司", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "勃兰登堡/普鲁士海外贸易公司事件", "cmd": "flavor_brapru.3523", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 贸易"},
+            {"name": "普鲁士专制主义", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士专制与中央集权强化事件", "cmd": "flavor_brapru.3525", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 专制"},
+            {"name": "普鲁士陆军改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士核心军事改革 Buff", "cmd": "flavor_brapru.3526", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 陆军 战神"},
+            {"name": "腓特烈大帝开明改革(经典)", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士腓特烈大帝开明专制历史事件", "cmd": "flavor_brapru.3530", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 腓特烈 改革"},
+            {"name": "腓特烈开明改革 (科技-25%)", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "超强君主 Buff：可选行政/外交/军事科技花费 -25% 持续至君主去世", "cmd": "flavor_brapru.7", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 君主buff 科技 省点"},
+            {"name": "沙恩霍斯特与施泰因改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士后期军政现代化大改革", "cmd": "flavor_brapru.3532", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 改革 军事"},
+            {"name": "伊曼努尔·康德", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士启蒙哲人康德，带来科技与学术增益", "cmd": "flavor_brapru.5140", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 康德 哲学 科技"},
+            {"name": "柯尼斯堡大学", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士柯尼斯堡大学建立增益事件", "cmd": "flavor_brapru.3", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 大学"},
+            {"name": "普鲁士星历表", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "天文星历表与科技花费加成事件", "cmd": "flavor_brapru.6", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 天文 科技"},
+            {"name": "米马尔·希南的伟大建造", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "超强君主 Buff：发展度花费 -10%、建造花费 -10% (配合长生不老封神)", "cmd": "flavor_tur.3374", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "奥斯曼 TUR", "val": "TUR"}], "alias": "奥斯曼 种地 发展度 建筑 君主buff"},
+            {"name": "娶一位希腊妻子", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "超强君主 Buff：科技花费 -10%、理念花费 -10% (配合永生极强)", "cmd": "flavor_tur.3377", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "奥斯曼 TUR", "val": "TUR"}], "alias": "奥斯曼 君主buff 科技 理念 省点"},
+            {"name": "梅尔希奥·克莱西", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "奥地利君主 Buff：传教力量 +1%、+1 传教士、+15 政府改革进度", "cmd": "flavor_hab.16", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "奥地利 HAB", "val": "HAB"}], "alias": "奥地利 传教 君主buff 改革"},
+            {"name": "永久税制的诞生", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "法兰西王室建立永久税制，增强财政与税收能力", "cmd": "flavor_fra.9100", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "法兰西 FRA", "val": "FRA"}], "alias": "法国 法兰西 税收 财政"},
+            {"name": "美人心计 (法国宫廷)", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "君主 Buff：敌方间谍察觉 +50%、人情增长 +25%", "cmd": "flavor_fra.105", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "法兰西 FRA", "val": "FRA"}], "alias": "法国 君主buff 人情 间谍"},
+            {"name": "英国内战终结 (光荣收尾)", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "英格兰内战收尾与政体定型历史事件", "cmd": "flavor_eng.9236", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "英格兰 ENG", "val": "ENG"}, {"label": "大不列颠 GBR", "val": "GBR"}], "alias": "英国 英格兰 政体"},
+            {"name": "圣城 (波斯)", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "波斯君主 Buff：传教力量 +2%", "cmd": "flavor_per.50", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "波斯 PER", "val": "PER"}], "alias": "波斯 传教 君主buff"},
+            {"name": "波兰-立陶宛联统", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "波兰开局雅盖隆王朝联统立陶宛事件 (或改选强力本地贵族)", "cmd": "flavor_pol.18", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "波兰 POL", "val": "POL"}], "alias": "波兰 立陶宛 雅盖隆 联统"},
+            {"name": "胡斯派进军布拉格", "type": "event", "subtype": "ev_euro", "polarity": "neutral", "effect": "波希米亚开局胡斯派事件链起点", "cmd": "flavor_boh.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "波希米亚 BOH", "val": "BOH"}], "alias": "波希米亚 胡斯派"},
+            {"name": "异端国王", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "波希米亚转信胡斯派并拥立波杰布拉迪国王的核心事件", "cmd": "flavor_boh.2", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "波希米亚 BOH", "val": "BOH"}], "alias": "波希米亚 胡斯派 转教"},
+            {"name": "弗拉迪斯拉夫大厅", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "布拉格王宫大厅落成，提升威望与首都发展", "cmd": "flavor_boh.4", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "波希米亚 BOH", "val": "BOH"}], "alias": "波希米亚 布拉格 威望"},
+            {"name": "第谷·布拉赫与开普勒", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "波希米亚天文大师齐聚，提供显著科技加成", "cmd": "flavor_boh.6", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "波希米亚 BOH", "val": "BOH"}], "alias": "波希米亚 科技 天文"},
+            {"name": "胡斯派传统", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "波希米亚宗教传统强化事件", "cmd": "flavor_boh.7", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "波希米亚 BOH", "val": "BOH"}], "alias": "波希米亚 胡斯派"},
+            {"name": "布拉格冬王", "type": "event", "subtype": "ev_euro", "polarity": "neutral", "effect": "三十年战争前夜波希米亚冬王历史事件", "cmd": "flavor_boh.8", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "波希米亚 BOH", "val": "BOH"}], "alias": "波希米亚 三十年战争"},
+            {"name": "克里斯蒂安二世多元改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "丹麦内政与社会改革事件", "cmd": "flavor_dan.3285", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "丹麦 DEN", "val": "DEN"}], "alias": "丹麦 改革"},
+            {"name": "斯堪的纳维亚宪法", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "丹麦/卡尔马联盟宪政强化事件", "cmd": "flavor_dan.3287", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "丹麦 DEN", "val": "DEN"}], "alias": "丹麦 斯堪的纳维亚 卡尔马"},
+            {"name": "丹麦海军大改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "丹麦海军战力与造船强化事件", "cmd": "flavor_dan.3288", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "丹麦 DEN", "val": "DEN"}], "alias": "丹麦 海军"},
+            {"name": "克里斯蒂安四世重商改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "丹麦贸易效率与重商主义增益事件", "cmd": "flavor_dan.3296", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "丹麦 DEN", "val": "DEN"}], "alias": "丹麦 贸易 重商"},
+            {"name": "大明盛世 (延长黄金时代)", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "统御 DLC 大明专属：延长黄金时代 10 年或获得丰厚三围点数", "cmd": "flavor_mng.41", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 黄金时代 天朝 点数"},
+            {"name": "宦官效劳", "type": "event", "subtype": "ev_asia", "polarity": "neutral", "effect": "中华帝国宦官派系互动与内政事件", "cmd": "11000", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 天朝 宦官"},
+            {"name": "黄河贸易", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "天朝内河贸易繁荣与额外金币收益", "cmd": "11008", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 天朝 贸易 赚钱"},
+            {"name": "宦官科举高中", "type": "event", "subtype": "ev_asia", "polarity": "neutral", "effect": "天朝宦官与文官朝堂派系事件", "cmd": "11016", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 天朝 科举"},
+            {"name": "科举大考", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "天朝科举选才增益事件，获得行政点数或贤能", "cmd": "11100", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 天朝 科举 行政"},
+            {"name": "传国玉玺", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "天朝发现传国玉玺，提升正统/天命与威望", "cmd": "11102", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 天朝 玉玺 威望 天命"},
+            {"name": "儒家智慧", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "儒家学派与君主点数/稳定增益事件", "cmd": "11110", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 儒教 天朝"},
+            {"name": "发现金矿 (天朝)", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "天朝境内发现新金矿，获得财政收益", "cmd": "11118", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 金矿 赚钱"},
+            {"name": "天朝阅兵", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "检阅帝国军队，提升军事传统与威望", "cmd": "11210", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 阅兵 陆军传统"},
+            {"name": "《史记》典籍", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "刊印史记典籍，提升文化与国家威望", "cmd": "11218", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 史记 文化 威望"},
+            {"name": "《乐经》礼乐", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "礼乐典籍增益，缓和叛乱或增威望", "cmd": "11228", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 礼乐 文化"},
+            {"name": "鎏金宝塔", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "修建鎏金宝塔，获得威望与宗教收益", "cmd": "11242", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 宝塔 威望"},
+            {"name": "兰学 (日本风味Buff)", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "日本君主 Buff 二选一：传教力量 +5% 或 科技花费 -5%", "cmd": "flavor_jap.6", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "日本 JAP", "val": "JAP"}], "alias": "日本 兰学 科技 传教 君主buff"},
+            {"name": "朱印船归来", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "日本海外贸易朱印船满载而归，获得金钱与威望", "cmd": "9010", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "日本 JAP", "val": "JAP"}], "alias": "日本 贸易 赚钱"},
+            {"name": "遣欧使节满载而归", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "日本对外使团成功归国，获得威望与君主点数", "cmd": "9012", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "日本 JAP", "val": "JAP"}], "alias": "日本 外交 威望"},
+            {"name": "引入天妇罗", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "日本南蛮贸易趣味饮食风味事件", "cmd": "9016", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "日本 JAP", "val": "JAP"}], "alias": "日本 天妇罗 美食 整活"},
+            {"name": "西洋火绳枪", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "日本引入南蛮火绳枪，增强陆军军事能力", "cmd": "9018", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "日本 JAP", "val": "JAP"}], "alias": "日本 火绳枪 军事"},
+            {"name": "歌舞伎剧场", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "日本町人文化繁荣，提升威望与稳定", "cmd": "9020", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "日本 JAP", "val": "JAP"}], "alias": "日本 歌舞伎 文化"},
+            {"name": "枯山水庭园", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "日本禅宗庭园文化增益事件", "cmd": "9026", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "日本 JAP", "val": "JAP"}], "alias": "日本 庭园 文化"},
+            {"name": "赏赐忠义武士", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "日本武士阶层军事增益事件", "cmd": "9028", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "日本 JAP", "val": "JAP"}], "alias": "日本 武士 军事"},
+            {"name": "赏樱节", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "日本春祭赏樱，提升国家威望与士气", "cmd": "9034", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "日本 JAP", "val": "JAP"}], "alias": "日本 樱花 威望"},
+            {"name": "石高改革", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "日本财政与石高税收制度改革事件", "cmd": "9044", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "日本 JAP", "val": "JAP"}], "alias": "日本 石高 税收 改革"},
+            {"name": "波隆摩·戴莱洛迦纳改革", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "阿瑜陀耶 (暹罗) 核心行政制度改革事件", "cmd": "flavor_ayu.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "泰国 暹罗 阿瑜陀耶 东南亚"},
+            {"name": "黎宜民改革", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "大越早期内政与行政改革事件", "cmd": "flavor_dai.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "越南 大越 东南亚"},
+            {"name": "新教宗教改革爆发", "type": "event", "subtype": "ev_rel_dis", "polarity": "neutral", "effect": "立刻开启新教宗教改革，并在目标国家生成首个新教改革中心", "cmd": "2001", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "宗教改革 新教 路德 改革中心"},
+            {"name": "改革宗宗教改革爆发", "type": "event", "subtype": "ev_rel_dis", "polarity": "neutral", "effect": "立刻开启改革宗分支，并在目标国家生成首个改革宗改革中心", "cmd": "2011", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "宗教改革 改革宗 加尔文 改革中心"},
+            {"name": "神罗宗教同盟成立", "type": "event", "subtype": "ev_rel_dis", "polarity": "neutral", "effect": "The Evangelical Union，开启神圣罗马帝国宗教同盟与三十年战争机制", "cmd": "religious_leagues.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "神罗 宗教战争 三十年战争 同盟"},
+            {"name": "普世大公会议", "type": "event", "subtype": "ev_rel_dis", "polarity": "pos", "effect": "天主教大公会议省份事件，增强反宗教改革", "cmd": "catholic_flavor.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "教皇国 PAP", "val": "PAP"}], "alias": "天主教 教皇 会议"},
+            {"name": "地上天国", "type": "event", "subtype": "ev_rel_dis", "polarity": "pos", "effect": "The Kingdom of God on Earth，教皇国统一意大利核心事件", "cmd": "catholic_flavor.2", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "教皇国 PAP", "val": "PAP"}], "alias": "教皇国 地上天国 意大利"},
+            {"name": "五大牧首区", "type": "event", "subtype": "ev_rel_dis", "polarity": "pos", "effect": "The Pentarchy，东正教收复五大圣城后解散天主教教廷机制", "cmd": "catholic_flavor.3", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "拜占庭 BYZ", "val": "BYZ"}], "alias": "东正教 拜占庭 五大牧首 教廷"},
+            {"name": "奥格斯堡同盟", "type": "event", "subtype": "ev_rel_dis", "polarity": "neutral", "effect": "League of Augsburg，欧洲反霸权历史同盟事件", "cmd": "league_events.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "同盟 欧洲 外交"},
+            {"name": "康布雷同盟", "type": "event", "subtype": "ev_rel_dis", "polarity": "neutral", "effect": "League of Cambrai，欧洲列强针对威尼斯的历史同盟事件", "cmd": "league_events.8", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "威尼斯 VEN", "val": "VEN"}], "alias": "威尼斯 康布雷 同盟"},
+            {"name": "建立耶稣会传教站", "type": "event", "subtype": "ev_rel_dis", "polarity": "pos", "effect": "殖民地建立耶稣会传教站，提升殖民成长与传教", "cmd": "colonial.14", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "殖民 耶稣会 传教"},
+            {"name": "殖民扩张", "type": "event", "subtype": "ev_rel_dis", "polarity": "pos", "effect": "Colonial Expansion，加速海外殖民地人口成长", "cmd": "colonial.16", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "殖民 成长 扩张"},
+            {"name": "殖民地移民潮", "type": "event", "subtype": "ev_rel_dis", "polarity": "pos", "effect": "Colonial Migration，大幅提升殖民地人口与发展", "cmd": "colonial.17", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "殖民 移民"},
+            {"name": "宫廷与国家·爆发", "type": "event", "subtype": "ev_rel_dis", "polarity": "pos", "effect": "主动触发「宫廷与国家」灾难 (高专制结算可永久 +20 最大专制度)", "cmd": "court_and_country.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "专制 专制度 宫廷 灾难"},
+            {"name": "宫廷与国家·结算结束", "type": "event", "subtype": "ev_rel_dis", "polarity": "pos", "effect": "立刻结算宫廷与国家灾难 (当前专制度 ≥65 即永久 +20 最大专制度)", "cmd": "court_and_country.100", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "专制 专制度 宫廷 结束 毕业"},
+            {"name": "玫瑰战争·爆发", "type": "event", "subtype": "ev_rel_dis", "polarity": "neutral", "effect": "英格兰玫瑰战争爆发，选择兰开斯特或约克家族登基", "cmd": "war_of_the_roses.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "英格兰 ENG", "val": "ENG"}], "alias": "英国 英格兰 玫瑰战争 灾难"},
+            {"name": "玫瑰战争·结束", "type": "event", "subtype": "ev_rel_dis", "polarity": "pos", "effect": "立刻结束英格兰玫瑰战争灾难", "cmd": "war_of_the_roses.100", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "英格兰 ENG", "val": "ENG"}], "alias": "英国 英格兰 玫瑰战争 结束"},
+            {"name": "卡斯蒂利亚内战·爆发", "type": "event", "subtype": "ev_rel_dis", "polarity": "neutral", "effect": "触发卡斯蒂利亚王位继承内战灾难", "cmd": "castilian_civil_war.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "卡斯蒂利亚 CAS", "val": "CAS"}], "alias": "卡斯蒂利亚 西班牙 内战 灾难"},
+            {"name": "卡斯蒂利亚内战·结束", "type": "event", "subtype": "ev_rel_dis", "polarity": "pos", "effect": "立刻结束卡斯蒂利亚内战灾难", "cmd": "castilian_civil_war.100", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "卡斯蒂利亚 CAS", "val": "CAS"}], "alias": "卡斯蒂利亚 西班牙 内战 结束"},
+            {"name": "英国内战·爆发", "type": "event", "subtype": "ev_rel_dis", "polarity": "neutral", "effect": "触发英国内战，可选保皇派或议会派 (奥利弗·克伦威尔)", "cmd": "english_civil_war.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "英格兰 ENG", "val": "ENG"}, {"label": "大不列颠 GBR", "val": "GBR"}], "alias": "英国 内战 克伦威尔 灾难"},
+            {"name": "英国内战·结束", "type": "event", "subtype": "ev_rel_dis", "polarity": "pos", "effect": "立刻结束英国内战灾难", "cmd": "english_civil_war.100", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "英格兰 ENG", "val": "ENG"}, {"label": "大不列颠 GBR", "val": "GBR"}], "alias": "英国 内战 结束"},
+            {"name": "法国宗教战争·爆发", "type": "event", "subtype": "ev_rel_dis", "polarity": "neg", "effect": "触发法国宗教战争灾难 (也可对法妖定向投放)", "cmd": "french_wars_of_religion.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "法兰西 FRA", "val": "FRA"}], "alias": "法国 法妖 宗教战争 灾难"},
+            {"name": "法国宗教战争·结束", "type": "event", "subtype": "ev_rel_dis", "polarity": "pos", "effect": "立刻结束法国宗教战争灾难", "cmd": "french_wars_of_religion.100", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "法兰西 FRA", "val": "FRA"}], "alias": "法国 宗教战争 结束"},
+            {"name": "通用内战·爆发", "type": "event", "subtype": "ev_rel_dis", "polarity": "neg", "effect": "Civil War，触发通用内战灾难 (可对宿敌定向投放)", "cmd": "civil_war.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "内战 灾难 宿敌"},
+            {"name": "通用内战·结束", "type": "event", "subtype": "ev_rel_dis", "polarity": "pos", "effect": "立刻结束通用内战灾难", "cmd": "civil_war.100", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "内战 结束"},
+            {"name": "大革命·爆发", "type": "event", "subtype": "ev_rel_dis", "polarity": "pos", "effect": "The Revolution，立刻爆发革命转为革命共和国，解锁革命宣战理由", "cmd": "revolution.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "革命 革命共和国 拿破仑 灾难"},
+            {"name": "大明危机·爆发", "type": "event", "subtype": "ev_rel_dis", "polarity": "neg", "effect": "Crisis of the Ming Dynasty，触发大明炸裂危机 (可指定 MNG 炸明)", "cmd": "ming_crisis.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 炸明 明爆 灾难"},
+            {"name": "俄罗斯混乱时代·爆发", "type": "event", "subtype": "ev_rel_dis", "polarity": "neg", "effect": "Time of Troubles，触发俄罗斯混乱时代灾难", "cmd": "time_of_troubles.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "莫斯科 MOS", "val": "MOS"}, {"label": "俄罗斯 RUS", "val": "RUS"}], "alias": "俄罗斯 莫斯科 混乱时代 灾难"}
         ];
 
         const COUNTRY_TAGS = [
@@ -1087,6 +1335,27 @@
                     { cmd: "admiral 6 6 6 6", note: "生成 6/6/6/6 完美海军提督" },
                     { cmd: "combat_dice 9", note: "锁定战斗骰子为 9（用完输 -1 恢复）" }
                 ]
+            },
+            {
+                id: "court_and_country",
+                name: "宫廷与国家 +20 专制上限速刷",
+                steps: [
+                    { cmd: "absolutism 100", note: "先将当前专制度拉满至 100（需 ≥65）" },
+                    { cmd: "event court_and_country.1", note: "强制爆发「宫廷与国家」灾难" },
+                    { cmd: "event court_and_country.100", note: "立刻结算灾难，永久获得 +20 最大专制度" }
+                ]
+            },
+            {
+                id: "eternal_buffs",
+                name: "永生神君强力 Buff 叠满套餐",
+                steps: [
+                    { cmd: "add_trait immortal_personality", note: "先给现任君主赋予长生不老（保证君主Buff永久生效）" },
+                    { cmd: "event flavor_tur.3374", note: "米马尔·希南：发展度花费 -10%、建造花费 -10%" },
+                    { cmd: "event flavor_tur.3377", note: "希腊妻子：科技花费 -10%、理念花费 -10%" },
+                    { cmd: "event flavor_brapru.7", note: "腓特烈开明改革：可选科技花费 -25%" },
+                    { cmd: "event flavor_hol.3713", note: "德·维特：外交声誉 +1、外交关系 +1" },
+                    { cmd: "event cultural_event.5", note: "最后的骑士比武：陆军士气 +10%" }
+                ]
             }
         ];
 
@@ -1099,7 +1368,14 @@
                 magic:        { label: '魔法', icon: '#i-magic', colorClass: 'c-magic', bgClass: 'bg-magic' },
                 resource:     { label: '资源', icon: '#i-coin', colorClass: 'c-resource', bgClass: 'bg-resource' },
                 breakthrough: { label: '破局', icon: '#i-flash', colorClass: 'c-breakthrough', bgClass: 'bg-breakthrough' },
-                custom:       { label: '自定', icon: '#i-plus', colorClass: 'c-custom', bgClass: 'bg-custom' }
+                custom:       { label: '自定', icon: '#i-plus', colorClass: 'c-custom', bgClass: 'bg-custom' },
+                ev_ruler:     { label: '朝代', icon: '#i-crown', colorClass: 'c-monarch', bgClass: 'bg-monarch' },
+                ev_great:     { label: '伟人', icon: '#i-award', colorClass: 'c-resource', bgClass: 'bg-resource' },
+                ev_buff:      { label: '增益', icon: '#i-magic', colorClass: 'c-magic', bgClass: 'bg-magic' },
+                ev_price:     { label: '物价', icon: '#i-coin', colorClass: 'c-pos', bgClass: 'bg-pos' },
+                ev_euro:      { label: '欧美', icon: '#i-flag', colorClass: 'c-navy', bgClass: 'bg-navy' },
+                ev_asia:      { label: '东亚', icon: '#i-star', colorClass: 'c-custom', bgClass: 'bg-custom' },
+                ev_rel_dis:   { label: '宗灾', icon: '#i-flash', colorClass: 'c-neg', bgClass: 'bg-neg' }
             },
             polarity: {
                 pos:     { label: '正面', icon: '#i-up', colorClass: 'c-pos', bgClass: 'bg-pos', codeClass: 'code-pos' },
@@ -1388,7 +1664,7 @@
             const subtypeKey = isCustom ? 'custom' : (STYLE_CONFIG.type[trait.subtype] ? trait.subtype : 'breakthrough');
             const typeCfg = STYLE_CONFIG.type[subtypeKey];
             const polCfg = STYLE_CONFIG.polarity[trait.polarity] || STYLE_CONFIG.polarity.neutral;
-            const typeKw = trait.type === 'general' ? '将领' : (trait.type === 'monarch' ? '君主' : (trait.type === 'religion' ? '宗教 转教' : '破局 魔法 资源'));
+            const typeKw = trait.type === 'general' ? '将领' : (trait.type === 'monarch' ? '君主' : (trait.type === 'religion' ? '宗教 转教' : (trait.type === 'event' ? '事件 event 触发' : '破局 魔法 资源')));
             const searchData = `${trait.name} ${trait.cmd} ${typeCfg.label} ${polCfg.label} ${trait.effect} ${typeKw} ${trait.alias || ''}`.toLowerCase();
             const cardKey = getCardKey(trait);
 
@@ -1415,6 +1691,9 @@
                 baseCommand = `change_religion ${trait.cmd}`;
                 isReligion = true;
                 placeholder = '可选：填省份ID或国家代码 (支持全局联动)';
+            } else if (!isCustom && trait.type === 'event') {
+                baseCommand = `event ${trait.cmd}`;
+                placeholder = '可选：填国家代码 (留空对本国，支持全局联动)';
             } else {
                 const it = trait.inputType || 'none';
                 if (it === 'none') {
@@ -1429,6 +1708,8 @@
                     placeholder = trait.allowExtraArgs ? '必填：省份ID (可追加思潮名)' : '必填：省份ID (如 151，支持全局联动)';
                 } else if (it === 'optional_tag') {
                     placeholder = '可选：国家代码 (支持全局联动)';
+                } else if (it === 'text') {
+                    placeholder = '可选：点上方胶囊或直接输入参数';
                 }
             }
 
@@ -1555,6 +1836,7 @@
                 key: cardKey,
                 name: trait.name,
                 category: trait.type,
+                subtype: trait.subtype || '',
                 inputType: trait.inputType || 'none',
                 allowExtraArgs: Boolean(trait.allowExtraArgs),
                 searchData,
@@ -1596,17 +1878,70 @@
             eu4Logo.addEventListener('error', () => { eu4Logo.style.display = 'none'; }, { once: true });
             document.getElementById('scrollTopBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-            // Expandable Extra Events
-            const toggleMoreEventsBtn = document.getElementById('toggleMoreEventsBtn');
-            const eventsGridExtra = document.getElementById('eventsGridExtra');
-            toggleMoreEventsBtn.addEventListener('click', () => {
-                const open = eventsGridExtra.classList.toggle('is-open');
-                toggleMoreEventsBtn.setAttribute('aria-expanded', String(open));
-                toggleMoreEventsBtn.textContent = open ? '收起扩展事件' : '展开更多经典事件 (3)';
+            // Event Sub-filter & Jump Button
+            let currentEventSubfilter = 'all';
+            const eventSubfilterBar = document.getElementById('eventSubfilterBar');
+            const subfilterBtns = Array.from(eventSubfilterBar.querySelectorAll('.subfilter-btn'));
+
+            document.getElementById('jumpToEventsBtn').addEventListener('click', () => {
+                const evTab = filterContainer.querySelector('[data-filter="event"]');
+                if (evTab) evTab.click();
+                eventSubfilterBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            eventSubfilterBar.addEventListener('click', (e) => {
+                const btn = e.target.closest('.subfilter-btn');
+                if (!btn) return;
+                const nextSub = btn.dataset.subfilter;
+                if (nextSub === currentEventSubfilter) return;
+                subfilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+                currentEventSubfilter = nextSub;
+                updateDisplay();
+            });
+
+            // Quick Any-Event Runner (event / testevent)
+            const eventRunnerMode = document.getElementById('eventRunnerMode');
+            const eventRunnerId = document.getElementById('eventRunnerId');
+            const eventRunnerTarget = document.getElementById('eventRunnerTarget');
+            const eventRunnerPreview = document.getElementById('eventRunnerPreview');
+            const eventRunnerCopyBtn = document.getElementById('eventRunnerCopyBtn');
+
+            function getEventRunnerCmd() {
+                const mode = eventRunnerMode.value === 'testevent' ? 'testevent' : 'event';
+                const evId = sanitizeArg(eventRunnerId.value).replace(/[^a-zA-Z0-9._-]/g, '');
+                const localTarget = sanitizeArg(eventRunnerTarget.value).replace(/[^a-zA-Z0-9_]/g, '');
+                const effectiveTarget = localTarget || (globalLinkEnabled ? (globalTag || globalProv) : '');
+                if (!evId) return '';
+                return effectiveTarget ? `${mode} ${evId} ${effectiveTarget}` : `${mode} ${evId}`;
+            }
+
+            function updateEventRunnerPreview() {
+                const cmd = getEventRunnerCmd();
+                eventRunnerPreview.textContent = cmd || `${eventRunnerMode.value} <事件ID>`;
+            }
+
+            [eventRunnerMode, eventRunnerId, eventRunnerTarget].forEach((el) => {
+                el.addEventListener('input', updateEventRunnerPreview);
+                el.addEventListener('change', updateEventRunnerPreview);
+            });
+            eventRunnerId.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); eventRunnerCopyBtn.click(); }
+            });
+            eventRunnerTarget.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); eventRunnerCopyBtn.click(); }
+            });
+            eventRunnerCopyBtn.addEventListener('click', () => {
+                const cmd = getEventRunnerCmd();
+                if (!cmd) {
+                    eventRunnerId.focus();
+                    showToast('请先输入事件 ID (如 9469 或 flavor_spa.3716)', true);
+                    return;
+                }
+                handleCopyButton(cmd, eventRunnerCopyBtn);
             });
 
             // Events & History copy delegation
-            [document.getElementById('eventsGridPrimary'), eventsGridExtra, historyList].forEach((el) => {
+            [document.getElementById('eventsGridPrimary'), historyList].forEach((el) => {
                 el.addEventListener('click', (e) => {
                     const btn = e.target.closest('.event-copy-btn');
                     if (btn && btn.dataset.copy) handleCopyButton(btn.dataset.copy, btn);
@@ -1630,6 +1965,7 @@
 
             function refreshGlobalLinkedPreviews() {
                 updateGlobalFieldStyles();
+                updateEventRunnerPreview();
                 for (let i = 0; i < cards.length; i++) {
                     const item = cards[i];
                     if (item.inputType === 'tag' || item.inputType === 'optional_tag' || item.inputType === 'province' || item.isReligion) {
@@ -1641,10 +1977,14 @@
             function updateDisplay() {
                 let visibleCount = 0;
                 const terms = currentSearch ? currentSearch.split(/\s+/).filter(Boolean) : [];
+                eventSubfilterBar.classList.toggle('is-visible', currentFilter === 'event');
                 for (let i = 0; i < cards.length; i++) {
                     const item = cards[i];
                     let match = currentFilter === 'all'
                         || (currentFilter === 'favorites' ? favSet.has(item.key) : item.category === currentFilter);
+                    if (match && currentFilter === 'event' && currentEventSubfilter !== 'all') {
+                        match = item.subtype === currentEventSubfilter;
+                    }
                     if (match && terms.length > 0) {
                         for (let t = 0; t < terms.length; t++) {
                             const term = terms[t];
@@ -2182,6 +2522,7 @@
             }
 
             renderHistory();
+            updateEventRunnerPreview();
             rebuildGrid();
         }
 
