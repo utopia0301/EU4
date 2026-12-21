@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EU4 控制台指令全收录 | 特质·转教·破局</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preload" href="https://cdn.tailwindcss.com" as="script">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet" />
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+                    },
+                    colors: {
+                        ios: {
+                            bg: '#000000',           
+                            card: '#1C1C1E',         
+                            cardElevated: '#2C2C2E', 
+                            blue: '#0A84FF',         
+                            green: '#32D74B',        
+                            orange: '#FF9F0A',       
+                            cyan: '#64D2FF',
+                            red: '#FF453A',          
+                            purple: '#BF5AF2',
+                            yellow: '#FFD60A',
+                            indigo: '#5E5CE6',
+                            textMain: '#FFFFFF',
+                            textMuted: '#EBEBF599',  
+                            separator: '#545458A6'
+                        }
+                    },
+                    boxShadow: {
+                        'ios-card': '0 8px 24px rgba(0,0,0,0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 0px; height: 0px; background: transparent; }
+        .hide-scrollbar { scrollbar-width: none; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        
+        /* EU4 风格主题文字 CSS 开始 */
+        .eu4-title-text {
+            font-family: 'Cinzel', 'Palatino Linotype', 'Book Antiqua', serif;
+            background: linear-gradient(to bottom, #FFFFFF 0%, #FBE597 35%, #D49D26 55%, #935E15 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 0.04em;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .eu4-subtitle {
+            font-family: 'Cinzel', 'Palatino Linotype', 'Book Antiqua', serif;
+            background: linear-gradient(to bottom, #FFFDF2 0%, #E6C568 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 0.03em;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* EU4 风格主题文字 CSS 结束 */
+
+        .trait-card {
+            background: linear-gradient(145deg, rgba(40, 40, 44, 0.65) 0%, rgba(20, 20, 22, 0.45) 100%);
+            backdrop-filter: blur(32px) saturate(180%);
+            -webkit-backdrop-filter: blur(32px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @media (min-width: 768px) {
+            ::-webkit-scrollbar { width: 8px; height: 8px; }
+            ::-webkit-scrollbar-track { background: transparent; }
+            ::-webkit-scrollbar-thumb { 
+                background: rgba(235, 235, 245, 0.2); 
+                border-radius: 10px; 
+                border: 2px solid #000;
+            }
+            ::-webkit-scrollbar-thumb:hover { background: rgba(235, 235, 245, 0.4); }
+            
+            .trait-card:hover {
+                transform: translateY(-6px) scale(1.01);
+                background: linear-gradient(145deg, rgba(50, 50, 54, 0.75) 0%, rgba(28, 28, 30, 0.65) 100%);
+                border-top: 1px solid rgba(255, 255, 255, 0.25);
+                border-left: 1px solid rgba(255, 255, 255, 0.15);
+                box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 255, 255, 0.06); 
+                z-index: 10;
+            }
+            
+            .copy-btn:hover {
+                background-color: #0A84FF !important;
+                border-color: #0A84FF !important;
+                color: #FFFFFF !important;
+                box-shadow: 0 6px 20px rgba(10, 132, 255, 0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+                transform: translateY(-1px);
+            }
+        }
+
+        body {
+            background-color: #000000;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+
+        .ambient-light {
+            position: fixed;
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+            will-change: transform;
+            transform: translateZ(0); 
+            transition: transform 0.4s ease-out;
+        }
+        
+        .light-blue { background: radial-gradient(circle, rgba(10,132,255,0.25) 0%, rgba(10,132,255,0) 70%); }
+        .light-orange { background: radial-gradient(circle, rgba(255,159,10,0.2) 0%, rgba(255,159,10,0) 70%); }
+
+        @media (min-width: 1024px) {
+            .ambient-light.light-blue { width: 800px; height: 800px; top: -250px; left: -250px; }
+            .ambient-light.light-orange { width: 700px; height: 700px; right: -200px; }
+        }
+
+        .glass {
+            background: rgba(28, 28, 30, 0.65);
+            backdrop-filter: blur(32px) saturate(180%);
+            -webkit-backdrop-filter: blur(32px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .ios-btn:active { transform: scale(0.96); }
+
+        .segmented-control {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+            padding: 4px;
+        }
+        
+        .segment-btn.active {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2), 0 1px 1px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.1);
+            color: #ffffff;
+        }
+        
+        .segment-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body class="text-ios-textMain font-sans antialiased selection:bg-ios-blue selection:text-white pb-24">
+
+    <div class="ambient-light light-blue w-[600px] h-[600px] top-[-200px] left-[-200px]" id="lightBlue"></div>
+    <div class="ambient-light light-orange w-[500px] h-[500px] top-[20%] right-[-150px]" id="lightOrange"></div>
+
+    <nav class="glass sticky top-0 z-50 pt-[max(env(safe-area-inset-top),1rem)] pb-3 sm:pb-4 px-4 sm:px-8 mb-6 sm:mb-10 shadow-sm border-b border-white/5">
+        <div class="max-w-[1400px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            
+            <h1 class="text-2xl sm:text-3xl lg:text-[2.2rem] font-bold cursor-pointer text-center lg:text-left shrink-0 flex items-center justify-center lg:justify-start eu4-title-container" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <img src="https://i.ibb.co/k2PdmTQr/IMG-6517.png" alt="EU4 Logo" class="h-10 sm:h-12 w-auto mr-3 sm:mr-4 select-none shrink-0">
+                <span class="eu4-title-text leading-none relative top-[2px]">EU4 快捷控制台</span>
+            </h1>
+
+            <div class="w-full lg:w-auto flex flex-col md:flex-row items-center justify-end gap-3 md:gap-4 flex-1">
+                <div class="relative group w-full md:max-w-md lg:w-[320px]">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                        <i class="ri-search-2-line text-ios-textMuted text-[16px] group-focus-within:text-ios-blue transition-colors"></i>
+                    </div>
+                    <input id="searchInput" type="text" placeholder="搜索指令 (模糊匹配/快捷键 /)" 
+                        class="w-full bg-white/[0.05] border border-white/[0.08] shadow-[inset_0_2px_5px_rgba(0,0,0,0.3)] rounded-[16px] py-2 sm:py-2.5 pl-10 pr-10 text-[15px] sm:text-[16px] text-white focus:outline-none focus:bg-white/[0.08] focus:border-white/[0.15] focus:ring-2 focus:ring-ios-blue/50 transition-all placeholder-ios-textMuted">
+                    <button id="clearSearchBtn" class="absolute inset-y-0 right-0 pr-3 items-center hidden hover:text-white text-ios-textMuted transition-colors" title="清除搜索 (Esc)">
+                        <i class="ri-close-circle-fill text-[16px]"></i>
+                    </button>
+                </div>
+                <div class="segmented-control flex justify-between w-full md:w-[500px] lg:w-[540px] shrink-0 overflow-x-auto hide-scrollbar rounded-[16px]" id="filterContainer">
+                    <button class="segment-btn active flex-1 py-1.5 sm:py-2 px-1 rounded-[12px] text-[12px] sm:text-[13.5px] font-medium text-white transition-all duration-200 whitespace-nowrap" data-filter="all">全部</button>
+                    <button class="segment-btn flex-1 py-1.5 sm:py-2 px-1 rounded-[12px] text-[12px] sm:text-[13.5px] font-medium text-ios-textMuted transition-all duration-200 whitespace-nowrap" data-filter="breakthrough">实用破局</button>
+                    <button class="segment-btn flex-1 py-1.5 sm:py-2 px-1 rounded-[12px] text-[12px] sm:text-[13.5px] font-medium text-ios-textMuted transition-all duration-200 whitespace-nowrap" data-filter="monarch">君主特质</button>
+                    <button class="segment-btn flex-1 py-1.5 sm:py-2 px-1 rounded-[12px] text-[12px] sm:text-[13.5px] font-medium text-ios-textMuted transition-all duration-200 whitespace-nowrap" data-filter="general">将领特质</button>
+                    <button class="segment-btn flex-1 py-1.5 sm:py-2 px-1 rounded-[12px] text-[12px] sm:text-[13.5px] font-medium text-ios-textMuted transition-all duration-200 whitespace-nowrap" data-filter="religion">宗教转教</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <section class="max-w-5xl mx-auto mb-10 sm:mb-14">
+            <div class="glass rounded-[32px] p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-start md:items-center justify-between shadow-ios-card relative overflow-hidden group">
+                <div class="flex-1 space-y-4 relative z-10">
+                    <div class="flex items-center gap-2 mb-1">
+                        <div class="w-8 h-8 rounded-full bg-ios-blue flex items-center justify-center text-white text-sm shadow-[0_0_15px_rgba(10,132,255,0.4)] shrink-0">
+                            <i class="ri-compass-3-fill text-[18px]"></i>
+                        </div>
+                        <h2 class="text-[22px] md:text-[26px] font-bold eu4-subtitle leading-none relative top-[2px]">使用说明</h2>
+                    </div>
+                    <ul class="space-y-3 text-[15px] text-ios-textMuted leading-relaxed">
+                        <li class="flex gap-3 items-start">
+                            <span class="text-ios-blue mt-0.5"><i class="ri-radar-fill text-[17px]"></i></span>
+                            <span><strong>智能检索：</strong> 支持多关键词空格检索。且已优化模糊搜索。快捷键 <code>/</code> 可激活搜索框。</span>
+                        </li>
+                        <li class="flex gap-3 items-start">
+                            <span class="text-ios-red mt-0.5"><i class="ri-settings-4-fill text-[17px]"></i></span>
+                            <div class="flex-1">
+                                <strong>各模块机制补充说明：</strong>
+                                <div class="mt-2 space-y-3 text-[14px] bg-black/30 p-4 rounded-[16px] border border-white/[0.06] shadow-[inset_0_2px_8px_rgba(0,0,0,0.3)]">
+                                    <p class="flex items-start gap-2">
+                                        <i class="ri-flashlight-fill text-[14px] mt-0.5 text-ios-purple"></i>
+                                        <span><strong class="text-white font-medium">实用破局：</strong>无统一前缀，大部分根据提示直接生效；部分需要按要求填写数值或代码。</span>
+                                    </p>
+                                    <p class="flex items-start gap-2">
+                                        <i class="ri-vip-crown-fill text-[14px] mt-0.5 text-ios-orange"></i>
+                                        <span><strong class="text-white font-medium">君主特质：</strong>前缀 <code>add_trait</code>。不填参数默认作用当前君主；给继承人加填 <code>heir</code>，给配偶加填 <code>consort</code>。</span>
+                                    </p>
+                                    <p class="flex items-start gap-2">
+                                        <i class="ri-sword-fill text-[14px] mt-0.5 text-ios-green"></i>
+                                        <span><strong class="text-white font-medium">将领特质：</strong>前缀 <code>set_leader_trait</code>。<strong>无需ID</strong>，游戏中左键选中军队后输入指令即可生效。</span>
+                                    </p>
+                                    <p class="flex items-start gap-2">
+                                        <i class="ri-book-3-fill text-[14px] mt-0.5 text-ios-cyan"></i>
+                                        <span><strong class="text-white font-medium">宗教转教：</strong>前缀 <code>change_religion</code>。不填参数改本国国教；填省份ID改单省宗教，填国家代码改他国国教。</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-black/20 border border-white/10 backdrop-blur-md px-5 py-5 rounded-[24px] w-full md:w-auto shrink-0 relative z-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+                    <p class="text-[14px] text-white mb-2 flex items-center font-medium">
+                        <i class="ri-focus-3-line text-ios-blue mr-1.5 text-[16px]"></i>如何获取 ID / 国家代码？
+                    </p>
+                    <p class="text-[14px] text-ios-textMuted mb-2">游戏中打开控制台，输入：</p>
+                    <code class="text-ios-blue font-mono font-bold bg-white/[0.06] px-2.5 py-1.5 rounded-[8px] border border-white/[0.08] block w-fit mb-2 shadow-inner">debug_mode</code>
+                    <p class="text-[12px] text-ios-textMuted leading-tight">悬停省份即可查看省份 ID 与国家代码 (Tag)。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-5xl mx-auto mb-10 sm:mb-14">
+            <div class="glass rounded-[32px] p-6 sm:p-8 shadow-ios-card relative overflow-hidden group border border-ios-orange/30">
+                <div class="absolute -top-24 -right-24 w-48 h-48 bg-ios-orange/20 rounded-full blur-3xl pointer-events-none transition-transform duration-700 group-hover:scale-110"></div>
+                
+                <div class="flex items-center gap-2 mb-4 relative z-10">
+                    <div class="w-8 h-8 rounded-full bg-ios-orange flex items-center justify-center text-white text-sm shadow-[0_0_15px_rgba(255,159,10,0.4)] shrink-0">
+                        <i class="ri-award-fill text-[18px]"></i>
+                    </div>
+                    <h2 class="text-[20px] md:text-[24px] font-bold eu4-subtitle leading-none relative top-[2px]">极品继承人 (6/6/6) 专属事件</h2>
+                </div>
+                
+                <p class="text-[14px] text-ios-textMuted mb-6 relative z-10">无需寻找人物ID，使用以下事件即可直接触发。新神君就位后，可使用下方破局分类里的 <code class="text-ios-red font-mono bg-ios-red/10 px-1.5 py-0.5 rounded-[6px] border border-ios-red/20">die</code> 送走现任君主。</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 relative z-10">
+                    <div class="bg-black/30 border border-white/5 rounded-[20px] p-4 hover:border-ios-orange/40 hover:bg-white/[0.04] hover:-translate-y-1 transition-all duration-300 flex flex-col group/card shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="ri-vip-crown-2-fill text-ios-orange text-[16px] drop-shadow-[0_0_5px_rgba(255,159,10,0.8)]"></i>
+                            <h3 class="text-white text-[15px] font-medium leading-none mt-[1px]">最直接：完美继承人</h3>
+                        </div>
+                        <p class="text-ios-textMuted text-[12px] mb-4 flex-1">触发特定理念组事件，粗暴送你一个 6/6/6 完美继承人。</p>
+                        <div class="flex items-center justify-between bg-black/50 rounded-[12px] p-1.5 pl-3 border border-white/5 group-hover/card:border-white/10 transition-colors shadow-inner">
+                            <code class="text-[#A6E22E] font-mono text-[13px]">event ideagroups.506</code>
+                            <button onclick="copyEventCode('event ideagroups.506', this)" class="w-8 h-8 flex items-center justify-center rounded-[10px] bg-white/[0.05] hover:bg-ios-orange hover:shadow-[0_2px_8px_rgba(255,159,10,0.5)] text-ios-textMuted hover:text-white transition-all duration-200" title="复制代码">
+                                <i class="ri-clipboard-line"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-black/30 border border-white/5 rounded-[20px] p-4 hover:border-ios-orange/40 hover:bg-white/[0.04] hover:-translate-y-1 transition-all duration-300 flex flex-col group/card shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="ri-star-fill text-ios-orange text-[16px] drop-shadow-[0_0_5px_rgba(255,159,10,0.8)]"></i>
+                            <h3 class="text-white text-[15px] font-medium leading-none mt-[1px]">最经典：闪耀的星</h3>
+                        </div>
+                        <p class="text-ios-textMuted text-[12px] mb-4 flex-1">著名的 Lux Stella 经典三选一事件，必定提供极高属性继承人。</p>
+                        <div class="flex items-center justify-between bg-black/50 rounded-[12px] p-1.5 pl-3 border border-white/5 group-hover/card:border-white/10 transition-colors shadow-inner">
+                            <code class="text-[#A6E22E] font-mono text-[13px]">event 9469</code>
+                            <button onclick="copyEventCode('event 9469', this)" class="w-8 h-8 flex items-center justify-center rounded-[10px] bg-white/[0.05] hover:bg-ios-orange hover:shadow-[0_2px_8px_rgba(255,159,10,0.5)] text-ios-textMuted hover:text-white transition-all duration-200" title="复制代码">
+                                <i class="ri-clipboard-line"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-black/30 border border-white/5 rounded-[20px] p-4 hover:border-ios-orange/40 hover:bg-white/[0.04] hover:-translate-y-1 transition-all duration-300 flex flex-col group/card shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="ri-user-star-fill text-ios-orange text-[16px] drop-shadow-[0_0_5px_rgba(255,159,10,0.8)]"></i>
+                            <h3 class="text-white text-[15px] font-medium leading-none mt-[1px]">最惊喜：野心勃勃的女儿</h3>
+                        </div>
+                        <p class="text-ios-textMuted text-[12px] mb-4 flex-1">触发才华横溢的女继承人事件，大概率获得满属性的后代。</p>
+                        <div class="flex items-center justify-between bg-black/50 rounded-[12px] p-1.5 pl-3 border border-white/5 group-hover/card:border-white/10 transition-colors shadow-inner">
+                            <code class="text-[#A6E22E] font-mono text-[13px]">event dynastic_events.3</code>
+                            <button onclick="copyEventCode('event dynastic_events.3', this)" class="w-8 h-8 flex items-center justify-center rounded-[10px] bg-white/[0.05] hover:bg-ios-orange hover:shadow-[0_2px_8px_rgba(255,159,10,0.5)] text-ios-textMuted hover:text-white transition-all duration-200" title="复制代码">
+                                <i class="ri-clipboard-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-5 sm:gap-6" id="traitsGrid"></div>
+
+        <div id="noResult" class="hidden flex-col items-center justify-center py-24 text-center">
+            <div class="w-16 h-16 bg-white/[0.05] rounded-full flex items-center justify-center mb-4 border border-white/10 shadow-inner">
+                <i class="ri-telescope-line text-3xl text-ios-textMuted"></i>
+            </div>
+            <h3 class="text-[19px] font-semibold text-white mb-1">未发现任何结果</h3>
+            <p class="text-[15px] text-ios-textMuted max-w-sm">请尝试精简关键词或更换检索词。</p>
+        </div>
+    </main>
+
+    <script>
+        const traitsData = [
+            // 实用与破局
+            { name: "AI无条件接受", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "要求附庸、要地、和谈等AI强制同意", cmd: "yesman", inputType: "none" },
+            { name: "极速殖民", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "殖民者到达次日直接变为核心省份 (注意：对AI同样生效)", cmd: "fast_colonize", inputType: "none" },
+            { name: "消除未探索区域", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "驱散全地图战争迷雾外面的黑云(全图)", cmd: "ti", inputType: "none" },
+            { name: "消除战争迷雾", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "开启后看清全世界所有军队动向", cmd: "fow", inputType: "none" },
+            { name: "满战争分数", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "你参与的所有战争分数直接锁定100%", cmd: "winwars", inputType: "none" },
+            { name: "获取金钱", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "获得指定数量的金钱(默认给极多)", cmd: "cash", inputType: "number" },
+            { name: "获取人力", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "获得人力，注意单位是“千”", cmd: "manpower", inputType: "number" },
+            { name: "获取水手", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "获得指定数量水手", cmd: "sailors", inputType: "number" },
+            { name: "三围点数满", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "行政、外交、军事点数全满", cmd: "powerpoints", inputType: "number" },
+            { name: "增加威望", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "获得指定数值的威望", cmd: "prestige", inputType: "number" },
+            { name: "设置正统", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "设置君主制正统性数值 (共和/游牧/神权无效)", cmd: "legitimacy", inputType: "number" },
+            { name: "设置腐败", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "直接设置腐败度数值 (清零请输入 0)", cmd: "corrupt", inputType: "number" },
+            { name: "瞬间吞并", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "连皮带肉吞并目标国家并获得核心", cmd: "integrate", inputType: "tag" },
+            { name: "清空包围网", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "清空全世界对指定国家的侵略扩张AE (必填国家代码)", cmd: "clearae", inputType: "tag" },
+            { name: "同化省份", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "瞬间转为主流文化与宗教并加核心", cmd: "assimilate", inputType: "province" },
+            { name: "添加核心", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "为指定省份立刻添加你的核心", cmd: "add_core", inputType: "province" },
+            { name: "转变文化", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "目标省份瞬间转变为你的主流文化", cmd: "culture", inputType: "province" },
+            { name: "君主暴毙", type: "breakthrough", subtype: "breakthrough", polarity: "neutral", effect: "现任君主立刻死亡 (可选填国家代码，如 TUR)", cmd: "die", inputType: "optional_tag" },
+            { name: "继承人暴毙", type: "breakthrough", subtype: "breakthrough", polarity: "neutral", effect: "现任继承人立刻死亡 (可选填国家代码，清除垃圾)", cmd: "kill_heir", inputType: "optional_tag" },
+
+            // 君主特质
+            { name: "建筑学远见者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "建筑花费：-10.0%", cmd: "architectural_visionary_personality" },
+            { name: "宽宏大量", type: "monarch", subtype: "monarch", polarity: "pos", effect: "附庸国独立倾向：-5.0%", cmd: "benevolent_personality" },
+            { name: "无畏战将", type: "monarch", subtype: "monarch", polarity: "pos", effect: "陆军将领冲击：+1", cmd: "bold_fighter_personality" },
+            { name: "冷静", type: "monarch", subtype: "monarch", polarity: "pos", effect: "提升稳定度花费：-10.0%", cmd: "calm_personality" },
+            { name: "谨慎", type: "monarch", subtype: "monarch", polarity: "pos", effect: "侵略扩张影响：-10.0%", cmd: "careful_personality" },
+            { name: "魅力非凡的谈判者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "外交声誉：+1.00", cmd: "charismatic_negotiator_personality" },
+            { name: "征服者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "分离主义年数：-5.0", cmd: "conqueror_personality" },
+            { name: "企业家", type: "monarch", subtype: "monarch", polarity: "pos", effect: "贸易效率：+10.0%", cmd: "entrepreneur_personality" },
+            { name: "扩张主义者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "全局殖民地增长：+15", cmd: "expansionist_personality" },
+            { name: "多产", type: "monarch", subtype: "monarch", polarity: "pos", effect: "获得新继承人的几率：+50.0%", cmd: "fertile_personality" },
+            { name: "态度强硬的谈判者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "雇佣兵维护费：-25.0%", cmd: "fierce_negotiator_personality" },
+            { name: "自由思想家", type: "monarch", subtype: "monarch", polarity: "pos", effect: "理念花费：-5.0%", cmd: "free_thinker_personality" },
+            { name: "仁道", type: "monarch", subtype: "monarch", polarity: "pos", effect: "异端容忍：+1.00", cmd: "humane_personality" },
+            { name: "长生不老", type: "monarch", subtype: "monarch", polarity: "pos", effect: "统治者长生不老", cmd: "immortal_personality" },
+            { name: "廉洁奉公", type: "monarch", subtype: "monarch", polarity: "pos", effect: "每年腐败度：-0.05", cmd: "incorruptible_personality" },
+            { name: "勤勉", type: "monarch", subtype: "monarch", polarity: "pos", effect: "全国商品产出修正：+10.0%", cmd: "industrious_personality" },
+            { name: "鼓舞人心的领袖", type: "monarch", subtype: "monarch", polarity: "pos", effect: "陆军士气：+5.0%", cmd: "inspiring_leader_personality" },
+            { name: "蛛网编织者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "间谍网络建设：+20.0%", cmd: "intricate_web_weaver_personality" },
+            { name: "公正", type: "monarch", subtype: "monarch", polarity: "pos", effect: "全国叛乱度：-1.00", cmd: "just_personality" },
+            { name: "好心肠", type: "monarch", subtype: "monarch", polarity: "pos", effect: "每月厌战度：-0.05", cmd: "kind_hearted_personality" },
+            { name: "立法者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "每月自治度变化：-0.05", cmd: "lawgiver_personality" },
+            { name: "军事教育家", type: "monarch", subtype: "monarch", polarity: "pos", effect: "每年陆军传统衰减：-1.0%", cmd: "martial_educator_personality" },
+            { name: "点石成金", type: "monarch", subtype: "monarch", polarity: "pos", effect: "全国税收修正：+10.0%", cmd: "midas_touched_personality" },
+            { name: "航海家", type: "monarch", subtype: "monarch", polarity: "pos", effect: "海军将领机动：+1", cmd: "navigator_personality" },
+            { name: "虔诚", type: "monarch", subtype: "monarch", polarity: "pos", effect: "传教力量：+1.0%", cmd: "pious_personality" },
+            { name: "正直", type: "monarch", subtype: "monarch", polarity: "pos", effect: "每年正统性：+1.00", cmd: "righteous_personality" },
+            { name: "学者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "科技花费：-5.0%", cmd: "scholar_personality" },
+            { name: "深藏不露", type: "monarch", subtype: "monarch", polarity: "pos", effect: "敌方间谍发现率：+20.0%", cmd: "secretive_personality" },
+            { name: "巧舌如簧", type: "monarch", subtype: "monarch", polarity: "pos", effect: "改善关系：+20.0%", cmd: "silver_tongue_personality" },
+            { name: "严厉", type: "monarch", subtype: "monarch", polarity: "pos", effect: "训练度：+5.0%", cmd: "strict_personality" },
+            { name: "战术天才", type: "monarch", subtype: "monarch", polarity: "pos", effect: "陆军将领火力：+1", cmd: "tactical_genius_personality" },
+            { name: "宽容", type: "monarch", subtype: "monarch", polarity: "pos", effect: "异教容忍：+1.00", cmd: "tolerant_personality" },
+            { name: "从善如流", type: "monarch", subtype: "monarch", polarity: "pos", effect: "可选顾问：+1", cmd: "well_advised_personality" },
+            { name: "人脉广阔", type: "monarch", subtype: "monarch", polarity: "pos", effect: "顾问花费：-20.0%", cmd: "well_connected_personality" },
+            { name: "狂热分子", type: "monarch", subtype: "monarch", polarity: "pos", effect: "传教力量：+1.0%, 异端容忍：-1.00", cmd: "zealot_personality" },
+            { name: "喋喋不休的蠢蛋", type: "monarch", subtype: "monarch", polarity: "neg", effect: "外交声誉：-1.00", cmd: "babbling_buffoon_personality" },
+            { name: "懦弱", type: "monarch", subtype: "monarch", polarity: "neg", effect: "陆军士气：-5.0%", cmd: "craven_personality" },
+            { name: "残忍", type: "monarch", subtype: "monarch", polarity: "neg", effect: "全国叛乱度：+2.00", cmd: "cruel_personality" },
+            { name: "贪污者", type: "monarch", subtype: "monarch", polarity: "neg", effect: "每年腐败度：+0.05", cmd: "embezzler_personality" },
+            { name: "贪婪", type: "monarch", subtype: "monarch", polarity: "neg", effect: "全国税收修正：-10.0%", cmd: "greedy_personality" },
+            { name: "不育", type: "monarch", subtype: "monarch", polarity: "neg", effect: "获得新继承人的几率：-50.0%", cmd: "infertile_personality" },
+            { name: "大嘴巴", type: "monarch", subtype: "monarch", polarity: "neg", effect: "敌方间谍发现率：-20.0%", cmd: "loose_lips_personality" },
+            { name: "恶毒", type: "monarch", subtype: "monarch", polarity: "neg", effect: "附庸国独立倾向：+5.0%", cmd: "malevolent_personality" },
+            { name: "天真烂漫", type: "monarch", subtype: "monarch", polarity: "neg", effect: "侵略扩张影响：+20.0%", cmd: "naive_personality" },
+            { name: "偏执的完美主义者", type: "monarch", subtype: "monarch", polarity: "neg", effect: "建筑花费：+10.0%", cmd: "obsessive_perfectionist_personality" },
+            { name: "小肚鸡肠", type: "monarch", subtype: "monarch", polarity: "neg", effect: "外交声誉：-1.00", cmd: "petty_personality" },
+            { name: "罪人", type: "monarch", subtype: "monarch", polarity: "neg", effect: "正统信仰容忍：-1.00", cmd: "sinner_personality" },
+            
+            // 将领特质
+            { name: "天生骑兵", type: "general", subtype: "army", polarity: "pos", effect: "骑兵侧翼攻击范围：+50.0%", cmd: "born_to_the_saddle_personality" },
+            { name: "渴求荣耀", type: "general", subtype: "army", polarity: "pos", effect: "战斗获得的威望：+100.0%", cmd: "glory_seeker_personality" },
+            { name: "目标明确", type: "general", subtype: "army", polarity: "pos", effect: "陆军移动速度：+10.0%", cmd: "goal_oriented_personality" },
+            { name: "坚毅的战士", type: "general", subtype: "army", polarity: "pos", effect: "陆军损耗：-20.0%", cmd: "hardy_warrior_personality" },
+            { name: "鼓舞人心的领袖", type: "general", subtype: "army", polarity: "pos", effect: "陆军士气恢复速度：+10.0%", cmd: "inspirational_leader_general_personality" },
+            { name: "围城专家", type: "general", subtype: "army", polarity: "pos", effect: "围城能力：+15.0%", cmd: "siege_specialist_personality" },
+            { name: "老练的水手", type: "general", subtype: "navy", polarity: "pos", effect: "海军损耗：-20.0%", cmd: "accomplished_sailor_personality" },
+            { name: "战利品猎手 (跳帮)", type: "general", subtype: "navy", polarity: "pos", effect: "敌船捕获几率：+10.0%", cmd: "prize_hunter_personality" },
+            { name: "海盗", type: "general", subtype: "navy", polarity: "pos", effect: "私掠效率：+25.0%", cmd: "buccaneer_personality" },
+            { name: "敲诈勒索者", type: "general", subtype: "navy", polarity: "pos", effect: "轻型船只贸易力量：+15.0%", cmd: "extortioner_personality" },
+            { name: "铁甲舰长", type: "general", subtype: "navy", polarity: "pos", effect: "船只耐久度：+5.0%", cmd: "ironside_personality" },
+            { name: "海军表演家", type: "general", subtype: "navy", polarity: "pos", effect: "海战威望获取：+100.0%", cmd: "naval_showman_personality" },
+            
+            // 宗教转教
+            { name: "天主教", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "catholic" },
+            { name: "新教", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "protestant" },
+            { name: "改革宗", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "reformed" },
+            { name: "东正教", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "orthodox" },
+            { name: "科普特", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "coptic" },
+            { name: "圣公宗", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "anglican" },
+            { name: "胡斯派", type: "religion", subtype: "religion", polarity: "neutral", effect: "基督教组", cmd: "hussite" },
+            { name: "逊尼派", type: "religion", subtype: "religion", polarity: "neutral", effect: "伊斯兰教组", cmd: "sunni" },
+            { name: "什叶派", type: "religion", subtype: "religion", polarity: "neutral", effect: "伊斯兰教组", cmd: "shiite" },
+            { name: "伊巴德派", type: "religion", subtype: "religion", polarity: "neutral", effect: "伊斯兰教组", cmd: "ibadi" },
+            { name: "上座部佛教", type: "religion", subtype: "religion", polarity: "neutral", effect: "东方宗教组", cmd: "buddhism" },
+            { name: "大乘佛教", type: "religion", subtype: "religion", polarity: "neutral", effect: "东方宗教组", cmd: "mahayana" },
+            { name: "金刚乘佛教", type: "religion", subtype: "religion", polarity: "neutral", effect: "东方宗教组", cmd: "vajrayana" },
+            { name: "儒教", type: "religion", subtype: "religion", polarity: "neutral", effect: "东方宗教组", cmd: "confucianism" },
+            { name: "神道教", type: "religion", subtype: "religion", polarity: "neutral", effect: "东方宗教组", cmd: "shinto" },
+            { name: "印度教", type: "religion", subtype: "religion", polarity: "neutral", effect: "达摩宗教组", cmd: "hinduism" },
+            { name: "锡克教", type: "religion", subtype: "religion", polarity: "neutral", effect: "达摩宗教组", cmd: "sikhism" },
+            { name: "泛灵论", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "animism" },
+            { name: "拜物教", type: "religion", subtype: "religion", polarity: "neutral", effect: "底层代码实为shamanism", cmd: "shamanism" },
+            { name: "图腾崇拜", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "totemism" },
+            { name: "印地教", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "inti" },
+            { name: "纳瓦特尔", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "nahuatl" },
+            { name: "玛雅教", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "mesoamerican_religion" },
+            { name: "长生天", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "tengri_pagan_reformed" },
+            { name: "澳洲梦幻", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组", cmd: "dreamtime" },
+            { name: "北欧泛灵", type: "religion", subtype: "religion", polarity: "neutral", effect: "原始宗教组 (隐藏)", cmd: "norse_pagan_reformed" },
+            { name: "祆教 (拜火)", type: "religion", subtype: "religion", polarity: "neutral", effect: "祆教组", cmd: "zoroastrian" },
+            { name: "犹太教", type: "religion", subtype: "religion", polarity: "neutral", effect: "犹太教组", cmd: "jewish" }
+        ];
+
+        const styleConfig = {
+            type: {
+                'monarch': { label: '君主', icon: 'ri-vip-crown-fill', color: 'text-ios-orange', bg: 'bg-[#FF9F0A26]' },
+                'army': { label: '陆军', icon: 'ri-sword-fill', color: 'text-ios-green', bg: 'bg-[#34C75926]' },
+                'navy': { label: '海军', icon: 'ri-ship-2-fill', color: 'text-ios-cyan', bg: 'bg-[#64D2FF26]' },
+                'religion': { label: '转教', icon: 'ri-book-3-fill', color: 'text-[#0A84FF]', bg: 'bg-[#0A84FF26]' },
+                'magic': { label: '魔法', icon: 'ri-magic-fill', color: 'text-ios-purple', bg: 'bg-[#BF5AF226]' },
+                'resource': { label: '资源', icon: 'ri-copper-coin-fill', color: 'text-ios-yellow', bg: 'bg-[#FFD60A26]' },
+                'breakthrough': { label: '破局', icon: 'ri-flashlight-fill', color: 'text-ios-indigo', bg: 'bg-[#5E5CE626]' }
+            },
+            polarity: {
+                'pos': { label: '正面', icon: 'ri-arrow-up-circle-fill', color: 'text-[#32D74B]', bg: 'bg-[#32D74B26]', border: 'border-[#32D74B]', codeColor: 'text-[#A6E22E]' },
+                'neg': { label: '负面', icon: 'ri-arrow-down-circle-fill', color: 'text-[#FF453A]', bg: 'bg-[#FF453A26]', border: 'border-[#FF453A]', codeColor: 'text-[#FF453A]' },
+                'neutral': { label: '指令', icon: 'ri-terminal-box-fill', color: 'text-[#64D2FF]', bg: 'bg-[#64D2FF26]', border: 'border-[#64D2FF]', codeColor: 'text-[#64D2FF]' }
+            }
+        };
+
+        const escapeHTML = (str) => str.replace(/[&<>'"]/g, tag => ({'&': '&amp;','<': '&lt;','>': '&gt;',"'": '&#39;','"': '&quot;'}[tag]));
+
+        // 公共拷贝代码
+        window.copyToClipboard = async function(text, btn, isEvent = false) {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const textArea = document.createElement("textarea");
+                    textArea.value = text;
+                    textArea.style.cssText = "position:fixed;left:-9999px;top:-9999px;opacity:0";
+                    document.body.appendChild(textArea);
+                    textArea.focus();
+                    textArea.select();
+                    document.execCommand('copy');
+                    textArea.remove();
+                }
+                
+                const icon = btn.querySelector('i');
+                const textSpan = btn.querySelector('.btn-text');
+                
+                if (!btn.dataset.origClass) btn.dataset.origClass = icon.className;
+                if (textSpan && !btn.dataset.origText) btn.dataset.origText = textSpan.textContent;
+                
+                icon.className = 'ri-clipboard-check-fill text-[16px] text-white';
+                if (textSpan) textSpan.textContent = '已复制';
+                
+                btn.classList.add('bg-ios-green', 'border-ios-green', 'text-white', 'shadow-[0_4px_12px_rgba(50,215,75,0.4)]');
+                btn.classList.remove('bg-white/[0.05]', 'hover:bg-ios-orange', 'hover:bg-ios-blue', 'text-ios-textMuted', 'border-white/5', 'border-white/[0.08]');
+                
+                if (navigator.vibrate) navigator.vibrate(50);
+                
+                if (btn.dataset.timeoutId) clearTimeout(Number(btn.dataset.timeoutId));
+                
+                btn.dataset.timeoutId = setTimeout(() => {
+                    icon.className = btn.dataset.origClass;
+                    if (textSpan) textSpan.textContent = btn.dataset.origText;
+                    btn.classList.remove('bg-ios-green', 'border-ios-green', 'text-white', 'shadow-[0_4px_12px_rgba(50,215,75,0.4)]');
+                    if (isEvent) {
+                        btn.classList.add('bg-white/[0.05]', 'hover:bg-ios-orange', 'text-ios-textMuted', 'border-white/5');
+                    } else {
+                        btn.classList.add('bg-white/[0.05]', 'hover:bg-ios-blue', 'text-white', 'border-white/[0.08]');
+                    }
+                }, 1500).toString();
+                
+            } catch (err) {
+                console.error('复制失败:', err);
+                alert('复制失败，请手动复制代码。');
+            }
+        };
+
+        window.copyEventCode = (text, btn) => copyToClipboard(text, btn, true);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('traitsGrid');
+            const searchInput = document.getElementById('searchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            const filterBtns = document.querySelectorAll('.segment-btn');
+            const noResult = document.getElementById('noResult');
+            const lightBlue = document.getElementById('lightBlue');
+            const lightOrange = document.getElementById('lightOrange');
+
+            let cardNodes = []; // 缓存DOM引用用于搜索
+
+            const renderCards = () => {
+                const inputBaseClass = "target-id-input w-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.06] hover:border-white/[0.15] rounded-[14px] py-2.5 pl-9 pr-3 text-[13px] text-white focus:outline-none focus:bg-white/[0.08] focus:border-white/10 focus:ring-1 transition-all placeholder-ios-textMuted font-mono shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]";
+                const disabledInputClass = "target-id-input w-full bg-black/20 border border-transparent rounded-[14px] py-2.5 pl-9 pr-3 text-[13px] text-ios-textMuted/40 cursor-not-allowed font-mono";
+
+                grid.innerHTML = traitsData.map((trait) => {
+                    const typeCfg = styleConfig.type[trait.subtype];
+                    const polCfg = styleConfig.polarity[trait.polarity];
+                    
+                    const typeKeyword = trait.type === 'general' ? '将领' : (trait.type === 'monarch' ? '君主' : (trait.type === 'religion' ? '宗教' : '破局 魔法 资源'));
+                    const searchableStr = `${trait.name} ${trait.cmd} ${typeCfg.label} ${polCfg.label} ${trait.effect} ${typeKeyword}`.toLowerCase();
+                    
+                    let baseCommand = trait.cmd;
+                    let inputHtml = `<input type="text" disabled placeholder="无需参数，点击按钮直接生效" class="${disabledInputClass}">`;
+                    
+                    if (trait.type === 'monarch') {
+                        baseCommand = `add_trait ${trait.cmd}`;
+                        inputHtml = `<input type="text" placeholder="可选：填 heir (继承人) 或 consort (配偶)" class="${inputBaseClass} focus:ring-ios-blue/60">`;
+                    } else if (trait.type === 'general') {
+                        baseCommand = `set_leader_trait ${trait.cmd}`;
+                        inputHtml = `<input type="text" disabled placeholder="将领无需ID，请选中军队" class="${disabledInputClass}">`;
+                    } else if (trait.type === 'religion') {
+                        baseCommand = `change_religion ${trait.cmd}`;
+                        inputHtml = `<input type="text" placeholder="可选：填省份ID或国家代码" class="${inputBaseClass} focus:ring-ios-blue/60">`;
+                    } else if (trait.type === 'breakthrough' && trait.inputType !== 'none') {
+                        const ringColor = trait.inputType === 'number' ? 'focus:ring-ios-yellow/60' : 'focus:ring-ios-indigo/60';
+                        let ph = "可选：填国家代码 (如 FRA，不填默认本国)";
+                        if (trait.inputType === 'number') ph = "可选：填数值 (留空按默认值生效)";
+                        else if (trait.inputType === 'tag') ph = "必填：填国家代码 (如 FRA)";
+                        else if (trait.inputType === 'province') ph = "必填：填省份ID (如 1)";
+                        inputHtml = `<input type="text" placeholder="${ph}" class="${inputBaseClass} ${ringColor}">`;
+                    }
+
+                    return `
+                    <div class="trait-card p-5 flex flex-col group" data-category="${trait.type}" data-search="${searchableStr}">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-[18px] font-semibold text-white tracking-tight name-text group-hover:text-ios-blue transition-colors">${trait.name}</h3>
+                            <div class="flex gap-1.5 shrink-0">
+                                <span class="${polCfg.bg} ${polCfg.color} text-[11px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/5">
+                                    <i class="${polCfg.icon} text-[13px]"></i> ${polCfg.label}
+                                </span>
+                                <span class="${typeCfg.bg} ${typeCfg.color} text-[11px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/5">
+                                    <i class="${typeCfg.icon} text-[13px]"></i> ${typeCfg.label}
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-1 mb-3 pl-2.5 border-l-2 ${polCfg.border} opacity-80">
+                            <p class="text-[13px] ${polCfg.color} font-medium leading-tight tracking-wide">${trait.effect}</p>
+                        </div>
+                        
+                        <div class="mb-4 bg-black/40 border border-white/[0.08] rounded-[16px] p-3 shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)] relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-full h-[22px] bg-gradient-to-b from-white/[0.06] to-transparent flex items-center px-3 border-b border-white/[0.04]">
+                                <div class="flex gap-1.5">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-[#FF5F56] shadow-[inset_0_1px_2px_rgba(255,255,255,0.3)]"></div>
+                                    <div class="w-2.5 h-2.5 rounded-full bg-[#FFBD2E] shadow-[inset_0_1px_2px_rgba(255,255,255,0.3)]"></div>
+                                    <div class="w-2.5 h-2.5 rounded-full bg-[#27C93F] shadow-[inset_0_1px_2px_rgba(255,255,255,0.3)]"></div>
+                                </div>
+                            </div>
+                            <code class="text-[12.5px] ${polCfg.codeColor} font-mono break-all cmd-preview mt-5 block" data-base="${baseCommand}">${baseCommand}</code>
+                        </div>
+                        
+                        <div class="mt-auto space-y-3">
+                            <div class="relative">
+                                <i class="ri-terminal-line absolute left-3 top-1/2 -translate-y-1/2 text-white/30 text-[15px]"></i>
+                                ${inputHtml}
+                            </div>
+                            <button class="copy-btn w-full py-2.5 rounded-[14px] bg-white/[0.05] border border-white/[0.08] text-[15px] font-semibold text-white hover:bg-ios-blue hover:border-ios-blue active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 shadow-sm">
+                                <i class="ri-clipboard-line text-[17px] pointer-events-none"></i> 
+                                <span class="btn-text pointer-events-none">复制代码</span>
+                            </button>
+                        </div>
+                    </div>`;
+                }).join('');
+
+                // 缓存节点，提升搜索显示性能
+                cardNodes = Array.from(grid.querySelectorAll('.trait-card')).map(el => ({
+                    el,
+                    category: el.dataset.category,
+                    searchData: el.dataset.search
+                }));
+            };
+
+            renderCards();
+
+            let currentFilter = 'all';
+            let currentSearch = '';
+
+            const updateDisplay = () => {
+                let visibleCount = 0;
+                const searchTerms = currentSearch.split(/\s+/).filter(t => t);
+                
+                cardNodes.forEach(({ el, category, searchData }) => {
+                    const matchFilter = (currentFilter === 'all' || category === currentFilter);
+                    const matchSearch = searchTerms.length === 0 || searchTerms.every(term => {
+                        if (searchData.includes(term)) return true;
+                        return term.split('').every(char => searchData.includes(char));
+                    });
+                    
+                    if (matchFilter && matchSearch) {
+                        el.classList.remove('hidden');
+                        visibleCount++;
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                });
+
+                noResult.classList.toggle('hidden', visibleCount > 0);
+                noResult.classList.toggle('flex', visibleCount === 0);
+            };
+
+            let searchTimeout;
+            searchInput.addEventListener('input', (e) => {
+                clearTimeout(searchTimeout);
+                const val = e.target.value.trim();
+                clearSearchBtn.classList.toggle('hidden', e.target.value.length === 0);
+                
+                searchTimeout = setTimeout(() => {
+                    currentSearch = val.toLowerCase();
+                    updateDisplay();
+                }, 150); 
+            });
+
+            clearSearchBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                currentSearch = '';
+                clearSearchBtn.classList.add('hidden');
+                updateDisplay();
+                searchInput.focus();
+            });
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'text-white');
+                        b.classList.add('text-ios-textMuted');
+                    });
+                    btn.classList.add('active', 'text-white');
+                    btn.classList.remove('text-ios-textMuted');
+                    currentFilter = btn.dataset.filter;
+                    updateDisplay();
+                });
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+                    e.preventDefault();
+                    searchInput.focus();
+                } else if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+                    e.preventDefault();
+                    searchInput.focus();
+                } else if (e.key === 'Escape') {
+                    if (document.activeElement === searchInput) {
+                        clearSearchBtn.click();
+                        searchInput.blur();
+                    } else {
+                        document.activeElement.blur();
+                    }
+                }
+            });
+
+            let ticking = false;
+            document.addEventListener('mousemove', (e) => {
+                if (window.innerWidth < 1024) return;
+                if (!ticking) {
+                    window.requestAnimationFrame(() => {
+                        const moveX = (e.clientX - window.innerWidth / 2) * 0.05;
+                        const moveY = (e.clientY - window.innerHeight / 2) * 0.05;
+                        lightBlue.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
+                        lightOrange.style.transform = `translate3d(${-moveX}px, ${-moveY}px, 0)`;
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            });
+
+            grid.addEventListener('input', (e) => {
+                if (e.target.classList.contains('target-id-input') && !e.target.disabled) {
+                    const card = e.target.closest('.trait-card');
+                    const preview = card.querySelector('.cmd-preview');
+                    const baseCmd = preview.dataset.base;
+                    const safeVal = escapeHTML(e.target.value.trim()); 
+                    
+                    if (card.dataset.category === 'religion') {
+                        const parts = baseCmd.split(' ');
+                        preview.innerHTML = safeVal ? `${parts[0]} <span class="text-white font-bold">${safeVal}</span> ${parts[1]}` : baseCmd;
+                    } else {
+                        preview.innerHTML = safeVal ? `${baseCmd} <span class="text-white font-bold">${safeVal}</span>` : baseCmd;
+                    }
+                }
+            });
+
+            grid.addEventListener('keydown', (e) => {
+                if (e.target.classList.contains('target-id-input') && !e.target.disabled && e.key === 'Enter') {
+                    e.preventDefault();
+                    e.target.closest('.trait-card').querySelector('.copy-btn').click();
+                }
+            });
+
+            grid.addEventListener('click', (e) => {
+                const btn = e.target.closest('.copy-btn');
+                if (!btn) return;
+                const preview = btn.closest('.trait-card').querySelector('.cmd-preview');
+                window.copyToClipboard(preview.textContent, btn, false);
+            });
+        });
+    </script>
+</body>
+</html>
