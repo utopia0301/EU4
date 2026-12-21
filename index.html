@@ -2,335 +2,1029 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <meta name="color-scheme" content="dark">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://i.ibb.co data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
     <title>EU4 控制台指令全收录 | 特质·转教·破局</title>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" href="https://cdn.tailwindcss.com" as="script">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet" />
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
-                    },
-                    colors: {
-                        ios: {
-                            bg: '#000000',           
-                            card: '#1C1C1E',         
-                            cardElevated: '#2C2C2E', 
-                            blue: '#0A84FF',         
-                            green: '#32D74B',        
-                            orange: '#FF9F0A',       
-                            cyan: '#64D2FF',
-                            red: '#FF453A',          
-                            purple: '#BF5AF2',
-                            yellow: '#FFD60A',
-                            indigo: '#5E5CE6',
-                            textMain: '#FFFFFF',
-                            textMuted: '#EBEBF599',  
-                            separator: '#545458A6'
-                        }
-                    },
-                    boxShadow: {
-                        'ios-card': '0 8px 24px rgba(0,0,0,0.4)',
-                    }
-                }
-            }
-        }
-    </script>
     <style>
-        ::-webkit-scrollbar { width: 0px; height: 0px; background: transparent; }
-        .hide-scrollbar { scrollbar-width: none; }
-        .hide-scrollbar::-webkit-scrollbar { display: none; }
-        
-        /* EU4 风格主题文字 CSS 开始 */
-        .eu4-title-text {
-            font-family: 'Cinzel', 'Palatino Linotype', 'Book Antiqua', serif;
-            background: linear-gradient(to bottom, #FFFFFF 0%, #FBE597 35%, #D49D26 55%, #935E15 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            color: transparent;
-            letter-spacing: 0.04em;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
+        :root {
+            --bg: #000000;
+            --blue: #0A84FF;
+            --green: #32D74B;
+            --orange: #FF9F0A;
+            --cyan: #64D2FF;
+            --red: #FF453A;
+            --purple: #BF5AF2;
+            --yellow: #FFD60A;
+            --indigo: #5E5CE6;
+            --text-main: #FFFFFF;
+            --text-muted: rgba(235, 235, 245, 0.65);
+            --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+            --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --font-title: "Cinzel", "Palatino Linotype", "Book Antiqua", Georgia, serif;
         }
 
-        .eu4-subtitle {
-            font-family: 'Cinzel', 'Palatino Linotype', 'Book Antiqua', serif;
-            background: linear-gradient(to bottom, #FFFDF2 0%, #E6C568 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            color: transparent;
-            letter-spacing: 0.03em;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        /* EU4 风格主题文字 CSS 结束 */
-
-        .trait-card {
-            background: linear-gradient(145deg, rgba(40, 40, 44, 0.65) 0%, rgba(20, 20, 22, 0.45) 100%);
-            backdrop-filter: blur(32px) saturate(180%);
-            -webkit-backdrop-filter: blur(32px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
-            border-left: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 28px;
-            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.02);
-            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        *, *::before, *::after {
+            box-sizing: border-box;
         }
 
-        @media (min-width: 768px) {
-            ::-webkit-scrollbar { width: 8px; height: 8px; }
-            ::-webkit-scrollbar-track { background: transparent; }
-            ::-webkit-scrollbar-thumb { 
-                background: rgba(235, 235, 245, 0.2); 
-                border-radius: 10px; 
-                border: 2px solid #000;
-            }
-            ::-webkit-scrollbar-thumb:hover { background: rgba(235, 235, 245, 0.4); }
-            
-            .trait-card:hover {
-                transform: translateY(-6px) scale(1.01);
-                background: linear-gradient(145deg, rgba(50, 50, 54, 0.75) 0%, rgba(28, 28, 30, 0.65) 100%);
-                border-top: 1px solid rgba(255, 255, 255, 0.25);
-                border-left: 1px solid rgba(255, 255, 255, 0.15);
-                box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 255, 255, 0.06); 
-                z-index: 10;
-            }
-            
-            .copy-btn:hover {
-                background-color: #0A84FF !important;
-                border-color: #0A84FF !important;
-                color: #FFFFFF !important;
-                box-shadow: 0 6px 20px rgba(10, 132, 255, 0.4), inset 0 1px 0 rgba(255,255,255,0.2);
-                transform: translateY(-1px);
-            }
+        html {
+            background-color: var(--bg);
+            color: var(--text-main);
+            scroll-behavior: smooth;
         }
 
         body {
-            background-color: #000000;
+            margin: 0;
+            padding-bottom: 6rem;
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
             overflow-x: hidden;
             touch-action: manipulation;
         }
 
+        ::selection {
+            background-color: var(--blue);
+            color: #ffffff;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 0; height: 0; background: transparent; }
+        .hide-scrollbar { scrollbar-width: none; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+
+        @media (min-width: 768px) {
+            ::-webkit-scrollbar { width: 8px; height: 8px; }
+            ::-webkit-scrollbar-track { background: transparent; }
+            ::-webkit-scrollbar-thumb {
+                background: rgba(235, 235, 245, 0.2);
+                border-radius: 10px;
+                border: 2px solid #000;
+            }
+            ::-webkit-scrollbar-thumb:hover { background: rgba(235, 235, 245, 0.4); }
+        }
+
+        /* Icon base */
+        .ico {
+            width: 1em;
+            height: 1em;
+            display: inline-block;
+            vertical-align: middle;
+            fill: currentColor;
+            flex-shrink: 0;
+            pointer-events: none;
+        }
+
+        /* Ambient background lights */
         .ambient-light {
             position: fixed;
             border-radius: 50%;
             z-index: 0;
             pointer-events: none;
-            will-change: transform;
-            transform: translateZ(0); 
-            transition: transform 0.4s ease-out;
+            contain: strict;
+            transform: translate3d(0, 0, 0);
+            transition: transform 0.35s ease-out;
         }
-        
-        .light-blue { background: radial-gradient(circle, rgba(10,132,255,0.25) 0%, rgba(10,132,255,0) 70%); }
-        .light-orange { background: radial-gradient(circle, rgba(255,159,10,0.2) 0%, rgba(255,159,10,0) 70%); }
-
+        .light-blue {
+            width: 600px;
+            height: 600px;
+            top: -200px;
+            left: -200px;
+            background: radial-gradient(circle, rgba(10, 132, 255, 0.22) 0%, rgba(10, 132, 255, 0) 70%);
+        }
+        .light-orange {
+            width: 500px;
+            height: 500px;
+            top: 20%;
+            right: -150px;
+            background: radial-gradient(circle, rgba(255, 159, 10, 0.18) 0%, rgba(255, 159, 10, 0) 70%);
+        }
         @media (min-width: 1024px) {
-            .ambient-light.light-blue { width: 800px; height: 800px; top: -250px; left: -250px; }
-            .ambient-light.light-orange { width: 700px; height: 700px; right: -200px; }
+            .light-blue { width: 800px; height: 800px; top: -250px; left: -250px; }
+            .light-orange { width: 700px; height: 700px; right: -200px; }
         }
 
+        /* Glass surface (only used on top 3 containers to keep GPU ultra-light) */
         .glass {
-            background: rgba(28, 28, 30, 0.65);
-            backdrop-filter: blur(32px) saturate(180%);
-            -webkit-backdrop-filter: blur(32px) saturate(180%);
+            background: rgba(28, 28, 30, 0.72);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            border-top-color: rgba(255, 255, 255, 0.13);
         }
 
-        .ios-btn:active { transform: scale(0.96); }
+        /* EU4 Title Styling */
+        .eu4-title-text {
+            font-family: var(--font-title);
+            background: linear-gradient(to bottom, #FFFFFF 0%, #FBE597 35%, #D49D26 55%, #935E15 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            letter-spacing: 0.04em;
+            line-height: 1.1;
+        }
+        .eu4-subtitle {
+            font-family: var(--font-title);
+            background: linear-gradient(to bottom, #FFFDF2 0%, #E6C568 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            letter-spacing: 0.03em;
+            line-height: 1.15;
+            margin: 0;
+        }
 
+        /* Top Navigation */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            padding: max(env(safe-area-inset-top), 0.9rem) 1rem 0.85rem;
+            margin-bottom: 1.5rem;
+            border-left: none;
+            border-right: none;
+            border-top: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        @media (min-width: 640px) {
+            .top-nav { padding-left: 2rem; padding-right: 2rem; padding-bottom: 1rem; margin-bottom: 2.25rem; }
+        }
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        @media (min-width: 1024px) {
+            .nav-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+        }
+
+        .brand-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            flex-shrink: 0;
+            font-size: 1.55rem;
+            font-weight: 700;
+        }
+        .brand-btn:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 6px;
+            border-radius: 10px;
+        }
+        .brand-logo {
+            height: 2.5rem;
+            width: auto;
+            object-fit: contain;
+            user-select: none;
+            flex-shrink: 0;
+        }
+        @media (min-width: 640px) {
+            .brand-btn { font-size: 1.9rem; gap: 1rem; }
+            .brand-logo { height: 3rem; }
+        }
+        @media (min-width: 1024px) {
+            .brand-btn { font-size: 2.15rem; justify-content: flex-start; }
+        }
+
+        .nav-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            flex: 1;
+            width: 100%;
+        }
+        @media (min-width: 768px) {
+            .nav-controls { flex-direction: row; justify-content: flex-end; gap: 1rem; }
+        }
+
+        /* Search Input */
+        .search-wrap {
+            position: relative;
+            width: 100%;
+        }
+        @media (min-width: 768px) { .search-wrap { max-width: 24rem; } }
+        @media (min-width: 1024px) { .search-wrap { width: 320px; } }
+
+        .search-icon {
+            position: absolute;
+            left: 0.875rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 16px;
+            pointer-events: none;
+            transition: color 0.2s ease;
+        }
+        .search-wrap:focus-within .search-icon { color: var(--blue); }
+
+        .search-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 0.58rem 2.5rem 0.58rem 2.5rem;
+            font-size: 15px;
+            color: #ffffff;
+            font-family: inherit;
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .search-input::placeholder { color: var(--text-muted); }
+        .search-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.085);
+            border-color: rgba(10, 132, 255, 0.6);
+            box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.25), inset 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .clear-btn {
+            position: absolute;
+            right: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 17px;
+            transition: color 0.18s ease, background-color 0.18s ease;
+        }
+        .clear-btn.is-visible { display: inline-flex; }
+        .clear-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+
+        /* Segmented Control */
         .segmented-control {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            flex-shrink: 0;
+            overflow-x: auto;
+            border-radius: 16px;
             padding: 4px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
         }
-        
+        @media (min-width: 768px) { .segmented-control { width: 480px; } }
+        @media (min-width: 1024px) { .segmented-control { width: 520px; } }
+
+        .segment-btn {
+            flex: 1;
+            padding: 0.45rem 0.5rem;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            font-family: inherit;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        .segment-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+        }
         .segment-btn.active {
             background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 3px 8px rgba(0,0,0,0.2), 0 1px 1px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.1);
+            border-color: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
             color: #ffffff;
         }
-        
-        .segment-btn:hover:not(.active) {
-            background: rgba(255, 255, 255, 0.05);
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 10;
+        }
+        @media (min-width: 640px) { .main-container { padding: 0 1.5rem; } }
+        @media (min-width: 1024px) { .main-container { padding: 0 2rem; } }
+
+        /* Hero Sections */
+        .hero-section {
+            max-width: 1024px;
+            margin: 0 auto 2.5rem;
+        }
+        @media (min-width: 640px) { .hero-section { margin-bottom: 3rem; } }
+
+        .hero-panel {
+            border-radius: 30px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        @media (min-width: 640px) { .hero-panel { padding: 2rem; } }
+
+        .guide-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        @media (min-width: 768px) {
+            .guide-layout { flex-direction: row; align-items: center; justify-content: space-between; }
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 1rem;
+        }
+        .badge-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             color: #ffffff;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+        .badge-circle.is-blue { background: var(--blue); box-shadow: 0 0 15px rgba(10, 132, 255, 0.4); }
+        .badge-circle.is-orange { background: var(--orange); box-shadow: 0 0 15px rgba(255, 159, 10, 0.4); }
+
+        .guide-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            font-size: 14.5px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        .guide-item { display: flex; gap: 0.7rem; align-items: flex-start; }
+        .guide-item strong { color: #ffffff; font-weight: 600; }
+        .guide-subbox {
+            margin-top: 0.6rem;
+            padding: 0.95rem 1rem;
+            border-radius: 16px;
+            background: rgba(0, 0, 0, 0.34);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            font-size: 13.5px;
+        }
+        .guide-subrow { display: flex; align-items: flex-start; gap: 0.55rem; margin: 0; }
+
+        .inline-code {
+            font-family: var(--font-mono);
+            font-size: 0.9em;
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 0.1rem 0.4rem;
+            border-radius: 6px;
+        }
+        .inline-code.is-red {
+            color: var(--red);
+            background: rgba(255, 69, 58, 0.12);
+            border: 1px solid rgba(255, 69, 58, 0.25);
+        }
+
+        .debug-box {
+            background: rgba(0, 0, 0, 0.26);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.25rem;
+            border-radius: 22px;
+            width: 100%;
+            flex-shrink: 0;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        @media (min-width: 768px) { .debug-box { width: 235px; } }
+        .debug-box:hover { transform: translateY(-3px); border-color: rgba(10, 132, 255, 0.35); }
+        .debug-code {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-weight: 600;
+            color: var(--blue);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 8px;
+            padding: 0.35rem 0.65rem;
+            margin: 0.45rem 0 0.55rem;
+            font-size: 13.5px;
+        }
+
+        /* Events Panel */
+        .events-panel { border-color: rgba(255, 159, 10, 0.28); }
+        .events-glow {
+            position: absolute;
+            top: -96px;
+            right: -96px;
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 159, 10, 0.24) 0%, rgba(255, 159, 10, 0) 70%);
+            pointer-events: none;
+        }
+        .events-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        @media (min-width: 768px) { .events-grid { grid-template-columns: repeat(3, 1fr); } }
+
+        .event-card {
+            background: rgba(0, 0, 0, 0.34);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+        }
+        .event-card:hover {
+            border-color: rgba(255, 159, 10, 0.42);
+            background: rgba(255, 255, 255, 0.04);
+            transform: translateY(-3px);
+        }
+        .event-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0 0 0.45rem;
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        .event-desc {
+            margin: 0 0 1rem;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            flex: 1;
+        }
+        .event-codebar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            background: rgba(0, 0, 0, 0.52);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 0.35rem 0.35rem 0.35rem 0.75rem;
+        }
+        .event-code {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: #A6E22E;
+            word-break: break-all;
+        }
+        .event-copy-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 15px;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+        }
+        .event-copy-btn:hover:not(.is-copied):not(.is-error) {
+            background: var(--orange);
+            border-color: var(--orange);
+            color: #ffffff;
+        }
+        .event-copy-btn:active { transform: scale(0.94); }
+
+        /* Result Meta Bar */
+        .results-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding: 0 0.25rem;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .results-count strong { color: #ffffff; font-weight: 600; }
+
+        /* Cards Grid */
+        .traits-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+        @media (min-width: 640px) { .traits-grid { grid-template-columns: repeat(2, 1fr); gap: 1.4rem; } }
+        @media (min-width: 1024px) { .traits-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 1280px) { .traits-grid { grid-template-columns: repeat(4, 1fr); } }
+        @media (min-width: 1536px) { .traits-grid { grid-template-columns: repeat(5, 1fr); } }
+
+        /* Trait Card: High-FPS translucent dark glass WITHOUT heavy per-card backdrop-filter */
+        .trait-card {
+            background: linear-gradient(145deg, rgba(36, 36, 40, 0.92) 0%, rgba(20, 20, 23, 0.96) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-top-color: rgba(255, 255, 255, 0.15);
+            border-left-color: rgba(255, 255, 255, 0.09);
+            border-radius: 26px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            content-visibility: auto;
+            contain-intrinsic-size: auto 295px;
+            contain: layout style paint;
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+        .trait-card.is-hidden { display: none; }
+
+        @media (min-width: 768px) {
+            .trait-card:hover {
+                transform: translateY(-5px);
+                border-top-color: rgba(255, 255, 255, 0.26);
+                border-left-color: rgba(255, 255, 255, 0.16);
+                box-shadow: 0 22px 36px -12px rgba(0, 0, 0, 0.75), 0 0 18px rgba(255, 255, 255, 0.05);
+            }
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 0.35rem;
+        }
+        .card-name {
+            margin: 0;
+            font-size: 17.5px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+            line-height: 1.3;
+            transition: color 0.2s ease;
+        }
+        .trait-card:hover .card-name { color: var(--blue); }
+
+        .pill-group { display: flex; gap: 0.35rem; flex-shrink: 0; }
+        .pill {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 0.18rem 0.5rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.22rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            line-height: 1.35;
+        }
+
+        .card-effect {
+            margin: 0.25rem 0 0.8rem;
+            padding-left: 0.65rem;
+            border-left: 2px solid currentColor;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.4;
+            opacity: 0.88;
+        }
+
+        /* Terminal Code Box */
+        .terminal-box {
+            margin-bottom: 1rem;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 0.75rem;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+        .terminal-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 22px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.06), transparent);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0 11px;
+        }
+        .dot { width: 9px; height: 9px; border-radius: 50%; }
+        .dot-red { background: #FF5F56; }
+        .dot-yellow { background: #FFBD2E; }
+        .dot-green { background: #27C93F; }
+
+        .cmd-preview {
+            display: block;
+            margin-top: 1.2rem;
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            line-height: 1.45;
+            word-break: break-all;
+        }
+        .cmd-arg-hl { color: #ffffff; font-weight: 700; }
+
+        /* Input + Action */
+        .card-footer {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+        .input-wrap { position: relative; }
+        .input-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.34);
+            font-size: 15px;
+            pointer-events: none;
+        }
+        .target-id-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 14px;
+            padding: 0.62rem 0.75rem 0.62rem 2.25rem;
+            font-size: 13px;
+            color: #ffffff;
+            font-family: var(--font-mono);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.22);
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .target-id-input::placeholder { color: var(--text-muted); font-family: var(--font-sans); font-size: 12.5px; }
+        .target-id-input:hover:not(:disabled) { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.16); }
+        .target-id-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(10, 132, 255, 0.65);
+            box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.28);
+        }
+        .target-id-input:disabled {
+            background: rgba(0, 0, 0, 0.22);
+            border-color: transparent;
+            color: rgba(235, 235, 245, 0.35);
+            cursor: not-allowed;
+        }
+        .target-id-input.is-invalid {
+            border-color: var(--red);
+            box-shadow: 0 0 0 2px rgba(255, 69, 58, 0.32);
+            animation: input-shake 0.32s ease;
+        }
+
+        @keyframes input-shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        .copy-btn {
+            width: 100%;
+            padding: 0.62rem 0.9rem;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            color: #ffffff;
+            font-size: 14.5px;
+            font-weight: 600;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+        }
+        @media (min-width: 768px) {
+            .copy-btn:hover:not(.is-copied):not(.is-error) {
+                background-color: var(--blue);
+                border-color: var(--blue);
+                box-shadow: 0 6px 20px rgba(10, 132, 255, 0.38);
+                transform: translateY(-1px);
+            }
+        }
+        .copy-btn:active { transform: scale(0.97); }
+
+        /* Copy status states (higher specificity without !important bugs) */
+        .copy-btn.is-copied,
+        .event-copy-btn.is-copied {
+            background-color: var(--green);
+            border-color: var(--green);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(50, 215, 75, 0.4);
+        }
+        .copy-btn.is-error,
+        .event-copy-btn.is-error {
+            background-color: var(--red);
+            border-color: var(--red);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(255, 69, 58, 0.4);
+        }
+
+        /* Polarity & Subtype Color Tokens */
+        .c-pos { color: #32D74B; }
+        .bg-pos { background: rgba(50, 215, 75, 0.15); }
+        .code-pos { color: #A6E22E; }
+
+        .c-neg { color: #FF453A; }
+        .bg-neg { background: rgba(255, 69, 58, 0.15); }
+        .code-neg { color: #FF6961; }
+
+        .c-neutral { color: #64D2FF; }
+        .bg-neutral { background: rgba(100, 210, 255, 0.15); }
+        .code-neutral { color: #64D2FF; }
+
+        .c-monarch { color: #FF9F0A; } .bg-monarch { background: rgba(255, 159, 10, 0.16); }
+        .c-army { color: #34C759; } .bg-army { background: rgba(52, 199, 89, 0.16); }
+        .c-navy { color: #64D2FF; } .bg-navy { background: rgba(100, 210, 255, 0.16); }
+        .c-religion { color: #0A84FF; } .bg-religion { background: rgba(10, 132, 255, 0.16); }
+        .c-magic { color: #BF5AF2; } .bg-magic { background: rgba(191, 90, 242, 0.16); }
+        .c-resource { color: #FFD60A; } .bg-resource { background: rgba(255, 214, 10, 0.16); }
+        .c-breakthrough { color: #7D7AFF; } .bg-breakthrough { background: rgba(94, 92, 230, 0.2); }
+
+        /* Empty State */
+        .empty-state {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 1rem;
+            text-align: center;
+        }
+        .empty-state.is-visible { display: flex; }
+        .empty-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        /* Non-blocking Toast */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: max(env(safe-area-inset-bottom), 1.5rem);
+            transform: translateX(-50%) translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100;
+            padding: 0.65rem 1.15rem;
+            border-radius: 14px;
+            background: rgba(34, 34, 38, 0.96);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 500;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+        .toast.is-show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        .toast.is-warn {
+            border-color: rgba(255, 69, 58, 0.5);
+            color: #FFD1CE;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
     </style>
 </head>
-<body class="text-ios-textMain font-sans antialiased selection:bg-ios-blue selection:text-white pb-24">
+<body>
+    <!-- Inline SVG Sprite: Zero external icon font requests -->
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+        <symbol id="i-search" viewBox="0 0 24 24"><path d="M11 2a9 9 0 1 0 5.618 16.032l3.675 3.675 1.414-1.414-3.675-3.675A9 9 0 0 0 11 2zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14z"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-11.414L9.172 7.757 7.757 9.172 10.586 12l-2.829 2.828 1.415 1.415L12 13.414l2.828 2.829 1.415-1.415L13.414 12l2.829-2.828-1.415-1.415L12 10.586z"/></symbol>
+        <symbol id="i-compass" viewBox="0 0 24 24"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm3.5-13.5l-5 2-2 5 5-2 2-5zM12 13a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></symbol>
+        <symbol id="i-radar" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-2.343-5.657l-1.414 1.414A6 6 0 1 0 18 12h-2a4 4 0 1 1-1.172-2.828L12 12l7.071-7.071A9.969 9.969 0 0 0 12 2z"/></symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 1l9.5 5.5v11L12 23l-9.5-5.5v-11L12 1zm0 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol>
+        <symbol id="i-flash" viewBox="0 0 24 24"><path d="M13 10h7l-9 13v-9H4l9-13v9z"/></symbol>
+        <symbol id="i-crown" viewBox="0 0 24 24"><path d="M2 19h20v2H2v-2zM2 5l5 3 5-6 5 6 5-3v12H2V5z"/></symbol>
+        <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14.5 13.5L21 7V3h-4l-6.5 6.5-2.1-2.1-1.4 1.4 1.8 1.8L3 16.4V21h4.6l5.8-5.8 1.8 1.8 1.4-1.4-2.1-2.1z"/></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M21 4H7a2 2 0 1 0 0 4h14v13a1 1 0 0 1-1 1H7a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h13a1 1 0 0 1 1 1v1z"/></symbol>
+        <symbol id="i-focus" viewBox="0 0 24 24"><path d="M11 2h2v3.07A7.002 7.002 0 0 1 18.93 11H22v2h-3.07A7.002 7.002 0 0 1 13 18.93V22h-2v-3.07A7.002 7.002 0 0 1 5.07 13H2v-2h3.07A7.002 7.002 0 0 1 11 5.07V2zm1 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></symbol>
+        <symbol id="i-award" viewBox="0 0 24 24"><path d="M12 2a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm-4.5 14.5L6 23l6-3 6 3-1.5-6.5A8.96 8.96 0 0 1 12 18a8.96 8.96 0 0 1-4.5-1.5z"/></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+        <symbol id="i-user-star" viewBox="0 0 24 24"><path d="M12 14v8H4a8 8 0 0 1 8-8zm0-1c-3.315 0-6-2.685-6-6s2.685-6 6-6 6 2.685 6 6-2.685 6-6 6zm6 2l1.2 2.4 2.8.4-2 1.9.5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-1.9 2.8-.4L18 15z"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><path d="M7 4V2h10v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zm0 2H5v14h14V6h-2v2H7V6zm2-2v2h6V4H9z"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 2h6v2h5a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5V2zm7.707 8.293l-5.657 5.657-3.535-3.536 1.414-1.414 2.121 2.121 4.243-4.242 1.414 1.414z"/></symbol>
+        <symbol id="i-ship" viewBox="0 0 24 24"><path d="M4 10.4V4a1 1 0 0 1 1-1h5V1h4v2h5a1 1 0 0 1 1 1v6.4l1.086.326a1 1 0 0 1 .682 1.2l-1.516 6.068A4.992 4.992 0 0 1 16 16 4.992 4.992 0 0 1 12 18a4.992 4.992 0 0 1-4-2 4.992 4.992 0 0 1-4.252 1.994L2.232 11.926a1 1 0 0 1 .682-1.2L4 10.4zM6 9.8L12 8l6 1.8V5H6v4.8zM4 20a5.978 5.978 0 0 0 4-1.528A5.978 5.978 0 0 0 12 20a5.978 5.978 0 0 0 4-1.528A5.978 5.978 0 0 0 20 20h2v2h-2a7.963 7.963 0 0 1-4-1.07A7.963 7.963 0 0 1 12 22a7.963 7.963 0 0 1-4-1.07A7.963 7.963 0 0 1 4 22H2v-2h2z"/></symbol>
+        <symbol id="i-magic" viewBox="0 0 24 24"><path d="M15.246 14.114l6.364 6.364-1.414 1.414-6.364-6.364-1.414 1.414-1.414-1.414 1.414-1.414-1.768-1.768 1.414-1.414 1.768 1.768 1.414-1.414 1.414 1.414-1.414 1.414zM10 2l1.5 3.5L15 7l-3.5 1.5L10 12 8.5 8.5 5 7l3.5-1.5L10 2zM5 13l1 2.2L8.2 16 6 17l-1 2.2L4 17l-2.2-1L4 15.2 5 13z"/></symbol>
+        <symbol id="i-coin" viewBox="0 0 24 24"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-14.243L7.757 12 12 16.243 16.243 12 12 7.757z"/></symbol>
+        <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm1 10h3l-4-4-4 4h3v4h2v-4z"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm1 10V8h-2v4H8l4 4 4-4h-3z"/></symbol>
+        <symbol id="i-term-box" viewBox="0 0 24 24"><path d="M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm9 12v2h6v-2h-6zm-3.586-3l-2.828 2.828L7 16.243 11.243 12 7 7.757 5.586 9.172 8.414 12z"/></symbol>
+        <symbol id="i-term" viewBox="0 0 24 24"><path d="M11 12l-7.071 7.071-1.414-1.414L8.172 12 2.515 6.343 3.929 4.93 11 12zm0 7h10v2H11v-2z"/></symbol>
+        <symbol id="i-empty" viewBox="0 0 24 24"><path d="M11 2a9 9 0 1 0 5.618 16.032l3.675 3.675 1.414-1.414-3.675-3.675A9 9 0 0 0 11 2zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm-3 6h6v2H8v-2z"/></symbol>
+    </svg>
 
-    <div class="ambient-light light-blue w-[600px] h-[600px] top-[-200px] left-[-200px]" id="lightBlue"></div>
-    <div class="ambient-light light-orange w-[500px] h-[500px] top-[20%] right-[-150px]" id="lightOrange"></div>
+    <div class="ambient-light light-blue" id="lightBlue" aria-hidden="true"></div>
+    <div class="ambient-light light-orange" id="lightOrange" aria-hidden="true"></div>
 
-    <nav class="glass sticky top-0 z-50 pt-[max(env(safe-area-inset-top),1rem)] pb-3 sm:pb-4 px-4 sm:px-8 mb-6 sm:mb-10 shadow-sm border-b border-white/5">
-        <div class="max-w-[1400px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            
-            <h1 class="text-2xl sm:text-3xl lg:text-[2.2rem] font-bold cursor-pointer text-center lg:text-left shrink-0 flex items-center justify-center lg:justify-start eu4-title-container" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-                <img src="https://i.ibb.co/k2PdmTQr/IMG-6517.png" alt="EU4 Logo" class="h-10 sm:h-12 w-auto mr-3 sm:mr-4 select-none shrink-0">
-                <span class="eu4-title-text leading-none relative top-[2px]">EU4 快捷控制台</span>
-            </h1>
+    <nav class="glass top-nav" aria-label="主导航与筛选">
+        <div class="nav-inner">
+            <button type="button" class="brand-btn" id="scrollTopBtn" aria-label="返回页面顶部">
+                <img id="eu4Logo" src="https://i.ibb.co/k2PdmTQr/IMG-6517.png" alt="EU4 Logo" width="48" height="48" decoding="async" referrerpolicy="no-referrer" class="brand-logo">
+                <span class="eu4-title-text">EU4 快捷控制台</span>
+            </button>
 
-            <div class="w-full lg:w-auto flex flex-col md:flex-row items-center justify-end gap-3 md:gap-4 flex-1">
-                <div class="relative group w-full md:max-w-md lg:w-[320px]">
-                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                        <i class="ri-search-2-line text-ios-textMuted text-[16px] group-focus-within:text-ios-blue transition-colors"></i>
-                    </div>
-                    <input id="searchInput" type="text" placeholder="搜索指令 (模糊匹配/快捷键 /)" 
-                        class="w-full bg-white/[0.05] border border-white/[0.08] shadow-[inset_0_2px_5px_rgba(0,0,0,0.3)] rounded-[16px] py-2 sm:py-2.5 pl-10 pr-10 text-[15px] sm:text-[16px] text-white focus:outline-none focus:bg-white/[0.08] focus:border-white/[0.15] focus:ring-2 focus:ring-ios-blue/50 transition-all placeholder-ios-textMuted">
-                    <button id="clearSearchBtn" class="absolute inset-y-0 right-0 pr-3 items-center hidden hover:text-white text-ios-textMuted transition-colors" title="清除搜索 (Esc)">
-                        <i class="ri-close-circle-fill text-[16px]"></i>
+            <div class="nav-controls">
+                <div class="search-wrap">
+                    <svg class="ico search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+                    <input id="searchInput" type="search" autocomplete="off" spellcheck="false" aria-label="搜索 EU4 控制台指令" placeholder="搜索指令 (模糊匹配 / 快捷键 /)" class="search-input">
+                    <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="清除搜索" title="清除搜索 (Esc)">
+                        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
                     </button>
                 </div>
-                <div class="segmented-control flex justify-between w-full md:w-[500px] lg:w-[540px] shrink-0 overflow-x-auto hide-scrollbar rounded-[16px]" id="filterContainer">
-                    <button class="segment-btn active flex-1 py-1.5 sm:py-2 px-1 rounded-[12px] text-[12px] sm:text-[13.5px] font-medium text-white transition-all duration-200 whitespace-nowrap" data-filter="all">全部</button>
-                    <button class="segment-btn flex-1 py-1.5 sm:py-2 px-1 rounded-[12px] text-[12px] sm:text-[13.5px] font-medium text-ios-textMuted transition-all duration-200 whitespace-nowrap" data-filter="breakthrough">实用破局</button>
-                    <button class="segment-btn flex-1 py-1.5 sm:py-2 px-1 rounded-[12px] text-[12px] sm:text-[13.5px] font-medium text-ios-textMuted transition-all duration-200 whitespace-nowrap" data-filter="monarch">君主特质</button>
-                    <button class="segment-btn flex-1 py-1.5 sm:py-2 px-1 rounded-[12px] text-[12px] sm:text-[13.5px] font-medium text-ios-textMuted transition-all duration-200 whitespace-nowrap" data-filter="general">将领特质</button>
-                    <button class="segment-btn flex-1 py-1.5 sm:py-2 px-1 rounded-[12px] text-[12px] sm:text-[13.5px] font-medium text-ios-textMuted transition-all duration-200 whitespace-nowrap" data-filter="religion">宗教转教</button>
+
+                <div class="segmented-control hide-scrollbar" id="filterContainer" role="group" aria-label="按指令分类筛选">
+                    <button type="button" class="segment-btn active" data-filter="all" aria-pressed="true">全部</button>
+                    <button type="button" class="segment-btn" data-filter="breakthrough" aria-pressed="false">实用破局</button>
+                    <button type="button" class="segment-btn" data-filter="monarch" aria-pressed="false">君主特质</button>
+                    <button type="button" class="segment-btn" data-filter="general" aria-pressed="false">将领特质</button>
+                    <button type="button" class="segment-btn" data-filter="religion" aria-pressed="false">宗教转教</button>
                 </div>
             </div>
         </div>
     </nav>
 
-    <main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <section class="max-w-5xl mx-auto mb-10 sm:mb-14">
-            <div class="glass rounded-[32px] p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-start md:items-center justify-between shadow-ios-card relative overflow-hidden group">
-                <div class="flex-1 space-y-4 relative z-10">
-                    <div class="flex items-center gap-2 mb-1">
-                        <div class="w-8 h-8 rounded-full bg-ios-blue flex items-center justify-center text-white text-sm shadow-[0_0_15px_rgba(10,132,255,0.4)] shrink-0">
-                            <i class="ri-compass-3-fill text-[18px]"></i>
-                        </div>
-                        <h2 class="text-[22px] md:text-[26px] font-bold eu4-subtitle leading-none relative top-[2px]">使用说明</h2>
+    <main class="main-container">
+        <section class="hero-section" aria-labelledby="guideHeading">
+            <div class="glass hero-panel guide-layout">
+                <div style="flex:1; min-width:0;">
+                    <div class="section-head">
+                        <span class="badge-circle is-blue" aria-hidden="true"><svg class="ico"><use href="#i-compass"/></svg></span>
+                        <h2 id="guideHeading" class="eu4-subtitle" style="font-size:23px;">使用说明</h2>
                     </div>
-                    <ul class="space-y-3 text-[15px] text-ios-textMuted leading-relaxed">
-                        <li class="flex gap-3 items-start">
-                            <span class="text-ios-blue mt-0.5"><i class="ri-radar-fill text-[17px]"></i></span>
-                            <span><strong>智能检索：</strong> 支持多关键词空格检索。且已优化模糊搜索。快捷键 <code>/</code> 可激活搜索框。</span>
+                    <ul class="guide-list">
+                        <li class="guide-item">
+                            <svg class="ico" style="color:var(--blue);margin-top:4px;font-size:17px" aria-hidden="true"><use href="#i-radar"/></svg>
+                            <span><strong>智能检索：</strong>支持多关键词空格检索与有序模糊匹配。按快捷键 <code class="inline-code">/</code> 可快速激活搜索框，按 <code class="inline-code">Esc</code> 清除。</span>
                         </li>
-                        <li class="flex gap-3 items-start">
-                            <span class="text-ios-red mt-0.5"><i class="ri-settings-4-fill text-[17px]"></i></span>
-                            <div class="flex-1">
+                        <li class="guide-item">
+                            <svg class="ico" style="color:var(--red);margin-top:4px;font-size:17px" aria-hidden="true"><use href="#i-settings"/></svg>
+                            <div style="flex:1; min-width:0;">
                                 <strong>各模块机制补充说明：</strong>
-                                <div class="mt-2 space-y-3 text-[14px] bg-black/30 p-4 rounded-[16px] border border-white/[0.06] shadow-[inset_0_2px_8px_rgba(0,0,0,0.3)]">
-                                    <p class="flex items-start gap-2">
-                                        <i class="ri-flashlight-fill text-[14px] mt-0.5 text-ios-purple"></i>
-                                        <span><strong class="text-white font-medium">实用破局：</strong>无统一前缀，大部分根据提示直接生效；部分需要按要求填写数值或代码。</span>
+                                <div class="guide-subbox">
+                                    <p class="guide-subrow">
+                                        <svg class="ico" style="color:var(--purple);margin-top:3px;font-size:14px" aria-hidden="true"><use href="#i-flash"/></svg>
+                                        <span><strong>实用破局：</strong>无统一前缀，大部分直接生效；标记为“必填”的指令需填写国家代码或省份 ID 后再复制。</span>
                                     </p>
-                                    <p class="flex items-start gap-2">
-                                        <i class="ri-vip-crown-fill text-[14px] mt-0.5 text-ios-orange"></i>
-                                        <span><strong class="text-white font-medium">君主特质：</strong>前缀 <code>add_trait</code>。不填参数默认作用当前君主；给继承人加填 <code>heir</code>，给配偶加填 <code>consort</code>。</span>
+                                    <p class="guide-subrow">
+                                        <svg class="ico" style="color:var(--orange);margin-top:3px;font-size:14px" aria-hidden="true"><use href="#i-crown"/></svg>
+                                        <span><strong>君主特质：</strong>前缀 <code class="inline-code">add_trait</code>。不填参数默认作用当前君主；给继承人加填 <code class="inline-code">heir</code>，给配偶加填 <code class="inline-code">consort</code>。</span>
                                     </p>
-                                    <p class="flex items-start gap-2">
-                                        <i class="ri-sword-fill text-[14px] mt-0.5 text-ios-green"></i>
-                                        <span><strong class="text-white font-medium">将领特质：</strong>前缀 <code>set_leader_trait</code>。<strong>无需ID</strong>，游戏中左键选中军队后输入指令即可生效。</span>
+                                    <p class="guide-subrow">
+                                        <svg class="ico" style="color:var(--green);margin-top:3px;font-size:14px" aria-hidden="true"><use href="#i-sword"/></svg>
+                                        <span><strong>将领特质：</strong>前缀 <code class="inline-code">set_leader_trait</code>。<strong>无需 ID</strong>，游戏中左键选中军队后输入指令即可生效。</span>
                                     </p>
-                                    <p class="flex items-start gap-2">
-                                        <i class="ri-book-3-fill text-[14px] mt-0.5 text-ios-cyan"></i>
-                                        <span><strong class="text-white font-medium">宗教转教：</strong>前缀 <code>change_religion</code>。不填参数改本国国教；填省份ID改单省宗教，填国家代码改他国国教。</span>
+                                    <p class="guide-subrow">
+                                        <svg class="ico" style="color:var(--cyan);margin-top:3px;font-size:14px" aria-hidden="true"><use href="#i-book"/></svg>
+                                        <span><strong>宗教转教：</strong>前缀 <code class="inline-code">change_religion</code>。不填参数改本国国教；填省份 ID 改单省宗教，填国家代码改他国国教。</span>
                                     </p>
                                 </div>
                             </div>
                         </li>
                     </ul>
                 </div>
-                <div class="bg-black/20 border border-white/10 backdrop-blur-md px-5 py-5 rounded-[24px] w-full md:w-auto shrink-0 relative z-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
-                    <p class="text-[14px] text-white mb-2 flex items-center font-medium">
-                        <i class="ri-focus-3-line text-ios-blue mr-1.5 text-[16px]"></i>如何获取 ID / 国家代码？
+
+                <aside class="debug-box" aria-label="获取省份 ID 与国家代码方法">
+                    <p style="margin:0 0 0.4rem;font-size:14px;color:#ffffff;font-weight:600;display:flex;align-items:center;gap:0.4rem;">
+                        <svg class="ico" style="color:var(--blue);font-size:16px" aria-hidden="true"><use href="#i-focus"/></svg>
+                        如何获取 ID / 国家代码？
                     </p>
-                    <p class="text-[14px] text-ios-textMuted mb-2">游戏中打开控制台，输入：</p>
-                    <code class="text-ios-blue font-mono font-bold bg-white/[0.06] px-2.5 py-1.5 rounded-[8px] border border-white/[0.08] block w-fit mb-2 shadow-inner">debug_mode</code>
-                    <p class="text-[12px] text-ios-textMuted leading-tight">悬停省份即可查看省份 ID 与国家代码 (Tag)。</p>
+                    <p style="margin:0;font-size:13.5px;color:var(--text-muted);">游戏中打开控制台，输入：</p>
+                    <code class="debug-code">debug_mode</code>
+                    <p style="margin:0;font-size:12px;color:var(--text-muted);line-height:1.45;">悬停省份即可查看省份 ID 与国家代码 (Tag)。</p>
+                </aside>
+            </div>
+        </section>
+
+        <section class="hero-section" aria-labelledby="eventsHeading">
+            <div class="glass hero-panel events-panel">
+                <div class="events-glow" aria-hidden="true"></div>
+                <div class="section-head" style="position:relative;z-index:2;">
+                    <span class="badge-circle is-orange" aria-hidden="true"><svg class="ico"><use href="#i-award"/></svg></span>
+                    <h2 id="eventsHeading" class="eu4-subtitle" style="font-size:22px;">极品继承人 (6/6/6) 专属事件</h2>
+                </div>
+                <p style="margin:0 0 1.25rem;font-size:14px;color:var(--text-muted);position:relative;z-index:2;">
+                    无需寻找 ID，使用以下事件即可直接触发。新神君就位后，可使用下方破局分类里的 <code class="inline-code is-red">die</code> 送走现任君主。
+                </p>
+
+                <div class="events-grid" id="eventsGrid">
+                    <article class="event-card">
+                        <h3 class="event-title">
+                            <svg class="ico" style="color:var(--orange);font-size:16px" aria-hidden="true"><use href="#i-crown"/></svg>
+                            最直接：完美继承人
+                        </h3>
+                        <p class="event-desc">触发特定理念组事件，直接获得一个 6/6/6 完美继承人。</p>
+                        <div class="event-codebar">
+                            <code class="event-code">event ideagroups.506</code>
+                            <button type="button" class="event-copy-btn" data-copy="event ideagroups.506" aria-label="复制 event ideagroups.506" title="复制代码">
+                                <svg class="ico"><use href="#i-copy"/></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="event-card">
+                        <h3 class="event-title">
+                            <svg class="ico" style="color:var(--orange);font-size:16px" aria-hidden="true"><use href="#i-star"/></svg>
+                            最经典：闪耀的星
+                        </h3>
+                        <p class="event-desc">著名的 Lux Stella 经典三选一事件，必定提供极高属性继承人。</p>
+                        <div class="event-codebar">
+                            <code class="event-code">event 9469</code>
+                            <button type="button" class="event-copy-btn" data-copy="event 9469" aria-label="复制 event 9469" title="复制代码">
+                                <svg class="ico"><use href="#i-copy"/></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="event-card">
+                        <h3 class="event-title">
+                            <svg class="ico" style="color:var(--orange);font-size:16px" aria-hidden="true"><use href="#i-user-star"/></svg>
+                            最惊喜：野心勃勃的女儿
+                        </h3>
+                        <p class="event-desc">触发才华横溢的女继承人事件，大概率获得满属性的后代。</p>
+                        <div class="event-codebar">
+                            <code class="event-code">event dynastic_events.3</code>
+                            <button type="button" class="event-copy-btn" data-copy="event dynastic_events.3" aria-label="复制 event dynastic_events.3" title="复制代码">
+                                <svg class="ico"><use href="#i-copy"/></svg>
+                            </button>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section class="max-w-5xl mx-auto mb-10 sm:mb-14">
-            <div class="glass rounded-[32px] p-6 sm:p-8 shadow-ios-card relative overflow-hidden group border border-ios-orange/30">
-                <div class="absolute -top-24 -right-24 w-48 h-48 bg-ios-orange/20 rounded-full blur-3xl pointer-events-none transition-transform duration-700 group-hover:scale-110"></div>
-                
-                <div class="flex items-center gap-2 mb-4 relative z-10">
-                    <div class="w-8 h-8 rounded-full bg-ios-orange flex items-center justify-center text-white text-sm shadow-[0_0_15px_rgba(255,159,10,0.4)] shrink-0">
-                        <i class="ri-award-fill text-[18px]"></i>
-                    </div>
-                    <h2 class="text-[20px] md:text-[24px] font-bold eu4-subtitle leading-none relative top-[2px]">极品继承人 (6/6/6) 专属事件</h2>
-                </div>
-                
-                <p class="text-[14px] text-ios-textMuted mb-6 relative z-10">无需寻找人物ID，使用以下事件即可直接触发。新神君就位后，可使用下方破局分类里的 <code class="text-ios-red font-mono bg-ios-red/10 px-1.5 py-0.5 rounded-[6px] border border-ios-red/20">die</code> 送走现任君主。</p>
+        <div class="results-bar">
+            <span class="results-count" id="resultsCount" aria-live="polite"></span>
+        </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 relative z-10">
-                    <div class="bg-black/30 border border-white/5 rounded-[20px] p-4 hover:border-ios-orange/40 hover:bg-white/[0.04] hover:-translate-y-1 transition-all duration-300 flex flex-col group/card shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-                        <div class="flex items-center gap-2 mb-2">
-                            <i class="ri-vip-crown-2-fill text-ios-orange text-[16px] drop-shadow-[0_0_5px_rgba(255,159,10,0.8)]"></i>
-                            <h3 class="text-white text-[15px] font-medium leading-none mt-[1px]">最直接：完美继承人</h3>
-                        </div>
-                        <p class="text-ios-textMuted text-[12px] mb-4 flex-1">触发特定理念组事件，粗暴送你一个 6/6/6 完美继承人。</p>
-                        <div class="flex items-center justify-between bg-black/50 rounded-[12px] p-1.5 pl-3 border border-white/5 group-hover/card:border-white/10 transition-colors shadow-inner">
-                            <code class="text-[#A6E22E] font-mono text-[13px]">event ideagroups.506</code>
-                            <button onclick="copyEventCode('event ideagroups.506', this)" class="w-8 h-8 flex items-center justify-center rounded-[10px] bg-white/[0.05] hover:bg-ios-orange hover:shadow-[0_2px_8px_rgba(255,159,10,0.5)] text-ios-textMuted hover:text-white transition-all duration-200" title="复制代码">
-                                <i class="ri-clipboard-line"></i>
-                            </button>
-                        </div>
-                    </div>
+        <section class="traits-grid" id="traitsGrid" aria-label="控制台指令列表"></section>
 
-                    <div class="bg-black/30 border border-white/5 rounded-[20px] p-4 hover:border-ios-orange/40 hover:bg-white/[0.04] hover:-translate-y-1 transition-all duration-300 flex flex-col group/card shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-                        <div class="flex items-center gap-2 mb-2">
-                            <i class="ri-star-fill text-ios-orange text-[16px] drop-shadow-[0_0_5px_rgba(255,159,10,0.8)]"></i>
-                            <h3 class="text-white text-[15px] font-medium leading-none mt-[1px]">最经典：闪耀的星</h3>
-                        </div>
-                        <p class="text-ios-textMuted text-[12px] mb-4 flex-1">著名的 Lux Stella 经典三选一事件，必定提供极高属性继承人。</p>
-                        <div class="flex items-center justify-between bg-black/50 rounded-[12px] p-1.5 pl-3 border border-white/5 group-hover/card:border-white/10 transition-colors shadow-inner">
-                            <code class="text-[#A6E22E] font-mono text-[13px]">event 9469</code>
-                            <button onclick="copyEventCode('event 9469', this)" class="w-8 h-8 flex items-center justify-center rounded-[10px] bg-white/[0.05] hover:bg-ios-orange hover:shadow-[0_2px_8px_rgba(255,159,10,0.5)] text-ios-textMuted hover:text-white transition-all duration-200" title="复制代码">
-                                <i class="ri-clipboard-line"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="bg-black/30 border border-white/5 rounded-[20px] p-4 hover:border-ios-orange/40 hover:bg-white/[0.04] hover:-translate-y-1 transition-all duration-300 flex flex-col group/card shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-                        <div class="flex items-center gap-2 mb-2">
-                            <i class="ri-user-star-fill text-ios-orange text-[16px] drop-shadow-[0_0_5px_rgba(255,159,10,0.8)]"></i>
-                            <h3 class="text-white text-[15px] font-medium leading-none mt-[1px]">最惊喜：野心勃勃的女儿</h3>
-                        </div>
-                        <p class="text-ios-textMuted text-[12px] mb-4 flex-1">触发才华横溢的女继承人事件，大概率获得满属性的后代。</p>
-                        <div class="flex items-center justify-between bg-black/50 rounded-[12px] p-1.5 pl-3 border border-white/5 group-hover/card:border-white/10 transition-colors shadow-inner">
-                            <code class="text-[#A6E22E] font-mono text-[13px]">event dynastic_events.3</code>
-                            <button onclick="copyEventCode('event dynastic_events.3', this)" class="w-8 h-8 flex items-center justify-center rounded-[10px] bg-white/[0.05] hover:bg-ios-orange hover:shadow-[0_2px_8px_rgba(255,159,10,0.5)] text-ios-textMuted hover:text-white transition-all duration-200" title="复制代码">
-                                <i class="ri-clipboard-line"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-5 sm:gap-6" id="traitsGrid"></div>
-
-        <div id="noResult" class="hidden flex-col items-center justify-center py-24 text-center">
-            <div class="w-16 h-16 bg-white/[0.05] rounded-full flex items-center justify-center mb-4 border border-white/10 shadow-inner">
-                <i class="ri-telescope-line text-3xl text-ios-textMuted"></i>
-            </div>
-            <h3 class="text-[19px] font-semibold text-white mb-1">未发现任何结果</h3>
-            <p class="text-[15px] text-ios-textMuted max-w-sm">请尝试精简关键词或更换检索词。</p>
+        <div id="noResult" class="empty-state" role="status" aria-live="polite">
+            <div class="empty-icon" aria-hidden="true"><svg class="ico"><use href="#i-empty"/></svg></div>
+            <h3 style="margin:0 0 0.35rem;font-size:18px;font-weight:600;color:#ffffff;">未发现任何结果</h3>
+            <p style="margin:0;font-size:14.5px;color:var(--text-muted);max-width:22rem;">请尝试精简关键词或更换检索词。</p>
         </div>
     </main>
 
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
     <script>
+    (() => {
+        'use strict';
+
         const traitsData = [
             // 实用与破局
             { name: "AI无条件接受", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "要求附庸、要地、和谈等AI强制同意", cmd: "yesman", inputType: "none" },
@@ -447,292 +1141,491 @@
             { name: "犹太教", type: "religion", subtype: "religion", polarity: "neutral", effect: "犹太教组", cmd: "jewish" }
         ];
 
-        const styleConfig = {
+        const STYLE_CONFIG = {
             type: {
-                'monarch': { label: '君主', icon: 'ri-vip-crown-fill', color: 'text-ios-orange', bg: 'bg-[#FF9F0A26]' },
-                'army': { label: '陆军', icon: 'ri-sword-fill', color: 'text-ios-green', bg: 'bg-[#34C75926]' },
-                'navy': { label: '海军', icon: 'ri-ship-2-fill', color: 'text-ios-cyan', bg: 'bg-[#64D2FF26]' },
-                'religion': { label: '转教', icon: 'ri-book-3-fill', color: 'text-[#0A84FF]', bg: 'bg-[#0A84FF26]' },
-                'magic': { label: '魔法', icon: 'ri-magic-fill', color: 'text-ios-purple', bg: 'bg-[#BF5AF226]' },
-                'resource': { label: '资源', icon: 'ri-copper-coin-fill', color: 'text-ios-yellow', bg: 'bg-[#FFD60A26]' },
-                'breakthrough': { label: '破局', icon: 'ri-flashlight-fill', color: 'text-ios-indigo', bg: 'bg-[#5E5CE626]' }
+                monarch:      { label: '君主', icon: '#i-crown', colorClass: 'c-monarch', bgClass: 'bg-monarch' },
+                army:         { label: '陆军', icon: '#i-sword', colorClass: 'c-army', bgClass: 'bg-army' },
+                navy:         { label: '海军', icon: '#i-ship', colorClass: 'c-navy', bgClass: 'bg-navy' },
+                religion:     { label: '转教', icon: '#i-book', colorClass: 'c-religion', bgClass: 'bg-religion' },
+                magic:        { label: '魔法', icon: '#i-magic', colorClass: 'c-magic', bgClass: 'bg-magic' },
+                resource:     { label: '资源', icon: '#i-coin', colorClass: 'c-resource', bgClass: 'bg-resource' },
+                breakthrough: { label: '破局', icon: '#i-flash', colorClass: 'c-breakthrough', bgClass: 'bg-breakthrough' }
             },
             polarity: {
-                'pos': { label: '正面', icon: 'ri-arrow-up-circle-fill', color: 'text-[#32D74B]', bg: 'bg-[#32D74B26]', border: 'border-[#32D74B]', codeColor: 'text-[#A6E22E]' },
-                'neg': { label: '负面', icon: 'ri-arrow-down-circle-fill', color: 'text-[#FF453A]', bg: 'bg-[#FF453A26]', border: 'border-[#FF453A]', codeColor: 'text-[#FF453A]' },
-                'neutral': { label: '指令', icon: 'ri-terminal-box-fill', color: 'text-[#64D2FF]', bg: 'bg-[#64D2FF26]', border: 'border-[#64D2FF]', codeColor: 'text-[#64D2FF]' }
+                pos:     { label: '正面', icon: '#i-up', colorClass: 'c-pos', bgClass: 'bg-pos', codeClass: 'code-pos' },
+                neg:     { label: '负面', icon: '#i-down', colorClass: 'c-neg', bgClass: 'bg-neg', codeClass: 'code-neg' },
+                neutral: { label: '指令', icon: '#i-term-box', colorClass: 'c-neutral', bgClass: 'bg-neutral', codeClass: 'code-neutral' }
             }
         };
 
-        const escapeHTML = (str) => str.replace(/[&<>'"]/g, tag => ({'&': '&amp;','<': '&lt;','>': '&gt;',"'": '&#39;','"': '&quot;'}[tag]));
+        const SVG_NS = 'http://www.w3.org/2000/svg';
 
-        // 公共拷贝代码
-        window.copyToClipboard = async function(text, btn, isEvent = false) {
+        function createIcon(symbolId, extraClass) {
+            const svg = document.createElementNS(SVG_NS, 'svg');
+            svg.setAttribute('class', extraClass ? `ico ${extraClass}` : 'ico');
+            svg.setAttribute('aria-hidden', 'true');
+            const use = document.createElementNS(SVG_NS, 'use');
+            use.setAttribute('href', symbolId);
+            svg.appendChild(use);
+            return svg;
+        }
+
+        function setIcon(svgEl, symbolId) {
+            const use = svgEl && svgEl.querySelector('use');
+            if (use) use.setAttribute('href', symbolId);
+        }
+
+        // Sanitize user argument: collapse whitespace & strip control/newline chars to prevent multi-line console injection
+        function sanitizeArg(raw) {
+            return raw.replace(/[\r\n\t\u0000-\u001F\u007F]+/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+
+        // Ordered subsequence match (prevents unrelated unordered char scattering)
+        function isSubsequence(needle, haystack) {
+            let i = 0;
+            for (let j = 0; j < haystack.length && i < needle.length; j++) {
+                if (haystack.charCodeAt(j) === needle.charCodeAt(i)) i++;
+            }
+            return i === needle.length;
+        }
+
+        // Toast feedback (non-blocking replacement for alert)
+        const toastEl = document.getElementById('toast');
+        let toastTimer = 0;
+        function showToast(msg, isWarn = false) {
+            toastEl.textContent = msg;
+            toastEl.classList.toggle('is-warn', isWarn);
+            toastEl.classList.add('is-show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2200);
+        }
+
+        async function copyText(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+                return;
+            }
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.setAttribute('aria-hidden', 'true');
+            ta.tabIndex = -1;
+            ta.style.cssText = 'position:fixed;left:-9999px;top:-9999px;opacity:0;';
+            document.body.appendChild(ta);
             try {
-                if (navigator.clipboard && window.isSecureContext) {
-                    await navigator.clipboard.writeText(text);
-                } else {
-                    const textArea = document.createElement("textarea");
-                    textArea.value = text;
-                    textArea.style.cssText = "position:fixed;left:-9999px;top:-9999px;opacity:0";
-                    document.body.appendChild(textArea);
-                    textArea.focus();
-                    textArea.select();
-                    document.execCommand('copy');
-                    textArea.remove();
-                }
-                
-                const icon = btn.querySelector('i');
-                const textSpan = btn.querySelector('.btn-text');
-                
-                if (!btn.dataset.origClass) btn.dataset.origClass = icon.className;
-                if (textSpan && !btn.dataset.origText) btn.dataset.origText = textSpan.textContent;
-                
-                icon.className = 'ri-clipboard-check-fill text-[16px] text-white';
-                if (textSpan) textSpan.textContent = '已复制';
-                
-                btn.classList.add('bg-ios-green', 'border-ios-green', 'text-white', 'shadow-[0_4px_12px_rgba(50,215,75,0.4)]');
-                btn.classList.remove('bg-white/[0.05]', 'hover:bg-ios-orange', 'hover:bg-ios-blue', 'text-ios-textMuted', 'border-white/5', 'border-white/[0.08]');
-                
-                if (navigator.vibrate) navigator.vibrate(50);
-                
-                if (btn.dataset.timeoutId) clearTimeout(Number(btn.dataset.timeoutId));
-                
-                btn.dataset.timeoutId = setTimeout(() => {
-                    icon.className = btn.dataset.origClass;
-                    if (textSpan) textSpan.textContent = btn.dataset.origText;
-                    btn.classList.remove('bg-ios-green', 'border-ios-green', 'text-white', 'shadow-[0_4px_12px_rgba(50,215,75,0.4)]');
-                    if (isEvent) {
-                        btn.classList.add('bg-white/[0.05]', 'hover:bg-ios-orange', 'text-ios-textMuted', 'border-white/5');
-                    } else {
-                        btn.classList.add('bg-white/[0.05]', 'hover:bg-ios-blue', 'text-white', 'border-white/[0.08]');
-                    }
-                }, 1500).toString();
-                
-            } catch (err) {
-                console.error('复制失败:', err);
-                alert('复制失败，请手动复制代码。');
+                ta.focus({ preventScroll: true });
+                ta.select();
+                ta.setSelectionRange(0, text.length);
+                const ok = document.execCommand('copy');
+                if (!ok) throw new Error('execCommand returned false');
+            } finally {
+                ta.remove();
             }
-        };
+        }
 
-        window.copyEventCode = (text, btn) => copyToClipboard(text, btn, true);
+        const btnTimers = new WeakMap();
 
-        document.addEventListener('DOMContentLoaded', () => {
+        async function handleCopyButton(text, btn) {
+            const svg = btn.querySelector('svg');
+            const textSpan = btn.querySelector('.btn-text');
+
+            if (btnTimers.has(btn)) {
+                clearTimeout(btnTimers.get(btn));
+                btnTimers.delete(btn);
+            }
+
+            try {
+                await copyText(text);
+                btn.classList.remove('is-error');
+                btn.classList.add('is-copied');
+                setIcon(svg, '#i-check');
+                if (textSpan) textSpan.textContent = '已复制';
+                if (navigator.vibrate) navigator.vibrate(35);
+            } catch (_) {
+                btn.classList.remove('is-copied');
+                btn.classList.add('is-error');
+                if (textSpan) textSpan.textContent = '复制失败';
+                showToast('剪贴板受限，请手动选中上方代码复制', true);
+            }
+
+            const timer = setTimeout(() => {
+                btn.classList.remove('is-copied', 'is-error');
+                setIcon(svg, '#i-copy');
+                if (textSpan) textSpan.textContent = '复制代码';
+                btnTimers.delete(btn);
+            }, 1500);
+            btnTimers.set(btn, timer);
+        }
+
+        function buildCard(trait) {
+            const typeCfg = STYLE_CONFIG.type[trait.subtype];
+            const polCfg = STYLE_CONFIG.polarity[trait.polarity];
+            const typeKeyword = trait.type === 'general' ? '将领' : (trait.type === 'monarch' ? '君主' : (trait.type === 'religion' ? '宗教' : '破局 魔法 资源'));
+            const searchData = `${trait.name} ${trait.cmd} ${typeCfg.label} ${polCfg.label} ${trait.effect} ${typeKeyword}`.toLowerCase();
+
+            let baseCommand = trait.cmd;
+            let inputDisabled = false;
+            let inputRequired = false;
+            let placeholder = '无需参数，点击按钮直接生效';
+
+            if (trait.type === 'monarch') {
+                baseCommand = `add_trait ${trait.cmd}`;
+                placeholder = '可选：填 heir (继承人) 或 consort (配偶)';
+            } else if (trait.type === 'general') {
+                baseCommand = `set_leader_trait ${trait.cmd}`;
+                inputDisabled = true;
+                placeholder = '将领无需ID，请选中军队';
+            } else if (trait.type === 'religion') {
+                baseCommand = `change_religion ${trait.cmd}`;
+                placeholder = '可选：填省份ID或国家代码';
+            } else if (trait.type === 'breakthrough') {
+                if (trait.inputType === 'none') {
+                    inputDisabled = true;
+                } else if (trait.inputType === 'number') {
+                    placeholder = '可选：填数值 (留空按默认值生效)';
+                } else if (trait.inputType === 'tag') {
+                    inputRequired = true;
+                    placeholder = '必填：填国家代码 (如 FRA)';
+                } else if (trait.inputType === 'province') {
+                    inputRequired = true;
+                    placeholder = '必填：填省份ID (如 1)';
+                } else {
+                    placeholder = '可选：填国家代码 (如 FRA，不填默认本国)';
+                }
+            }
+
+            const card = document.createElement('article');
+            card.className = 'trait-card';
+            card.dataset.category = trait.type;
+
+            // Header
+            const header = document.createElement('div');
+            header.className = 'card-header';
+
+            const title = document.createElement('h3');
+            title.className = 'card-name';
+            title.textContent = trait.name;
+
+            const pillGroup = document.createElement('div');
+            pillGroup.className = 'pill-group';
+
+            const polPill = document.createElement('span');
+            polPill.className = `pill ${polCfg.bgClass} ${polCfg.colorClass}`;
+            polPill.append(createIcon(polCfg.icon), document.createTextNode(polCfg.label));
+
+            const typePill = document.createElement('span');
+            typePill.className = `pill ${typeCfg.bgClass} ${typeCfg.colorClass}`;
+            typePill.append(createIcon(typeCfg.icon), document.createTextNode(typeCfg.label));
+
+            pillGroup.append(polPill, typePill);
+            header.append(title, pillGroup);
+
+            // Effect
+            const effect = document.createElement('p');
+            effect.className = `card-effect ${polCfg.colorClass}`;
+            effect.textContent = trait.effect;
+
+            // Terminal preview box
+            const termBox = document.createElement('div');
+            termBox.className = 'terminal-box';
+
+            const termBar = document.createElement('div');
+            termBar.className = 'terminal-bar';
+            termBar.setAttribute('aria-hidden', 'true');
+            ['dot-red', 'dot-yellow', 'dot-green'].forEach((cls) => {
+                const d = document.createElement('span');
+                d.className = `dot ${cls}`;
+                termBar.appendChild(d);
+            });
+
+            const preview = document.createElement('code');
+            preview.className = `cmd-preview ${polCfg.codeClass}`;
+            preview.textContent = baseCommand;
+
+            termBox.append(termBar, preview);
+
+            // Footer: input + copy button
+            const footer = document.createElement('div');
+            footer.className = 'card-footer';
+
+            const inputWrap = document.createElement('div');
+            inputWrap.className = 'input-wrap';
+            inputWrap.appendChild(createIcon('#i-term', 'input-icon'));
+
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'target-id-input';
+            input.placeholder = placeholder;
+            input.autocomplete = 'off';
+            input.spellcheck = false;
+            input.setAttribute('aria-label', `${trait.name} 参数输入`);
+            if (inputDisabled) input.disabled = true;
+            if (inputRequired) input.required = true;
+            inputWrap.appendChild(input);
+
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'copy-btn';
+            const btnText = document.createElement('span');
+            btnText.className = 'btn-text';
+            btnText.textContent = '复制代码';
+            copyBtn.append(createIcon('#i-copy'), btnText);
+
+            footer.append(inputWrap, copyBtn);
+            card.append(header, effect, termBox, footer);
+
+            return {
+                el: card,
+                category: trait.type,
+                searchData,
+                baseCommand,
+                isReligion: trait.type === 'religion',
+                required: inputRequired,
+                input,
+                preview,
+                visible: true
+            };
+        }
+
+        // Safe DOM-based command preview update (zero innerHTML)
+        function updatePreview(item) {
+            const val = sanitizeArg(item.input.value);
+            if (!val) {
+                item.preview.textContent = item.baseCommand;
+                return;
+            }
+            item.input.classList.remove('is-invalid');
+            const argSpan = document.createElement('span');
+            argSpan.className = 'cmd-arg-hl';
+            argSpan.textContent = val;
+
+            if (item.isReligion) {
+                const parts = item.baseCommand.split(' ');
+                item.preview.replaceChildren(
+                    document.createTextNode(`${parts[0]} `),
+                    argSpan,
+                    document.createTextNode(` ${parts[1]}`)
+                );
+            } else {
+                item.preview.replaceChildren(
+                    document.createTextNode(`${item.baseCommand} `),
+                    argSpan
+                );
+            }
+        }
+
+        function init() {
             const grid = document.getElementById('traitsGrid');
             const searchInput = document.getElementById('searchInput');
             const clearSearchBtn = document.getElementById('clearSearchBtn');
-            const filterBtns = document.querySelectorAll('.segment-btn');
+            const filterContainer = document.getElementById('filterContainer');
+            const filterBtns = Array.from(filterContainer.querySelectorAll('.segment-btn'));
             const noResult = document.getElementById('noResult');
-            const lightBlue = document.getElementById('lightBlue');
-            const lightOrange = document.getElementById('lightOrange');
+            const resultsCount = document.getElementById('resultsCount');
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            const eu4Logo = document.getElementById('eu4Logo');
+            const eventsGrid = document.getElementById('eventsGrid');
 
-            let cardNodes = []; // 缓存DOM引用用于搜索
+            // Graceful fallback if external logo image fails to load
+            eu4Logo.addEventListener('error', () => {
+                eu4Logo.style.display = 'none';
+            }, { once: true });
 
-            const renderCards = () => {
-                const inputBaseClass = "target-id-input w-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.06] hover:border-white/[0.15] rounded-[14px] py-2.5 pl-9 pr-3 text-[13px] text-white focus:outline-none focus:bg-white/[0.08] focus:border-white/10 focus:ring-1 transition-all placeholder-ios-textMuted font-mono shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]";
-                const disabledInputClass = "target-id-input w-full bg-black/20 border border-transparent rounded-[14px] py-2.5 pl-9 pr-3 text-[13px] text-ios-textMuted/40 cursor-not-allowed font-mono";
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
 
-                grid.innerHTML = traitsData.map((trait) => {
-                    const typeCfg = styleConfig.type[trait.subtype];
-                    const polCfg = styleConfig.polarity[trait.polarity];
-                    
-                    const typeKeyword = trait.type === 'general' ? '将领' : (trait.type === 'monarch' ? '君主' : (trait.type === 'religion' ? '宗教' : '破局 魔法 资源'));
-                    const searchableStr = `${trait.name} ${trait.cmd} ${typeCfg.label} ${polCfg.label} ${trait.effect} ${typeKeyword}`.toLowerCase();
-                    
-                    let baseCommand = trait.cmd;
-                    let inputHtml = `<input type="text" disabled placeholder="无需参数，点击按钮直接生效" class="${disabledInputClass}">`;
-                    
-                    if (trait.type === 'monarch') {
-                        baseCommand = `add_trait ${trait.cmd}`;
-                        inputHtml = `<input type="text" placeholder="可选：填 heir (继承人) 或 consort (配偶)" class="${inputBaseClass} focus:ring-ios-blue/60">`;
-                    } else if (trait.type === 'general') {
-                        baseCommand = `set_leader_trait ${trait.cmd}`;
-                        inputHtml = `<input type="text" disabled placeholder="将领无需ID，请选中军队" class="${disabledInputClass}">`;
-                    } else if (trait.type === 'religion') {
-                        baseCommand = `change_religion ${trait.cmd}`;
-                        inputHtml = `<input type="text" placeholder="可选：填省份ID或国家代码" class="${inputBaseClass} focus:ring-ios-blue/60">`;
-                    } else if (trait.type === 'breakthrough' && trait.inputType !== 'none') {
-                        const ringColor = trait.inputType === 'number' ? 'focus:ring-ios-yellow/60' : 'focus:ring-ios-indigo/60';
-                        let ph = "可选：填国家代码 (如 FRA，不填默认本国)";
-                        if (trait.inputType === 'number') ph = "可选：填数值 (留空按默认值生效)";
-                        else if (trait.inputType === 'tag') ph = "必填：填国家代码 (如 FRA)";
-                        else if (trait.inputType === 'province') ph = "必填：填省份ID (如 1)";
-                        inputHtml = `<input type="text" placeholder="${ph}" class="${inputBaseClass} ${ringColor}">`;
-                    }
+            // Event cards copy delegation
+            eventsGrid.addEventListener('click', (e) => {
+                const btn = e.target.closest('.event-copy-btn');
+                if (!btn) return;
+                const code = btn.dataset.copy;
+                if (code) handleCopyButton(code, btn);
+            });
 
-                    return `
-                    <div class="trait-card p-5 flex flex-col group" data-category="${trait.type}" data-search="${searchableStr}">
-                        <div class="flex justify-between items-start mb-1">
-                            <h3 class="text-[18px] font-semibold text-white tracking-tight name-text group-hover:text-ios-blue transition-colors">${trait.name}</h3>
-                            <div class="flex gap-1.5 shrink-0">
-                                <span class="${polCfg.bg} ${polCfg.color} text-[11px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/5">
-                                    <i class="${polCfg.icon} text-[13px]"></i> ${polCfg.label}
-                                </span>
-                                <span class="${typeCfg.bg} ${typeCfg.color} text-[11px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/5">
-                                    <i class="${typeCfg.icon} text-[13px]"></i> ${typeCfg.label}
-                                </span>
-                            </div>
-                        </div>
-                        
-                        <div class="mt-1 mb-3 pl-2.5 border-l-2 ${polCfg.border} opacity-80">
-                            <p class="text-[13px] ${polCfg.color} font-medium leading-tight tracking-wide">${trait.effect}</p>
-                        </div>
-                        
-                        <div class="mb-4 bg-black/40 border border-white/[0.08] rounded-[16px] p-3 shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)] relative overflow-hidden">
-                            <div class="absolute top-0 left-0 w-full h-[22px] bg-gradient-to-b from-white/[0.06] to-transparent flex items-center px-3 border-b border-white/[0.04]">
-                                <div class="flex gap-1.5">
-                                    <div class="w-2.5 h-2.5 rounded-full bg-[#FF5F56] shadow-[inset_0_1px_2px_rgba(255,255,255,0.3)]"></div>
-                                    <div class="w-2.5 h-2.5 rounded-full bg-[#FFBD2E] shadow-[inset_0_1px_2px_rgba(255,255,255,0.3)]"></div>
-                                    <div class="w-2.5 h-2.5 rounded-full bg-[#27C93F] shadow-[inset_0_1px_2px_rgba(255,255,255,0.3)]"></div>
-                                </div>
-                            </div>
-                            <code class="text-[12.5px] ${polCfg.codeColor} font-mono break-all cmd-preview mt-5 block" data-base="${baseCommand}">${baseCommand}</code>
-                        </div>
-                        
-                        <div class="mt-auto space-y-3">
-                            <div class="relative">
-                                <i class="ri-terminal-line absolute left-3 top-1/2 -translate-y-1/2 text-white/30 text-[15px]"></i>
-                                ${inputHtml}
-                            </div>
-                            <button class="copy-btn w-full py-2.5 rounded-[14px] bg-white/[0.05] border border-white/[0.08] text-[15px] font-semibold text-white hover:bg-ios-blue hover:border-ios-blue active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 shadow-sm">
-                                <i class="ri-clipboard-line text-[17px] pointer-events-none"></i> 
-                                <span class="btn-text pointer-events-none">复制代码</span>
-                            </button>
-                        </div>
-                    </div>`;
-                }).join('');
+            // Build all cards once via DocumentFragment
+            const frag = document.createDocumentFragment();
+            const cardMap = new WeakMap();
+            const cards = traitsData.map((trait) => {
+                const item = buildCard(trait);
+                cardMap.set(item.el, item);
+                frag.appendChild(item.el);
+                return item;
+            });
+            grid.appendChild(frag);
 
-                // 缓存节点，提升搜索显示性能
-                cardNodes = Array.from(grid.querySelectorAll('.trait-card')).map(el => ({
-                    el,
-                    category: el.dataset.category,
-                    searchData: el.dataset.search
-                }));
-            };
-
-            renderCards();
-
+            const totalCount = cards.length;
             let currentFilter = 'all';
             let currentSearch = '';
 
-            const updateDisplay = () => {
+            function updateCount(visibleCount) {
+                const strong = document.createElement('strong');
+                strong.textContent = String(visibleCount);
+                if (visibleCount === totalCount && !currentSearch && currentFilter === 'all') {
+                    resultsCount.replaceChildren(
+                        document.createTextNode('共收录 '),
+                        strong,
+                        document.createTextNode(' 条控制台指令')
+                    );
+                } else {
+                    resultsCount.replaceChildren(
+                        document.createTextNode('当前显示 '),
+                        strong,
+                        document.createTextNode(` / ${totalCount} 条指令`)
+                    );
+                }
+            }
+
+            function updateDisplay() {
                 let visibleCount = 0;
-                const searchTerms = currentSearch.split(/\s+/).filter(t => t);
-                
-                cardNodes.forEach(({ el, category, searchData }) => {
-                    const matchFilter = (currentFilter === 'all' || category === currentFilter);
-                    const matchSearch = searchTerms.length === 0 || searchTerms.every(term => {
-                        if (searchData.includes(term)) return true;
-                        return term.split('').every(char => searchData.includes(char));
-                    });
-                    
-                    if (matchFilter && matchSearch) {
-                        el.classList.remove('hidden');
-                        visibleCount++;
-                    } else {
-                        el.classList.add('hidden');
+                const terms = currentSearch ? currentSearch.split(/\s+/).filter(Boolean) : [];
+
+                for (let i = 0; i < cards.length; i++) {
+                    const item = cards[i];
+                    let match = (currentFilter === 'all' || item.category === currentFilter);
+                    if (match && terms.length > 0) {
+                        for (let t = 0; t < terms.length; t++) {
+                            const term = terms[t];
+                            if (!item.searchData.includes(term) && !isSubsequence(term, item.searchData)) {
+                                match = false;
+                                break;
+                            }
+                        }
                     }
-                });
+                    if (match) visibleCount++;
+                    // Diff check: mutate DOM only when visibility actually changes
+                    if (match !== item.visible) {
+                        item.visible = match;
+                        item.el.classList.toggle('is-hidden', !match);
+                    }
+                }
 
-                noResult.classList.toggle('hidden', visibleCount > 0);
-                noResult.classList.toggle('flex', visibleCount === 0);
-            };
+                noResult.classList.toggle('is-visible', visibleCount === 0);
+                updateCount(visibleCount);
+            }
 
-            let searchTimeout;
-            searchInput.addEventListener('input', (e) => {
-                clearTimeout(searchTimeout);
-                const val = e.target.value.trim();
-                clearSearchBtn.classList.toggle('hidden', e.target.value.length === 0);
-                
-                searchTimeout = setTimeout(() => {
-                    currentSearch = val.toLowerCase();
+            updateCount(totalCount);
+
+            // Debounced search
+            let searchTimer = 0;
+            searchInput.addEventListener('input', () => {
+                const raw = searchInput.value;
+                clearSearchBtn.classList.toggle('is-visible', raw.length > 0);
+                clearTimeout(searchTimer);
+                searchTimer = setTimeout(() => {
+                    currentSearch = raw.trim().toLowerCase();
                     updateDisplay();
-                }, 150); 
+                }, 100);
             });
 
             clearSearchBtn.addEventListener('click', () => {
+                clearTimeout(searchTimer);
                 searchInput.value = '';
                 currentSearch = '';
-                clearSearchBtn.classList.add('hidden');
+                clearSearchBtn.classList.remove('is-visible');
                 updateDisplay();
                 searchInput.focus();
             });
 
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    filterBtns.forEach(b => {
-                        b.classList.remove('active', 'text-white');
-                        b.classList.add('text-ios-textMuted');
-                    });
-                    btn.classList.add('active', 'text-white');
-                    btn.classList.remove('text-ios-textMuted');
-                    currentFilter = btn.dataset.filter;
-                    updateDisplay();
+            // Filter delegation
+            filterContainer.addEventListener('click', (e) => {
+                const btn = e.target.closest('.segment-btn');
+                if (!btn) return;
+                const nextFilter = btn.dataset.filter;
+                if (nextFilter === currentFilter) return;
+                filterBtns.forEach((b) => {
+                    const isActive = b === btn;
+                    b.classList.toggle('active', isActive);
+                    b.setAttribute('aria-pressed', String(isActive));
                 });
+                currentFilter = nextFilter;
+                updateDisplay();
             });
 
+            // Keyboard shortcuts (does not hijack browser native Ctrl+F)
             document.addEventListener('keydown', (e) => {
-                if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
-                    e.preventDefault();
-                    searchInput.focus();
-                } else if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+                const tag = document.activeElement ? document.activeElement.tagName : '';
+                const isEditable = tag === 'INPUT' || tag === 'TEXTAREA' || (document.activeElement && document.activeElement.isContentEditable);
+                if (e.key === '/' && !isEditable && !e.ctrlKey && !e.metaKey && !e.altKey) {
                     e.preventDefault();
                     searchInput.focus();
                 } else if (e.key === 'Escape') {
-                    if (document.activeElement === searchInput) {
+                    if (document.activeElement === searchInput && searchInput.value) {
                         clearSearchBtn.click();
-                        searchInput.blur();
-                    } else {
+                    } else if (document.activeElement && document.activeElement.blur) {
                         document.activeElement.blur();
                     }
                 }
             });
 
-            let ticking = false;
-            document.addEventListener('mousemove', (e) => {
-                if (window.innerWidth < 1024) return;
-                if (!ticking) {
-                    window.requestAnimationFrame(() => {
-                        const moveX = (e.clientX - window.innerWidth / 2) * 0.05;
-                        const moveY = (e.clientY - window.innerHeight / 2) * 0.05;
-                        lightBlue.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
-                        lightOrange.style.transform = `translate3d(${-moveX}px, ${-moveY}px, 0)`;
-                        ticking = false;
-                    });
-                    ticking = true;
-                }
-            });
-
+            // Card interactions via single grid delegation
             grid.addEventListener('input', (e) => {
-                if (e.target.classList.contains('target-id-input') && !e.target.disabled) {
-                    const card = e.target.closest('.trait-card');
-                    const preview = card.querySelector('.cmd-preview');
-                    const baseCmd = preview.dataset.base;
-                    const safeVal = escapeHTML(e.target.value.trim()); 
-                    
-                    if (card.dataset.category === 'religion') {
-                        const parts = baseCmd.split(' ');
-                        preview.innerHTML = safeVal ? `${parts[0]} <span class="text-white font-bold">${safeVal}</span> ${parts[1]}` : baseCmd;
-                    } else {
-                        preview.innerHTML = safeVal ? `${baseCmd} <span class="text-white font-bold">${safeVal}</span>` : baseCmd;
-                    }
-                }
+                if (!e.target.classList.contains('target-id-input')) return;
+                const cardEl = e.target.closest('.trait-card');
+                const item = cardEl && cardMap.get(cardEl);
+                if (item) updatePreview(item);
             });
 
             grid.addEventListener('keydown', (e) => {
-                if (e.target.classList.contains('target-id-input') && !e.target.disabled && e.key === 'Enter') {
-                    e.preventDefault();
-                    e.target.closest('.trait-card').querySelector('.copy-btn').click();
-                }
+                if (e.key !== 'Enter' || !e.target.classList.contains('target-id-input')) return;
+                e.preventDefault();
+                const cardEl = e.target.closest('.trait-card');
+                const btn = cardEl && cardEl.querySelector('.copy-btn');
+                if (btn) btn.click();
             });
 
             grid.addEventListener('click', (e) => {
                 const btn = e.target.closest('.copy-btn');
                 if (!btn) return;
-                const preview = btn.closest('.trait-card').querySelector('.cmd-preview');
-                window.copyToClipboard(preview.textContent, btn, false);
+                const cardEl = btn.closest('.trait-card');
+                const item = cardEl && cardMap.get(cardEl);
+                if (!item) return;
+
+                const argVal = sanitizeArg(item.input.value);
+                if (item.required && !argVal) {
+                    item.input.classList.remove('is-invalid');
+                    void item.input.offsetWidth; // restart shake animation
+                    item.input.classList.add('is-invalid');
+                    item.input.focus();
+                    showToast(`「${item.el.querySelector('.card-name').textContent}」需要填写必填参数后再复制`, true);
+                    return;
+                }
+
+                handleCopyButton(item.preview.textContent, btn);
             });
-        });
+
+            // Ambient light parallax: desktop fine-pointer + no reduced-motion only, passive listener
+            const parallaxQuery = window.matchMedia('(pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference)');
+            if (parallaxQuery.matches) {
+                const lightBlue = document.getElementById('lightBlue');
+                const lightOrange = document.getElementById('lightOrange');
+                let rafId = 0;
+                let lastX = 0;
+                let lastY = 0;
+
+                document.addEventListener('mousemove', (e) => {
+                    if (!parallaxQuery.matches) return;
+                    lastX = e.clientX;
+                    lastY = e.clientY;
+                    if (!rafId) {
+                        rafId = requestAnimationFrame(() => {
+                            const moveX = (lastX - window.innerWidth * 0.5) * 0.04;
+                            const moveY = (lastY - window.innerHeight * 0.5) * 0.04;
+                            lightBlue.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
+                            lightOrange.style.transform = `translate3d(${-moveX}px, ${-moveY}px, 0)`;
+                            rafId = 0;
+                        });
+                    }
+                }, { passive: true });
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init, { once: true });
+        } else {
+            init();
+        }
+    })();
     </script>
 </body>
 </html>
