@@ -1334,6 +1334,30 @@
             border: 1px solid rgba(255, 159, 10, 0.32); padding: 0.12rem 0.48rem; border-radius: 999px; white-space: nowrap;
         }
         .rise-detail-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+        .rise-self-bar {
+            display: none; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+            padding-top: 0.38rem; border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 11.5px; color: var(--text-muted);
+        }
+        .rise-self-bar.is-visible { display: flex; }
+        .rise-self-btn {
+            padding: 0.16rem 0.5rem; border-radius: 7px; font-family: var(--font-mono); font-size: 11.2px; font-weight: 600;
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: var(--text-muted); cursor: pointer;
+            transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+        }
+        .rise-self-btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
+        .rise-self-btn.is-active { background: rgba(255,214,10,0.22); border-color: rgba(255,214,10,0.65); color: #FFE57F; }
+        .rise-req-badge {
+            font-size: 10.2px; font-weight: 600; line-height: 1.35; white-space: nowrap;
+            padding: 0.06rem 0.42rem; border-radius: 999px;
+            background: rgba(255, 159, 10, 0.14); border: 1px solid rgba(255, 159, 10, 0.36); color: #FFD082;
+        }
+        .rise-req-badge.is-time {
+            background: rgba(100, 210, 255, 0.14); border-color: rgba(100, 210, 255, 0.38); color: #8AC8FF;
+        }
+        .rise-req-badge.is-opt {
+            background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.16); color: var(--text-muted);
+        }
         .rise-steps-wrap {
             flex: 1 1 0%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
             display: flex; flex-direction: column; gap: 0.45rem; padding-right: 4px; padding-bottom: 0.2rem;
@@ -1747,6 +1771,7 @@
                             </div>
                         </div>
                         <p id="riseDetailDesc" class="combo-desc"></p>
+                        <div id="riseSelfBar" class="rise-self-bar" aria-label="切换当前操控国家阶段 Tag"></div>
                         <div class="combo-progress-row">
                             <div class="combo-progress-track" aria-hidden="true"><div id="riseProgressFill" class="combo-progress-fill"></div></div>
                             <span id="riseProgressText" class="combo-progress-text">已完成 0 / 0</span>
@@ -2127,7 +2152,7 @@
             { name: "战争中占领省份", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "改变省份当前占领控制者 (不影响和平归属)", cmd: "control", inputType: "province", allowOptTag: true, alias: "控制 占领 涂色" },
             { name: "添加宣称", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "为指定省份添加普通宣称", cmd: "add_claim", inputType: "province", allowOptTag: true, alias: "宣称 假宣称 造宣称" },
             { name: "添加永久宣称", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "为指定省份添加永久宣称 (减造核花费与时间)", cmd: "add_permanent_claim", inputType: "province", allowOptTag: true, alias: "永宣 永久宣称" },
-            { name: "殖民指定省份/大区", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "直接殖民并加核 (填纯数字省份ID，或点胶囊一键殖民整片殖民大区)", cmd: "colonize", inputType: "colonize_target", presets: ["colonial_eastern_america", "colonial_mexico", "colonial_brazil", "colonial_peru", "colonial_the_carribean", "colonial_canada"], alias: "殖民 殖民领 殖民区 新大陆" },
+            { name: "殖民指定无主省份", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "直接殖民无主省份并加核 (仅接受纯数字省份 ID，如 1177 好望角；已属他国请用 own_core)", cmd: "colonize", inputType: "province", presets: [{ label: "好望角 1177", val: "1177" }, { label: "百慕大 481", val: "481" }, { label: "佛得角 1096", val: "1096" }, { label: "纽芬兰 980", val: "980" }, { label: "阿奎因 1111", val: "1111" }], alias: "殖民 殖民领 殖民区 新大陆" },
             { name: "开启/关闭指定国 AI", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "冻结或恢复 AI 行动 (留空冻结全世界，填 Tag 针对单国)", cmd: "ai", inputType: "optional_tag", alias: "冻结 暂停ai 关ai" },
             { name: "AI 视野调试", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "开启后悬停可查看 AI 对外交提案的详细评分与想法", cmd: "aiview", inputType: "none", alias: "ai评分 调试" },
             { name: "吞并全世界 (整活)", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "一键直接吞并地球上所有国家 (极度卡顿，慎用)", cmd: "annex_all", inputType: "none", alias: "球长 wc 一统" },
@@ -2141,7 +2166,7 @@
             { name: "刷满所有陆军操练度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "设置全国所有部队的操练度 (0.0~100.0；需文明的摇篮 DLC)", cmd: "army_drill", inputType: "number", allowOptTag: true, minVal: 0, maxVal: 100, presets: ["100", "0"], alias: "操练度 练兵 drill" },
             { name: "添加宣战理由 (CB)", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "格式：CB代码 目标Tag [可选发起国Tag] (点击胶囊自动拼接全局Tag，已收录 10 条高频 CB)", cmd: "add_cb", inputType: "cb_pair", presets: [{ label: "征服", val: "cb_conquest" }, { label: "收复核心", val: "cb_core" }, { label: "附庸", val: "cb_vassalize_mission" }, { label: "复辟联统", val: "cb_restore_personal_union" }, { label: "帝国主义", val: "cb_imperial" }, { label: "圣战", val: "cb_crusade" }, { label: "夺取天命", val: "cb_take_mandate" }, { label: "传播革命", val: "cb_spread_the_revolution" }, { label: "贸易冲突", val: "cb_trade_war_triggered" }, { label: "羞辱宿敌", val: "cb_humiliate_rotw" }], alias: "cb 宣战 借口 理由 圣战 帝国主义 天命 革命 联统 收复核心" },
             { name: "增加好感度", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "增加好感度 (+100/次；格式：来源Tag [可选目标Tag，默认本国])", cmd: "add_opinion", inputType: "tag", allowExtraArgs: true, alias: "好感 关系 外交" },
-            { name: "调整附庸独立倾向", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "格式：数值 [附庸Tag] (独立倾向存于附庸国自身，不填Tag仅改当前操控国)", cmd: "add_liberty_desire", inputType: "num_opt_tag", presets: ["-50", "-100", "100"], alias: "独立倾向 忠诚 ld" },
+            { name: "调整附庸独立倾向", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "仅填数值 (只作用于当前操控的附庸国，不支持填 Tag；调某附庸需先 tag <附庸Tag> 切入)", cmd: "add_liberty_desire", inputType: "number", presets: ["-50", "-100", "100"], alias: "独立倾向 忠诚 ld" },
             { name: "添加阶层忠诚度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "格式：阶层代码 数值 (已收录原版全 15 阶层，点胶囊自动沿用当前数值或默认 +50)", cmd: "add_loyalty", inputType: "estate_pair", presets: [{ label: "贵族", val: "estate_nobles" }, { label: "市民", val: "estate_burghers" }, { label: "教士", val: "estate_church" }, { label: "宦官", val: "estate_eunuchs" }, { label: "哥萨克", val: "estate_cossacks" }, { label: "齐米", val: "estate_dhimmi" }, { label: "游牧部落", val: "estate_nomadic_tribes" }, { label: "婆罗门", val: "estate_brahmins" }, { label: "马拉塔", val: "estate_maratha" }, { label: "吠舍", val: "estate_vaisyas" }, { label: "耆那教", val: "estate_jains" }, { label: "拉杰普特", val: "estate_rajput" }, { label: "耶尼切里", val: "estate_janissaries" }, { label: "红头军", val: "estate_qizilbash" }, { label: "古拉姆", val: "estate_ghulams" }], alias: "阶层 忠诚 贵族 市民 教士 宦官 哥萨克 齐米 游牧 婆罗门 马拉塔 吠舍 耆那 拉杰普特 耶尼切里 红头军 古拉姆" },
             { name: "调整王室领地占比", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "直接增加或减少王室领地百分比 (如 20)", cmd: "crownland", inputType: "number", allowOptTag: true, presets: ["20", "50", "100"], alias: "王领 王室领地 土地" },
             { name: "添加指定理念组", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "格式：理念组代码 [可选Tag] (已收录原版全 25 理念组，点胶囊一键填入)", cmd: "add_idea_group", inputType: "idea_pair", presets: [{ label: "行政", val: "administrative_ideas" }, { label: "外交", val: "diplomatic_ideas" }, { label: "数量", val: "quantity_ideas" }, { label: "质量", val: "quality_ideas" }, { label: "进攻", val: "offensive_ideas" }, { label: "防御", val: "defensive_ideas" }, { label: "宗教", val: "religious_ideas" }, { label: "人文", val: "humanist_ideas" }, { label: "经济", val: "economic_ideas" }, { label: "创新", val: "innovativeness_ideas" }, { label: "基础设施", val: "infrastructure_ideas" }, { label: "扩张", val: "expansion_ideas" }, { label: "探索", val: "exploration_ideas" }, { label: "贸易", val: "trade_ideas" }, { label: "影响", val: "influence_ideas" }, { label: "谍报", val: "spy_ideas" }, { label: "宫廷", val: "court_ideas" }, { label: "海运", val: "maritime_ideas" }, { label: "海军", val: "naval_ideas" }, { label: "贵族", val: "aristocracy_ideas" }, { label: "财阀", val: "plutocracy_ideas" }, { label: "雇佣兵", val: "mercenary_ideas" }, { label: "神权", val: "theocracy_gov_ideas" }, { label: "游牧", val: "horde_gov_ideas" }, { label: "土著", val: "indigenous_ideas" }], alias: "理念 解锁理念 理念组 行政 外交 数量 质量 进攻 防御 宗教 人文 经济 创新 基础设施 扩张 探索 贸易 影响 谍报 宫廷 海运 海军 贵族 财阀 雇佣兵 神权 游牧 土著" },
@@ -2384,9 +2409,9 @@
             {"name": "尼德兰宣告独立", "type": "event", "subtype": "ev_euro", "polarity": "neutral", "effect": "Netherlands Declare Independence，触发尼德兰建国事件", "cmd": "flavor_bur.10", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃艮第 BUR", "val": "BUR"}], "alias": "尼德兰 荷兰 独立"},
             {"name": "荷兰贵族要求三级会议", "type": "event", "subtype": "ev_euro", "polarity": "neutral", "effect": "低地政治自治与三级会议事件", "cmd": "flavor_bur.13", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "荷兰 勃艮第 低地"},
             {"name": "沙罗莱伯爵与血腥敕令", "type": "event", "subtype": "ev_euro", "polarity": "neutral", "effect": "勃艮第低地高压统治历史事件", "cmd": "flavor_bur.14", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃艮第 BUR", "val": "BUR"}], "alias": "勃艮第 低地"},
-            {"name": "荷兰邦国加入尼德兰", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "低地小国自愿并入尼德兰事件", "cmd": "flavor_bur.16", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "尼德兰 NED", "val": "NED"}], "alias": "尼德兰 荷兰 吞并"},
+            {"name": "荷兰邦国加入尼德兰", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "需填低地 AI 小国 Tag (如 UTR/GEL/FRI)，使该小国并入已成立的尼德兰 (切勿对自身执行)", "cmd": "flavor_bur.16", "inputType": "optional_tag", "presets": [{"label": "乌得勒支 UTR", "val": "UTR"}, {"label": "海尔德 GEL", "val": "GEL"}, {"label": "弗里斯兰 FRI", "val": "FRI"}], "alias": "尼德兰 荷兰 吞并"},
             {"name": "德·维特 (强力君主Buff)", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "荷兰名臣德·维特：君主生命周期内 外交声誉 +1、外交关系上限 +1", "cmd": "flavor_hol.3713", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "尼德兰 NED", "val": "NED"}], "alias": "荷兰 尼德兰 君主buff 外交关系"},
-            {"name": "勃兰登堡合并普鲁士", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "勃兰登堡联统普鲁士公国历史事件", "cmd": "flavor_brapru.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃兰登堡 BRA", "val": "BRA"}], "alias": "勃兰登堡 普鲁士 联统 合并 3636"},
+            {"name": "勃兰登堡合并普鲁士", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "勃兰登堡联统已存在的普鲁士公国 (地图上需已有 PRU 国家时生效)", "cmd": "flavor_brapru.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃兰登堡 BRA", "val": "BRA"}], "alias": "勃兰登堡 普鲁士 联统 合并 3636"},
             {"name": "勃兰登堡陆军改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "大选帝侯陆军改革，获永久军事传统与陆军加成", "cmd": "flavor_brapru.2", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃兰登堡 BRA", "val": "BRA"}], "alias": "勃兰登堡 普鲁士 军事 3518"},
             {"name": "勃兰登堡非洲贸易公司", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "勃兰登堡/普鲁士海外贸易公司事件，获商人与贸易加成", "cmd": "flavor_brapru.3", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 贸易 3523"},
             {"name": "伊曼努尔·康德", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士启蒙哲人康德，带来科技花费减免与学术增益", "cmd": "flavor_brapru.4", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 康德 哲学 科技 5140"},
@@ -2396,11 +2421,11 @@
             {"name": "沙恩霍斯特与施泰因改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士后期军政现代化大改革，降低科技与理念花费", "cmd": "flavor_brapru.8", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 改革 军事 3532"},
             {"name": "柯尼斯堡大学", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士柯尼斯堡大学建立，获行政/外交/军事点数或思潮增益", "cmd": "flavor_brapru.11", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 大学"},
             {"name": "普鲁士星历表", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士皇家天文星历表，获科技、革新与威望加成", "cmd": "flavor_brapru.14", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 天文 科技"},
-            {"name": "新马克的命运", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "条顿骑士团向勃兰登堡出售新马克 (Neumark) 开局核心历史事件", "cmd": "flavor_brapru.15", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃兰登堡 BRA", "val": "BRA"}, {"label": "条顿 TEU", "val": "TEU"}], "alias": "勃兰登堡 条顿 新马克 买地"},
+            {"name": "新马克的命运", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "条顿骑士团专属事件：玩勃兰登堡时需指定 TEU 触发，或直接 own_core 49 收回新马克", "cmd": "flavor_brapru.15", "inputType": "optional_tag", "presets": [{"label": "条顿 TEU", "val": "TEU"}, {"label": "本国", "val": ""}], "alias": "勃兰登堡 条顿 新马克 买地"},
             {"name": "米马尔·希南的伟大建造", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "超强君主 Buff：发展度花费 -10%、建造花费 -10% (配合长生不老封神)", "cmd": "flavor_tur.3374", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "奥斯曼 TUR", "val": "TUR"}], "alias": "奥斯曼 种地 发展度 建筑 君主buff"},
             {"name": "娶一位希腊妻子", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "超强君主 Buff：科技花费 -10%、理念花费 -10% (配合永生极强)", "cmd": "flavor_tur.3377", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "奥斯曼 TUR", "val": "TUR"}], "alias": "奥斯曼 君主buff 科技 理念 省点"},
             {"name": "梅尔希奥·克莱西", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "奥地利君主 Buff：传教力量 +1%、+1 传教士、+15 政府改革进度", "cmd": "flavor_hab.16", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "奥地利 HAB", "val": "HAB"}], "alias": "奥地利 传教 君主buff 改革"},
-            {"name": "永久税制的诞生", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "法兰西王室建立永久税制，增强财政与税收能力", "cmd": "flavor_fra.9100", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "法兰西 FRA", "val": "FRA"}], "alias": "法国 法兰西 税收 财政"},
+            {"name": "永久税制的诞生", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "法兰西王室建立永久税制，增强财政与税收能力", "cmd": "flavor_fra.3104", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "法兰西 FRA", "val": "FRA"}], "alias": "法国 法兰西 税收 财政 9100"},
             {"name": "美人心计 (法国宫廷)", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "君主 Buff：敌方间谍察觉 +50%、人情增长 +25%", "cmd": "flavor_fra.105", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "法兰西 FRA", "val": "FRA"}], "alias": "法国 君主buff 人情 间谍"},
             {"name": "百年战争终结", "type": "event", "subtype": "ev_euro", "polarity": "neutral", "effect": "End of the Hundred Years War，英格兰退出或决战法兰西的经典开局事件", "cmd": "flavor_eng.9104", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "英格兰 ENG", "val": "ENG"}, {"label": "大不列颠 GBR", "val": "GBR"}], "alias": "英国 英格兰 百年战争 法国"},
             {"name": "圣城 (波斯)", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "波斯君主 Buff：传教力量 +2%", "cmd": "flavor_per.50", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "波斯 PER", "val": "PER"}], "alias": "波斯 传教 君主buff"},
@@ -2834,6 +2859,11 @@
         });
         const PROV_NAME_MAP = Object.create(null);
         HOT_PROVINCES.forEach((p) => { PROV_NAME_MAP[p.id] = p.cn; });
+        Object.assign(PROV_NAME_MAP, {
+            '49': '新马克', '98': '乌得勒支', '99': '海尔德', '100': '弗里斯兰',
+            '416': '大不里士', '481': '百慕大', '763': '里约热内卢',
+            '965': '曼哈顿', '980': '纽芬兰', '1096': '佛得角', '1111': '阿奎因'
+        });
 
         const COMBO_PRESETS = [
             {
@@ -2961,13 +2991,13 @@
                 name: "奥斯曼帝国崛起",
                 desc: "攻克君士坦丁堡并升级 3 级商港，叠加米马尔·希南、希腊妻子、迪瓦尼字体与进攻理念横扫欧亚。",
                 steps: [
-                    { cmd: "tag TUR", note: "可选：当前未操控奥斯曼时勾选切入", defaultEnabled: false },
+                    { cmd: "tag TUR", note: "当前未操控奥斯曼时勾选切入", req: "可选", defaultEnabled: false },
                     { cmd: "own_core 151", note: "攻克君士坦丁堡并立刻添加核心" },
-                    { cmd: "center_of_trade 3 151", note: "君士坦丁堡升至 3 级贸易中心" },
+                    { cmd: "center_of_trade 3 151", note: "君士坦丁堡升至 3 级贸易中心", req: "达摩 DLC" },
                     { cmd: "event flavor_tur.3374", note: "米马尔·希南的伟大建造：发展度与建筑花费 -10%" },
                     { cmd: "event flavor_tur.3377", note: "娶一位希腊妻子：科技与理念花费 -10%" },
                     { cmd: "event cultural_event.8", note: "迪瓦尼字体：奥斯曼宫廷行政增益" },
-                    { cmd: "add_idea_group offensive_ideas", note: "解锁进攻理念组，强化围城与火力" },
+                    { cmd: "add_idea_group offensive_ideas", note: "解锁进攻理念组（若 1444 槽位未开，升至行政 5 级即可点亮）", req: "行政5级槽" },
                     { cmd: "leader 6 6 6 6", note: "招募 6/6/6/6 极品陆军将领" }
                 ]
             },
@@ -2975,18 +3005,19 @@
                 id: "rise_byz",
                 region: "eu",
                 mainTag: "BYZ",
+                selfTags: ["BYZ", "ROM"],
                 era: "欧洲 · 紫凤凰复兴",
-                slang: "拜占庭 东罗 紫凤凰 BYZ",
-                tags: ["BYZ"],
+                slang: "拜占庭 东罗 紫凤凰 BYZ ROM",
+                tags: ["BYZ", "ROM"],
                 name: "拜占庭紫凤凰复兴",
                 desc: "动摇奥斯曼并收复埃迪尔内与雅典，拉升牧首权威、重建五大牧首区并补足复兴资金与人力。",
                 steps: [
-                    { cmd: "tag BYZ", note: "可选：当前未操控拜占庭时勾选切入", defaultEnabled: false },
-                    { cmd: "event 5060 TUR", note: "给宿敌奥斯曼砸彗星，削弱敌国稳定" },
+                    { cmd: "tag BYZ", note: "当前未操控拜占庭时勾选切入", req: "可选", defaultEnabled: false },
+                    { cmd: "event 5060 TUR", note: "给宿敌奥斯曼砸彗星，削弱敌国稳定度" },
                     { cmd: "own_core 149", note: "收复埃迪尔内，锁死博斯普鲁斯海峡" },
-                    { cmd: "own_core 146", note: "收复雅典，稳固希腊核心领土" },
-                    { cmd: "add_pa BYZ", note: "提升拜占庭 +10% 东正教牧首权威" },
-                    { cmd: "event catholic_flavor.3", note: "五大牧首区：确立东正教正统地位" },
+                    { cmd: "own_core 146", note: "收复雅典，整合希腊核心领土" },
+                    { cmd: "add_pa {SELF}", note: "提升 +10% 东正教牧首权威（可反复复制拉满）" },
+                    { cmd: "event catholic_flavor.3", note: "五大牧首区：+25 威望与牧首权威，解散天主教教廷" },
                     { cmd: "cash 5000", note: "5000 杜卡特帝国复兴启动资金" },
                     { cmd: "manpower 80", note: "补充 8 万帝国预备人力" }
                 ]
@@ -2999,15 +3030,16 @@
                 slang: "法兰西 法国 法妖 FRA",
                 tags: ["FRA"],
                 name: "法兰西欧陆霸权",
-                desc: "建立永久税制并争夺勃艮第低地遗产，叠加宫廷外交 Buff、进攻理念与满额陆军职业度称霸西欧。",
+                desc: "建立永久税制并稳收勃艮第低地联统遗产，叠加进攻理念、满额陆军传统/职业度与极品元帅称霸西欧。",
                 steps: [
-                    { cmd: "tag FRA", note: "可选：当前未操控法兰西时勾选切入", defaultEnabled: false },
-                    { cmd: "event flavor_fra.9100", note: "永久税制的诞生：强化法兰西财政与税收" },
-                    { cmd: "event flavor_fra.105", note: "美人心计：人情增长 +25%、防间谍 +50%" },
-                    { cmd: "event incidents_bur_inheritance.1 BUR", note: "触发勃艮第继承危机，争夺低地遗产" },
-                    { cmd: "add_idea_group offensive_ideas", note: "解锁进攻理念组，打造欧陆第一陆军" },
+                    { cmd: "tag FRA", note: "当前未操控法兰西时勾选切入", req: "可选", defaultEnabled: false },
+                    { cmd: "event flavor_fra.3104", note: "永久税制的诞生：强化法兰西王室税收与财政" },
+                    { cmd: "form_union BUR", note: "直接联统勃艮第，稳妥拿下低地富饶遗产（无视 AI 随机选择）" },
+                    { cmd: "event incidents_bur_inheritance.1 BUR", note: "若想走完整勃艮第继承事件链可改用此步（由 AI 勃艮第决定归属）", req: "皇帝 DLC · 可选", defaultEnabled: false },
+                    { cmd: "event flavor_fra.105", note: "美人心计：人情增长 +25%、敌方间谍察觉 +50%", req: "统御 DLC" },
+                    { cmd: "add_idea_group offensive_ideas", note: "解锁进攻理念组，打造欧陆第一陆军", req: "行政5级槽" },
                     { cmd: "army_tradition 100", note: "陆军传统拉满 100" },
-                    { cmd: "army_professionalism 100", note: "陆军职业度拉满 100" },
+                    { cmd: "army_professionalism 100", note: "陆军职业度拉满 100", req: "摇篮 DLC" },
                     { cmd: "leader 6 6 6 6", note: "招募 6/6/6/6 极品法兰西元帅" }
                 ]
             },
@@ -3015,22 +3047,23 @@
                 id: "rise_pru",
                 region: "eu",
                 mainTag: "PRU",
+                selfTags: ["BRA", "PRU"],
                 era: "欧洲 · 德意志太空军",
                 slang: "勃兰登堡 普鲁士 普妖 BRA PRU",
                 tags: ["BRA", "PRU"],
                 name: "勃兰登堡→普鲁士太空军",
-                desc: "收回新马克、拿下柯尼斯堡与但泽，连续触发普鲁士陆军改革与腓特烈开明改革，化身德意志太空军。",
+                desc: "收回新马克、拿下柯尼斯堡与但泽，连续触发大选帝侯/普鲁士陆军改革与腓特烈开明改革，化身德意志太空军。",
                 steps: [
-                    { cmd: "tag BRA", note: "可选：当前未操控勃兰登堡时勾选切入", defaultEnabled: false },
-                    { cmd: "event flavor_brapru.15", note: "新马克的命运：开局收回新马克核心" },
+                    { cmd: "tag BRA", note: "当前未操控勃兰登堡时勾选切入", req: "可选", defaultEnabled: false },
+                    { cmd: "own_core 49", note: "收回新马克核心，稳固奥得河防线" },
                     { cmd: "own_core 41", note: "拿下柯尼斯堡，凑齐成立普鲁士核心省" },
                     { cmd: "own_core 43", note: "拿下但泽，打通波罗的海出海口" },
-                    { cmd: "event flavor_brapru.1", note: "勃兰登堡合并普鲁士公国" },
-                    { cmd: "event flavor_brapru.2", note: "大选帝侯陆军改革，获永久军事加成" },
+                    { cmd: "change_religion {SELF} protestant", note: "转信新教以满足成立普鲁士宗教条件（想等 1500 宗改可先跳过）", req: "可选 · 建普前置", defaultEnabled: false },
+                    { cmd: "event flavor_brapru.2", note: "大选帝侯陆军改革，获永久军事传统与加成" },
                     { cmd: "event flavor_brapru.6", note: "普鲁士核心陆军改革，拉升步战与军力" },
-                    { cmd: "event flavor_brapru.7", note: "腓特烈大帝的开明改革：科技花费 -25%" },
-                    { cmd: "add_trait strict_personality", note: "君主附加严厉特质：训练度 +5%" },
-                    { cmd: "add_idea_group quality_ideas", note: "解锁质量理念组，战力拉满" }
+                    { cmd: "event flavor_brapru.7", note: "腓特烈大帝的开明改革：君主生命周期科技花费 -25%" },
+                    { cmd: "add_trait strict_personality", note: "君主附加严厉特质：训练度 +5%", req: "权臣 DLC" },
+                    { cmd: "add_idea_group quality_ideas", note: "解锁质量理念组，战力拉满", req: "行政5级槽" }
                 ]
             },
             {
@@ -3041,16 +3074,16 @@
                 slang: "奥地利 奥皇 奥匈 HAB AUH",
                 tags: ["HAB", "AUH"],
                 name: "奥地利哈布斯堡联统神罗",
-                desc: "瞬间联统波希米亚与匈牙利并继承勃艮第，拉满蒂罗尔金矿繁荣度与帝国权威，极速一统神罗。",
+                desc: "瞬间联统波希米亚、匈牙利与勃艮第，拉满蒂罗尔金矿繁荣度与帝国权威，极速统合神圣罗马帝国。",
                 steps: [
-                    { cmd: "tag HAB", note: "可选：当前未操控奥地利时勾选切入", defaultEnabled: false },
+                    { cmd: "tag HAB", note: "当前未操控奥地利时勾选切入", req: "可选", defaultEnabled: false },
                     { cmd: "form_union BOH", note: "瞬间联统波希米亚，掌控选帝侯票仓" },
                     { cmd: "form_union HUN", note: "瞬间联统匈牙利，稳固多瑙河防线" },
-                    { cmd: "event incidents_bur_inheritance.1 BUR", note: "触发勃艮第继承危机，继承低地富饶领土" },
+                    { cmd: "form_union BUR", note: "瞬间联统勃艮第，稳妥继承低地富饶领土（无视 AI 随机选择）" },
                     { cmd: "event flavor_hab.16", note: "梅尔希奥·克莱西：传教 +1%、+1 传教士与改革进度" },
-                    { cmd: "add_prosperity 73 100", note: "拉满蒂罗尔核心金矿州繁荣度" },
+                    { cmd: "add_prosperity 73 100", note: "拉满蒂罗尔核心金矿直属州繁荣度", req: "天命 DLC" },
                     { cmd: "imperial_authority 100", note: "神圣罗马帝国权威拉满 100" },
-                    { cmd: "add_idea_group diplomatic_ideas", note: "解锁外交理念组，外誉与联统能力拉满" }
+                    { cmd: "add_idea_group diplomatic_ideas", note: "解锁外交理念组，外誉与联统能力拉满", req: "行政5级槽" }
                 ]
             },
             {
@@ -3061,16 +3094,16 @@
                 slang: "卡斯蒂利亚 西班牙 板鸭 CAS SPA",
                 tags: ["CAS", "SPA"],
                 name: "卡斯蒂利亚→西班牙日不落",
-                desc: "平息内战、触发伊比利亚婚礼并联统葡萄牙，收复格拉纳达后一键铺开墨西哥与秘鲁新大陆殖民帝国。",
+                desc: "触发伊比利亚婚礼联统阿拉贡并收复格拉纳达，联统葡萄牙后直取墨西哥城与波托西银山开启日不落时代。",
                 steps: [
-                    { cmd: "tag CAS", note: "可选：当前未操控卡斯蒂利亚时勾选切入", defaultEnabled: false },
-                    { cmd: "event castilian_civil_war.100", note: "立刻平息卡斯蒂利亚王位内战灾难" },
-                    { cmd: "event flavor_spa.3716", note: "伊比利亚婚礼：联统阿拉贡" },
-                    { cmd: "own_core 223", note: "收复格拉纳达，坐拥阿尔罕布拉宫奇观" },
+                    { cmd: "tag CAS", note: "当前未操控卡斯蒂利亚时勾选切入", req: "可选", defaultEnabled: false },
+                    { cmd: "event castilian_civil_war.100", note: "爆发卡斯蒂利亚内战灾难时勾选立刻平息", req: "可选 · 灾难中", defaultEnabled: false },
+                    { cmd: "event flavor_spa.3716", note: "伊比利亚婚礼：立刻联统阿拉贡" },
+                    { cmd: "own_core 223", note: "收复格拉纳达，坐拥阿尔罕布拉宫顶级奇观" },
                     { cmd: "form_union POR", note: "瞬间联统葡萄牙，一统伊比利亚大航海" },
-                    { cmd: "add_idea_group exploration_ideas", note: "解锁探索理念组" },
-                    { cmd: "colonize colonial_mexico", note: "一键建立新西班牙墨西哥殖民领" },
-                    { cmd: "colonize colonial_peru", note: "一键建立秘鲁殖民领，坐拥波托西银山" }
+                    { cmd: "add_idea_group exploration_ideas", note: "解锁探索理念组", req: "行政5级槽" },
+                    { cmd: "own_core 852", note: "攻克特诺奇蒂特兰（墨西哥城），建立新西班牙核心" },
+                    { cmd: "own_core 795", note: "拿下波托西超级银山，开启白银时代" }
                 ]
             },
             {
@@ -3081,34 +3114,37 @@
                 slang: "英格兰 大不列颠 带英 英国 ENG GBR",
                 tags: ["ENG", "GBR"],
                 name: "英格兰→大不列颠海上霸主",
-                desc: "结束玫瑰战争并整合苏格兰，迎请伊丽莎白一世登基、伦敦升 3 级港，打造无敌皇家海军与北美殖民地。",
+                desc: "整合苏格兰、迎请伊丽莎白一世登基、伦敦升 3 级港，殖民百慕大并拿下曼哈顿打造无敌皇家海军与北美霸权。",
                 steps: [
-                    { cmd: "tag ENG", note: "可选：当前未操控英格兰时勾选切入", defaultEnabled: false },
-                    { cmd: "event war_of_the_roses.100", note: "立刻结束玫瑰战争灾难" },
+                    { cmd: "tag ENG", note: "当前未操控英格兰时勾选切入", req: "可选", defaultEnabled: false },
+                    { cmd: "event war_of_the_roses.100", note: "爆发玫瑰战争灾难时勾选立刻平息", req: "可选 · 灾难中", defaultEnabled: false },
                     { cmd: "integrate SCO", note: "瞬间整合苏格兰，统一不列颠岛" },
                     { cmd: "event women_history_events.1", note: "伊丽莎白一世·都铎登基，开启黄金时代" },
-                    { cmd: "center_of_trade 3 236", note: "伦敦升至 3 级英吉利海峡贸易中心" },
-                    { cmd: "add_idea_group naval_ideas", note: "解锁海军理念组，称霸七海" },
+                    { cmd: "center_of_trade 3 236", note: "伦敦升至 3 级英吉利海峡贸易中心", req: "达摩 DLC" },
+                    { cmd: "add_idea_group naval_ideas", note: "解锁海军理念组，称霸七海", req: "行政5级槽" },
                     { cmd: "admiral 6 6 6 6", note: "招募 6/6/6/6 极品皇家海军提督" },
-                    { cmd: "colonize colonial_eastern_america", note: "一键建立北美东海岸殖民领" }
+                    { cmd: "colonize 481", note: "殖民百慕大（1444 无主空地），抢占跨大西洋跳板" },
+                    { cmd: "own_core 965", note: "拿下曼哈顿（纽约），建立北美东海岸核心据点" }
                 ]
             },
             {
                 id: "rise_rus",
                 region: "eu",
                 mainTag: "RUS",
+                selfTags: ["MOS", "RUS"],
                 era: "欧洲 · 第三罗马",
                 slang: "莫斯科 俄罗斯 毛子 MOS RUS",
                 tags: ["MOS", "RUS"],
                 name: "莫斯科→俄罗斯第三罗马",
-                desc: "吞并诺夫哥罗德并夺取圣彼得堡出海口，拉升东正牧首权威、20 万兵源、数量理念与毛皮涨价东扩西伯利亚。",
+                desc: "吞并诺夫哥罗德与梁赞、将圣彼得堡升至 3 级商港，拉升东正牧首权威、20 万兵源、数量理念与毛皮涨价东扩。",
                 steps: [
-                    { cmd: "tag MOS", note: "可选：当前未操控莫斯科时勾选切入", defaultEnabled: false },
-                    { cmd: "integrate NOV", note: "瞬间吞并诺夫哥罗德，统一罗斯北方" },
-                    { cmd: "own_core 33", note: "拿下涅瓦（圣彼得堡），打通波罗的海出海口" },
-                    { cmd: "add_pa MOS", note: "提升莫斯科 +10% 东正教牧首权威" },
+                    { cmd: "tag MOS", note: "当前未操控莫斯科时勾选切入", req: "可选", defaultEnabled: false },
+                    { cmd: "integrate NOV", note: "瞬间吞并诺夫哥罗德（含涅瓦/圣彼得堡出海口），统一罗斯北方" },
+                    { cmd: "integrate RYA", note: "瞬间吞并梁赞，凑齐成立俄罗斯关键领土" },
+                    { cmd: "center_of_trade 3 33", note: "涅瓦（圣彼得堡）升至 3 级波罗的海商港", req: "达摩 DLC" },
+                    { cmd: "add_pa {SELF}", note: "提升 +10% 东正教牧首权威（可在上方切换 MOS / RUS）" },
                     { cmd: "manpower 200", note: "补充 20 万庞大预备人力" },
-                    { cmd: "add_idea_group quantity_ideas", note: "解锁数量理念组，打造钢铁洪流" },
+                    { cmd: "add_idea_group quantity_ideas", note: "解锁数量理念组，打造钢铁洪流", req: "行政5级槽" },
                     { cmd: "event prices.17", note: "欧洲河狸枯竭：毛皮价格永久 +40%" },
                     { cmd: "leader 6 6 6 6", note: "招募 6/6/6/6 极品陆军统帅" }
                 ]
@@ -3123,14 +3159,14 @@
                 name: "波兰→波立联邦翼骑兵",
                 desc: "雅盖隆联统立陶宛并收复但泽，双开贵族与质量理念叠加满额陆军传统，打造东欧最强翼骑兵。",
                 steps: [
-                    { cmd: "tag POL", note: "可选：当前未操控波兰时勾选切入", defaultEnabled: false },
+                    { cmd: "tag POL", note: "当前未操控波兰时勾选切入", req: "可选", defaultEnabled: false },
                     { cmd: "event flavor_pol.18", note: "波兰-立陶宛联统：开启雅盖隆大联邦" },
                     { cmd: "own_core 43", note: "收复但泽，掌控波罗的海出海口" },
-                    { cmd: "add_idea_group aristocracy_ideas", note: "解锁贵族理念组，强化骑兵作战能力" },
-                    { cmd: "add_idea_group quality_ideas", note: "解锁质量理念组，打造无敌翼骑兵" },
+                    { cmd: "add_idea_group aristocracy_ideas", note: "解锁贵族理念组，强化骑兵作战能力", req: "行政5级槽" },
+                    { cmd: "add_idea_group quality_ideas", note: "解锁质量理念组，打造无敌翼骑兵", req: "行政7级双槽" },
                     { cmd: "army_tradition 100", note: "陆军传统拉满 100" },
                     { cmd: "leader 6 6 6 6", note: "招募 6/6/6/6 极品翼骑兵统帅" },
-                    { cmd: "set_leader_trait born_to_the_saddle_personality", note: "可选：游戏内先选中带将领部队，赋予天生骑兵（侧翼 +50%）", defaultEnabled: false }
+                    { cmd: "set_leader_trait born_to_the_saddle_personality", note: "游戏内先左键选中带将领部队，赋予天生骑兵（侧翼 +50%）", req: "可选 · 选中部队", defaultEnabled: false }
                 ]
             },
             {
@@ -3141,15 +3177,15 @@
                 slang: "瑞典 瑞妖 斯堪的纳维亚 SWE SCA",
                 tags: ["SWE", "SCA"],
                 name: "瑞典波罗的海狮王",
-                desc: "独立破局后拉满达拉纳大铜山繁荣度并引爆青铜炮铜价暴涨，叠加严厉特质与进攻理念称霸北欧。",
+                desc: "独立破局后拉满达拉纳大铜山繁荣度并引爆青铜炮铜价暴涨，叠加严厉特质、满职业度与进攻理念称霸北欧。",
                 steps: [
-                    { cmd: "tag SWE", note: "可选：当前未操控瑞典时勾选切入", defaultEnabled: false },
-                    { cmd: "yesman", note: "开启 AI 无条件同意以极速谈妥独立战争（用完再输一次关闭）" },
-                    { cmd: "add_prosperity 8 100", note: "拉满达拉纳大铜山直属州繁荣度" },
+                    { cmd: "tag SWE", note: "当前未操控瑞典时勾选切入", req: "可选", defaultEnabled: false },
+                    { cmd: "yesman", note: "开启 AI 无条件同意以立刻谈妥独立战争（和谈后务必再输一次关闭！）", req: "开关 · 用完关" },
+                    { cmd: "add_prosperity 8 100", note: "拉满达拉纳大铜山直属州繁荣度", req: "天命 DLC" },
                     { cmd: "event prices.20", note: "青铜炮问世：铜商品价格永久 +50%" },
-                    { cmd: "add_trait strict_personality", note: "君主附加严厉特质：训练度 +5%" },
-                    { cmd: "army_professionalism 100", note: "陆军职业度拉满 100" },
-                    { cmd: "add_idea_group offensive_ideas", note: "解锁进攻理念组" },
+                    { cmd: "add_trait strict_personality", note: "君主附加严厉特质（训练度 +5%）；建议独立选出本国君主后再执行", req: "权臣 DLC · 独立后" },
+                    { cmd: "army_professionalism 100", note: "陆军职业度拉满 100", req: "摇篮 DLC" },
+                    { cmd: "add_idea_group offensive_ideas", note: "解锁进攻理念组", req: "行政5级槽" },
                     { cmd: "leader 6 6 6 6", note: "招募 6/6/6/6 北方雄狮将领" }
                 ]
             },
@@ -3161,14 +3197,17 @@
                 slang: "荷兰 尼德兰 低地 HOL NED",
                 tags: ["HOL", "NED"],
                 name: "尼德兰低地商业帝国",
-                desc: "整合低地邦国、阿姆斯特丹升 3 级商港，叠加德·维特、荷兰绘画黄金时代与香料贸易垄断全球商路。",
+                desc: "整合乌得勒支、海尔德与弗里斯兰凑齐建国核心，阿姆斯特丹升 3 级港，叠加德·维特、荷兰绘画与香料贸易垄断全球。",
                 steps: [
-                    { cmd: "tag HOL", note: "可选：当前未操控荷兰时勾选切入", defaultEnabled: false },
-                    { cmd: "event flavor_bur.16", note: "荷兰邦国加入尼德兰事件" },
-                    { cmd: "center_of_trade 3 97", note: "阿姆斯特丹升至 3 级贸易中心" },
+                    { cmd: "tag HOL", note: "当前未操控荷兰时勾选切入", req: "可选", defaultEnabled: false },
+                    { cmd: "yesman", note: "若开局仍为勃艮第联统小弟，勾选以立刻谈妥独立战争（用完再输一次关闭）", req: "可选 · 开关", defaultEnabled: false },
+                    { cmd: "own_core 98", note: "拿下乌得勒支，扩大低地核心领土" },
+                    { cmd: "own_core 99", note: "拿下海尔德" },
+                    { cmd: "own_core 100", note: "拿下弗里斯兰，凑齐成立尼德兰核心省份" },
+                    { cmd: "center_of_trade 3 97", note: "阿姆斯特丹升至 3 级贸易中心", req: "达摩 DLC" },
                     { cmd: "event flavor_hol.3713", note: "德·维特：外交声誉 +1、外交关系上限 +1" },
                     { cmd: "event cultural_event.7", note: "荷兰绘画黄金时代：文化繁荣增益" },
-                    { cmd: "add_idea_group trade_ideas", note: "解锁贸易理念组，垄断英吉利海峡" },
+                    { cmd: "add_idea_group trade_ideas", note: "解锁贸易理念组，垄断英吉利海峡", req: "行政5级槽" },
                     { cmd: "event prices.8", note: "香料贸易热潮：香料价格永久 +50%" },
                     { cmd: "admiral 6 6 6 6", note: "招募 6/6/6/6 极品海上马车夫提督" }
                 ]
@@ -3181,16 +3220,17 @@
                 slang: "意大利 佛罗伦萨 威尼斯 意呆 ITA LAN VEN",
                 tags: ["VEN", "LAN", "MLO", "NAP", "ITA"],
                 name: "意大利文艺复兴统一",
-                desc: "佛罗伦萨秒接文艺复兴并叠加画派与哲学减费，顺势收复米兰、罗马、那不勒斯并将威尼斯升至 3 级终端港。",
+                desc: "叠加佛罗伦萨画派与文艺复兴哲学减费，顺势收复米兰、罗马、那不勒斯与威尼斯并升 3 级终端商港。",
                 steps: [
-                    { cmd: "tag LAN", note: "可选：当前未操控佛罗伦萨时勾选切入", defaultEnabled: false },
-                    { cmd: "embrace 116 renaissance", note: "佛罗伦萨立刻接纳文艺复兴思潮" },
+                    { cmd: "tag LAN", note: "当前未操控佛罗伦萨时勾选切入", req: "可选", defaultEnabled: false },
                     { cmd: "event cultural_event.4", note: "支持佛罗伦萨画派：文化与威望加成" },
                     { cmd: "event cultural_event.10", note: "支持文艺复兴哲学：科技花费减免" },
                     { cmd: "own_core 104", note: "拿下米兰，掌控伦巴第核心区" },
                     { cmd: "own_core 118", note: "拿下罗马，凑齐统一意大利关键省" },
                     { cmd: "own_core 121", note: "拿下那不勒斯，统一亚平宁半岛" },
-                    { cmd: "center_of_trade 3 112", note: "威尼斯升至 3 级终端商港" }
+                    { cmd: "own_core 112", note: "拿下威尼斯，掌控亚得里亚海终端节点" },
+                    { cmd: "center_of_trade 3 112", note: "将已占领的威尼斯升至 3 级终端商港", req: "达摩 DLC" },
+                    { cmd: "embrace 116 renaissance", note: "1450 年文艺复兴诞生后勾选，立刻在佛罗伦萨接纳思潮", req: "1450+ · 可选", defaultEnabled: false }
                 ]
             },
             {
@@ -3201,14 +3241,15 @@
                 slang: "葡萄牙 葡萄 大航海 POR",
                 tags: ["POR"],
                 name: "葡萄牙大航海香料帝国",
-                desc: "里斯本升 3 级港并双开探索/扩张理念，一键拿下巴西、好望角与马六甲，引爆香料热潮富甲天下。",
+                desc: "里斯本升 3 级港并开启探索/扩张理念，殖民佛得角与好望角、拿下里约热内卢与马六甲，引爆香料热潮富甲天下。",
                 steps: [
-                    { cmd: "tag POR", note: "可选：当前未操控葡萄牙时勾选切入", defaultEnabled: false },
-                    { cmd: "center_of_trade 3 227", note: "里斯本升至 3 级大西洋贸易中心" },
-                    { cmd: "add_idea_group exploration_ideas", note: "解锁探索理念组" },
-                    { cmd: "add_idea_group expansion_ideas", note: "解锁扩张理念组" },
-                    { cmd: "colonize colonial_brazil", note: "一键建立巴西殖民领" },
-                    { cmd: "own_core 1177", note: "拿下开普敦好望角，抢占东进印度洋跳板" },
+                    { cmd: "tag POR", note: "当前未操控葡萄牙时勾选切入", req: "可选", defaultEnabled: false },
+                    { cmd: "center_of_trade 3 227", note: "里斯本升至 3 级大西洋贸易中心", req: "达摩 DLC" },
+                    { cmd: "add_idea_group exploration_ideas", note: "解锁探索理念组", req: "行政5级槽" },
+                    { cmd: "add_idea_group expansion_ideas", note: "解锁扩张理念组", req: "行政7级双槽" },
+                    { cmd: "colonize 1096", note: "殖民佛得角（1444 无主空地），打通南大西洋航路" },
+                    { cmd: "own_core 763", note: "拿下里约热内卢，建立葡属巴西核心据点" },
+                    { cmd: "colonize 1177", note: "殖民开普敦好望角（1444 无主空地），抢占印度洋跳板" },
                     { cmd: "own_core 596", note: "拿下马六甲海峡核心贸易港" },
                     { cmd: "event prices.8", note: "香料贸易热潮：香料价格永久 +50%" }
                 ]
@@ -3217,18 +3258,20 @@
                 id: "rise_per",
                 region: "mena",
                 mainTag: "PER",
+                selfTags: ["ARL", "QOM", "PER"],
                 era: "中东 · 萨法维复兴",
-                slang: "波斯 阿尔达比勒 伊朗 PER ARL ERS",
-                tags: ["ARL", "PER", "ERS"],
+                slang: "波斯 阿尔达比勒 阿贾姆 伊朗 PER ARL QOM ERS",
+                tags: ["ARL", "QOM", "PER", "ERS"],
                 name: "波斯萨法维帝国复兴",
-                desc: "确立什叶派国教并收复伊斯法罕，叠加波斯圣城传教 Buff、丝绸涨价与宗教理念，强势重建波斯霸权。",
+                desc: "收复龙兴首府大不里士与帝国腹心伊斯法罕，叠加圣城传教 Buff、丝绸涨价与宗教理念强势重建波斯霸权。",
                 steps: [
-                    { cmd: "tag ARL", note: "可选：当前未操控阿尔达比勒时勾选切入", defaultEnabled: false },
-                    { cmd: "change_religion shiite", note: "确立什叶派国教，提升陆军士气" },
+                    { cmd: "tag ARL", note: "当前未操控阿尔达比勒时勾选切入", req: "可选", defaultEnabled: false },
+                    { cmd: "change_religion {SELF} shiite", note: "阿尔达比勒开局已是什叶派；玩阿贾姆 QOM 等逊尼派国建波斯时勾选", req: "可选 · 逊尼转教", defaultEnabled: false },
+                    { cmd: "own_core 416", note: "收复大不里士，确立萨法维王朝龙兴首府" },
                     { cmd: "own_core 429", note: "收复伊斯法罕，确立波斯帝国腹心" },
-                    { cmd: "event flavor_per.50", note: "波斯圣城君主 Buff：传教力量 +2%" },
+                    { cmd: "event flavor_per.50", note: "波斯圣城君主 Buff：传教力量 +2%", req: "万王之王 DLC" },
                     { cmd: "event prices.24", note: "丝绸大众化：永久拉升波斯核心丝绸价格" },
-                    { cmd: "add_idea_group religious_ideas", note: "解锁宗教理念组，圣战席卷中东" },
+                    { cmd: "add_idea_group religious_ideas", note: "解锁宗教理念组，圣战席卷中东", req: "行政5级槽" },
                     { cmd: "cash 5000", note: "5000 杜卡特建国起步资金" },
                     { cmd: "leader 6 6 6 6", note: "招募 6/6/6/6 极品波斯统帅" }
                 ]
@@ -3241,17 +3284,17 @@
                 slang: "帖木儿 莫卧儿 鸡爪 印度 TIM MUG",
                 tags: ["TIM", "MUG"],
                 name: "帖木儿→莫卧儿印度霸主",
-                desc: "一键压低四大附庸独立倾向平稳过渡，南下拿下德里与阿格拉，搭配行政理念与棉花涨价极速统一印度。",
+                desc: "瞬间收编四大宗室附庸稳固后方，南下拿下德里与阿格拉，搭配行政理念与棉花涨价极速统一印度。",
                 steps: [
-                    { cmd: "tag TIM", note: "可选：当前未操控帖木儿时勾选切入", defaultEnabled: false },
-                    { cmd: "add_liberty_desire -100 TRS", note: "彻底压低河中附庸独立倾向" },
-                    { cmd: "add_liberty_desire -100 AFG", note: "彻底压低阿富汗附庸独立倾向" },
-                    { cmd: "add_liberty_desire -100 KHO", note: "彻底压低呼罗珊附庸独立倾向" },
-                    { cmd: "add_liberty_desire -100 FRS", note: "彻底压低法尔斯附庸独立倾向" },
+                    { cmd: "tag TIM", note: "当前未操控帖木儿时勾选切入", req: "可选", defaultEnabled: false },
+                    { cmd: "integrate TRS", note: "瞬间收编河中附庸，重聚中亚核心领土" },
+                    { cmd: "integrate AFG", note: "瞬间收编阿富汗附庸，打通南下印度门户" },
+                    { cmd: "integrate KHO", note: "瞬间收编呼罗珊附庸" },
+                    { cmd: "integrate FRS", note: "瞬间收编法尔斯附庸，稳固波斯湾后方" },
                     { cmd: "own_core 522", note: "攻克德里，打开印度斯坦门户" },
                     { cmd: "own_core 524", note: "拿下阿格拉，坐拥泰姬陵核心省" },
                     { cmd: "event women_history_events.30", note: "罗珊娜拉别姬：莫卧儿宫廷历史事件" },
-                    { cmd: "add_idea_group administrative_ideas", note: "解锁行政理念组，配合莫卧儿极速造核" },
+                    { cmd: "add_idea_group administrative_ideas", note: "解锁行政理念组，配合莫卧儿极速造核", req: "行政5级槽" },
                     { cmd: "event prices.16", note: "印花棉布热潮：永久拉升印度棉花价格 +45%" }
                 ]
             },
@@ -3263,13 +3306,13 @@
                 slang: "建州女真 满洲 大清 MJZ MCH QNG",
                 tags: ["MJZ", "MCH", "QNG"],
                 name: "建州女真→满洲大清入关",
-                desc: "一统女真各部、拉满游牧团结并引爆大明危机，挥师拿下北京与南京，迎请孝庄皇太后入主中原。",
+                desc: "整合海西与东海女真一统东北、拉满游牧团结并引爆大明危机，挥师拿下北京与南京，迎请孝庄太后入主中原。",
                 steps: [
-                    { cmd: "tag MJZ", note: "可选：当前未操控建州女真时勾选切入", defaultEnabled: false },
+                    { cmd: "tag MJZ", note: "当前未操控建州女真时勾选切入", req: "可选", defaultEnabled: false },
                     { cmd: "integrate MHX", note: "瞬间整合海西女真" },
-                    { cmd: "integrate MYR", note: "瞬间整合野人女真，完成女真统一" },
-                    { cmd: "horde_unity 100", note: "游牧团结度拉满 100" },
-                    { cmd: "event ming_crisis.1 MNG", note: "引爆大明危机，动摇明朝天命" },
+                    { cmd: "integrate EJZ", note: "瞬间整合东海女真，凑齐成立满洲核心领土" },
+                    { cmd: "horde_unity 100", note: "游牧团结度拉满 100", req: "哥萨克 DLC" },
+                    { cmd: "event ming_crisis.1 MNG", note: "引爆大明危机，动摇明朝天命", req: "天命 DLC" },
                     { cmd: "own_core 1816", note: "入关拿下北京，坐镇紫禁城" },
                     { cmd: "own_core 1821", note: "南下拿下南京，掌控江南财赋" },
                     { cmd: "event women_history_events.48", note: "孝庄皇太后辅政历史事件" },
@@ -3284,16 +3327,17 @@
                 slang: "织田 幕府 日本 东瀛 ODA ASK JAP",
                 tags: ["ODA", "ASK", "JAP"],
                 name: "织田/幕府→日本统一维新",
-                desc: "上洛拿下京都与江户，引入火绳枪、兰学与石高改革，叠高茶价与进攻理念打造东亚海洋陆战双强。",
+                desc: "取代足利幕府接管京都并拿下江户，引入火绳枪、兰学与石高改革，叠高茶价与进攻理念打造东亚双强。",
                 steps: [
-                    { cmd: "tag ODA", note: "可选：当前未操控织田时勾选切入", defaultEnabled: false },
-                    { cmd: "own_core 1020", note: "上洛拿下京都，掌控幕府核心" },
+                    { cmd: "tag ODA", note: "当前未操控织田时勾选切入", req: "可选", defaultEnabled: false },
+                    { cmd: "integrate ASK", note: "以织田等大名开局时，吞并足利幕府接管京都并摆脱大名从属（玩足利请取消勾选）" },
+                    { cmd: "own_core 1020", note: "若未吞并足利、仅想夺取京都时勾选此步", req: "可选", defaultEnabled: false },
                     { cmd: "own_core 1028", note: "拿下武藏（江户），坐拥关东与富士山" },
                     { cmd: "event 9018", note: "西洋火绳枪：增强日本陆军战力" },
                     { cmd: "event flavor_jap.6", note: "兰学君主 Buff：传教 +5% 或科技花费 -5%" },
                     { cmd: "event 9044", note: "石高改革：强化财政与税收制度" },
                     { cmd: "event prices.21", note: "日本茶道文化：茶叶 +25%、香料 +10%" },
-                    { cmd: "add_idea_group offensive_ideas", note: "解锁进攻理念组，配合日本高步战横扫东亚" }
+                    { cmd: "add_idea_group offensive_ideas", note: "解锁进攻理念组，配合日本高步战横扫东亚", req: "行政5级槽" }
                 ]
             },
             {
@@ -3304,16 +3348,16 @@
                 slang: "朝鲜 高丽 棒子 KOR",
                 tags: ["KOR"],
                 name: "朝鲜高丽科技种地强国",
-                desc: "汉城升 3 级商港、秒接文艺复兴并拉满革新度与繁荣度，搭配学者特质与创新/经济理念极致种地。",
+                desc: "汉城升 3 级商港并拉满京畿道繁荣度与革新度，搭配学者特质与创新/经济双理念极致种地。",
                 steps: [
-                    { cmd: "tag KOR", note: "可选：当前未操控朝鲜时勾选切入", defaultEnabled: false },
-                    { cmd: "center_of_trade 3 735", note: "汉城升至 3 级贸易中心" },
-                    { cmd: "embrace 735 renaissance", note: "汉城立刻接纳文艺复兴思潮" },
-                    { cmd: "add_prosperity 735 100", note: "拉满京畿道直属州繁荣度" },
-                    { cmd: "innovativeness 100", note: "革新度拉满 100，大幅降低全点数花费" },
-                    { cmd: "add_trait scholar_personality", note: "君主附加学者特质：科技花费 -5%" },
-                    { cmd: "add_idea_group innovativeness_ideas", note: "解锁创新理念组" },
-                    { cmd: "add_idea_group economic_ideas", note: "解锁经济理念组，极致发展度种地" }
+                    { cmd: "tag KOR", note: "当前未操控朝鲜时勾选切入", req: "可选", defaultEnabled: false },
+                    { cmd: "center_of_trade 3 735", note: "汉城升至 3 级贸易中心", req: "达摩 DLC" },
+                    { cmd: "add_prosperity 735 100", note: "拉满京畿道直属州繁荣度", req: "天命 DLC" },
+                    { cmd: "innovativeness 100", note: "革新度拉满 100，大幅降低全点数花费", req: "不列颠 DLC" },
+                    { cmd: "add_trait scholar_personality", note: "君主附加学者特质：科技花费 -5%", req: "权臣 DLC" },
+                    { cmd: "add_idea_group innovativeness_ideas", note: "解锁创新理念组", req: "行政5级槽" },
+                    { cmd: "add_idea_group economic_ideas", note: "解锁经济理念组，极致发展度种地", req: "行政7级双槽" },
+                    { cmd: "embrace 735 renaissance", note: "1450 年文艺复兴诞生后勾选，汉城立刻接纳思潮", req: "1450+ · 可选", defaultEnabled: false }
                 ]
             },
             {
@@ -3326,13 +3370,13 @@
                 name: "瓦剌→大元蒙古西征",
                 desc: "整合察合台、破明收复大都北京，迎请满都海哈屯并开启游牧理念与极品骑将，再现黄金家族铁骑。",
                 steps: [
-                    { cmd: "tag OIR", note: "可选：当前未操控瓦剌时勾选切入", defaultEnabled: false },
-                    { cmd: "horde_unity 100", note: "游牧团结度拉满 100" },
+                    { cmd: "tag OIR", note: "当前未操控瓦剌时勾选切入", req: "可选", defaultEnabled: false },
+                    { cmd: "horde_unity 100", note: "游牧团结度拉满 100", req: "哥萨克 DLC" },
                     { cmd: "integrate CHG", note: "瞬间整合察合台，打通西域草原" },
-                    { cmd: "event ming_crisis.1 MNG", note: "引爆大明危机，削弱中原防线" },
+                    { cmd: "event ming_crisis.1 MNG", note: "引爆大明危机，动摇中原防线", req: "天命 DLC" },
                     { cmd: "own_core 1816", note: "收复大都（北京），重建大元正统" },
                     { cmd: "event women_history_events.37", note: "满都海哈屯：蒙古女中豪杰历史事件" },
-                    { cmd: "add_idea_group horde_gov_ideas", note: "解锁游牧理念组，大幅强化草原骑兵" },
+                    { cmd: "add_idea_group horde_gov_ideas", note: "解锁游牧理念组，大幅强化草原骑兵", req: "1.31+ · 行政5级槽" },
                     { cmd: "leader 6 6 6 6", note: "招募 6/6/6/6 草原铁骑统帅" }
                 ]
             },
@@ -3341,18 +3385,19 @@
                 region: "asia",
                 mainTag: "AZT",
                 era: "美洲 · 日落入侵",
-                slang: "阿兹特克 印加 美洲 日落入侵 AZT INC",
-                tags: ["AZT", "INC"],
+                slang: "阿兹特克 印加 库斯科 美洲 日落入侵 AZT CSU INC",
+                tags: ["AZT", "CSU", "INC"],
                 name: "阿兹特克/印加·日落入侵",
-                desc: "黄金城满资金与点数起步，科技连跃 5 级并接纳文艺复兴、拉满波托西银矿繁荣度，反向远征旧大陆。",
+                desc: "黄金城满资金与点数起步，科技连跃 5 级并 1444 立接封建制、拉满墨西哥谷繁荣度，跨洋反向远征旧大陆。",
                 steps: [
-                    { cmd: "tag AZT", note: "可选：当前未操控阿兹特克时勾选切入（印加可改用 tag INC）", defaultEnabled: false },
+                    { cmd: "tag AZT", note: "当前未操控阿兹特克时勾选切入（1444 玩印加前身库斯科请用 tag CSU）", req: "可选", defaultEnabled: false },
                     { cmd: "cash 10000", note: "黄金城 10000 杜卡特起步资金" },
                     { cmd: "powerpoints", note: "行政/外交/军事三围点数全拉满" },
-                    { cmd: "tech 5", note: "三项科技同步跃升 5 级，反超欧陆列强" },
-                    { cmd: "embrace 852 renaissance", note: "墨西哥城接纳文艺复兴思潮（玩印加可改填 808 库斯科）" },
-                    { cmd: "add_prosperity 795 100", note: "拉满波托西超级银矿直属州繁荣度" },
-                    { cmd: "authority 100", note: "可选：玩印加因蒂教时勾选，增加 +100 因蒂权威", defaultEnabled: false },
+                    { cmd: "tech 5", note: "三项科技同步跃升 5 级（直达 6 级并立刻解锁第 1 理念槽）" },
+                    { cmd: "embrace 852 feudalism", note: "墨西哥城立刻接纳封建制（1444 生效；玩库斯科/印加改填 808）" },
+                    { cmd: "add_prosperity 852 100", note: "拉满墨西哥谷直属州繁荣度（玩库斯科/印加改填 808）", req: "天命 DLC" },
+                    { cmd: "embrace 852 renaissance", note: "1450 年文艺复兴诞生后勾选，补接文艺复兴思潮", req: "1450+ · 可选", defaultEnabled: false },
+                    { cmd: "authority 100", note: "玩库斯科/印加（因蒂教）时勾选，增加 +100 因蒂权威", req: "黄金国 DLC · 可选", defaultEnabled: false },
                     { cmd: "add_idea_group exploration_ideas", note: "解锁探索理念组，跨洋反攻欧洲" },
                     { cmd: "leader 6 6 6 6", note: "招募 6/6/6/6 日落远征统帅" }
                 ]
@@ -6184,7 +6229,8 @@
                 JAP: ['JAP', 'ASK', 'ODA'], ASK: ['ASK', 'JAP'], ODA: ['ODA', 'JAP'],
                 PLC: ['PLC', 'POL'], POL: ['POL', 'PLC'],
                 ITA: ['ITA', 'LAN', 'VEN', 'MLO', 'NAP'], LAN: ['LAN', 'ITA'], VEN: ['VEN', 'ITA'],
-                PER: ['PER', 'ARL', 'ERS'], ARL: ['ARL', 'PER'], ERS: ['ERS', 'PER'],
+                PER: ['PER', 'ARL', 'QOM', 'ERS'], ARL: ['ARL', 'PER'], QOM: ['QOM', 'PER'], ERS: ['ERS', 'PER'],
+                INC: ['INC', 'CSU'], CSU: ['CSU', 'INC'],
                 MUG: ['MUG', 'TIM'], TIM: ['TIM', 'MUG'],
                 YUA: ['YUA', 'OIR', 'MGE'], OIR: ['OIR', 'YUA'],
                 SCA: ['SCA', 'SWE', 'DAN'], SWE: ['SWE', 'SCA'],
@@ -6536,6 +6582,36 @@
                         cmd: `${head} english_civil_war.100${suffix}`,
                         desc: '英国内战·结束',
                         warn: '提示：结束英国内战请使用 english_civil_war.100。',
+                        isFix: true
+                    });
+                }
+                if ((head === 'event' || head === 'testevent') && tokens[1] && tokens[1].toLowerCase() === 'flavor_fra.9100') {
+                    const suffix = tokens[2] ? ` ${tokens[2]}` : '';
+                    isWarn = true;
+                    results.push({
+                        cmd: `${head} flavor_fra.3104${suffix}`,
+                        desc: '永久税制的诞生 · 法兰西事件正确 ID',
+                        warn: '提示：flavor_fra.9100 不存在，法兰西「永久税制的诞生」请使用 flavor_fra.3104。',
+                        isFix: true
+                    });
+                }
+                if (head === 'colonize' && tokens[1] && !/^\d+$/.test(tokens[1])) {
+                    isWarn = true;
+                    const provId = globalProv || '1177';
+                    results.push({
+                        cmd: `colonize ${provId}`,
+                        desc: `colonize 仅接受纯数字无主省份 ID（示例：${formatTargetLabel(provId, true)}）`,
+                        warn: `「${clean}」无法执行：EU4 控制台 colonize 不支持殖民大区代码；若目标已属他国请用 own_core <省份ID>。`,
+                        isFix: true
+                    });
+                }
+                if (head === 'add_liberty_desire' && tokens.length >= 3) {
+                    isWarn = true;
+                    const tTag = sanitizeTag(tokens[2]);
+                    results.push({
+                        cmd: `tag ${tTag}`,
+                        desc: `先切入附庸国 ${formatTargetLabel(tTag)}，再输入 add_liberty_desire ${tokens[1]}`,
+                        warn: '提示：add_liberty_desire 不接受国家 Tag 参数，只作用于当前操控的附庸国；也可直接用 integrate 吞并。',
                         isFix: true
                     });
                 }
@@ -7461,6 +7537,7 @@
             let activeRiseRegion = 'all';
             let riseSearchQuery = '';
             const riseStates = new Map(); // id -> { cursor, done: Set<number>, skipped: Set<number> }
+            const riseSelfTagMap = new Map(); // id -> selected self Tag
 
             const openRiseModalBtn = document.getElementById('openRiseModalBtn');
             const riseModalOverlay = document.getElementById('riseModalOverlay');
@@ -7471,6 +7548,22 @@
             const riseDetailName = document.getElementById('riseDetailName');
             const riseDetailEra = document.getElementById('riseDetailEra');
             const riseDetailDesc = document.getElementById('riseDetailDesc');
+            const riseSelfBar = document.getElementById('riseSelfBar');
+
+            function getRiseSelfTag(preset) {
+                if (!preset || !Array.isArray(preset.selfTags) || !preset.selfTags.length) {
+                    return preset ? preset.mainTag : '';
+                }
+                const saved = riseSelfTagMap.get(preset.id);
+                if (saved && preset.selfTags.includes(saved)) return saved;
+                return preset.selfTags[0];
+            }
+
+            function resolveRiseCmd(preset, step) {
+                const raw = sanitizeArg(step.cmd);
+                if (!/\{SELF\}/i.test(raw)) return raw;
+                return raw.replace(/\{SELF\}/gi, getRiseSelfTag(preset));
+            }
             const riseProgressFill = document.getElementById('riseProgressFill');
             const riseProgressText = document.getElementById('riseProgressText');
             const riseStepsEl = document.getElementById('riseSteps');
@@ -7543,7 +7636,7 @@
                     : findNextRiseIndex(preset, st, st.cursor, true);
                 if (nextIdx >= 0) {
                     st.cursor = nextIdx;
-                    riseDockCmd.textContent = `${nextIdx + 1}. ${preset.steps[nextIdx].cmd}`;
+                    riseDockCmd.textContent = `${nextIdx + 1}. ${resolveRiseCmd(preset, preset.steps[nextIdx])}`;
                     riseDockBtnText.textContent = `复制 #${nextIdx + 1}`;
                 }
             }
@@ -7617,6 +7710,28 @@
                 riseDetailEra.textContent = preset.era;
                 riseDetailDesc.textContent = preset.desc;
 
+                if (Array.isArray(preset.selfTags) && preset.selfTags.length > 1) {
+                    const curSelf = getRiseSelfTag(preset);
+                    const sFrag = document.createDocumentFragment();
+                    const lbl = document.createElement('span');
+                    lbl.textContent = '当前操控阶段 Tag：';
+                    sFrag.appendChild(lbl);
+                    preset.selfTags.forEach((tg) => {
+                        const sb = document.createElement('button');
+                        sb.type = 'button';
+                        sb.className = 'rise-self-btn' + (tg === curSelf ? ' is-active' : '');
+                        sb.dataset.riseSelfTag = tg;
+                        const cn = COUNTRY_TAG_MAP[tg] || tg;
+                        sb.textContent = `${cn} (${tg})`;
+                        sFrag.appendChild(sb);
+                    });
+                    riseSelfBar.replaceChildren(sFrag);
+                    riseSelfBar.classList.add('is-visible');
+                } else {
+                    riseSelfBar.classList.remove('is-visible');
+                    riseSelfBar.replaceChildren();
+                }
+
                 const total = preset.steps.length;
                 const enabledCount = preset.steps.filter((_, i) => !st.skipped.has(i)).length;
                 const doneCount = preset.steps.filter((_, i) => !st.skipped.has(i) && st.done.has(i)).length;
@@ -7663,14 +7778,23 @@
                     const num = document.createElement('span');
                     num.className = 'combo-step-num';
                     num.textContent = isDone ? '✓' : `#${idx + 1}`;
+                    const resolvedCmd = resolveRiseCmd(preset, step);
                     const cmdEl = document.createElement('code');
                     cmdEl.className = 'combo-step-cmd';
-                    cmdEl.textContent = step.cmd;
+                    cmdEl.textContent = resolvedCmd;
                     head.append(num, cmdEl);
+                    if (step.req) {
+                        const reqEl = document.createElement('span');
+                        const isTime = /1450|行政|1\.31/.test(step.req);
+                        const isOpt = /可选/.test(step.req) && !/DLC|1450/.test(step.req);
+                        reqEl.className = 'rise-req-badge' + (isTime ? ' is-time' : (isOpt ? ' is-opt' : ''));
+                        reqEl.textContent = step.req;
+                        head.appendChild(reqEl);
+                    }
 
                     const noteEl = document.createElement('div');
                     noteEl.className = 'combo-step-note';
-                    noteEl.textContent = step.note || resolveCommandNote(step.cmd);
+                    noteEl.textContent = step.note || resolveCommandNote(resolvedCmd);
 
                     body.append(head, noteEl);
 
@@ -7686,7 +7810,7 @@
                     singleBtn.type = 'button';
                     singleBtn.className = 'event-copy-btn';
                     singleBtn.title = '单步复制此条崛起指令';
-                    singleBtn.setAttribute('aria-label', `复制 ${step.cmd}`);
+                    singleBtn.setAttribute('aria-label', `复制 ${resolvedCmd}`);
                     singleBtn.dataset.riseSingleCopy = String(idx);
                     singleBtn.appendChild(createIcon('#i-copy'));
                     actions.appendChild(singleBtn);
@@ -7720,9 +7844,10 @@
                 const st = getRiseState(preset);
                 const step = preset.steps[idx];
                 if (!step) return;
+                const cmdText = resolveRiseCmd(preset, step);
                 try {
-                    await copyText(step.cmd);
-                    pushHistory(step.cmd, `${preset.name} · ${step.note || resolveCommandNote(step.cmd)}`);
+                    await copyText(cmdText);
+                    pushHistory(cmdText, `${preset.name} · ${step.note || resolveCommandNote(cmdText)}`);
                     st.skipped.delete(idx);
                     st.done.add(idx);
                     if (advanceCursor) {
@@ -7733,7 +7858,7 @@
                     }
                     const enabledTotal = preset.steps.filter((_, i) => !st.skipped.has(i)).length;
                     const doneEnabled = preset.steps.filter((_, i) => !st.skipped.has(i) && st.done.has(i)).length;
-                    showToast(`已复制 (${doneEnabled}/${enabledTotal})：${step.cmd}`);
+                    showToast(`已复制 (${doneEnabled}/${enabledTotal})：${cmdText}`);
                     renderNationRise(true);
                 } catch (_) {
                     showToast('复制失败，请检查剪贴板权限', true);
@@ -7769,6 +7894,10 @@
                 } else if (globalLinkEnabled && globalTag) {
                     const autoHit = NATION_RISE_PRESETS.find((r) => Array.isArray(r.tags) && r.tags.includes(globalTag));
                     if (autoHit) activeRiseId = autoHit.id;
+                }
+                const curPreset = getActiveRise();
+                if (globalLinkEnabled && globalTag && Array.isArray(curPreset.selfTags) && curPreset.selfTags.includes(globalTag)) {
+                    riseSelfTagMap.set(curPreset.id, globalTag);
                 }
                 riseDock.classList.remove('is-open');
                 renderNationRise();
@@ -7835,6 +7964,13 @@
                     riseSearchInput.blur();
                     triggerRiseNext();
                 }
+            });
+            riseSelfBar.addEventListener('click', (e) => {
+                const sb = e.target.closest('[data-rise-self-tag]');
+                if (!sb) return;
+                const preset = getActiveRise();
+                riseSelfTagMap.set(preset.id, sb.dataset.riseSelfTag);
+                renderNationRise();
             });
             riseNationList.addEventListener('click', (e) => {
                 const btn = e.target.closest('[data-rise-id]');
@@ -7911,7 +8047,8 @@
                 const lines = [];
                 preset.steps.forEach((step, idx) => {
                     if (st.skipped.has(idx)) return;
-                    lines.push(`${step.cmd}  # ${step.note || resolveCommandNote(step.cmd)}`);
+                    const resolved = resolveRiseCmd(preset, step);
+                    lines.push(`${resolved}  # ${step.note || resolveCommandNote(resolved)}`);
                 });
                 if (!lines.length) {
                     showToast('请至少勾选 1 条指令', true);
@@ -7932,12 +8069,15 @@
                     showToast('请至少勾选 1 条指令再导入队列', true);
                     return;
                 }
-                execQueue = enabledSteps.slice(0, MAX_COMBO_STEPS).map((s) => ({
-                    cmd: s.cmd,
-                    name: preset.name,
-                    note: s.note || resolveCommandNote(s.cmd),
-                    done: false
-                }));
+                execQueue = enabledSteps.slice(0, MAX_COMBO_STEPS).map((s) => {
+                    const resolved = resolveRiseCmd(preset, s);
+                    return {
+                        cmd: resolved,
+                        name: preset.name,
+                        note: s.note || resolveCommandNote(resolved),
+                        done: false
+                    };
+                });
                 execQueueCursor = 0;
                 closeAllModals();
                 renderExecQueue();
@@ -7951,7 +8091,7 @@
                     name: preset.name,
                     desc: preset.desc,
                     requireTag: false,
-                    steps: preset.steps.filter((_, i) => !st.skipped.has(i)).map((s) => ({ cmd: s.cmd, note: s.note }))
+                    steps: preset.steps.filter((_, i) => !st.skipped.has(i)).map((s) => ({ cmd: resolveRiseCmd(preset, s), note: s.note }))
                 };
                 closeAllModals();
                 openComboEditorMode(true, seed, false);
