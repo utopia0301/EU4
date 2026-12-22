@@ -1400,6 +1400,529 @@
             }
         }
 
+
+        /* === v23 Full Workspace UI Layout Overhaul === */
+        :root {
+            --sidebar-w: 0px;
+            --topbar-bg: rgba(14, 15, 20, 0.88);
+            --sidebar-bg: rgba(13, 14, 19, 0.96);
+        }
+        @media (min-width: 1100px) {
+            :root { --sidebar-w: 244px; }
+            body.sidebar-collapsed { --sidebar-w: 0px; }
+        }
+
+        /* 1. Left Fixed Workbench Sidebar (Desktop persistent + collapsible, Mobile slide-out drawer) */
+        .app-sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 268px;
+            z-index: 75;
+            background: var(--sidebar-bg);
+            border-right: 1px solid rgba(255, 255, 255, 0.085);
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
+            padding: max(env(safe-area-inset-top), 0.9rem) 0.82rem max(env(safe-area-inset-bottom), 1rem);
+            display: flex;
+            flex-direction: column;
+            gap: 0.88rem;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            transform: translateX(-105%);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 16px 0 42px rgba(0, 0, 0, 0.65);
+        }
+        .app-sidebar.is-mobile-open { transform: translateX(0); }
+
+        .sidebar-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 74;
+            background: rgba(0, 0, 0, 0.64);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .sidebar-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+        .sidebar-brand-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0.1rem 0.2rem 0.65rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            flex-shrink: 0;
+        }
+        .sidebar-brand-slot { min-width: 0; flex: 1; }
+        .sidebar-brand-row .brand-btn {
+            font-size: 1.2rem;
+            gap: 0.5rem;
+            justify-content: flex-start;
+            width: 100%;
+        }
+        .sidebar-brand-row .brand-logo { height: 1.95rem; }
+        .sidebar-close-mobile {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+        .sidebar-close-mobile:hover { background: rgba(255, 255, 255, 0.16); }
+
+        .sidebar-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.34rem;
+            flex-shrink: 0;
+        }
+        .sidebar-section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            color: rgba(235, 235, 245, 0.42);
+            padding: 0 0.45rem;
+            margin-bottom: 0.12rem;
+            user-select: none;
+        }
+        .sidebar-footer-section {
+            margin-top: auto;
+            padding-top: 0.72rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        /* Vertical category menu inside desktop sidebar */
+        .app-sidebar #filterContainer {
+            flex-direction: column;
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 0;
+            gap: 3px;
+            overflow: visible;
+        }
+        .app-sidebar #filterContainer .segment-btn {
+            width: 100%;
+            justify-content: flex-start;
+            padding: 0.48rem 0.68rem;
+            border-radius: 11px;
+            font-size: 13px;
+            gap: 0.45rem;
+            position: relative;
+        }
+        .app-sidebar #filterContainer .segment-btn.active {
+            background: rgba(10, 132, 255, 0.18);
+            border-color: rgba(10, 132, 255, 0.44);
+            color: #fff;
+        }
+        .app-sidebar #filterContainer .segment-btn.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 22%;
+            bottom: 22%;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background: var(--blue);
+        }
+        .app-sidebar #filterContainer .fav-badge { margin-left: auto; }
+
+        .sidebar-tool-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.38rem;
+        }
+        .sidebar-tool-stack .tool-btn {
+            width: 100%;
+            justify-content: flex-start;
+            padding: 0.5rem 0.72rem;
+            border-radius: 11px;
+            font-size: 12.6px;
+        }
+        .sidebar-pref-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.36rem;
+        }
+        .sidebar-pref-grid .tool-btn {
+            width: 100%;
+            justify-content: center;
+            padding: 0.42rem 0.45rem;
+            font-size: 11.8px;
+        }
+        .sidebar-pref-grid #openKbdModalBtn { grid-column: 1 / -1; }
+
+        @media (min-width: 1100px) {
+            .app-sidebar {
+                width: 244px;
+                z-index: 55;
+                transform: translateX(0);
+                box-shadow: none;
+            }
+            body.sidebar-collapsed .app-sidebar {
+                transform: translateX(-105%);
+            }
+            .sidebar-backdrop,
+            .sidebar-close-mobile,
+            .mobile-bar-head,
+            #mobileFilterSlot { display: none !important; }
+        }
+
+        /* 2. Streamlined Top Command Bar */
+        .top-nav {
+            overflow: visible;
+            background: var(--topbar-bg);
+            padding: max(env(safe-area-inset-top), 0.62rem) 0.9rem 0.62rem;
+            margin-bottom: 0.95rem;
+            transition: margin-left 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                        width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.22s ease,
+                        background-color 0.22s ease,
+                        border-color 0.22s ease;
+        }
+        .top-nav .nav-inner { gap: 0.52rem; }
+        .mobile-bar-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            width: 100%;
+        }
+        .mobile-brand-slot { min-width: 0; }
+        .mobile-brand-slot .brand-btn { font-size: 1.25rem; gap: 0.48rem; }
+        .mobile-brand-slot .brand-logo { height: 1.9rem; }
+        .mobile-tools-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.38rem 0.72rem;
+            border-radius: 11px;
+            font-size: 12.5px;
+            font-weight: 600;
+            font-family: inherit;
+            background: linear-gradient(135deg, rgba(255, 214, 10, 0.16), rgba(255, 159, 10, 0.16));
+            border: 1px solid rgba(255, 214, 10, 0.42);
+            color: #FFE57F;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .mobile-tools-btn:active { transform: scale(0.96); }
+
+        .sidebar-toggle-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            cursor: pointer;
+            flex-shrink: 0;
+            font-size: 17px;
+            transition: background-color 0.16s, color 0.16s, border-color 0.16s;
+        }
+        .sidebar-toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.22);
+            color: #fff;
+        }
+        body.sidebar-collapsed .sidebar-toggle-btn {
+            background: rgba(10, 132, 255, 0.18);
+            border-color: rgba(10, 132, 255, 0.48);
+            color: #8AC8FF;
+        }
+
+        .top-command-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem 0.65rem;
+            width: 100%;
+            min-width: 0;
+        }
+        .top-command-row .search-wrap {
+            flex: 1 1 260px;
+            width: auto;
+            max-width: none;
+            min-width: 0;
+        }
+        .top-command-row .search-input {
+            padding-top: 0.54rem;
+            padding-bottom: 0.54rem;
+            background: rgba(255, 255, 255, 0.07);
+        }
+        .top-command-row .global-param-group {
+            flex: 0 1 auto;
+            gap: 0.4rem;
+        }
+        #globalProvDropdown { left: auto; right: 0; }
+        #mobileFilterSlot { width: 100%; min-width: 0; }
+        .top-nav .recent-targets-bar {
+            padding-top: 0.42rem;
+            margin-top: 0.05rem;
+        }
+
+        .main-container {
+            transition: margin-left 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                        width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @media (min-width: 1100px) {
+            .sidebar-toggle-btn { display: inline-flex; }
+            .top-nav {
+                position: sticky;
+                top: 0;
+                margin-left: var(--sidebar-w);
+                width: calc(100% - var(--sidebar-w));
+                padding: 0.62rem clamp(1rem, 2vw, 1.85rem);
+                margin-bottom: 1rem;
+            }
+            .top-nav .nav-inner { max-width: none; gap: 0.42rem; }
+            .top-command-row { flex-wrap: nowrap; }
+            .top-command-row .search-wrap { min-width: 220px; }
+            .top-command-row .global-param-group { flex-wrap: nowrap; flex-shrink: 0; }
+            .main-container {
+                margin-left: var(--sidebar-w);
+                width: calc(100% - var(--sidebar-w));
+                max-width: none;
+                padding: 0 clamp(1rem, 2vw, 1.85rem);
+            }
+        }
+        @media (min-width: 1100px) and (max-width: 1360px) {
+            .global-field input { width: 88px; }
+        }
+
+        /* 3. Dual-Column Collapsible Hero Strip (collapsed on first visit to prioritize command grid) */
+        .hero-strip {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.72rem;
+            margin-bottom: 1rem;
+        }
+        @media (min-width: 900px) {
+            .hero-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        .hero-strip .hero-section {
+            margin: 0;
+            max-width: none;
+            min-width: 0;
+        }
+        .hero-strip .hero-section.is-hero-expanded {
+            grid-column: 1 / -1;
+        }
+        .hero-strip .hero-panel {
+            border-radius: 18px;
+            padding: 1.12rem 1.25rem;
+            height: 100%;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
+        }
+        .hero-strip .hero-panel.is-collapsed {
+            padding: 0.62rem 0.92rem !important;
+            display: flex;
+            align-items: center;
+        }
+        .hero-strip .hero-panel.is-collapsed > div { width: 100%; }
+        .hero-strip .hero-panel.is-collapsed .eu4-subtitle { font-size: 14.5px !important; }
+        .hero-strip .hero-panel.is-collapsed .badge-circle { width: 24px; height: 24px; font-size: 13px; }
+        .hero-strip .hero-panel.is-collapsed #jumpToEventsBtn { padding: 0.24rem 0.58rem; font-size: 11.8px; }
+        body.is-compact .hero-strip { display: none; }
+
+        /* Smooth scroll anchor offset under sticky top command bar */
+        #eventSubfilterBar, #catSubfilterBar, #traitsGrid {
+            scroll-margin-top: 84px;
+        }
+
+        /* 4. Fluid Command Grid & Low-Noise Terminal Cards */
+        .traits-grid {
+            grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+            gap: 0.9rem;
+        }
+        @media (max-width: 599px) {
+            .traits-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        .trait-card {
+            border-radius: 18px;
+            padding: 0.95rem 1rem;
+        }
+        .trait-card .card-effect {
+            margin: 0.18rem 0 0.62rem;
+            font-size: 12.3px;
+        }
+        .trait-card .terminal-box {
+            padding: 0.56rem 0.72rem;
+            margin-bottom: 0.65rem;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+        }
+        .trait-card .terminal-dots { display: none; }
+        .trait-card .terminal-bar {
+            position: static;
+            order: 2;
+            height: auto;
+            padding: 0;
+            background: transparent;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            gap: 0.28rem;
+        }
+        .trait-card .terminal-meta {
+            margin-left: 0;
+            flex-wrap: wrap;
+        }
+        .trait-card .terminal-bar .global-link-badge.is-show,
+        .trait-card .terminal-bar .cmd-badge,
+        .trait-card .terminal-bar .usage-badge.is-show {
+            margin-top: 0.34rem;
+        }
+        .trait-card .cmd-preview {
+            order: 1;
+            margin-top: 0;
+            font-size: 12.5px;
+        }
+        .trait-card .term-copy-hint {
+            position: absolute;
+            top: 0.36rem;
+            right: 0.44rem;
+            padding: 0.08rem 0.42rem;
+            border-radius: 6px;
+            background: rgba(10, 132, 255, 0.94);
+            color: #fff !important;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Enhanced Compact List Mode: keep quick preset micro-chips accessible */
+        body.is-compact .top-nav { margin-bottom: 0.75rem; }
+        body.is-compact .traits-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.42rem;
+        }
+        body.is-compact .trait-card {
+            grid-template-columns: minmax(170px, 1.25fr) minmax(165px, 1.15fr) minmax(135px, 0.95fr) auto;
+            padding: 0.48rem 0.75rem;
+            border-radius: 13px;
+        }
+        body.is-compact .trait-card .terminal-box {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.45rem;
+        }
+        body.is-compact .trait-card .terminal-bar {
+            width: auto;
+            justify-content: flex-end;
+        }
+        body.is-compact .trait-card .terminal-bar .global-link-badge.is-show,
+        body.is-compact .trait-card .terminal-bar .cmd-badge,
+        body.is-compact .trait-card .terminal-bar .usage-badge.is-show {
+            margin-top: 0;
+        }
+        body.is-compact .card-footer {
+            grid-template-columns: minmax(120px, 1fr) auto;
+            row-gap: 0.28rem;
+        }
+        body.is-compact .preset-row {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            margin: 0;
+            grid-column: 1 / -1;
+            gap: 0.25rem;
+        }
+        body.is-compact .preset-row::-webkit-scrollbar { display: none; }
+        body.is-compact .preset-chip,
+        body.is-compact .preset-more-btn {
+            font-size: 10.5px;
+            padding: 0.12rem 0.42rem;
+            flex-shrink: 0;
+        }
+        @media (max-width: 820px) {
+            body.is-compact .trait-card {
+                grid-template-columns: minmax(0, 1fr) auto;
+                grid-template-rows: auto auto auto;
+                row-gap: 0.34rem;
+            }
+        }
+
+        /* 5. Conflict-Free Bottom Dock Stack & Unified Floating FAB Island */
+        .dock-stack {
+            position: fixed;
+            left: calc(var(--sidebar-w) + 1.1rem);
+            bottom: max(env(safe-area-inset-bottom), 1.15rem);
+            z-index: 64;
+            width: min(440px, calc(100vw - var(--sidebar-w) - 17rem));
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 0.55rem;
+            pointer-events: none;
+            transition: left 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                        width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .dock-stack > .combo-dock,
+        .dock-stack > .rise-dock,
+        .dock-stack > .queue-dock {
+            position: static !important;
+            left: auto !important;
+            right: auto !important;
+            bottom: auto !important;
+            width: 100% !important;
+            pointer-events: auto;
+        }
+        @media (max-width: 1099px) {
+            .dock-stack {
+                left: 0.75rem;
+                right: 0.75rem;
+                width: auto;
+                bottom: calc(max(env(safe-area-inset-bottom), 0.9rem) + 3.55rem);
+            }
+        }
+
+        .fab-group {
+            background: rgba(18, 19, 24, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            padding: 0.28rem;
+            gap: 0.32rem;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62);
+        }
+        .fab-group .history-fab,
+        .fab-group .toggle-guard-fab,
+        .fab-group .back-top-fab {
+            box-shadow: none;
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+        .fab-group .back-top-fab { width: 36px; height: 36px; font-size: 16px; }
+        .fab-group .history-fab { padding: 0.48rem 0.82rem; font-size: 12.5px; }
+        .fab-group .toggle-guard-fab { padding: 0.48rem 0.75rem; font-size: 12px; }
+
+        @media (min-width: 1100px) {
+            .toast {
+                left: calc(50% + var(--sidebar-w) / 2);
+                transition: opacity 0.2s, transform 0.2s, left 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
         }
@@ -1435,6 +1958,7 @@
         <symbol id="i-trash" viewBox="0 0 24 24"><path d="M7 4V2h10v2h5v2h-2v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6H2V4h5zM6 6v14h12V6H6zm3 3h2v8H9V9zm4 0h2v8h-2V9z"/></symbol>
         <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/></symbol>
         <symbol id="i-link" viewBox="0 0 24 24"><path d="M18.364 15.536L16.95 14.12l1.414-1.414a5 5 0 1 0-7.071-7.071L9.879 7.05 8.464 5.636 9.88 4.222a7 7 0 0 1 9.9 9.9l-1.415 1.414zm-2.828 2.828l-1.415 1.414a7 7 0 0 1-9.9-9.9l1.415-1.414L7.05 9.88l-1.414 1.414a5 5 0 1 0 7.071 7.071l1.414-1.414 1.415 1.414zm-.708-10.607l1.415 1.415-7.071 7.07-1.415-1.414 7.071-7.07z"/></symbol>
+        <symbol id="i-sidebar" viewBox="0 0 24 24"><path d="M3 4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4zm6 1v14h10V5H9zm-4 0v14h2V5H5z"/></symbol>
     </svg>
 
     <div class="ambient-wrap" aria-hidden="true">
@@ -1442,39 +1966,89 @@
         <div class="ambient-light light-orange" id="lightOrange"></div>
     </div>
 
-    <nav class="glass top-nav" aria-label="主导航与快捷工具栏">
-        <div class="nav-inner">
-            <div class="nav-row-top">
+    <!-- Left Workbench Sidebar (Desktop persistent / Mobile slide-out drawer) -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="appSidebar" class="app-sidebar" aria-label="快捷工作台与分类导航">
+        <div class="sidebar-brand-row">
+            <div id="sidebarBrandSlot" class="sidebar-brand-slot">
                 <button type="button" class="brand-btn" id="scrollTopBtn" aria-label="返回页面顶部">
                     <img id="eu4Logo" src="https://i.ibb.co/k2PdmTQr/IMG-6517.png" alt="EU4 Logo" width="45" height="45" decoding="async" referrerpolicy="no-referrer" class="brand-logo">
                     <span class="eu4-title-text">EU4 快捷控制台</span>
                 </button>
+            </div>
+            <button type="button" id="closeSidebarBtn" class="sidebar-close-mobile" aria-label="关闭工作台菜单">✕</button>
+        </div>
 
-                <div class="nav-controls">
-                    <div class="search-wrap">
-                        <svg class="ico search-icon" aria-hidden="true"><use href="#i-search"/></svg>
-                        <input id="searchInput" type="search" autocomplete="off" spellcheck="false" aria-label="搜索指令或黑话别名" placeholder="搜指令 / 说人话如「加10万人力」「给土鸡砸彗星」/ 粘贴纠错 (/)" class="search-input">
-                        <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="清除搜索" title="清除搜索 (Esc)">
-                            <svg class="ico"><use href="#i-close"/></svg>
-                        </button>
-                    </div>
-
-                    <div class="segmented-control hide-scrollbar" id="filterContainer" role="group" aria-label="按指令分类筛选">
-                        <button type="button" class="segment-btn active" data-filter="all" aria-pressed="true">全部</button>
-                        <button type="button" class="segment-btn" data-filter="favorites" aria-pressed="false">
-                            <svg class="ico" style="color:var(--yellow)"><use href="#i-star"/></svg>收藏<span class="fav-badge" id="favCountBadge">0</span>
-                        </button>
-                        <button type="button" class="segment-btn" data-filter="breakthrough" aria-pressed="false">实用破局</button>
-                        <button type="button" class="segment-btn" data-filter="monarch" aria-pressed="false">君主特质</button>
-                        <button type="button" class="segment-btn" data-filter="general" aria-pressed="false">将领特质</button>
-                        <button type="button" class="segment-btn" data-filter="religion" aria-pressed="false">宗教转教</button>
-                        <button type="button" class="segment-btn" data-filter="event" aria-pressed="false">经典事件</button>
-                    </div>
+        <div id="sidebarCatSection" class="sidebar-section">
+            <div class="sidebar-section-label">指令分类</div>
+            <div id="sidebarFilterSlot">
+                <div class="segmented-control hide-scrollbar" id="filterContainer" role="group" aria-label="按指令分类筛选">
+                    <button type="button" class="segment-btn active" data-filter="all" aria-pressed="true">全部</button>
+                    <button type="button" class="segment-btn" data-filter="favorites" aria-pressed="false">
+                        <svg class="ico" style="color:var(--yellow)"><use href="#i-star"/></svg>收藏<span class="fav-badge" id="favCountBadge">0</span>
+                    </button>
+                    <button type="button" class="segment-btn" data-filter="breakthrough" aria-pressed="false">实用破局</button>
+                    <button type="button" class="segment-btn" data-filter="monarch" aria-pressed="false">君主特质</button>
+                    <button type="button" class="segment-btn" data-filter="general" aria-pressed="false">将领特质</button>
+                    <button type="button" class="segment-btn" data-filter="religion" aria-pressed="false">宗教转教</button>
+                    <button type="button" class="segment-btn" data-filter="event" aria-pressed="false">经典事件</button>
                 </div>
             </div>
+        </div>
 
-            <!-- Global Target Parameters + Utility Controls -->
-            <div class="utility-bar">
+        <div class="sidebar-section">
+            <div class="sidebar-section-label">高频工作台</div>
+            <div class="sidebar-tool-stack">
+                <button type="button" id="openRiseModalBtn" class="tool-btn is-gold" title="模拟 20 个热门国家的历史崛起路线，逐条复制指令 (Alt+R)">
+                    <svg class="ico"><use href="#i-crown"/></svg> 国家崛起 (20)
+                </button>
+                <button type="button" id="openComboModalBtn" class="tool-btn is-orange" title="通用开局连招与自定义连招助手 (Alt+C)">
+                    <svg class="ico"><use href="#i-play"/></svg> 开局连招 (9+)
+                </button>
+                <button type="button" id="openTagDrawerBtn" class="tool-btn is-accent" title="国家代码与热门省份速查 (Alt+T)">
+                    <svg class="ico"><use href="#i-flag"/></svg> 国家 / 省份速查
+                </button>
+                <button type="button" id="openCustomModalBtn" class="tool-btn">
+                    <svg class="ico"><use href="#i-plus"/></svg> 自定义 / 备份
+                </button>
+            </div>
+        </div>
+
+        <div class="sidebar-section sidebar-footer-section">
+            <div class="sidebar-section-label">视图与偏好</div>
+            <div class="sidebar-pref-grid">
+                <button type="button" id="toggleCompactBtn" class="tool-btn" aria-pressed="false" title="双屏/窄窗适用：单行紧凑列表 (Alt+L)">
+                    <svg class="ico"><use href="#i-list"/></svg> <span id="compactBtnText">紧凑列表</span>
+                </button>
+                <button type="button" id="toggleAutoCopyBtn" class="tool-btn" aria-pressed="false" title="开启后，点击卡片上的快捷胶囊（如 5000 / heir / 3级）将直接填入并复制">
+                    <svg class="ico"><use href="#i-flash"/></svg> <span id="autoCopyBtnText">点选即复制</span>
+                </button>
+                <button type="button" id="openKbdModalBtn" class="tool-btn is-ghost" title="查看全部键盘快捷键 (?)">? 键盘快捷键一览</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Streamlined Sticky Command Bar -->
+    <nav class="glass top-nav" aria-label="主命令栏与全局目标联动">
+        <div class="nav-inner">
+            <div class="mobile-bar-head">
+                <div id="mobileBrandSlot" class="mobile-brand-slot"></div>
+                <button type="button" id="openMobileSidebarBtn" class="mobile-tools-btn" aria-label="打开快捷工作台菜单">☰ 工作台</button>
+            </div>
+
+            <div class="top-command-row">
+                <button type="button" id="toggleSidebarBtn" class="sidebar-toggle-btn" aria-pressed="false" title="收起 / 展开左侧工作台 (Alt+B)" aria-label="收起或展开左侧工作台">
+                    <svg class="ico"><use href="#i-sidebar"/></svg>
+                </button>
+
+                <div class="search-wrap">
+                    <svg class="ico search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+                    <input id="searchInput" type="search" autocomplete="off" spellcheck="false" aria-label="搜索指令或黑话别名" placeholder="搜指令 / 说人话如「加10万人力」「给土鸡砸彗星」/ 粘贴纠错 (/)" class="search-input">
+                    <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="清除搜索" title="清除搜索 (Esc)">
+                        <svg class="ico"><use href="#i-close"/></svg>
+                    </button>
+                </div>
+
                 <div class="global-param-group">
                     <div class="global-field" id="globalTagWrap" title="支持直接输入中文国名/英文名联想选择，或输入 3 位 Tag (如 TUR)">
                         <label for="globalTagInput">全局国家</label>
@@ -1497,35 +2071,15 @@
                     </button>
                     <button type="button" id="clearGlobalBtn" class="tool-btn is-ghost" title="清空全局目标参数">清空</button>
                 </div>
-
-                <div class="tool-actions">
-                    <button type="button" id="openRiseModalBtn" class="tool-btn is-gold" title="模拟 20 个热门国家的历史崛起路线，逐条复制指令 (Alt+R)">
-                        <svg class="ico"><use href="#i-crown"/></svg> 国家崛起 (20)
-                    </button>
-                    <button type="button" id="openComboModalBtn" class="tool-btn is-orange" title="通用开局连招与自定义连招助手 (Alt+C)">
-                        <svg class="ico"><use href="#i-play"/></svg> 开局连招 (9+)
-                    </button>
-                    <button type="button" id="openTagDrawerBtn" class="tool-btn is-accent" title="国家代码与热门省份速查 (Alt+T)">
-                        <svg class="ico"><use href="#i-flag"/></svg> 国家 / 省份速查
-                    </button>
-                    <button type="button" id="openCustomModalBtn" class="tool-btn">
-                        <svg class="ico"><use href="#i-plus"/></svg> 自定义 / 备份
-                    </button>
-                    <span class="tool-divider" aria-hidden="true"></span>
-                    <button type="button" id="toggleCompactBtn" class="tool-btn" aria-pressed="false" title="双屏/窄窗适用：单行紧凑列表 (Alt+L)">
-                        <svg class="ico"><use href="#i-list"/></svg> <span id="compactBtnText">紧凑列表</span>
-                    </button>
-                    <button type="button" id="toggleAutoCopyBtn" class="tool-btn" aria-pressed="false" title="开启后，点击卡片上的快捷胶囊（如 5000 / heir / 3级）将直接填入并复制">
-                        <svg class="ico"><use href="#i-flash"/></svg> <span id="autoCopyBtnText">点选即复制</span>
-                    </button>
-                    <button type="button" id="openKbdModalBtn" class="tool-btn is-ghost" title="查看全部键盘快捷键 (?)">? 快捷键</button>
-                </div>
             </div>
+
+            <div id="mobileFilterSlot"></div>
             <div id="recentTargetsBar" class="recent-targets-bar" aria-label="最近使用的国家代码与省份ID"></div>
         </div>
     </nav>
 
     <main class="main-container">
+        <div class="hero-strip" id="heroStrip">
         <section class="hero-section" aria-labelledby="guideHeading">
             <div class="glass hero-panel guide-layout">
                 <div style="flex:1; min-width:0;">
@@ -1638,6 +2192,7 @@
                 </div>
             </div>
         </section>
+        </div>
 
         <!-- Smart Natural-Language Intent & Paste Inspector Bar -->
         <section id="smartIntentPanel" class="smart-intent-panel" aria-live="polite" aria-label="智能指令识别与纠错建议"></section>
@@ -1797,23 +2352,6 @@
         </div>
     </div>
 
-    <!-- Floating Mini Nation Rise Dock -->
-    <div id="riseDock" class="rise-dock" role="region" aria-label="国家崛起迷你浮条">
-        <div class="combo-dock-top">
-            <span id="riseDockTitle" class="combo-dock-title" style="color:#FFE57F;">国家崛起</span>
-            <div style="display:flex;align-items:center;gap:0.3rem;flex-shrink:0;">
-                <button type="button" id="riseDockExpandBtn" class="tool-btn is-ghost" style="padding:0.18rem 0.48rem;font-size:11px;">展开</button>
-                <button type="button" id="riseDockCloseBtn" class="tool-btn is-ghost" style="padding:0.18rem 0.42rem;font-size:11px;" aria-label="关闭国家崛起迷你浮条">✕</button>
-            </div>
-        </div>
-        <div class="combo-dock-main">
-            <code id="riseDockCmd" class="combo-dock-cmd"></code>
-            <button type="button" id="riseDockCopyBtn" class="tool-btn is-gold" style="padding:0.38rem 0.72rem;font-size:12px;flex-shrink:0;">
-                <svg class="ico"><use href="#i-copy"/></svg> <span id="riseDockBtnText">下一条</span>
-            </button>
-        </div>
-    </div>
-
     <!-- Opening Combo Modal -->
     <div id="comboModalOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="comboModalTitle">
         <div class="modal-box combo-modal-box">
@@ -1900,23 +2438,6 @@
         </div>
     </div>
 
-    <!-- Floating Mini Combo Dock -->
-    <div id="comboDock" class="combo-dock" role="region" aria-label="迷你连招条">
-        <div class="combo-dock-top">
-            <span id="comboDockTitle" class="combo-dock-title">连招助手</span>
-            <div style="display:flex;align-items:center;gap:0.3rem;flex-shrink:0;">
-                <button type="button" id="comboDockExpandBtn" class="tool-btn is-ghost" style="padding:0.18rem 0.48rem;font-size:11px;">展开</button>
-                <button type="button" id="comboDockCloseBtn" class="tool-btn is-ghost" style="padding:0.18rem 0.42rem;font-size:11px;" aria-label="关闭迷你连招条">✕</button>
-            </div>
-        </div>
-        <div class="combo-dock-main">
-            <code id="comboDockCmd" class="combo-dock-cmd"></code>
-            <button type="button" id="comboDockCopyBtn" class="tool-btn is-accent" style="padding:0.38rem 0.72rem;font-size:12px;flex-shrink:0;">
-                <svg class="ico"><use href="#i-copy"/></svg> <span id="comboDockBtnText">下一条</span>
-            </button>
-        </div>
-    </div>
-
     <!-- Custom Command & Backup Modal -->
     <div id="customModalOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
         <div class="modal-box">
@@ -1972,6 +2493,8 @@
         </div>
     </div>
 
+    <!-- Unified Conflict-Free Bottom Dock Stack -->
+    <div id="dockStack" class="dock-stack">
     <!-- Temporary Execution Queue Dock -->
     <div id="queueDock" class="queue-dock" role="region" aria-label="临时待执行指令队列">
         <div class="combo-dock-top">
@@ -1992,6 +2515,41 @@
         <div id="queueList" class="queue-list"></div>
     </div>
 
+    <!-- Floating Mini Combo Dock -->
+    <div id="comboDock" class="combo-dock" role="region" aria-label="迷你连招条">
+        <div class="combo-dock-top">
+            <span id="comboDockTitle" class="combo-dock-title">连招助手</span>
+            <div style="display:flex;align-items:center;gap:0.3rem;flex-shrink:0;">
+                <button type="button" id="comboDockExpandBtn" class="tool-btn is-ghost" style="padding:0.18rem 0.48rem;font-size:11px;">展开</button>
+                <button type="button" id="comboDockCloseBtn" class="tool-btn is-ghost" style="padding:0.18rem 0.42rem;font-size:11px;" aria-label="关闭迷你连招条">✕</button>
+            </div>
+        </div>
+        <div class="combo-dock-main">
+            <code id="comboDockCmd" class="combo-dock-cmd"></code>
+            <button type="button" id="comboDockCopyBtn" class="tool-btn is-accent" style="padding:0.38rem 0.72rem;font-size:12px;flex-shrink:0;">
+                <svg class="ico"><use href="#i-copy"/></svg> <span id="comboDockBtnText">下一条</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Mini Nation Rise Dock -->
+    <div id="riseDock" class="rise-dock" role="region" aria-label="国家崛起迷你浮条">
+        <div class="combo-dock-top">
+            <span id="riseDockTitle" class="combo-dock-title" style="color:#FFE57F;">国家崛起</span>
+            <div style="display:flex;align-items:center;gap:0.3rem;flex-shrink:0;">
+                <button type="button" id="riseDockExpandBtn" class="tool-btn is-ghost" style="padding:0.18rem 0.48rem;font-size:11px;">展开</button>
+                <button type="button" id="riseDockCloseBtn" class="tool-btn is-ghost" style="padding:0.18rem 0.42rem;font-size:11px;" aria-label="关闭国家崛起迷你浮条">✕</button>
+            </div>
+        </div>
+        <div class="combo-dock-main">
+            <code id="riseDockCmd" class="combo-dock-cmd"></code>
+            <button type="button" id="riseDockCopyBtn" class="tool-btn is-gold" style="padding:0.38rem 0.72rem;font-size:12px;flex-shrink:0;">
+                <svg class="ico"><use href="#i-copy"/></svg> <span id="riseDockBtnText">下一条</span>
+            </button>
+        </div>
+    </div>
+    </div>
+
     <!-- Keyboard Shortcuts Modal -->
     <div id="kbdModalOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="kbdModalTitle">
         <div class="modal-box" style="max-width:460px;">
@@ -2005,7 +2563,8 @@
                 <kbd>Enter</kbd><span>复制高亮卡片（无匹配卡片时直接复制智能意图指令）</span>
                 <kbd>Shift + Enter</kbd><span>强制直接复制顶部「智能意图直出」首条指令</span>
                 <kbd>Esc</kbd><span>清空搜索 → 再按切回「全部」/ 关闭弹窗</span>
-                <kbd>Alt + 1~7</kbd><span>快速切换顶部 7 个指令分类</span>
+                <kbd>Alt + 1~7</kbd><span>快速切换 7 个指令分类</span>
+                <kbd>Alt + B</kbd><span>收起 / 展开左侧工作台导航栏（窄屏双屏神器）</span>
                 <kbd>Alt + T</kbd><span>打开国家 Tag / 热门省份速查抽屉</span>
                 <kbd>Alt + R</kbd><span>打开「国家崛起」历史模拟工作台（按 Space 顺次复制）</span>
                 <kbd>Alt + C</kbd><span>打开开局连招助手（弹窗内按 Space 顺次推进）</span>
@@ -2076,7 +2635,8 @@
             autoCopy: 'eu4_console_autocopy_v1',
             usage: 'eu4_console_usage_v1',
             sortMode: 'eu4_console_sort_v1',
-            queue: 'eu4_console_queue_v1'
+            queue: 'eu4_console_queue_v1',
+            sidebarCollapsed: 'eu4_console_sidebar_collapsed_v1'
         };
         const TOGGLE_CMD_SET = new Set(['yesman', 'ti', 'fow', 'fast_colonize', 'ai', 'aiview', 'debug_mode']);
         const TOGGLE_DESC_MAP = {
@@ -4578,14 +5138,87 @@
                 scrollTicking = false;
             };
 
-            // Hero panel collapsible state (persisted)
-            const collapsedHeroes = loadStorage(STORAGE_KEYS.collapsed, {});
+            // Responsive Workbench Sidebar (Desktop persistent/collapsible + Mobile slide-out drawer)
+            const appSidebar = document.getElementById('appSidebar');
+            const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+            const sidebarBrandSlot = document.getElementById('sidebarBrandSlot');
+            const mobileBrandSlot = document.getElementById('mobileBrandSlot');
+            const sidebarCatSection = document.getElementById('sidebarCatSection');
+            const sidebarFilterSlot = document.getElementById('sidebarFilterSlot');
+            const mobileFilterSlot = document.getElementById('mobileFilterSlot');
+            const toggleSidebarBtn = document.getElementById('toggleSidebarBtn');
+            const openMobileSidebarBtn = document.getElementById('openMobileSidebarBtn');
+            const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+            const brandBtnEl = document.getElementById('scrollTopBtn');
+            const mqSidebarDesktop = window.matchMedia('(min-width: 1100px)');
+
+            let isSidebarCollapsed = loadStorage(STORAGE_KEYS.sidebarCollapsed, false) === true;
+            function applyDesktopSidebarState(collapsed, persist = true) {
+                isSidebarCollapsed = Boolean(collapsed);
+                document.body.classList.toggle('sidebar-collapsed', isSidebarCollapsed);
+                if (toggleSidebarBtn) {
+                    toggleSidebarBtn.setAttribute('aria-pressed', String(isSidebarCollapsed));
+                    toggleSidebarBtn.title = isSidebarCollapsed ? '展开左侧工作台 (Alt+B)' : '收起左侧工作台 (Alt+B)';
+                }
+                if (persist) saveStorage(STORAGE_KEYS.sidebarCollapsed, isSidebarCollapsed);
+            }
+            applyDesktopSidebarState(isSidebarCollapsed, false);
+
+            function closeMobileSidebar() {
+                if (appSidebar) appSidebar.classList.remove('is-mobile-open');
+                if (sidebarBackdrop) sidebarBackdrop.classList.remove('is-open');
+            }
+            function openMobileSidebar() {
+                if (appSidebar) appSidebar.classList.add('is-mobile-open');
+                if (sidebarBackdrop) sidebarBackdrop.classList.add('is-open');
+            }
+            if (toggleSidebarBtn) {
+                toggleSidebarBtn.addEventListener('click', () => {
+                    applyDesktopSidebarState(!isSidebarCollapsed, true);
+                });
+            }
+            if (openMobileSidebarBtn) openMobileSidebarBtn.addEventListener('click', openMobileSidebar);
+            if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeMobileSidebar);
+            if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+            if (appSidebar) {
+                appSidebar.addEventListener('click', (e) => {
+                    if (e.target.closest('button') && !mqSidebarDesktop.matches) closeMobileSidebar();
+                });
+            }
+
+            function syncSidebarSlots() {
+                if (mqSidebarDesktop.matches) {
+                    if (brandBtnEl && sidebarBrandSlot) sidebarBrandSlot.appendChild(brandBtnEl);
+                    if (sidebarCatSection) sidebarCatSection.style.display = '';
+                    if (sidebarFilterSlot) sidebarFilterSlot.appendChild(filterContainer);
+                    closeMobileSidebar();
+                } else {
+                    if (brandBtnEl && mobileBrandSlot) mobileBrandSlot.appendChild(brandBtnEl);
+                    if (sidebarCatSection) sidebarCatSection.style.display = 'none';
+                    if (mobileFilterSlot) mobileFilterSlot.appendChild(filterContainer);
+                }
+            }
+            syncSidebarSlots();
+            if (mqSidebarDesktop.addEventListener) {
+                mqSidebarDesktop.addEventListener('change', syncSidebarSlots);
+            } else if (mqSidebarDesktop.addListener) {
+                mqSidebarDesktop.addListener(syncSidebarSlots);
+            }
+
+            // Hero panel collapsible state (persisted; defaults to collapsed on first visit so commands appear above the fold)
+            let hasSavedCollapsed = false;
+            try { hasSavedCollapsed = localStorage.getItem(STORAGE_KEYS.collapsed) !== null; } catch (_) {}
+            const collapsedHeroes = hasSavedCollapsed
+                ? (loadStorage(STORAGE_KEYS.collapsed, {}) || {})
+                : { guide: true, events: true };
             document.querySelectorAll('[data-collapse-hero]').forEach((btn) => {
                 const key = btn.dataset.collapseHero;
                 const panel = btn.closest('.hero-panel');
+                const section = btn.closest('.hero-section');
                 if (!panel) return;
                 const applyCol = (isCol) => {
                     panel.classList.toggle('is-collapsed', isCol);
+                    if (section) section.classList.toggle('is-hero-expanded', !isCol);
                     btn.textContent = isCol ? '展开 ▼' : '收起 ▲';
                     btn.setAttribute('aria-expanded', String(!isCol));
                 };
@@ -8869,6 +9502,13 @@
                     if (k === 'c') { e.preventDefault(); openComboModalBtn.click(); return; }
                     if (k === 'g') { e.preventDefault(); toggleGlobalLinkBtn.click(); return; }
                     if (k === 'l') { e.preventDefault(); toggleCompactBtn.click(); return; }
+                    if (k === 'b') {
+                        e.preventDefault();
+                        if (mqSidebarDesktop.matches) { applyDesktopSidebarState(!isSidebarCollapsed, true); }
+                        else if (appSidebar.classList.contains('is-mobile-open')) { closeMobileSidebar(); }
+                        else { openMobileSidebar(); }
+                        return;
+                    }
                     if (k === 'q') {
                         if (queueDock.classList.contains('is-open') && execQueue.length > 0) {
                             e.preventDefault();
@@ -8913,7 +9553,9 @@
                         openModal('kbdModalOverlay', openKbdModalBtn);
                     }
                 } else if (e.key === 'Escape') {
-                    if (globalTagDropdown.classList.contains('is-open') || globalProvDropdown.classList.contains('is-open')) {
+                    if (appSidebar && appSidebar.classList.contains('is-mobile-open')) {
+                        closeMobileSidebar();
+                    } else if (globalTagDropdown.classList.contains('is-open') || globalProvDropdown.classList.contains('is-open')) {
                         closeGlobalDropdowns();
                     } else if (document.activeElement === riseSearchInput && riseSearchInput.value) {
                         riseSearchInput.value = '';
