@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer">
     <meta name="color-scheme" content="dark">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://i.ibb.co data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
-    <title>EU4 控制台指令全收录 | 官方Wiki核验·智能意图·特质事件速查</title>
+    <title>EU4 控制台指令全收录 | 特质·转教·破局·事件速查</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1063,6 +1063,64 @@
             .context-smart-bar { padding: 0.68rem 0.78rem; border-radius: 16px; }
         }
 
+
+        /* === Workflow Polish Styles === */
+        .global-resolved-tag {
+            display: none; font-size: 11px; font-weight: 600; white-space: nowrap;
+            max-width: 78px; overflow: hidden; text-overflow: ellipsis;
+            padding: 0.08rem 0.38rem; border-radius: 999px;
+            color: var(--yellow); background: rgba(255,214,10,0.14); border: 1px solid rgba(255,214,10,0.28);
+            pointer-events: none; user-select: none;
+        }
+        .global-resolved-tag.is-prov {
+            color: var(--cyan); background: rgba(100,210,255,0.14); border-color: rgba(100,210,255,0.28);
+        }
+        .global-resolved-tag.is-show { display: inline-block; }
+        .global-field-clear {
+            display: none; border: none; background: transparent; color: var(--text-muted);
+            width: 18px; height: 18px; border-radius: 50%; padding: 0; font-size: 11px; line-height: 1;
+            align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+            transition: background-color 0.14s, color 0.14s;
+        }
+        .global-field-clear.is-show { display: inline-flex; }
+        .global-field-clear:hover { background: rgba(255,69,58,0.32); color: #fff; }
+
+        .sample-queries { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; font-size: 11.8px; }
+        .sample-q-btn {
+            padding: 0.16rem 0.48rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05); color: rgba(235,235,245,0.82); font-size: 11.4px; font-family: inherit;
+            cursor: pointer; transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+        }
+        .sample-q-btn:hover { background: rgba(10,132,255,0.22); border-color: rgba(10,132,255,0.5); color: #fff; }
+
+        .event-card-actions { display: inline-flex; align-items: center; gap: 0.28rem; flex-shrink: 0; }
+        .mini-q-btn {
+            width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.09);
+            background: rgba(255,255,255,0.05); color: var(--cyan); font-size: 15px; font-weight: 700; line-height: 1;
+            display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+            transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+        }
+        .mini-q-btn:hover { background: rgba(100,210,255,0.22); border-color: rgba(100,210,255,0.55); color: #fff; }
+
+        .tag-item.is-kbd-hl {
+            background: rgba(10,132,255,0.18); border-color: rgba(10,132,255,0.55);
+        }
+        .tag-btns { display: flex; gap: 0.28rem; flex-wrap: nowrap; flex-shrink: 0; }
+        .queue-item-controls { display: inline-flex; align-items: center; gap: 0.22rem; flex-shrink: 0; }
+        .queue-ctrl-btn {
+            border: 1px solid rgba(255,255,255,0.09); background: rgba(255,255,255,0.05); color: var(--text-muted);
+            border-radius: 7px; padding: 0.1rem 0.34rem; font-size: 11px; line-height: 1.25; cursor: pointer; font-family: inherit;
+            transition: background-color 0.14s, color 0.14s;
+        }
+        .queue-ctrl-btn:hover:not(:disabled) { background: rgba(255,255,255,0.16); color: #fff; }
+        .queue-ctrl-btn:disabled { opacity: 0.28; cursor: not-allowed; }
+        .queue-ctrl-btn.is-rm:hover { background: rgba(255,69,58,0.28); color: #fff; }
+
+        .history-actions { display: inline-flex; align-items: center; gap: 0.3rem; flex-shrink: 0; }
+        @media (max-width: 767px) {
+            .global-resolved-tag { max-width: 62px; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
         }
@@ -1142,12 +1200,16 @@
                     <div class="global-field" id="globalTagWrap" title="支持直接输入中文国名/英文名联想选择，或输入 3 位 Tag (如 TUR)">
                         <label for="globalTagInput">全局国家</label>
                         <input id="globalTagInput" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="奥斯曼 / TUR" aria-autocomplete="list" aria-controls="globalTagDropdown">
+                        <span id="globalTagBadge" class="global-resolved-tag" aria-hidden="true"></span>
+                        <button type="button" id="clearGlobalTagBtn" class="global-field-clear" title="仅清空全局国家" aria-label="清空全局国家">✕</button>
                         <button type="button" id="lookupTagBtn" class="mini-lookup-btn" title="打开全部 976 国家速查">查</button>
                         <div id="globalTagDropdown" class="ac-dropdown" role="listbox" aria-label="国家联想候选"></div>
                     </div>
                     <div class="global-field" id="globalProvWrap" title="支持直接输入热门省份名/奇观/金矿联想选择，或输入纯数字省份 ID (如 151)">
                         <label for="globalProvInput">全局省份</label>
                         <input id="globalProvInput" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="罗马 / 151" aria-autocomplete="list" aria-controls="globalProvDropdown">
+                        <span id="globalProvBadge" class="global-resolved-tag is-prov" aria-hidden="true"></span>
+                        <button type="button" id="clearGlobalProvBtn" class="global-field-clear" title="仅清空全局省份" aria-label="清空全局省份">✕</button>
                         <button type="button" id="lookupProvBtn" class="mini-lookup-btn" title="打开热门省份 ID 速查">查</button>
                         <div id="globalProvDropdown" class="ac-dropdown" role="listbox" aria-label="省份联想候选"></div>
                     </div>
@@ -1236,16 +1298,19 @@
                     </div>
                 </div>
                 <p style="margin:0 0 1rem;font-size:13.5px;color:var(--text-muted);">
-                    神君继承人就位后，可用 <code class="inline-code is-red">die</code> 送走现任君主直接登基；完整 200 条全 DLC 事件库（已按官方 Wiki 与原版脚本逐条核验：修正普鲁士 10 条事件 ID、大明大报恩寺事件、省份事件联动、prices.38/39 错位及参数顺序）已收录在下方「经典事件」分类中。
+                    神君继承人就位后，可用 <code class="inline-code is-red">die</code> 送走现任君主直接登基；完整 200 条全 DLC 事件库已收录在下方「经典事件」分类中。
                 </p>
 
                 <div class="events-grid" id="eventsGridPrimary">
                     <article class="event-card">
                         <h3 class="event-title"><svg class="ico" style="color:var(--orange)"><use href="#i-crown"/></svg>无嗣补位：芦苇丛中的孩子</h3>
-                        <p class="event-desc">Child in the Reeds，无继承人时收养新继承人（通用度高于需基督教无嗣条件的 ideagroups.506）。</p>
+                        <p class="event-desc">Child in the Reeds，无继承人时收养新继承人，常规政体与宗教均可触发。</p>
                         <div class="event-codebar">
                             <code class="event-code">event 9457</code>
-                            <button type="button" class="event-copy-btn" data-copy="event 9457" data-note="芦苇丛中的孩子 · 无继承人时收养新继承人" aria-label="复制 event 9457"><svg class="ico"><use href="#i-copy"/></svg></button>
+                            <div class="event-card-actions">
+                                <button type="button" class="mini-q-btn" data-queue-cmd="event 9457" data-queue-name="芦苇丛中的孩子" data-queue-note="芦苇丛中的孩子 · 无继承人时收养新继承人" title="加入临时队列" aria-label="将 event 9457 加入临时队列">+</button>
+                                <button type="button" class="event-copy-btn" data-copy="event 9457" data-note="芦苇丛中的孩子 · 无继承人时收养新继承人" aria-label="复制 event 9457"><svg class="ico"><use href="#i-copy"/></svg></button>
+                            </div>
                         </div>
                     </article>
 
@@ -1254,7 +1319,10 @@
                         <p class="event-desc">经典三选一事件 (Born Under a Star)，可选行政/外交/军事其中一项为 6 的继承人。</p>
                         <div class="event-codebar">
                             <code class="event-code">event 9469</code>
-                            <button type="button" class="event-copy-btn" data-copy="event 9469" data-note="闪耀的星 (Lux Stella) · 可选单项为 6 的继承人" aria-label="复制 event 9469"><svg class="ico"><use href="#i-copy"/></svg></button>
+                            <div class="event-card-actions">
+                                <button type="button" class="mini-q-btn" data-queue-cmd="event 9469" data-queue-name="闪耀的星" data-queue-note="闪耀的星 (Lux Stella) · 可选单项为 6 的继承人" title="加入临时队列" aria-label="将 event 9469 加入临时队列">+</button>
+                                <button type="button" class="event-copy-btn" data-copy="event 9469" data-note="闪耀的星 (Lux Stella) · 可选单项为 6 的继承人" aria-label="复制 event 9469"><svg class="ico"><use href="#i-copy"/></svg></button>
+                            </div>
                         </div>
                     </article>
 
@@ -1263,7 +1331,10 @@
                         <p class="event-desc">Talented and Ambitious Daughter，高三围女继承人事件 (有机会出 6/6/6)。</p>
                         <div class="event-codebar">
                             <code class="event-code">event dynastic_events.3</code>
-                            <button type="button" class="event-copy-btn" data-copy="event dynastic_events.3" data-note="才华横溢的女儿 · 高三围女继承人 (有机会出 6/6/6)" aria-label="复制 event dynastic_events.3"><svg class="ico"><use href="#i-copy"/></svg></button>
+                            <div class="event-card-actions">
+                                <button type="button" class="mini-q-btn" data-queue-cmd="event dynastic_events.3" data-queue-name="才华横溢的女儿" data-queue-note="才华横溢的女儿 · 高三围女继承人 (有机会出 6/6/6)" title="加入临时队列" aria-label="将 event dynastic_events.3 加入临时队列">+</button>
+                                <button type="button" class="event-copy-btn" data-copy="event dynastic_events.3" data-note="才华横溢的女儿 · 高三围女继承人 (有机会出 6/6/6)" aria-label="复制 event dynastic_events.3"><svg class="ico"><use href="#i-copy"/></svg></button>
+                            </div>
                         </div>
                     </article>
                 </div>
@@ -1280,6 +1351,7 @@
                     <button type="button" id="eventRunnerCopyBtn" class="tool-btn is-accent" style="padding:0.44rem 0.85rem;">
                         <svg class="ico"><use href="#i-copy"/></svg> <span class="btn-text">复制指令</span>
                     </button>
+                    <button type="button" id="eventRunnerQueueBtn" class="tool-btn" style="padding:0.44rem 0.68rem;" title="加入底部临时待执行队列">+ 入队列</button>
                 </div>
             </div>
         </section>
@@ -1293,7 +1365,13 @@
         <div class="results-bar">
             <span class="results-count" id="resultsCount" aria-live="polite"></span>
             <div class="results-right">
-                <span style="font-size:11.8px;">试试搜：「给奥斯曼砸彗星」「加10万人力」「罗马升3级港」「君主永生」</span>
+                <span class="sample-queries" id="sampleQueriesBar">
+                    <span>试试搜：</span>
+                    <button type="button" class="sample-q-btn" data-sample-q="给奥斯曼砸彗星">给奥斯曼砸彗星</button>
+                    <button type="button" class="sample-q-btn" data-sample-q="加10万人力">加10万人力</button>
+                    <button type="button" class="sample-q-btn" data-sample-q="罗马升3级港">罗马升3级港</button>
+                    <button type="button" class="sample-q-btn" data-sample-q="君主永生">君主永生</button>
+                </span>
                 <div class="sort-pills" id="sortPills" role="group" aria-label="指令排序方式">
                     <button type="button" class="sort-pill-btn active" data-sort="default" aria-pressed="true">默认排序</button>
                     <button type="button" class="sort-pill-btn" data-sort="smart" aria-pressed="false" title="根据你的复制频率自动把最常用指令排到前面">常用优先</button>
@@ -1528,6 +1606,7 @@
             <span id="queueDockTitle" class="combo-dock-title" style="color:var(--cyan);">临时队列</span>
             <div style="display:flex;align-items:center;gap:0.3rem;flex-shrink:0;">
                 <button type="button" id="queueToggleListBtn" class="tool-btn is-ghost" style="padding:0.16rem 0.48rem;font-size:11px;">明细</button>
+                <button type="button" id="queueCopyAllBtn" class="tool-btn is-ghost" style="padding:0.16rem 0.48rem;font-size:11px;" title="复制整个临时队列清单">清单</button>
                 <button type="button" id="queueSaveComboBtn" class="tool-btn is-orange" style="padding:0.16rem 0.5rem;font-size:11px;" title="将当前队列保存为永久自定义连招">存为连招</button>
                 <button type="button" id="queueClearBtn" class="tool-btn is-ghost" style="padding:0.16rem 0.45rem;font-size:11px;color:var(--red);">清空</button>
             </div>
@@ -1581,7 +1660,10 @@
     <div id="historyPanel" class="history-panel" role="region" aria-label="最近复制记录">
         <div style="display:flex;align-items:center;justify-content:space-between;">
             <div><strong style="font-size:13.5px;color:#fff;">最近复制记录</strong><span style="display:block;font-size:11px;color:var(--text-muted);margin-top:1px;"># 为功能注释，点击复制仅复制纯指令</span></div>
-            <button type="button" id="clearHistoryBtn" class="tool-btn is-ghost" style="padding:0.2rem 0.5rem;font-size:11.5px;">清空</button>
+            <div style="display:flex;align-items:center;gap:0.3rem;flex-shrink:0;">
+                <button type="button" id="historyAllToQueueBtn" class="tool-btn is-accent" style="padding:0.2rem 0.52rem;font-size:11.5px;" title="把最近复制的记录按顺序导入底部临时队列，方便打包成连招">全入队列</button>
+                <button type="button" id="clearHistoryBtn" class="tool-btn is-ghost" style="padding:0.2rem 0.5rem;font-size:11.5px;">清空</button>
+            </div>
         </div>
         <div id="historyList" style="display:flex;flex-direction:column;gap:0.4rem;"></div>
     </div>
@@ -1620,7 +1702,8 @@
             collapsed: 'eu4_console_collapsed_v1',
             autoCopy: 'eu4_console_autocopy_v1',
             usage: 'eu4_console_usage_v1',
-            sortMode: 'eu4_console_sort_v1'
+            sortMode: 'eu4_console_sort_v1',
+            queue: 'eu4_console_queue_v1'
         };
         const TOGGLE_CMD_SET = new Set(['yesman', 'ti', 'fow', 'fast_colonize', 'ai', 'aiview', 'debug_mode']);
         const TOGGLE_DESC_MAP = {
@@ -1645,7 +1728,7 @@
         const SAFE_CUSTOM_ID_RE = /^custom_[a-zA-Z0-9_-]{1,40}$/;
 
         const BUILTIN_DATA = [
-            // === 实用破局 & 资源（80条，按官方 Wiki 核对）===
+            // === 实用破局 & 资源（80条）===
             { name: "AI无条件接受", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "附庸、要地、联统、和谈等 AI 强制同意 (再次输入关闭)", cmd: "yesman", inputType: "none", alias: "ym 同意 和谈 附庸" },
             { name: "极速殖民", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "开启/关闭极速殖民，殖民地会迅速完工 (对 AI 同样生效；不同版本可按 Tab 补全确认)", cmd: "fast_colonize", inputType: "none", alias: "fc 殖民 秒殖" },
             { name: "消除未探索区域", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "驱散全地图黑云，开启/关闭全图视野", cmd: "ti", inputType: "none", alias: "全图 开图 地图 黑云" },
@@ -1691,7 +1774,7 @@
             { name: "继承人暴毙", type: "breakthrough", subtype: "breakthrough", polarity: "neutral", effect: "现任继承人立刻死亡 (可选填国家代码，清除弱智)", cmd: "kill_heir", inputType: "optional_tag", alias: "杀继承人 狩猎事故" },
 
 
-            // === 新增：地图 / 战争 / 调试 / 外交 / 思潮 / 政体 / 宗教 / 经济 / 整活（按官方 Wiki 核对）===
+            // === 地图 / 战争 / 调试 / 外交 / 思潮 / 政体 / 宗教 / 经济 / 彩蛋 ===
             { name: "直接控制省份 (无核)", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "直接获得省份所有权但不加核心 (适合凑成立国/任务)", cmd: "own", inputType: "province", allowOptTag: true, alias: "占领 割地 无核" },
             { name: "战争中占领省份", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "改变省份当前占领控制者 (不影响和平归属)", cmd: "control", inputType: "province", allowOptTag: true, alias: "控制 占领 涂色" },
             { name: "添加宣称", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "为指定省份添加普通宣称", cmd: "add_claim", inputType: "province", allowOptTag: true, alias: "宣称 假宣称 造宣称" },
@@ -1720,17 +1803,17 @@
             { name: "生成极品陆军将领", type: "breakthrough", subtype: "army", polarity: "pos", effect: "格式：火力 冲击 机动 围城 [可选Tag] (常规上限 6 6 6 6)", cmd: "leader", inputType: "leader_pips", presets: ["6 6 6 6", "6 6 6 2", "0 6 6 0"], alias: "将领 刷将 神将 6666" },
             { name: "生成极品海军提督", type: "breakthrough", subtype: "navy", polarity: "pos", effect: "格式：火力 冲击 机动 围城 [可选Tag] (常规上限 6 6 6 6)", cmd: "admiral", inputType: "leader_pips", presets: ["6 6 6 6", "6 6 6 0"], alias: "提督 海军将领 刷将" },
             { name: "固定战斗骰子点数", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "填 0~9 固定全图双方战斗骰子 (注意对敌我均生效，并非单方必赢)；填 -1 恢复随机", cmd: "combat_dice", inputType: "number", minVal: -1, maxVal: 9, presets: ["9", "0", "-1"], alias: "骰子 战斗 9点" },
-            { name: "增加天主教教廷影响力", type: "breakthrough", subtype: "religion", polarity: "pos", effect: "为指定天主教国家增加 +100 教廷影响力 (按官方 Wiki 需填国家 Tag，支持全局联动)", cmd: "add_pi", inputType: "tag", alias: "教廷 教宗 影响力" },
+            { name: "增加天主教教廷影响力", type: "breakthrough", subtype: "religion", polarity: "pos", effect: "为指定天主教国家增加 +100 教廷影响力 (必填国家 Tag，支持全局联动)", cmd: "add_pi", inputType: "tag", alias: "教廷 教宗 影响力" },
             { name: "添加红衣主教", type: "breakthrough", subtype: "religion", polarity: "pos", effect: "为天主教国家增加 1 名新的红衣主教", cmd: "add_cardinal", inputType: "none", alias: "红衣主教 主教 教廷" },
             { name: "增加教会力量", type: "breakthrough", subtype: "religion", polarity: "pos", effect: "适用于新教、圣公宗、胡斯派、犹太教", cmd: "church_power", inputType: "number", allowOptTag: true, presets: ["100", "200"], alias: "教会力量 新教 圣公" },
-            { name: "增加东正教牧首权威", type: "breakthrough", subtype: "religion", polarity: "pos", effect: "为指定东正教国家增加 +10% 牧首权威 (按官方 Wiki 需填国家 Tag，支持全局联动)", cmd: "add_pa", inputType: "tag", alias: "东正 牧首权威 宗主权威" },
+            { name: "增加东正教牧首权威", type: "breakthrough", subtype: "religion", polarity: "pos", effect: "为指定东正教国家增加 +10% 牧首权威 (必填国家 Tag，支持全局联动)", cmd: "add_pa", inputType: "tag", alias: "东正 牧首权威 宗主权威" },
             { name: "增加因蒂权威 (印加)", type: "breakthrough", subtype: "religion", polarity: "pos", effect: "为因蒂教 (Inti) 国家增加权威 (黄金国 DLC；神权国家请用 devotion)", cmd: "authority", inputType: "number", allowOptTag: true, presets: ["100"], alias: "因蒂 印地 印加 权威" },
             { name: "清空控制台屏幕", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "清空控制台窗口的历史输出文字", cmd: "clear", inputType: "none", alias: "清屏 cls" },
             { name: "触发自动存档", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "立刻执行一次游戏自动保存", cmd: "autosave", inputType: "none", alias: "存档 保存 save" },
             { name: "修改当前游戏日期", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "格式 yyyy.mm.dd (如 1500.1.1，大幅跳跃或回退可能触发异常)", cmd: "date", inputType: "date_str", presets: ["1450.1.1", "1500.1.1", "1600.1.1", "1700.1.1"], alias: "时间 日期 穿越" },
             { name: "召唤扬·马延 (彩蛋)", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "警告！在指定省份刷出超级北极熊帝国扬·马延 (留空则随机地点生成)", cmd: "bearhaslanded", inputType: "optional_prov", alias: "彩蛋 北极熊 扬马延 熊" },
 
-            // === 君主特质（47条，已按官方 Wiki 校准）===
+            // === 君主特质（47条）===
             { name: "建筑学远见者", type: "monarch", subtype: "monarch", polarity: "pos", effect: "建筑花费：-10.0%", cmd: "architectural_visionary_personality", alias: "建房 建筑" },
             { name: "宽宏大量", type: "monarch", subtype: "monarch", polarity: "pos", effect: "附庸国独立倾向：-5.0%", cmd: "benevolent_personality", alias: "独立倾向 附庸" },
             { name: "无畏战将", type: "monarch", subtype: "monarch", polarity: "pos", effect: "陆军将领冲击：+1", cmd: "bold_fighter_personality", alias: "冲击 将领" },
@@ -1833,10 +1916,10 @@
             { name: "祆教 (拜火)", type: "religion", subtype: "religion", polarity: "neutral", effect: "祆教组", cmd: "zoroastrian", alias: "拜火教 波斯" },
             { name: "犹太教", type: "religion", subtype: "religion", polarity: "neutral", effect: "犹太教组", cmd: "jewish", alias: "以色列" },
 
-            // === 经典可复制事件库（200条全DLC，已排查修复）===
+            // === 经典可复制事件库（200条全DLC）===
             {"name": "闪耀的星 (Lux Stella)", "type": "event", "subtype": "ev_ruler", "polarity": "pos", "effect": "Born Under a Star，经典三选一神君事件，可选行政/外交/军事其中一项为 6 的继承人", "cmd": "9469", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "神君 继承人 666 星星"},
             {"name": "才华横溢的女儿", "type": "event", "subtype": "ev_ruler", "polarity": "pos", "effect": "获得高三围女继承人 (Talented and Ambitious Daughter)，极易出 6/6/6", "cmd": "dynastic_events.3", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "神君 女继承人 女儿 666"},
-            {"name": "新继承人候选 (仅基督教无嗣)", "type": "event", "subtype": "ev_ruler", "polarity": "neutral", "effect": "说明：ideagroups.506 要求基督教君主制且无继承人（非稳定 6/6/6 神君）；刷高属性继承人仍优先推荐 9469 或 dynastic_events.3", "cmd": "ideagroups.506", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "继承人 基督教 666 误标"},
+            {"name": "新继承人候选 (仅基督教无嗣)", "type": "event", "subtype": "ev_ruler", "polarity": "neutral", "effect": "要求基督教君主制且当前无继承人，获得新继承人候选 (刷高属性神君推荐 9469 或 dynastic_events.3)", "cmd": "ideagroups.506", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "继承人 基督教 666"},
             {"name": "官僚阴谋 (转共和)", "type": "event", "subtype": "ev_ruler", "polarity": "neutral", "effect": "Scheming Bureaucracy，可选官僚政变转为共和政体或处决叛徒", "cmd": "9462", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "共和 政体 官僚"},
             {"name": "共和国换届大选", "type": "event", "subtype": "ev_ruler", "polarity": "pos", "effect": "立刻触发共和国换届大选，可连任现任执政官刷高三围", "cmd": "700", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "共和 选举 连任 刷点"},
             {"name": "执政官去世重选", "type": "event", "subtype": "ev_ruler", "polarity": "neutral", "effect": "共和国执政官逝世触发的紧急新选举", "cmd": "701", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "共和 选举 换人"},
@@ -1939,7 +2022,7 @@
             {"name": "铁加工技术进步", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "Development of Ironworking，推动铁商品价格上涨", "cmd": "prices.28", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 铁"},
             {"name": "荷兰式打浆机", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "造纸工艺革命，推动纸张价格与出版繁荣", "cmd": "prices.34", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 纸张 印刷"},
             {"name": "帝国行政管理", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "官僚体系扩张大幅拉升纸张需求与价格", "cmd": "prices.35", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 纸张 赚钱"},
-            {"name": "宝石切面 (Faceting)", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "纠错：Faceting 实为 prices.38 (拉升宝石价格并赋予省份修正)；prices.39 实为「新世界的钻石」(会降低宝石价格)", "cmd": "prices.38", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 宝石 钻石 切面 赚钱"},
+            {"name": "宝石切面 (Faceting)", "type": "event", "subtype": "ev_price", "polarity": "pos", "effect": "永久拉升宝石全球价格，并在触发省份赋予永久宝石切面修正", "cmd": "prices.38", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "商品 价格 宝石 钻石 切面 赚钱"},
             {"name": "伊比利亚婚礼", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "The Iberian Wedding，卡斯蒂利亚联统阿拉贡的经典历史事件", "cmd": "flavor_spa.3716", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "卡斯蒂利亚 CAS", "val": "CAS"}], "alias": "西班牙 卡斯蒂利亚 阿拉贡 联统"},
             {"name": "海洋领事馆", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "阿拉贡地中海贸易强力加成事件", "cmd": "flavor_ara.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "阿拉贡 ARA", "val": "ARA"}], "alias": "阿拉贡 贸易 地中海"},
             {"name": "海洋领事馆法典", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "阿拉贡海商法典经济增益事件", "cmd": "flavor_ara.2", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "阿拉贡 ARA", "val": "ARA"}], "alias": "阿拉贡 贸易 经济"},
@@ -1955,23 +2038,23 @@
             {"name": "沙罗莱伯爵与血腥敕令", "type": "event", "subtype": "ev_euro", "polarity": "neutral", "effect": "勃艮第低地高压统治历史事件", "cmd": "flavor_bur.14", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃艮第 BUR", "val": "BUR"}], "alias": "勃艮第 低地"},
             {"name": "荷兰邦国加入尼德兰", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "低地小国自愿并入尼德兰事件", "cmd": "flavor_bur.16", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "尼德兰 NED", "val": "NED"}], "alias": "尼德兰 荷兰 吞并"},
             {"name": "德·维特 (强力君主Buff)", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "荷兰名臣德·维特：君主生命周期内 外交声誉 +1、外交关系上限 +1", "cmd": "flavor_hol.3713", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "尼德兰 NED", "val": "NED"}], "alias": "荷兰 尼德兰 君主buff 外交关系"},
-            {"name": "勃兰登堡合并普鲁士", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "勃兰登堡联统普鲁士公国历史事件 (原版脚本真 ID，非误传 3636)", "cmd": "flavor_brapru.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃兰登堡 BRA", "val": "BRA"}], "alias": "勃兰登堡 普鲁士 联统 合并 3636"},
-            {"name": "勃兰登堡陆军改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "大选帝侯陆军改革，获永久军事传统/陆军修正 (真 ID，非 3518)", "cmd": "flavor_brapru.2", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃兰登堡 BRA", "val": "BRA"}], "alias": "勃兰登堡 普鲁士 军事 3518"},
-            {"name": "勃兰登堡非洲贸易公司", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "勃兰登堡/普鲁士海外贸易公司事件，获商人与贸易加成 (真 ID，非 3523)", "cmd": "flavor_brapru.3", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 贸易 3523"},
-            {"name": "伊曼努尔·康德", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士启蒙哲人康德，带来科技花费减免与学术增益 (真 ID，非 5140)", "cmd": "flavor_brapru.4", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 康德 哲学 科技 5140"},
-            {"name": "普鲁士专制主义", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士专制与中央集权强化，+20 最大专制度等 (真 ID，非 3525)", "cmd": "flavor_brapru.5", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 专制 3525"},
-            {"name": "普鲁士陆军改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士核心陆军改革，大幅提升步兵与陆军战力 (真 ID，非 3526)", "cmd": "flavor_brapru.6", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 陆军 战神 3526"},
-            {"name": "腓特烈大帝的开明改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "超强君主 Buff：科技花费 -25% 等 (原版脚本真 ID，非误传 3530)", "cmd": "flavor_brapru.7", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 腓特烈 改革 君主buff 科技 省点 3530"},
-            {"name": "沙恩霍斯特与施泰因改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士后期军政现代化大改革，减科技/理念花费 (真 ID，非 3532)", "cmd": "flavor_brapru.8", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 改革 军事 3532"},
-            {"name": "柯尼斯堡大学", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士柯尼斯堡大学建立，获行政/外交/军事点数或思潮增益 (真 ID)", "cmd": "flavor_brapru.11", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 大学"},
-            {"name": "普鲁士星历表", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士皇家天文星历表，获科技/革新与威望加成 (真 ID)", "cmd": "flavor_brapru.14", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 天文 科技"},
+            {"name": "勃兰登堡合并普鲁士", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "勃兰登堡联统普鲁士公国历史事件", "cmd": "flavor_brapru.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃兰登堡 BRA", "val": "BRA"}], "alias": "勃兰登堡 普鲁士 联统 合并 3636"},
+            {"name": "勃兰登堡陆军改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "大选帝侯陆军改革，获永久军事传统与陆军加成", "cmd": "flavor_brapru.2", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃兰登堡 BRA", "val": "BRA"}], "alias": "勃兰登堡 普鲁士 军事 3518"},
+            {"name": "勃兰登堡非洲贸易公司", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "勃兰登堡/普鲁士海外贸易公司事件，获商人与贸易加成", "cmd": "flavor_brapru.3", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 贸易 3523"},
+            {"name": "伊曼努尔·康德", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士启蒙哲人康德，带来科技花费减免与学术增益", "cmd": "flavor_brapru.4", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 康德 哲学 科技 5140"},
+            {"name": "普鲁士专制主义", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士专制与中央集权强化，+20 最大专制度等", "cmd": "flavor_brapru.5", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 专制 3525"},
+            {"name": "普鲁士陆军改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士核心陆军改革，大幅提升步兵与陆军战力", "cmd": "flavor_brapru.6", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 陆军 战神 3526"},
+            {"name": "腓特烈大帝的开明改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "超强君主 Buff：科技花费 -25% 等", "cmd": "flavor_brapru.7", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 腓特烈 改革 君主buff 科技 省点 3530"},
+            {"name": "沙恩霍斯特与施泰因改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士后期军政现代化大改革，降低科技与理念花费", "cmd": "flavor_brapru.8", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 改革 军事 3532"},
+            {"name": "柯尼斯堡大学", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士柯尼斯堡大学建立，获行政/外交/军事点数或思潮增益", "cmd": "flavor_brapru.11", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 大学"},
+            {"name": "普鲁士星历表", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士皇家天文星历表，获科技、革新与威望加成", "cmd": "flavor_brapru.14", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 天文 科技"},
             {"name": "新马克的命运", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "条顿骑士团向勃兰登堡出售新马克 (Neumark) 开局核心历史事件", "cmd": "flavor_brapru.15", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃兰登堡 BRA", "val": "BRA"}, {"label": "条顿 TEU", "val": "TEU"}], "alias": "勃兰登堡 条顿 新马克 买地"},
             {"name": "米马尔·希南的伟大建造", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "超强君主 Buff：发展度花费 -10%、建造花费 -10% (配合长生不老封神)", "cmd": "flavor_tur.3374", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "奥斯曼 TUR", "val": "TUR"}], "alias": "奥斯曼 种地 发展度 建筑 君主buff"},
             {"name": "娶一位希腊妻子", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "超强君主 Buff：科技花费 -10%、理念花费 -10% (配合永生极强)", "cmd": "flavor_tur.3377", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "奥斯曼 TUR", "val": "TUR"}], "alias": "奥斯曼 君主buff 科技 理念 省点"},
             {"name": "梅尔希奥·克莱西", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "奥地利君主 Buff：传教力量 +1%、+1 传教士、+15 政府改革进度", "cmd": "flavor_hab.16", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "奥地利 HAB", "val": "HAB"}], "alias": "奥地利 传教 君主buff 改革"},
             {"name": "永久税制的诞生", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "法兰西王室建立永久税制，增强财政与税收能力", "cmd": "flavor_fra.9100", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "法兰西 FRA", "val": "FRA"}], "alias": "法国 法兰西 税收 财政"},
             {"name": "美人心计 (法国宫廷)", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "君主 Buff：敌方间谍察觉 +50%、人情增长 +25%", "cmd": "flavor_fra.105", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "法兰西 FRA", "val": "FRA"}], "alias": "法国 君主buff 人情 间谍"},
-            {"name": "百年战争终结", "type": "event", "subtype": "ev_euro", "polarity": "neutral", "effect": "End of the Hundred Years War，英格兰退出或决战法兰西的经典开局事件 (英国内战终结请用 english_civil_war.100)", "cmd": "flavor_eng.9104", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "英格兰 ENG", "val": "ENG"}, {"label": "大不列颠 GBR", "val": "GBR"}], "alias": "英国 英格兰 百年战争 法国"},
+            {"name": "百年战争终结", "type": "event", "subtype": "ev_euro", "polarity": "neutral", "effect": "End of the Hundred Years War，英格兰退出或决战法兰西的经典开局事件", "cmd": "flavor_eng.9104", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "英格兰 ENG", "val": "ENG"}, {"label": "大不列颠 GBR", "val": "GBR"}], "alias": "英国 英格兰 百年战争 法国"},
             {"name": "圣城 (波斯)", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "波斯君主 Buff：传教力量 +2%", "cmd": "flavor_per.50", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "波斯 PER", "val": "PER"}], "alias": "波斯 传教 君主buff"},
             {"name": "波兰-立陶宛联统", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "波兰开局雅盖隆王朝联统立陶宛事件 (或改选强力本地贵族)", "cmd": "flavor_pol.18", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "波兰 POL", "val": "POL"}], "alias": "波兰 立陶宛 雅盖隆 联统"},
             {"name": "胡斯派进军布拉格", "type": "event", "subtype": "ev_euro", "polarity": "neutral", "effect": "波希米亚开局胡斯派事件链起点", "cmd": "flavor_boh.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "波希米亚 BOH", "val": "BOH"}], "alias": "波希米亚 胡斯派"},
@@ -2472,7 +2555,7 @@
                     { cmd: "add_trait immortal_personality", note: "先给现任君主赋予长生不老（保证君主 Buff 长期生效）" },
                     { cmd: "event flavor_tur.3374", note: "米马尔·希南：发展度花费 -10%、建造花费 -10%", taggable: true },
                     { cmd: "event flavor_tur.3377", note: "希腊妻子：科技花费 -10%、理念花费 -10%", taggable: true },
-                    { cmd: "event flavor_brapru.7", note: "腓特烈大帝开明改革：君主科技花费 -25%（原版脚本真 ID）", taggable: true },
+                    { cmd: "event flavor_brapru.7", note: "腓特烈大帝开明改革：君主科技花费 -25%", taggable: true },
                     { cmd: "event flavor_hol.3713", note: "德·维特：外交声誉 +1、外交关系 +1", taggable: true },
                     { cmd: "event cultural_event.5", note: "最后的骑士比武：陆军士气 +10%、陆军传统与威望", taggable: true }
                 ]
@@ -3095,6 +3178,19 @@
 
                 meta.append(code, note);
 
+                const acts = document.createElement('div');
+                acts.className = 'history-actions';
+
+                const qBtn = document.createElement('button');
+                qBtn.type = 'button';
+                qBtn.className = 'mini-q-btn';
+                qBtn.title = '加入底部临时待执行队列';
+                qBtn.setAttribute('aria-label', `将 ${entry.cmd} 加入临时队列`);
+                qBtn.dataset.queueCmd = entry.cmd;
+                qBtn.dataset.queueName = entry.cmd;
+                qBtn.dataset.queueNote = noteText;
+                qBtn.textContent = '+';
+
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'event-copy-btn';
@@ -3104,7 +3200,8 @@
                 btn.dataset.note = noteText;
                 btn.appendChild(createIcon('#i-copy'));
 
-                row.append(meta, btn);
+                acts.append(qBtn, btn);
+                row.append(meta, acts);
                 frag.appendChild(row);
             });
             historyList.replaceChildren(frag);
@@ -3814,17 +3911,80 @@
                 handleCopyButton(cmd, eventRunnerCopyBtn, resolveCommandNote(cmd));
             });
 
-            // Events & History copy delegation
+            document.getElementById('eventRunnerQueueBtn').addEventListener('click', () => {
+                const cmd = getEventRunnerCmd();
+                if (!cmd) {
+                    eventRunnerId.focus();
+                    showToast('请先输入事件 ID (如 9469 或 flavor_spa.3716)', true);
+                    return;
+                }
+                const parts = cmd.split(' ');
+                if (parts[2] && PROVINCE_EVENT_IDS.has(parts[1].toLowerCase()) && !/^\d+$/.test(parts[2])) {
+                    eventRunnerTarget.focus();
+                    showToast(`「${parts[1]}」是省份事件，目标应填数字省份 ID 而非国家 Tag`, true);
+                    return;
+                }
+                addToExecQueue(cmd, cmd, resolveCommandNote(cmd));
+            });
+
+            // Sample query quick-try buttons
+            const sampleQueriesBar = document.getElementById('sampleQueriesBar');
+            if (sampleQueriesBar) {
+                sampleQueriesBar.addEventListener('click', (e) => {
+                    const btn = e.target.closest('[data-sample-q]');
+                    if (!btn) return;
+                    const q = btn.dataset.sampleQ || '';
+                    searchInput.value = q;
+                    clearSearchBtn.classList.toggle('is-visible', q.length > 0);
+                    currentSearch = q.trim().toLowerCase();
+                    updateDisplay();
+                    renderSmartIntentBar(q);
+                    searchInput.focus();
+                });
+            }
+
+            // Events & History copy / queue delegation
             [document.getElementById('eventsGridPrimary'), historyList].forEach((el) => {
                 el.addEventListener('click', (e) => {
+                    const qBtn = e.target.closest('[data-queue-cmd]');
+                    if (qBtn) {
+                        addToExecQueue(qBtn.dataset.queueCmd, qBtn.dataset.queueName || qBtn.dataset.queueCmd, qBtn.dataset.queueNote || '');
+                        return;
+                    }
                     const btn = e.target.closest('.event-copy-btn');
-                    if (btn && btn.dataset.copy) handleCopyButton(btn.dataset.copy, btn, btn.dataset.note || "");
+                    if (btn && btn.dataset.copy) handleCopyButton(btn.dataset.copy, btn, btn.dataset.note || '');
                 });
             });
 
             function updateFavBadge() {
                 favCountBadge.textContent = String(favSet.size);
             }
+
+            const globalTagBadge = document.getElementById('globalTagBadge');
+            const globalProvBadge = document.getElementById('globalProvBadge');
+            const clearGlobalTagBtn = document.getElementById('clearGlobalTagBtn');
+            const clearGlobalProvBtn = document.getElementById('clearGlobalProvBtn');
+
+            clearGlobalTagBtn.addEventListener('click', () => {
+                globalTagInput.value = '';
+                globalTag = '';
+                tagAcItems = [];
+                closeGlobalDropdowns();
+                contextBarHiddenForKey = '';
+                refreshGlobalLinkedPreviews();
+                renderRecentTargets();
+                globalTagInput.focus();
+            });
+            clearGlobalProvBtn.addEventListener('click', () => {
+                globalProvInput.value = '';
+                globalProv = '';
+                provAcItems = [];
+                closeGlobalDropdowns();
+                contextBarHiddenForKey = '';
+                refreshGlobalLinkedPreviews();
+                renderRecentTargets();
+                globalProvInput.focus();
+            });
 
             function updateGlobalFieldStyles() {
                 globalTagWrap.classList.toggle('is-active', globalLinkEnabled && Boolean(globalTag));
@@ -3835,6 +3995,16 @@
                 toggleGlobalLinkBtn.classList.toggle('is-ghost', !globalLinkEnabled);
                 toggleGlobalLinkBtn.setAttribute('aria-pressed', String(globalLinkEnabled));
                 globalLinkText.textContent = globalLinkEnabled ? '联动开启' : '联动暂停';
+
+                const tagCn = globalTag ? (COUNTRY_TAG_MAP[globalTag] || describeDynamicTag(globalTag)) : '';
+                globalTagBadge.textContent = tagCn;
+                globalTagBadge.classList.toggle('is-show', Boolean(tagCn));
+                clearGlobalTagBtn.classList.toggle('is-show', Boolean(globalTag || globalTagInput.value.trim()));
+
+                const provCn = globalProv ? (PROV_NAME_MAP[globalProv] || '') : '';
+                globalProvBadge.textContent = provCn;
+                globalProvBadge.classList.toggle('is-show', Boolean(provCn));
+                clearGlobalProvBtn.classList.toggle('is-show', Boolean(globalProv || globalProvInput.value.trim()));
             }
 
             function refreshGlobalLinkedPreviews() {
@@ -4915,8 +5085,19 @@
                 return true;
             }
 
-            // === Temporary Execution Queue Dock ===
-            let execQueue = []; // [{ cmd, name, note, done }]
+            // === Temporary Execution Queue Dock (Persistent + Reorderable + Copyable) ===
+            const rawSavedQueue = loadStorage(STORAGE_KEYS.queue, []);
+            let execQueue = Array.isArray(rawSavedQueue)
+                ? rawSavedQueue
+                    .filter((x) => x && typeof x === 'object' && typeof x.cmd === 'string' && sanitizeArg(x.cmd))
+                    .slice(0, MAX_COMBO_STEPS)
+                    .map((x) => ({
+                        cmd: sanitizeArg(x.cmd).slice(0, 140),
+                        name: sanitizeArg(x.name || x.cmd).slice(0, 60),
+                        note: sanitizeArg(x.note || '').slice(0, 140),
+                        done: Boolean(x.done)
+                    }))
+                : [];
             let execQueueCursor = 0;
             const queueDock = document.getElementById('queueDock');
             const queueDockTitle = document.getElementById('queueDockTitle');
@@ -4924,12 +5105,17 @@
             const queueNextBtnText = document.getElementById('queueNextBtnText');
             const queueListEl = document.getElementById('queueList');
 
+            function persistExecQueue() {
+                saveStorage(STORAGE_KEYS.queue, execQueue);
+            }
+
             function renderExecQueue() {
+                persistExecQueue();
                 if (execQueue.length === 0) {
                     queueDock.classList.remove('is-open', 'is-expanded');
                     return;
                 }
-                if (comboDock) comboDock.classList.remove('is-open');
+                if (typeof comboDock !== 'undefined' && comboDock) comboDock.classList.remove('is-open');
                 queueDock.classList.add('is-open');
                 const doneCount = execQueue.filter((x) => x.done).length;
                 queueDockTitle.textContent = `临时待执行队列 · ${doneCount}/${execQueue.length} (Alt+Q)`;
@@ -4959,14 +5145,34 @@
                     sub.textContent = step.note || step.name;
                     body.append(code, sub);
 
+                    const ctrls = document.createElement('div');
+                    ctrls.className = 'queue-item-controls';
+
+                    const upBtn = document.createElement('button');
+                    upBtn.type = 'button';
+                    upBtn.className = 'queue-ctrl-btn';
+                    upBtn.textContent = '↑';
+                    upBtn.title = '上移一步';
+                    upBtn.disabled = idx === 0;
+                    upBtn.dataset.qUp = String(idx);
+
+                    const dnBtn = document.createElement('button');
+                    dnBtn.type = 'button';
+                    dnBtn.className = 'queue-ctrl-btn';
+                    dnBtn.textContent = '↓';
+                    dnBtn.title = '下移一步';
+                    dnBtn.disabled = idx === execQueue.length - 1;
+                    dnBtn.dataset.qDown = String(idx);
+
                     const rm = document.createElement('button');
                     rm.type = 'button';
-                    rm.className = 'tool-btn is-ghost';
-                    rm.style.cssText = 'padding:0.1rem 0.38rem;font-size:11px;flex-shrink:0;';
+                    rm.className = 'queue-ctrl-btn is-rm';
                     rm.textContent = '✕';
                     rm.dataset.qRemove = String(idx);
                     rm.setAttribute('aria-label', `移除第 ${idx + 1} 条`);
-                    row.append(body, rm);
+
+                    ctrls.append(upBtn, dnBtn, rm);
+                    row.append(body, ctrls);
                     frag.appendChild(row);
                 });
                 queueListEl.replaceChildren(frag);
@@ -4979,7 +5185,7 @@
                     showToast(`临时队列已达上限 (${MAX_COMBO_STEPS} 条)`, true);
                     return;
                 }
-                execQueue.push({ cmd: clean, name, note, done: false });
+                execQueue.push({ cmd: clean, name: sanitizeArg(name || clean).slice(0, 60), note: sanitizeArg(note || '').slice(0, 140), done: false });
                 renderExecQueue();
                 showToast(`已加入临时队列 (${execQueue.length})：${clean}`);
             }
@@ -5014,6 +5220,16 @@
 
             document.getElementById('queueCopyNextBtn').addEventListener('click', triggerExecQueueNext);
             document.getElementById('queueToggleListBtn').addEventListener('click', () => queueDock.classList.toggle('is-expanded'));
+            document.getElementById('queueCopyAllBtn').addEventListener('click', async () => {
+                if (!execQueue.length) return;
+                const lines = execQueue.map((s) => `${s.cmd}  # ${s.note || s.name}`);
+                try {
+                    await copyText(lines.join('\n'));
+                    showToast(`已复制队列清单（共 ${execQueue.length} 条）`);
+                } catch (_) {
+                    showToast('复制失败', true);
+                }
+            });
             document.getElementById('queueClearBtn').addEventListener('click', () => {
                 execQueue = [];
                 execQueueCursor = 0;
@@ -5021,6 +5237,26 @@
                 showToast('已清空临时队列');
             });
             queueListEl.addEventListener('click', (e) => {
+                const up = e.target.closest('[data-q-up]');
+                if (up) {
+                    const idx = Number(up.dataset.qUp);
+                    if (idx > 0) {
+                        [execQueue[idx - 1], execQueue[idx]] = [execQueue[idx], execQueue[idx - 1]];
+                        if (execQueueCursor === idx) execQueueCursor = idx - 1;
+                        renderExecQueue();
+                    }
+                    return;
+                }
+                const dn = e.target.closest('[data-q-down]');
+                if (dn) {
+                    const idx = Number(dn.dataset.qDown);
+                    if (idx >= 0 && idx < execQueue.length - 1) {
+                        [execQueue[idx + 1], execQueue[idx]] = [execQueue[idx], execQueue[idx + 1]];
+                        if (execQueueCursor === idx) execQueueCursor = idx + 1;
+                        renderExecQueue();
+                    }
+                    return;
+                }
                 const rm = e.target.closest('[data-q-remove]');
                 if (rm) {
                     execQueue.splice(Number(rm.dataset.qRemove), 1);
@@ -5499,8 +5735,8 @@
                     isWarn = true;
                     results.push({
                         cmd: `${head} ${trueId}${suffix}`,
-                        desc: `${evName} · 原版脚本真实事件 ID`,
-                        warn: `避坑提示：${tokens[1]} 是旧攻略误将本地化键名 EVTNAME 当成事件 ID，控制台无法触发，请使用修正后的 ${trueId}。`,
+                        desc: `${evName} · 可直接在控制台触发`,
+                        warn: `提示：${tokens[1]} 在控制台无法触发，对应事件请使用 ${trueId}。`,
                         isFix: true
                     });
                 }
@@ -5509,8 +5745,8 @@
                     isWarn = true;
                     results.push({
                         cmd: `${head} english_civil_war.100${suffix}`,
-                        desc: '英国内战·结束（现行版本真实事件 ID）',
-                        warn: '避坑提示：flavor_eng.9236 为已废弃的旧版 ID，现行版本英国内战结算已迁至 english_civil_war.100。',
+                        desc: '英国内战·结束',
+                        warn: '提示：结束英国内战请使用 english_civil_war.100。',
                         isFix: true
                     });
                 }
@@ -5519,7 +5755,7 @@
                     results.push({
                         cmd: 'event prices.38',
                         desc: '宝石切面 (Faceting) · 真正拉升宝石价格的事件',
-                        warn: '避坑提示：prices.39 实为「新世界的钻石」，会大幅拉低宝石价格！',
+                        warn: '提示：prices.39 为「新世界的钻石」（降低宝石价格）；若想提高宝石价格请用 prices.38。',
                         isFix: true
                     });
                 }
@@ -6070,6 +6306,14 @@
                 return -1;
             }
 
+            let drawerKbdIdx = -1;
+
+            function syncDrawerKbdHighlight() {
+                const rows = tagListEl.querySelectorAll('.tag-item');
+                rows.forEach((r, i) => r.classList.toggle('is-kbd-hl', i === drawerKbdIdx));
+                if (rows[drawerKbdIdx]) rows[drawerKbdIdx].scrollIntoView({ block: 'nearest' });
+            }
+
             function buildTagRow(c) {
                 const row = document.createElement('div');
                 row.className = 'tag-item';
@@ -6091,18 +6335,26 @@
                 const setBtn = document.createElement('button');
                 setBtn.type = 'button';
                 setBtn.className = 'tool-btn is-accent';
-                setBtn.style.cssText = 'padding:0.28rem 0.55rem;font-size:11.5px;';
+                setBtn.style.cssText = 'padding:0.26rem 0.48rem;font-size:11.2px;';
                 setBtn.textContent = '设为目标';
                 setBtn.dataset.setTag = c.tag;
+
+                const switchBtn = document.createElement('button');
+                switchBtn.type = 'button';
+                switchBtn.className = 'tool-btn is-orange';
+                switchBtn.style.cssText = 'padding:0.26rem 0.46rem;font-size:11.2px;';
+                switchBtn.textContent = '切国';
+                switchBtn.title = `直接复制 tag ${c.tag}`;
+                switchBtn.dataset.switchTag = c.tag;
 
                 const cpBtn = document.createElement('button');
                 cpBtn.type = 'button';
                 cpBtn.className = 'tool-btn';
-                cpBtn.style.cssText = 'padding:0.28rem 0.55rem;font-size:11.5px;';
+                cpBtn.style.cssText = 'padding:0.26rem 0.46rem;font-size:11.2px;';
                 cpBtn.textContent = '复制';
                 cpBtn.dataset.copyTag = c.tag;
 
-                btns.append(setBtn, cpBtn);
+                btns.append(setBtn, switchBtn, cpBtn);
                 row.append(code, info, btns);
                 return row;
             }
@@ -6128,18 +6380,26 @@
                 const setBtn = document.createElement('button');
                 setBtn.type = 'button';
                 setBtn.className = 'tool-btn is-accent';
-                setBtn.style.cssText = 'padding:0.28rem 0.55rem;font-size:11.5px;';
+                setBtn.style.cssText = 'padding:0.26rem 0.48rem;font-size:11.2px;';
                 setBtn.textContent = '设为省份';
                 setBtn.dataset.setProv = p.id;
+
+                const ownBtn = document.createElement('button');
+                ownBtn.type = 'button';
+                ownBtn.className = 'tool-btn is-orange';
+                ownBtn.style.cssText = 'padding:0.26rem 0.46rem;font-size:11.2px;';
+                ownBtn.textContent = '割地';
+                ownBtn.title = `直接复制 own_core ${p.id}`;
+                ownBtn.dataset.ownProv = p.id;
 
                 const cpBtn = document.createElement('button');
                 cpBtn.type = 'button';
                 cpBtn.className = 'tool-btn';
-                cpBtn.style.cssText = 'padding:0.28rem 0.55rem;font-size:11.5px;';
+                cpBtn.style.cssText = 'padding:0.26rem 0.46rem;font-size:11.2px;';
                 cpBtn.textContent = '复制';
                 cpBtn.dataset.copyProv = p.id;
 
-                btns.append(setBtn, cpBtn);
+                btns.append(setBtn, ownBtn, cpBtn);
                 row.append(code, info, btns);
                 return row;
             }
@@ -6160,6 +6420,7 @@
             }
 
             function renderDrawerList(query, resetLimit = true) {
+                drawerKbdIdx = -1;
                 syncDrawerModeUI();
                 const q = (query || '').trim().toLowerCase();
 
@@ -6316,13 +6577,27 @@
                 tagSearchTimer = setTimeout(() => renderDrawerList(tagSearchInput.value, true), 80);
             });
             tagSearchInput.addEventListener('keydown', (e) => {
+                const rows = tagListEl.querySelectorAll('.tag-item');
+                if (e.key === 'ArrowDown' && rows.length > 0) {
+                    e.preventDefault();
+                    drawerKbdIdx = (drawerKbdIdx + 1) % rows.length;
+                    syncDrawerKbdHighlight();
+                    return;
+                }
+                if (e.key === 'ArrowUp' && rows.length > 0) {
+                    e.preventDefault();
+                    drawerKbdIdx = drawerKbdIdx <= 0 ? rows.length - 1 : drawerKbdIdx - 1;
+                    syncDrawerKbdHighlight();
+                    return;
+                }
                 if (e.key === 'Enter') {
-                    if (currentDrawerMode === 'province' && currentFilteredProvs.length > 0) {
+                    const pickIdx = drawerKbdIdx >= 0 ? drawerKbdIdx : 0;
+                    if (currentDrawerMode === 'province' && currentFilteredProvs[pickIdx]) {
                         e.preventDefault();
-                        applyGlobalProv(currentFilteredProvs[0].id);
-                    } else if (currentDrawerMode === 'country' && currentFilteredTags.length > 0) {
+                        applyGlobalProv(currentFilteredProvs[pickIdx].id);
+                    } else if (currentDrawerMode === 'country' && currentFilteredTags[pickIdx]) {
                         e.preventDefault();
-                        applyGlobalTag(currentFilteredTags[0].tag);
+                        applyGlobalTag(currentFilteredTags[pickIdx].tag);
                     }
                 }
             });
@@ -6338,6 +6613,18 @@
                     applyGlobalTag(setTagBtn.dataset.setTag);
                     return;
                 }
+                const switchTagBtn = e.target.closest('[data-switch-tag]');
+                if (switchTagBtn) {
+                    const t = switchTagBtn.dataset.switchTag;
+                    const cmd = `tag ${t}`;
+                    try {
+                        await copyText(cmd);
+                        recordRecentTag(t);
+                        pushHistory(cmd, `切换操控国家 · ${formatTargetLabel(t)}`);
+                        showToast(`已复制：${cmd}（${COUNTRY_TAG_MAP[t] || t}）`);
+                    } catch (_) { showToast('复制失败', true); }
+                    return;
+                }
                 const cpTagBtn = e.target.closest('[data-copy-tag]');
                 if (cpTagBtn) {
                     try {
@@ -6350,6 +6637,18 @@
                 const setProvBtn = e.target.closest('[data-set-prov]');
                 if (setProvBtn) {
                     applyGlobalProv(setProvBtn.dataset.setProv);
+                    return;
+                }
+                const ownProvBtn = e.target.closest('[data-own-prov]');
+                if (ownProvBtn) {
+                    const p = ownProvBtn.dataset.ownProv;
+                    const cmd = `own_core ${p}`;
+                    try {
+                        await copyText(cmd);
+                        recordRecentProv(p);
+                        pushHistory(cmd, `直接割地并加核 · ${formatTargetLabel(p, true)}`);
+                        showToast(`已复制：${cmd}（${PROV_NAME_MAP[p] || p}）`);
+                    } catch (_) { showToast('复制失败', true); }
                     return;
                 }
                 const cpProvBtn = e.target.closest('[data-copy-prov]');
@@ -7064,6 +7363,23 @@
                     closeHistory();
                 }
             });
+            document.getElementById('historyAllToQueueBtn').addEventListener('click', () => {
+                if (!copyHistory.length) {
+                    showToast('当前没有最近复制记录可导入', true);
+                    return;
+                }
+                const chronological = [...copyHistory].reverse();
+                let added = 0;
+                for (let i = 0; i < chronological.length && execQueue.length < MAX_COMBO_STEPS; i++) {
+                    const entry = chronological[i];
+                    execQueue.push({ cmd: entry.cmd, name: entry.cmd, note: entry.note || resolveCommandNote(entry.cmd), done: false });
+                    added++;
+                }
+                closeHistory();
+                renderExecQueue();
+                queueDock.classList.add('is-expanded');
+                showToast(`已将 ${added} 条最近记录导入临时队列，可调整顺序或存为连招`);
+            });
             document.getElementById('clearHistoryBtn').addEventListener('click', () => {
                 copyHistory = [];
                 saveStorage(STORAGE_KEYS.history, copyHistory);
@@ -7160,6 +7476,7 @@
             renderRecentTargets();
             renderContextSmartBar();
             renderToggleGuard();
+            renderExecQueue();
             updateEventRunnerPreview();
         }
 
