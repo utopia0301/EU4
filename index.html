@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer">
     <meta name="color-scheme" content="dark">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://i.ibb.co data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
-    <title>EU4 控制台指令全收录 | 特质·转教·破局·事件速查</title>
+    <title>EU4 控制台指令全收录 | 特质·转教·破局·事件速查 (优化版)</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -775,6 +775,159 @@
             body.is-compact .target-id-input { font-size: 15px; }
         }
 
+
+        /* === v13 UX Enhancements === */
+        .global-field { position: relative; }
+        .global-field input { width: 126px; }
+        .mini-lookup-btn {
+            border: none; background: rgba(255,255,255,0.08); color: #8AC8FF;
+            border-radius: 6px; padding: 0.1rem 0.36rem; font-size: 11px; font-family: inherit;
+            cursor: pointer; flex-shrink: 0; transition: background-color 0.15s, color 0.15s;
+        }
+        .mini-lookup-btn:hover { background: var(--blue); color: #fff; }
+        .ac-dropdown {
+            position: absolute; top: calc(100% + 6px); left: 0; z-index: 95;
+            width: min(310px, calc(100vw - 2rem)); max-height: 280px; overflow-y: auto; overscroll-behavior: contain;
+            background: rgba(20, 20, 25, 0.98); border: 1px solid rgba(10, 132, 255, 0.42);
+            border-radius: 14px; padding: 0.32rem; box-shadow: 0 16px 38px rgba(0,0,0,0.75);
+            display: none; flex-direction: column; gap: 2px;
+        }
+        .ac-dropdown.is-open { display: flex; }
+        .ac-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 0.55rem;
+            padding: 0.44rem 0.58rem; border-radius: 9px; border: none; background: transparent;
+            color: #fff; text-align: left; font-family: inherit; cursor: pointer; width: 100%;
+            transition: background-color 0.12s;
+        }
+        .ac-item:hover, .ac-item.is-active { background: rgba(10,132,255,0.24); }
+        .ac-code { font-family: var(--font-mono); font-weight: 700; font-size: 12.5px; color: var(--yellow); min-width: 38px; flex-shrink: 0; }
+        .ac-code.is-prov { color: var(--cyan); min-width: 44px; }
+        .ac-main { flex: 1; min-width: 0; }
+        .ac-cn { font-size: 12.8px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ac-sub { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* Hero collapsible panels & clickable inline code */
+        .hero-panel.is-collapsed { padding-top: 0.78rem !important; padding-bottom: 0.78rem !important; }
+        .hero-panel.is-collapsed .section-head { margin-bottom: 0 !important; }
+        .hero-panel.is-collapsed .guide-subbox,
+        .hero-panel.is-collapsed .debug-box,
+        .hero-panel.is-collapsed > p,
+        .hero-panel.is-collapsed .events-grid,
+        .hero-panel.is-collapsed .event-runner { display: none !important; }
+        .hero-head-actions { display: flex; align-items: center; gap: 0.42rem; flex-wrap: wrap; }
+
+        .click-copy-code {
+            cursor: pointer; transition: background-color 0.16s, border-color 0.16s, color 0.16s, transform 0.12s;
+        }
+        .click-copy-code:hover {
+            background: rgba(10,132,255,0.25) !important; border-color: rgba(10,132,255,0.6) !important; color: #fff !important;
+        }
+        .click-copy-code:active { transform: scale(0.96); }
+
+        /* Category subfilter enhancements */
+        .subfilter-divider { width: 1px; height: 16px; background: rgba(255,255,255,0.14); margin: 0 0.2rem; }
+        .role-batch-btn {
+            padding: 0.3rem 0.68rem; border-radius: 999px; font-size: 11.8px; font-weight: 500; font-family: inherit;
+            background: rgba(10,132,255,0.13); border: 1px solid rgba(10,132,255,0.36); color: #8AC8FF; cursor: pointer;
+            transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+        }
+        .role-batch-btn:hover, .role-batch-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+        /* Clickable terminal box + status badges + kbd focus */
+        .trait-card .terminal-box {
+            cursor: pointer; transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .trait-card .terminal-box:hover {
+            border-color: rgba(10,132,255,0.52); background: rgba(10,132,255,0.08);
+        }
+        .trait-card .terminal-box.is-flash {
+            border-color: var(--green) !important; box-shadow: 0 0 0 2px rgba(50,215,75,0.3);
+        }
+        .terminal-meta { display: inline-flex; align-items: center; gap: 0.28rem; margin-left: auto; }
+        .term-copy-hint {
+            font-size: 10px; color: rgba(235,235,245,0.42); opacity: 0;
+            transition: opacity 0.16s ease; pointer-events: none; user-select: none;
+        }
+        .trait-card .terminal-box:hover .term-copy-hint { opacity: 1; color: #8AC8FF; }
+        .cmd-badge {
+            font-size: 10px; font-weight: 600; padding: 0 5px; border-radius: 999px; line-height: 1.45; user-select: none;
+        }
+        .cmd-badge.is-toggle { color: var(--cyan); background: rgba(100,210,255,0.14); border: 1px solid rgba(100,210,255,0.34); }
+        .cmd-badge.is-toggle.is-on { color: #000; background: var(--green); border-color: var(--green); }
+        .cmd-badge.is-warn { color: #FFD1CE; background: rgba(255,69,58,0.2); border: 1px solid rgba(255,69,58,0.46); }
+        .global-link-badge.is-prov {
+            color: var(--cyan); background: rgba(100,210,255,0.15); border-color: rgba(100,210,255,0.38);
+        }
+
+        .trait-card.is-kbd-focus {
+            border-color: var(--blue) !important;
+            box-shadow: 0 0 0 2px rgba(10,132,255,0.52), 0 16px 30px -12px rgba(0,0,0,0.78) !important;
+        }
+        .icon-action-btn.queue-add-btn { font-size: 15px; font-weight: 700; }
+        .icon-action-btn.queue-add-btn:hover { color: var(--cyan); background: rgba(100,210,255,0.16); }
+
+        /* Single-card input clear button */
+        .input-wrap.has-clear .target-id-input { padding-right: 2rem; }
+        .input-clear-btn {
+            position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%);
+            width: 20px; height: 20px; border: none; border-radius: 50%;
+            background: rgba(255,255,255,0.1); color: var(--text-muted); font-size: 11px; line-height: 1;
+            display: none; align-items: center; justify-content: center; cursor: pointer;
+            transition: background-color 0.15s, color 0.15s;
+        }
+        .input-clear-btn.is-show { display: inline-flex; }
+        .input-clear-btn:hover { background: rgba(255,69,58,0.35); color: #fff; }
+
+        /* Empty state quick recovery actions */
+        .empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55rem; margin-top: 1rem; }
+
+        /* Temporary Execution Queue Dock */
+        .queue-dock {
+            position: fixed; left: 1.25rem; bottom: max(env(safe-area-inset-bottom), 1.25rem); z-index: 64;
+            width: min(440px, calc(100vw - 15rem));
+            background: rgba(20,22,28,0.97); border: 1px solid rgba(100,210,255,0.48); border-radius: 18px;
+            padding: 0.68rem 0.85rem; box-shadow: 0 14px 36px rgba(0,0,0,0.7);
+            display: none; flex-direction: column; gap: 0.45rem;
+        }
+        .queue-dock.is-open { display: flex; }
+        .queue-list {
+            display: none; flex-direction: column; gap: 0.34rem; max-height: 200px; overflow-y: auto;
+            overscroll-behavior: contain; padding-top: 0.38rem; border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        .queue-dock.is-expanded .queue-list { display: flex; }
+        .queue-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 0.48rem;
+            padding: 0.36rem 0.52rem; border-radius: 10px; background: rgba(255,255,255,0.04);
+            border: 1px solid transparent; cursor: pointer; transition: background-color 0.15s, border-color 0.15s;
+        }
+        .queue-item:hover { background: rgba(255,255,255,0.08); }
+        .queue-item.is-cur { background: rgba(10,132,255,0.18); border-color: rgba(10,132,255,0.5); }
+        .queue-item.is-done { opacity: 0.46; }
+        .queue-item.is-done code { text-decoration: line-through; }
+        .queue-item-body { flex: 1; min-width: 0; }
+        .queue-item code { display: block; font-family: var(--font-mono); font-size: 12px; color: #A6E22E; word-break: break-all; }
+        .queue-item-sub { font-size: 10.8px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* Keyboard Shortcuts Modal */
+        .kbd-grid {
+            display: grid; grid-template-columns: auto 1fr; gap: 0.55rem 0.95rem;
+            align-items: center; font-size: 13px; color: var(--text-muted);
+        }
+        .kbd-grid kbd {
+            font-family: var(--font-mono); font-size: 11.5px; padding: 0.18rem 0.5rem; border-radius: 7px;
+            background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16); color: #fff; text-align: center;
+        }
+
+        body.is-compact .term-copy-hint { display: none; }
+        @media (max-width: 767px) {
+            .global-field input { width: 116px; }
+            .term-copy-hint { display: none; }
+            .queue-dock {
+                left: 0.75rem; right: 0.75rem; width: auto;
+                bottom: calc(max(env(safe-area-inset-bottom), 1rem) + 3.4rem);
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
         }
@@ -851,33 +1004,41 @@
             <!-- Global Target Parameters + Utility Controls -->
             <div class="utility-bar">
                 <div class="global-param-group">
-                    <div class="global-field" id="globalTagWrap" title="自动联动所有需要国家代码的卡片 (仅限字母数字)">
-                        <label for="globalTagInput">全局国家 Tag</label>
-                        <input id="globalTagInput" type="text" maxlength="6" autocomplete="off" spellcheck="false" placeholder="如 TUR">
+                    <div class="global-field" id="globalTagWrap" title="支持直接输入中文国名/英文名联想选择，或输入 3 位 Tag (如 TUR)">
+                        <label for="globalTagInput">全局国家</label>
+                        <input id="globalTagInput" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="奥斯曼 / TUR" aria-autocomplete="list" aria-controls="globalTagDropdown">
+                        <button type="button" id="lookupTagBtn" class="mini-lookup-btn" title="打开全部 976 国家速查">查</button>
+                        <div id="globalTagDropdown" class="ac-dropdown" role="listbox" aria-label="国家联想候选"></div>
                     </div>
-                    <div class="global-field" id="globalProvWrap" title="自动联动所有需要省份ID的卡片 (仅限数字)">
-                        <label for="globalProvInput">全局省份 ID</label>
-                        <input id="globalProvInput" type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" placeholder="如 151">
+                    <div class="global-field" id="globalProvWrap" title="支持直接输入热门省份名/奇观/金矿联想选择，或输入纯数字省份 ID (如 151)">
+                        <label for="globalProvInput">全局省份</label>
+                        <input id="globalProvInput" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="罗马 / 151" aria-autocomplete="list" aria-controls="globalProvDropdown">
+                        <button type="button" id="lookupProvBtn" class="mini-lookup-btn" title="打开热门省份 ID 速查">查</button>
+                        <div id="globalProvDropdown" class="ac-dropdown" role="listbox" aria-label="省份联想候选"></div>
                     </div>
-                    <button type="button" id="toggleGlobalLinkBtn" class="tool-btn is-warn" aria-pressed="true" title="一键暂停/恢复全局参数联动，无需清空输入框">
+                    <button type="button" id="toggleGlobalLinkBtn" class="tool-btn is-warn" aria-pressed="true" title="一键暂停/恢复全局参数联动 (Alt+G)">
                         <svg class="ico"><use href="#i-link"/></svg> <span id="globalLinkText">联动开启</span>
                     </button>
                     <button type="button" id="clearGlobalBtn" class="tool-btn is-ghost" title="清空全局目标参数">清空</button>
                 </div>
 
                 <div class="tool-actions">
-                    <button type="button" id="openTagDrawerBtn" class="tool-btn is-accent">
+                    <button type="button" id="openTagDrawerBtn" class="tool-btn is-accent" title="国家代码与热门省份速查 (Alt+T)">
                         <svg class="ico"><use href="#i-flag"/></svg> 国家 / 省份速查
                     </button>
-                    <button type="button" id="openComboModalBtn" class="tool-btn is-orange">
+                    <button type="button" id="openComboModalBtn" class="tool-btn is-orange" title="开局连招逐条复制助手 (Alt+C)">
                         <svg class="ico"><use href="#i-play"/></svg> 开局连招 (9+)
                     </button>
                     <button type="button" id="openCustomModalBtn" class="tool-btn">
                         <svg class="ico"><use href="#i-plus"/></svg> 自定义 / 备份
                     </button>
-                    <button type="button" id="toggleCompactBtn" class="tool-btn" aria-pressed="false" title="双屏/窄窗适用：隐藏顶部说明并压缩为单行紧凑列表">
+                    <button type="button" id="toggleCompactBtn" class="tool-btn" aria-pressed="false" title="双屏/窄窗适用：单行紧凑列表 (Alt+L)">
                         <svg class="ico"><use href="#i-list"/></svg> <span id="compactBtnText">紧凑列表</span>
                     </button>
+                    <button type="button" id="toggleAutoCopyBtn" class="tool-btn" aria-pressed="false" title="开启后，点击卡片上的快捷胶囊（如 5000 / heir / 3级）将直接填入并复制">
+                        <svg class="ico"><use href="#i-flash"/></svg> <span id="autoCopyBtnText">点选即复制</span>
+                    </button>
+                    <button type="button" id="openKbdModalBtn" class="tool-btn is-ghost" title="查看全部键盘快捷键 (?)">? 快捷键</button>
                 </div>
             </div>
             <div id="recentTargetsBar" class="recent-targets-bar" aria-label="最近使用的国家代码与省份ID"></div>
@@ -893,11 +1054,12 @@
                             <span class="badge-circle is-blue" aria-hidden="true"><svg class="ico"><use href="#i-compass"/></svg></span>
                             <h2 id="guideHeading" class="eu4-subtitle" style="font-size:21px;">使用说明与联动机制</h2>
                         </div>
+                        <button type="button" class="tool-btn is-ghost" data-collapse-hero="guide" aria-expanded="true" style="padding:0.25rem 0.62rem;font-size:12px;">收起 ▲</button>
                     </div>
                     <div class="guide-subbox">
                         <p class="guide-subrow">
                             <svg class="ico" style="color:var(--yellow);margin-top:3px" aria-hidden="true"><use href="#i-flash"/></svg>
-                            <span><strong>全局联动与防误触：</strong>顶部填入国家 Tag 或省份 ID 后，联动卡片终端栏会显示金色 <code class="inline-code">联动</code> 徽标；想临时仅作用于本国，点「联动开启」即可一键暂停。</span>
+                            <span><strong>全局联动与中文联想：</strong>顶部支持直接输中文国名/省名（如「奥斯曼」「罗马」）回车选中；卡片终端栏会区分显示 <code class="inline-code">联动国</code> / <code class="inline-code">联动省</code>，点击指令黑框即可直接复制。</span>
                         </p>
                         <p class="guide-subrow">
                             <svg class="ico" style="color:var(--orange);margin-top:3px" aria-hidden="true"><use href="#i-crown"/></svg>
@@ -933,7 +1095,10 @@
                         <span class="badge-circle is-orange" aria-hidden="true"><svg class="ico"><use href="#i-award"/></svg></span>
                         <h2 id="eventsHeading" class="eu4-subtitle" style="font-size:20px;">神君快捷入口 &amp; 任意事件触发器</h2>
                     </div>
-                    <button type="button" id="jumpToEventsBtn" class="tool-btn is-orange">浏览全部 200 条经典事件 ↓</button>
+                    <div class="hero-head-actions">
+                        <button type="button" id="jumpToEventsBtn" class="tool-btn is-orange">浏览全部 200 条经典事件 ↓</button>
+                        <button type="button" class="tool-btn is-ghost" data-collapse-hero="events" aria-expanded="true" style="padding:0.25rem 0.62rem;font-size:12px;">收起 ▲</button>
+                    </div>
                 </div>
                 <p style="margin:0 0 1rem;font-size:13.5px;color:var(--text-muted);">
                     神君继承人就位后，可用 <code class="inline-code is-red">die</code> 送走现任君主直接登基；完整 200 条全 DLC 事件库（已按 Wiki 排查修正省份事件联动、ideagroups.506 误标、prices.38/39 错位及参数顺序）已收录在下方「经典事件」分类中。
@@ -1000,11 +1165,14 @@
             <button type="button" class="subfilter-btn" data-subfilter="ev_rel_dis">宗改·殖民·灾难 (26)</button>
         </div>
 
+        <div id="catSubfilterBar" class="subfilter-bar" role="group" aria-label="按当前分类子类型筛选"></div>
+
         <section class="traits-grid" id="traitsGrid" aria-label="控制台指令列表"></section>
 
         <div id="noResult" class="empty-state" role="status" aria-live="polite">
             <h3 style="margin:0 0 0.35rem;font-size:18px;color:#fff;">未发现匹配指令</h3>
-            <p style="margin:0;font-size:14px;color:var(--text-muted);">请尝试精简关键词，或切换到「全部」分类。</p>
+            <p id="noResultDesc" style="margin:0;font-size:14px;color:var(--text-muted);">请尝试精简关键词，或切换到「全部」分类。</p>
+            <div id="noResultActions" class="empty-actions"></div>
         </div>
     </main>
 
@@ -1206,6 +1374,48 @@
         </div>
     </div>
 
+    <!-- Temporary Execution Queue Dock -->
+    <div id="queueDock" class="queue-dock" role="region" aria-label="临时待执行指令队列">
+        <div class="combo-dock-top">
+            <span id="queueDockTitle" class="combo-dock-title" style="color:var(--cyan);">临时队列</span>
+            <div style="display:flex;align-items:center;gap:0.3rem;flex-shrink:0;">
+                <button type="button" id="queueToggleListBtn" class="tool-btn is-ghost" style="padding:0.16rem 0.48rem;font-size:11px;">明细</button>
+                <button type="button" id="queueSaveComboBtn" class="tool-btn is-orange" style="padding:0.16rem 0.5rem;font-size:11px;" title="将当前队列保存为永久自定义连招">存为连招</button>
+                <button type="button" id="queueClearBtn" class="tool-btn is-ghost" style="padding:0.16rem 0.45rem;font-size:11px;color:var(--red);">清空</button>
+            </div>
+        </div>
+        <div class="combo-dock-main">
+            <code id="queueDockCmd" class="combo-dock-cmd"></code>
+            <button type="button" id="queueCopyNextBtn" class="tool-btn is-accent" style="padding:0.38rem 0.72rem;font-size:12px;flex-shrink:0;">
+                <svg class="ico"><use href="#i-copy"/></svg> <span id="queueNextBtnText">下一条</span>
+            </button>
+        </div>
+        <div id="queueList" class="queue-list"></div>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div id="kbdModalOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="kbdModalTitle">
+        <div class="modal-box" style="max-width:460px;">
+            <div class="modal-head">
+                <h2 id="kbdModalTitle" class="modal-title">键盘快捷键一览（切屏速查流）</h2>
+                <button type="button" class="close-modal-btn" data-close="kbdModalOverlay" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button>
+            </div>
+            <div class="kbd-grid">
+                <kbd>/</kbd><span>聚焦搜索框并全选旧词，直接打字覆盖</span>
+                <kbd>↑ / ↓</kbd><span>在搜索结果卡片间上下切换高亮框</span>
+                <kbd>Enter</kbd><span>在搜索框中直接复制当前高亮（或首条）指令</span>
+                <kbd>Esc</kbd><span>清空搜索 → 再按切回「全部」/ 关闭弹窗</span>
+                <kbd>Alt + 1~7</kbd><span>快速切换顶部 7 个指令分类</span>
+                <kbd>Alt + T</kbd><span>打开国家 Tag / 热门省份速查抽屉</span>
+                <kbd>Alt + C</kbd><span>打开开局连招助手（弹窗内按 Space 顺次推进）</span>
+                <kbd>Alt + G</kbd><span>一键开启 / 暂停全局参数联动</span>
+                <kbd>Alt + L</kbd><span>切换紧凑列表 / 完整卡片视图</span>
+                <kbd>Alt + Q</kbd><span>复制临时队列（或底部迷你连招条）的下一条</span>
+                <kbd>?</kbd><span>打开 / 查看本快捷键面板</span>
+            </div>
+        </div>
+    </div>
+
     <!-- Floating Recent History -->
     <div id="historyPanel" class="history-panel" role="region" aria-label="最近复制记录">
         <div style="display:flex;align-items:center;justify-content:space-between;">
@@ -1215,6 +1425,9 @@
         <div id="historyList" style="display:flex;flex-direction:column;gap:0.4rem;"></div>
     </div>
     <div class="fab-group">
+        <button type="button" id="searchFab" class="back-top-fab" aria-label="回到顶部并搜索指令" title="回到顶部并搜索指令 (快捷键 /)">
+            <svg class="ico" style="color:var(--orange)"><use href="#i-search"/></svg>
+        </button>
         <button type="button" id="backTopFab" class="back-top-fab" aria-label="返回顶部" title="返回顶部">
             <svg class="ico" style="color:var(--blue)"><use href="#i-up"/></svg>
         </button>
@@ -1237,8 +1450,13 @@
             custom: 'eu4_console_custom_v3',
             combos: 'eu4_console_combos_v3',
             recentTargets: 'eu4_console_recent_targets_v1',
-            compact: 'eu4_console_compact_v1'
+            compact: 'eu4_console_compact_v1',
+            collapsed: 'eu4_console_collapsed_v1',
+            autoCopy: 'eu4_console_autocopy_v1'
         };
+        const TOGGLE_CMD_SET = new Set(['yesman', 'ti', 'fow', 'fast_colonize', 'ai', 'aiview', 'debug_mode']);
+        const WARN_CMD_SET = new Set(['annex_all', 'bearhaslanded', 'combat_dice']);
+        const activeToggleCmds = new Set();
         const MAX_IMPORT_BYTES = 512 * 1024;
         const MAX_CUSTOM_ITEMS = 200;
         const MAX_CUSTOM_COMBOS = 40;
@@ -2693,6 +2911,9 @@
 
         // Zero-allocation preview update using pre-allocated child nodes
         function updatePreview(item) {
+            if (item.clearBtn) {
+                item.clearBtn.classList.toggle('is-show', item.input.value.trim().length > 0);
+            }
             const { val, isGlobal } = getEffectiveArg(item);
             const parts = item.previewNodes;
             if (!val) {
@@ -2700,7 +2921,7 @@
                 parts.arg.textContent = '';
                 parts.arg.hidden = true;
                 parts.after.nodeValue = '';
-                item.linkBadge.classList.remove('is-show');
+                item.linkBadge.classList.remove('is-show', 'is-prov');
                 return;
             }
             item.input.classList.remove('is-invalid');
@@ -2717,10 +2938,18 @@
             }
 
             if (isGlobal) {
-                item.linkBadge.textContent = `联动: ${val}`;
+                if (item.isReligion) {
+                    const isProvVal = /^\d+$/.test(val);
+                    item.linkBadge.textContent = isProvVal ? `联动省: ${val}` : `联动国: ${val}`;
+                    item.linkBadge.classList.toggle('is-prov', isProvVal);
+                } else {
+                    const isProvType = ['province', 'optional_prov', 'prov_pair', 'embrace_pair', 'cot_pair'].includes(item.inputType);
+                    item.linkBadge.textContent = isProvType ? `联动省: ${val}` : `联动: ${val}`;
+                    item.linkBadge.classList.toggle('is-prov', isProvType);
+                }
                 item.linkBadge.classList.add('is-show');
             } else {
-                item.linkBadge.classList.remove('is-show');
+                item.linkBadge.classList.remove('is-show', 'is-prov');
             }
         }
 
@@ -2917,7 +3146,14 @@
             favBtn.setAttribute('aria-pressed', String(isFav));
             favBtn.appendChild(createIcon(isFav ? '#i-star' : '#i-star-line'));
 
-            topRight.append(typePill, favBtn);
+            const queueAddBtn = document.createElement('button');
+            queueAddBtn.type = 'button';
+            queueAddBtn.className = 'icon-action-btn queue-add-btn';
+            queueAddBtn.title = '加入底部临时待执行队列';
+            queueAddBtn.setAttribute('aria-label', `将 ${trait.name} 加入临时队列`);
+            queueAddBtn.textContent = '+';
+
+            topRight.append(typePill, favBtn, queueAddBtn);
             if (isCustom) {
                 const delBtn = document.createElement('button');
                 delBtn.type = 'button';
@@ -2934,9 +3170,10 @@
             effect.className = `card-effect ${polCfg.colorClass}`;
             effect.textContent = trait.effect;
 
-            // Terminal Box with pre-allocated preview nodes + Global Link Badge
+            // Terminal Box with pre-allocated preview nodes + Status / Global Link Badges
             const termBox = document.createElement('div');
             termBox.className = 'terminal-box';
+            termBox.title = '点击黑框直接复制当前指令（可划词选中）';
 
             const termBar = document.createElement('div');
             termBar.className = 'terminal-bar';
@@ -2948,9 +3185,32 @@
                 d.className = `dot ${cls}`;
                 dotsWrap.appendChild(d);
             });
+
+            const termMeta = document.createElement('div');
+            termMeta.className = 'terminal-meta';
+            const cmdHead = baseCommand.split(' ')[0].toLowerCase();
+            let toggleBadge = null;
+            if (!isCustom && TOGGLE_CMD_SET.has(cmdHead)) {
+                toggleBadge = document.createElement('span');
+                const isOn = activeToggleCmds.has(cmdHead);
+                toggleBadge.className = 'cmd-badge is-toggle' + (isOn ? ' is-on' : '');
+                toggleBadge.textContent = isOn ? '开关·已切' : '开关';
+                toggleBadge.title = '控制台开关指令：再次输入即可关闭';
+                termMeta.appendChild(toggleBadge);
+            } else if (!isCustom && WARN_CMD_SET.has(cmdHead)) {
+                const warnBadge = document.createElement('span');
+                warnBadge.className = 'cmd-badge is-warn';
+                warnBadge.textContent = '⚠ 慎用';
+                warnBadge.title = '高风险或对敌我双方同时生效的指令';
+                termMeta.appendChild(warnBadge);
+            }
+            const copyHint = document.createElement('span');
+            copyHint.className = 'term-copy-hint';
+            copyHint.textContent = '点击复制';
             const linkBadge = document.createElement('span');
             linkBadge.className = 'global-link-badge';
-            termBar.append(dotsWrap, linkBadge);
+            termMeta.append(copyHint, linkBadge);
+            termBar.append(dotsWrap, termMeta);
 
             const preview = document.createElement('code');
             preview.className = `cmd-preview ${polCfg.codeClass}`;
@@ -2997,7 +3257,7 @@
             }
 
             const inputWrap = document.createElement('div');
-            inputWrap.className = 'input-wrap';
+            inputWrap.className = inputDisabled ? 'input-wrap' : 'input-wrap has-clear';
             inputWrap.appendChild(createIcon('#i-term', 'input-icon'));
 
             const input = document.createElement('input');
@@ -3010,6 +3270,17 @@
             if (inputDisabled) input.disabled = true;
             if (inputRequired) input.required = true;
             inputWrap.appendChild(input);
+
+            let clearBtn = null;
+            if (!inputDisabled) {
+                clearBtn = document.createElement('button');
+                clearBtn.type = 'button';
+                clearBtn.className = 'input-clear-btn';
+                clearBtn.title = '清空局部参数（恢复全局联动）';
+                clearBtn.setAttribute('aria-label', `清空 ${trait.name} 参数`);
+                clearBtn.textContent = '✕';
+                inputWrap.appendChild(clearBtn);
+            }
 
             const copyBtn = document.createElement('button');
             copyBtn.type = 'button';
@@ -3028,6 +3299,9 @@
                 name: trait.name,
                 category: trait.type,
                 subtype: trait.subtype || '',
+                polarity: trait.polarity || 'neutral',
+                effect: trait.effect || '',
+                cmdHead,
                 inputType: trait.inputType || 'none',
                 allowExtraArgs: Boolean(trait.allowExtraArgs),
                 pairDefault: trait.pairDefault || '',
@@ -3040,11 +3314,15 @@
                 isCustom,
                 required: inputRequired,
                 input,
+                clearBtn,
+                termBox,
+                toggleBadge,
                 preview,
                 previewNodes: { before: beforeNode, arg: argSpan, after: afterNode },
                 linkBadge,
                 presetChips,
                 favBtn,
+                copyBtn,
                 visible: true
             };
             updatePreview(item);
@@ -3070,15 +3348,87 @@
             const eu4Logo = document.getElementById('eu4Logo');
 
             eu4Logo.addEventListener('error', () => { eu4Logo.style.display = 'none'; }, { once: true });
+            const searchFab = document.getElementById('searchFab');
             const backTopFab = document.getElementById('backTopFab');
             const scrollToPageTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
             document.getElementById('scrollTopBtn').addEventListener('click', scrollToPageTop);
             backTopFab.addEventListener('click', scrollToPageTop);
+            searchFab.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setTimeout(() => { searchInput.focus(); searchInput.select(); }, 180);
+            });
             let scrollTicking = false;
             const syncBackTop = () => {
-                backTopFab.classList.toggle('is-visible', window.scrollY > 420);
+                const show = window.scrollY > 400;
+                backTopFab.classList.toggle('is-visible', show);
+                searchFab.classList.toggle('is-visible', show);
                 scrollTicking = false;
             };
+
+            // Hero panel collapsible state (persisted)
+            const collapsedHeroes = loadStorage(STORAGE_KEYS.collapsed, {});
+            document.querySelectorAll('[data-collapse-hero]').forEach((btn) => {
+                const key = btn.dataset.collapseHero;
+                const panel = btn.closest('.hero-panel');
+                if (!panel) return;
+                const applyCol = (isCol) => {
+                    panel.classList.toggle('is-collapsed', isCol);
+                    btn.textContent = isCol ? '展开 ▼' : '收起 ▲';
+                    btn.setAttribute('aria-expanded', String(!isCol));
+                };
+                applyCol(Boolean(collapsedHeroes && collapsedHeroes[key]));
+                btn.addEventListener('click', () => {
+                    const next = !panel.classList.contains('is-collapsed');
+                    collapsedHeroes[key] = next;
+                    saveStorage(STORAGE_KEYS.collapsed, collapsedHeroes);
+                    applyCol(next);
+                });
+            });
+
+            // Clickable example codes inside guide & events hero panels
+            document.querySelectorAll('.debug-code, .hero-section .inline-code').forEach((el) => {
+                const txt = (el.textContent || '').trim();
+                const isCopyable = el.classList.contains('debug-code')
+                    || el.classList.contains('is-red')
+                    || /^(event |add_trait|set_leader_trait|change_religion)/.test(txt);
+                if (!isCopyable) return;
+                el.classList.add('click-copy-code');
+                el.title = `点击复制 ${txt}`;
+                el.setAttribute('role', 'button');
+                el.setAttribute('tabindex', '0');
+                const copyGuideCode = async () => {
+                    try {
+                        await copyText(txt);
+                        pushHistory(txt, resolveCommandNote(txt));
+                        showToast(`已复制：${txt}`);
+                    } catch (_) { showToast('复制失败，请手动复制', true); }
+                };
+                el.addEventListener('click', copyGuideCode);
+                el.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyGuideCode(); }
+                });
+            });
+
+            // Auto-copy on preset chip toggle
+            const toggleAutoCopyBtn = document.getElementById('toggleAutoCopyBtn');
+            const autoCopyBtnText = document.getElementById('autoCopyBtnText');
+            let autoCopyOnChip = loadStorage(STORAGE_KEYS.autoCopy, false) === true;
+            function syncAutoCopyUI() {
+                toggleAutoCopyBtn.classList.toggle('is-warn', autoCopyOnChip);
+                toggleAutoCopyBtn.setAttribute('aria-pressed', String(autoCopyOnChip));
+                autoCopyBtnText.textContent = autoCopyOnChip ? '点选即复制:开' : '点选即复制';
+            }
+            toggleAutoCopyBtn.addEventListener('click', () => {
+                autoCopyOnChip = !autoCopyOnChip;
+                saveStorage(STORAGE_KEYS.autoCopy, autoCopyOnChip);
+                syncAutoCopyUI();
+                showToast(autoCopyOnChip ? '已开启：点击快捷胶囊将直接填入并复制' : '已关闭：点击快捷胶囊仅填入参数');
+            });
+            syncAutoCopyUI();
+
+            // Keyboard Shortcuts Modal trigger
+            const openKbdModalBtn = document.getElementById('openKbdModalBtn');
+            openKbdModalBtn.addEventListener('click', () => openModal('kbdModalOverlay', openKbdModalBtn));
             window.addEventListener('scroll', () => {
                 if (!scrollTicking) {
                     scrollTicking = true;
@@ -3192,10 +3542,172 @@
                 }
             }
 
+            const catSubfilterBar = document.getElementById('catSubfilterBar');
+            const noResultDesc = document.getElementById('noResultDesc');
+            const noResultActions = document.getElementById('noResultActions');
+            const CAT_SUBFILTERS = {
+                breakthrough: [
+                    { id: 'all', label: '全部破局' },
+                    { id: 'magic', label: '魔法 / 开关' },
+                    { id: 'resource', label: '资源数值' },
+                    { id: 'breakthrough', label: '领土 / 外交' },
+                    { id: 'other', label: '军事 / 宗教 / 杂项' }
+                ],
+                monarch: [
+                    { id: 'all', label: '全部特质' },
+                    { id: 'pos', label: '正面特质 (35)' },
+                    { id: 'neg', label: '负面特质 (12)' }
+                ],
+                general: [
+                    { id: 'all', label: '全部将领 (22)' },
+                    { id: 'army', label: '陆军将领 (11)' },
+                    { id: 'navy', label: '海军提督 (11)' }
+                ],
+                religion: [
+                    { id: 'all', label: '全部宗教 (28)' },
+                    { id: '基督教组', label: '基督教' },
+                    { id: '伊斯兰教组', label: '伊斯兰' },
+                    { id: '东方宗教组', label: '东方' },
+                    { id: '达摩宗教组', label: '达摩' },
+                    { id: 'primitive', label: '原始 / 拜火 / 犹太' }
+                ]
+            };
+            let currentCatSubfilter = 'all';
+            let activeMonarchRole = '';
+            let kbdFocusIndex = -1;
+
+            function getVisibleCardItems() {
+                const res = [];
+                for (let i = 0; i < cards.length; i++) {
+                    if (cards[i].visible) res.push(cards[i]);
+                }
+                return res;
+            }
+            function clearKbdFocus() {
+                for (let i = 0; i < cards.length; i++) cards[i].el.classList.remove('is-kbd-focus');
+                kbdFocusIndex = -1;
+            }
+            function moveKbdFocus(nextIdx) {
+                const vis = getVisibleCardItems();
+                clearKbdFocus();
+                if (!vis.length) return;
+                kbdFocusIndex = (nextIdx + vis.length) % vis.length;
+                const target = vis[kbdFocusIndex];
+                target.el.classList.add('is-kbd-focus');
+                target.el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+
+            function renderCatSubfilterBar() {
+                const defs = CAT_SUBFILTERS[currentFilter];
+                if (!defs) {
+                    catSubfilterBar.classList.remove('is-visible');
+                    catSubfilterBar.replaceChildren();
+                    return;
+                }
+                catSubfilterBar.classList.add('is-visible');
+                const frag = document.createDocumentFragment();
+                defs.forEach((d) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'subfilter-btn' + (d.id === currentCatSubfilter ? ' active' : '');
+                    b.dataset.catSub = d.id;
+                    b.textContent = d.label;
+                    frag.appendChild(b);
+                });
+                if (currentFilter === 'monarch') {
+                    const div = document.createElement('span');
+                    div.className = 'subfilter-divider';
+                    frag.appendChild(div);
+                    [
+                        { val: '', label: '全切: 君主' },
+                        { val: 'heir', label: '全切: 继承人 heir' },
+                        { val: 'consort', label: '全切: 配偶 consort' }
+                    ].forEach((r) => {
+                        const rb = document.createElement('button');
+                        rb.type = 'button';
+                        rb.className = 'role-batch-btn' + (r.val === activeMonarchRole ? ' active' : '');
+                        rb.dataset.batchRole = r.val;
+                        rb.textContent = r.label;
+                        frag.appendChild(rb);
+                    });
+                }
+                catSubfilterBar.replaceChildren(frag);
+            }
+
+            catSubfilterBar.addEventListener('click', (e) => {
+                const subBtn = e.target.closest('[data-cat-sub]');
+                if (subBtn) {
+                    const next = subBtn.dataset.catSub;
+                    if (next === currentCatSubfilter) return;
+                    currentCatSubfilter = next;
+                    catSubfilterBar.querySelectorAll('[data-cat-sub]').forEach((b) => b.classList.toggle('active', b === subBtn));
+                    updateDisplay();
+                    return;
+                }
+                const roleBtn = e.target.closest('[data-batch-role]');
+                if (roleBtn) {
+                    activeMonarchRole = roleBtn.dataset.batchRole;
+                    catSubfilterBar.querySelectorAll('[data-batch-role]').forEach((b) => b.classList.toggle('active', b === roleBtn));
+                    for (let i = 0; i < cards.length; i++) {
+                        const item = cards[i];
+                        if (!item.isCustom && item.category === 'monarch' && !item.input.disabled) {
+                            item.input.value = activeMonarchRole;
+                            updatePreview(item);
+                            syncPresetChips(item);
+                        }
+                    }
+                    showToast(`全部君主特质已切换为：${activeMonarchRole || '当前君主'}`);
+                }
+            });
+
+            function matchesSearchTerms(item, terms) {
+                for (let t = 0; t < terms.length; t++) {
+                    const term = terms[t];
+                    if (!item.searchData.includes(term) && !isSubsequence(term, item.searchData)) return false;
+                }
+                return true;
+            }
+
+            function matchCatSub(item) {
+                if (currentCatSubfilter === 'all') return true;
+                if (currentFilter === 'breakthrough') {
+                    if (currentCatSubfilter === 'other') return !['magic', 'resource', 'breakthrough'].includes(item.subtype);
+                    return item.subtype === currentCatSubfilter;
+                }
+                if (currentFilter === 'monarch') {
+                    return item.polarity === currentCatSubfilter;
+                }
+                if (currentFilter === 'general') {
+                    return item.subtype === currentCatSubfilter;
+                }
+                if (currentFilter === 'religion') {
+                    if (currentCatSubfilter === 'primitive') {
+                        return item.effect.includes('原始') || item.effect.includes('祆教') || item.effect.includes('犹太');
+                    }
+                    return item.effect.includes(currentCatSubfilter);
+                }
+                return true;
+            }
+
+            function switchMainFilter(filterName) {
+                const targetBtn = filterBtns.find((b) => b.dataset.filter === filterName);
+                if (!targetBtn) return;
+                filterBtns.forEach((b) => {
+                    const active = b === targetBtn;
+                    b.classList.toggle('active', active);
+                    b.setAttribute('aria-pressed', String(active));
+                });
+                currentFilter = filterName;
+                currentCatSubfilter = 'all';
+                renderCatSubfilterBar();
+                updateDisplay();
+            }
+
             function updateDisplay() {
                 let visibleCount = 0;
                 const terms = currentSearch ? currentSearch.split(/\s+/).filter(Boolean) : [];
                 eventSubfilterBar.classList.toggle('is-visible', currentFilter === 'event');
+                renderCatSubfilterBar();
                 for (let i = 0; i < cards.length; i++) {
                     const item = cards[i];
                     let match = currentFilter === 'all'
@@ -3203,13 +3715,11 @@
                     if (match && currentFilter === 'event' && currentEventSubfilter !== 'all') {
                         match = item.subtype === currentEventSubfilter;
                     }
+                    if (match && CAT_SUBFILTERS[currentFilter]) {
+                        match = matchCatSub(item);
+                    }
                     if (match && terms.length > 0) {
-                        for (let t = 0; t < terms.length; t++) {
-                            const term = terms[t];
-                            if (!item.searchData.includes(term) && !isSubsequence(term, item.searchData)) {
-                                match = false; break;
-                            }
-                        }
+                        match = matchesSearchTerms(item, terms);
                     }
                     if (match) visibleCount++;
                     if (match !== item.visible) {
@@ -3217,7 +3727,47 @@
                         item.el.classList.toggle('is-hidden', !match);
                     }
                 }
+                clearKbdFocus();
                 noResult.classList.toggle('is-visible', visibleCount === 0);
+                if (visibleCount === 0) {
+                    const actionFrag = document.createDocumentFragment();
+                    if (terms.length > 0 && currentFilter !== 'all') {
+                        let allMatches = 0;
+                        for (let i = 0; i < cards.length; i++) {
+                            if (matchesSearchTerms(cards[i], terms)) allMatches++;
+                        }
+                        if (allMatches > 0) {
+                            noResultDesc.textContent = `当前分类下无结果，但在「全部」分类中找到了 ${allMatches} 条匹配指令。`;
+                            const jumpAllBtn = document.createElement('button');
+                            jumpAllBtn.type = 'button';
+                            jumpAllBtn.className = 'tool-btn is-accent';
+                            jumpAllBtn.textContent = `在「全部」中查看 ${allMatches} 条匹配`;
+                            jumpAllBtn.addEventListener('click', () => switchMainFilter('all'));
+                            actionFrag.appendChild(jumpAllBtn);
+                        } else {
+                            noResultDesc.textContent = '请尝试精简关键词，或清除搜索条件。';
+                        }
+                    } else if (currentFilter === 'favorites' && favSet.size === 0) {
+                        noResultDesc.textContent = '你还没有收藏任何指令，点击卡片右上角星标即可加入收藏。';
+                    } else {
+                        noResultDesc.textContent = '请尝试精简关键词，或切换到「全部」分类。';
+                    }
+                    const resetBtn = document.createElement('button');
+                    resetBtn.type = 'button';
+                    resetBtn.className = 'tool-btn';
+                    resetBtn.textContent = '重置搜索与筛选';
+                    resetBtn.addEventListener('click', () => {
+                        searchInput.value = '';
+                        currentSearch = '';
+                        clearSearchBtn.classList.remove('is-visible');
+                        currentEventSubfilter = 'all';
+                        subfilterBtns.forEach((b) => b.classList.toggle('active', b.dataset.subfilter === 'all'));
+                        switchMainFilter('all');
+                        searchInput.focus();
+                    });
+                    actionFrag.appendChild(resetBtn);
+                    noResultActions.replaceChildren(actionFrag);
+                }
                 const strong = document.createElement('strong');
                 strong.textContent = String(visibleCount);
                 resultsCount.replaceChildren(
@@ -3380,29 +3930,316 @@
                 }
             });
 
-            // Global Tag / Province inputs with automatic sanitization
-            globalTagInput.addEventListener('input', () => {
-                const clean = sanitizeTag(globalTagInput.value);
-                if (globalTagInput.value !== clean) globalTagInput.value = clean;
+            // Global Tag / Province Inline Autocomplete (Chinese / English / Code)
+            const globalTagDropdown = document.getElementById('globalTagDropdown');
+            const globalProvDropdown = document.getElementById('globalProvDropdown');
+            let tagAcItems = [], tagAcIdx = -1;
+            let provAcItems = [], provAcIdx = -1;
+
+            function closeGlobalDropdowns() {
+                globalTagDropdown.classList.remove('is-open');
+                globalProvDropdown.classList.remove('is-open');
+                tagAcIdx = -1;
+                provAcIdx = -1;
+            }
+
+            function renderTagAutocomplete(rawQuery) {
+                const q = (rawQuery || '').trim().toLowerCase();
+                if (!q) {
+                    globalTagDropdown.classList.remove('is-open');
+                    tagAcItems = [];
+                    tagAcIdx = -1;
+                    return;
+                }
+                const scored = [];
+                for (let i = 0; i < COUNTRY_TAGS.length; i++) {
+                    const s = scoreTagMatch(COUNTRY_TAGS[i], q);
+                    if (s >= 0) scored.push([s, COUNTRY_TAGS[i].isHot ? 0 : 1, i, COUNTRY_TAGS[i]]);
+                }
+                scored.sort((a, b) => (a[0] - b[0]) || (a[1] - b[1]) || (a[2] - b[2]));
+                tagAcItems = scored.slice(0, 8).map((x) => x[3]);
+                if (!tagAcItems.length) {
+                    globalTagDropdown.classList.remove('is-open');
+                    tagAcIdx = -1;
+                    return;
+                }
+                tagAcIdx = 0;
+                const frag = document.createDocumentFragment();
+                tagAcItems.forEach((c, i) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'ac-item' + (i === 0 ? ' is-active' : '');
+                    btn.dataset.acTag = c.tag;
+                    const code = document.createElement('span');
+                    code.className = 'ac-code';
+                    code.textContent = c.tag;
+                    const main = document.createElement('div');
+                    main.className = 'ac-main';
+                    const cn = document.createElement('div');
+                    cn.className = 'ac-cn';
+                    cn.textContent = c.cn;
+                    const sub = document.createElement('div');
+                    sub.className = 'ac-sub';
+                    sub.textContent = `${c.en} · ${c.region}`;
+                    main.append(cn, sub);
+                    btn.append(code, main);
+                    frag.appendChild(btn);
+                });
+                globalTagDropdown.replaceChildren(frag);
+                globalTagDropdown.classList.add('is-open');
+            }
+
+            function renderProvAutocomplete(rawQuery) {
+                const q = (rawQuery || '').trim().toLowerCase();
+                if (!q) {
+                    globalProvDropdown.classList.remove('is-open');
+                    provAcItems = [];
+                    provAcIdx = -1;
+                    return;
+                }
+                const scored = [];
+                for (let i = 0; i < HOT_PROVINCES.length; i++) {
+                    const s = scoreProvMatch(HOT_PROVINCES[i], q);
+                    if (s >= 0) scored.push([s, i, HOT_PROVINCES[i]]);
+                }
+                scored.sort((a, b) => (a[0] - b[0]) || (a[1] - b[1]));
+                provAcItems = scored.slice(0, 8).map((x) => x[2]);
+                if (!provAcItems.length) {
+                    globalProvDropdown.classList.remove('is-open');
+                    provAcIdx = -1;
+                    return;
+                }
+                provAcIdx = 0;
+                const frag = document.createDocumentFragment();
+                provAcItems.forEach((p, i) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'ac-item' + (i === 0 ? ' is-active' : '');
+                    btn.dataset.acProv = p.id;
+                    const code = document.createElement('span');
+                    code.className = 'ac-code is-prov';
+                    code.textContent = p.id;
+                    const main = document.createElement('div');
+                    main.className = 'ac-main';
+                    const cn = document.createElement('div');
+                    cn.className = 'ac-cn';
+                    cn.textContent = `${p.cn} (${p.en})`;
+                    const sub = document.createElement('div');
+                    sub.className = 'ac-sub';
+                    sub.textContent = p.note;
+                    main.append(cn, sub);
+                    btn.append(code, main);
+                    frag.appendChild(btn);
+                });
+                globalProvDropdown.replaceChildren(frag);
+                globalProvDropdown.classList.add('is-open');
+            }
+
+            function highlightAc(dropdown, idx) {
+                const items = dropdown.querySelectorAll('.ac-item');
+                items.forEach((el, i) => el.classList.toggle('is-active', i === idx));
+                if (items[idx]) items[idx].scrollIntoView({ block: 'nearest' });
+            }
+
+            function selectGlobalTagQuick(tagCode) {
+                const clean = sanitizeTag(tagCode);
+                globalTagInput.value = clean;
                 globalTag = clean;
+                globalLinkEnabled = true;
+                closeGlobalDropdowns();
+                if (clean.length >= 2) recordRecentTag(clean);
                 refreshGlobalLinkedPreviews();
                 renderRecentTargets();
-            });
-            globalTagInput.addEventListener('blur', () => { if (globalTag.length >= 2) recordRecentTag(globalTag); });
-            globalTagInput.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && globalTag.length >= 2) { recordRecentTag(globalTag); globalTagInput.blur(); }
-            });
-            globalProvInput.addEventListener('input', () => {
-                const clean = sanitizeProv(globalProvInput.value);
-                if (globalProvInput.value !== clean) globalProvInput.value = clean;
+                const cn = COUNTRY_TAG_MAP[clean] || '';
+                if (clean) showToast(cn ? `全局国家已设为 ${cn} (${clean})` : `全局国家代码已设为 ${clean}`);
+            }
+
+            function selectGlobalProvQuick(provId) {
+                const clean = sanitizeProv(provId);
+                globalProvInput.value = clean;
                 globalProv = clean;
+                globalLinkEnabled = true;
+                closeGlobalDropdowns();
+                if (clean) recordRecentProv(clean);
                 refreshGlobalLinkedPreviews();
                 renderRecentTargets();
+                const cn = PROV_NAME_MAP[clean] || '';
+                if (clean) showToast(cn ? `全局省份已设为 ${cn} (${clean})` : `全局省份 ID 已设为 ${clean}`);
+            }
+
+            globalTagInput.addEventListener('input', () => {
+                const raw = globalTagInput.value.trim();
+                if (!raw) {
+                    globalTag = '';
+                    closeGlobalDropdowns();
+                    refreshGlobalLinkedPreviews();
+                    renderRecentTargets();
+                    return;
+                }
+                if (/^[a-zA-Z0-9_]{1,6}$/.test(raw)) {
+                    globalTag = raw.toUpperCase();
+                    refreshGlobalLinkedPreviews();
+                    renderRecentTargets();
+                }
+                renderTagAutocomplete(raw);
             });
-            globalProvInput.addEventListener('blur', () => { if (globalProv) recordRecentProv(globalProv); });
+            globalTagInput.addEventListener('focus', () => {
+                globalTagInput.select();
+                if (globalTagInput.value.trim()) renderTagAutocomplete(globalTagInput.value);
+            });
+            globalTagInput.addEventListener('keydown', (e) => {
+                if (globalTagDropdown.classList.contains('is-open') && tagAcItems.length > 0) {
+                    if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        tagAcIdx = (tagAcIdx + 1) % tagAcItems.length;
+                        highlightAc(globalTagDropdown, tagAcIdx);
+                        return;
+                    }
+                    if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        tagAcIdx = (tagAcIdx - 1 + tagAcItems.length) % tagAcItems.length;
+                        highlightAc(globalTagDropdown, tagAcIdx);
+                        return;
+                    }
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const pick = tagAcItems[tagAcIdx >= 0 ? tagAcIdx : 0];
+                        if (pick) selectGlobalTagQuick(pick.tag);
+                        globalTagInput.blur();
+                        return;
+                    }
+                    if (e.key === 'Escape') {
+                        e.preventDefault();
+                        closeGlobalDropdowns();
+                        return;
+                    }
+                }
+                if (e.key === 'Enter') {
+                    const clean = sanitizeTag(globalTagInput.value);
+                    if (clean.length >= 2) { selectGlobalTagQuick(clean); globalTagInput.blur(); }
+                }
+            });
+            globalTagDropdown.addEventListener('mousedown', (e) => {
+                const btn = e.target.closest('[data-ac-tag]');
+                if (!btn) return;
+                e.preventDefault();
+                selectGlobalTagQuick(btn.dataset.acTag);
+                globalTagInput.blur();
+            });
+            globalTagInput.addEventListener('blur', () => {
+                setTimeout(() => {
+                    globalTagDropdown.classList.remove('is-open');
+                    const raw = globalTagInput.value.trim();
+                    if (!raw) return;
+                    if (!/^[a-zA-Z0-9_]{2,6}$/.test(raw)) {
+                        if (tagAcItems.length > 0) {
+                            selectGlobalTagQuick(tagAcItems[0].tag);
+                        } else {
+                            globalTagInput.value = globalTag;
+                        }
+                    } else {
+                        const upper = raw.toUpperCase();
+                        globalTagInput.value = upper;
+                        globalTag = upper;
+                        recordRecentTag(upper);
+                        refreshGlobalLinkedPreviews();
+                    }
+                }, 120);
+            });
+
+            globalProvInput.addEventListener('input', () => {
+                const raw = globalProvInput.value.trim();
+                if (!raw) {
+                    globalProv = '';
+                    closeGlobalDropdowns();
+                    refreshGlobalLinkedPreviews();
+                    renderRecentTargets();
+                    return;
+                }
+                if (/^\d{1,6}$/.test(raw)) {
+                    globalProv = raw;
+                    refreshGlobalLinkedPreviews();
+                    renderRecentTargets();
+                }
+                renderProvAutocomplete(raw);
+            });
+            globalProvInput.addEventListener('focus', () => {
+                globalProvInput.select();
+                if (globalProvInput.value.trim()) renderProvAutocomplete(globalProvInput.value);
+            });
             globalProvInput.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && globalProv) { recordRecentProv(globalProv); globalProvInput.blur(); }
+                if (globalProvDropdown.classList.contains('is-open') && provAcItems.length > 0) {
+                    if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        provAcIdx = (provAcIdx + 1) % provAcItems.length;
+                        highlightAc(globalProvDropdown, provAcIdx);
+                        return;
+                    }
+                    if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        provAcIdx = (provAcIdx - 1 + provAcItems.length) % provAcItems.length;
+                        highlightAc(globalProvDropdown, provAcIdx);
+                        return;
+                    }
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const pick = provAcItems[provAcIdx >= 0 ? provAcIdx : 0];
+                        if (pick) selectGlobalProvQuick(pick.id);
+                        globalProvInput.blur();
+                        return;
+                    }
+                    if (e.key === 'Escape') {
+                        e.preventDefault();
+                        closeGlobalDropdowns();
+                        return;
+                    }
+                }
+                if (e.key === 'Enter') {
+                    const clean = sanitizeProv(globalProvInput.value);
+                    if (clean) { selectGlobalProvQuick(clean); globalProvInput.blur(); }
+                }
             });
+            globalProvDropdown.addEventListener('mousedown', (e) => {
+                const btn = e.target.closest('[data-ac-prov]');
+                if (!btn) return;
+                e.preventDefault();
+                selectGlobalProvQuick(btn.dataset.acProv);
+                globalProvInput.blur();
+            });
+            globalProvInput.addEventListener('blur', () => {
+                setTimeout(() => {
+                    globalProvDropdown.classList.remove('is-open');
+                    const raw = globalProvInput.value.trim();
+                    if (!raw) return;
+                    if (!/^\d{1,6}$/.test(raw)) {
+                        if (provAcItems.length > 0) {
+                            selectGlobalProvQuick(provAcItems[0].id);
+                        } else {
+                            globalProvInput.value = globalProv;
+                        }
+                    } else {
+                        globalProv = raw;
+                        recordRecentProv(raw);
+                        refreshGlobalLinkedPreviews();
+                    }
+                }, 120);
+            });
+            document.addEventListener('click', (e) => {
+                if (!globalTagWrap.contains(e.target) && !globalProvWrap.contains(e.target)) {
+                    closeGlobalDropdowns();
+                }
+            });
+
+            // Mini lookup buttons jump straight to corresponding drawer tab
+            function openDrawerWithMode(mode, triggerEl) {
+                currentDrawerMode = mode;
+                tagSearchInput.value = '';
+                renderDrawerList('', true);
+                openModal('tagDrawerOverlay', triggerEl);
+                tagSearchInput.focus();
+            }
+            document.getElementById('lookupTagBtn').addEventListener('click', (e) => openDrawerWithMode('country', e.currentTarget));
+            document.getElementById('lookupProvBtn').addEventListener('click', (e) => openDrawerWithMode('province', e.currentTarget));
             toggleGlobalLinkBtn.addEventListener('click', () => {
                 globalLinkEnabled = !globalLinkEnabled;
                 refreshGlobalLinkedPreviews();
@@ -3419,8 +4256,11 @@
                 showToast('已清空全局目标参数');
             });
 
-            // Search & Filter
+            // Search & Filter (Full Keyboard Speed Flow)
             let searchTimer = 0;
+            searchInput.addEventListener('focus', () => {
+                requestAnimationFrame(() => searchInput.select());
+            });
             searchInput.addEventListener('input', () => {
                 const raw = searchInput.value;
                 clearSearchBtn.classList.toggle('is-visible', raw.length > 0);
@@ -3428,7 +4268,34 @@
                 searchTimer = setTimeout(() => {
                     currentSearch = raw.trim().toLowerCase();
                     updateDisplay();
+                    if (currentSearch) moveKbdFocus(0);
                 }, 90);
+            });
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    moveKbdFocus(kbdFocusIndex < 0 ? 0 : kbdFocusIndex + 1);
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    moveKbdFocus(kbdFocusIndex <= 0 ? getVisibleCardItems().length - 1 : kbdFocusIndex - 1);
+                } else if (e.key === 'Enter') {
+                    const vis = getVisibleCardItems();
+                    if (!vis.length) return;
+                    e.preventDefault();
+                    const target = vis[kbdFocusIndex >= 0 && kbdFocusIndex < vis.length ? kbdFocusIndex : 0];
+                    target.el.classList.add('is-kbd-focus');
+                    triggerCardCopy(target);
+                } else if (e.key === 'Escape') {
+                    e.preventDefault();
+                    if (searchInput.value) {
+                        clearSearchBtn.click();
+                    } else if (currentFilter !== 'all') {
+                        switchMainFilter('all');
+                    } else {
+                        clearKbdFocus();
+                        searchInput.blur();
+                    }
+                }
             });
             clearSearchBtn.addEventListener('click', () => {
                 clearTimeout(searchTimer);
@@ -3444,13 +4311,7 @@
                 if (!btn) return;
                 const next = btn.dataset.filter;
                 if (next === currentFilter) return;
-                filterBtns.forEach((b) => {
-                    const active = b === btn;
-                    b.classList.toggle('active', active);
-                    b.setAttribute('aria-pressed', String(active));
-                });
-                currentFilter = next;
-                updateDisplay();
+                switchMainFilter(next);
             });
 
             // Grid Event Delegation
@@ -3540,6 +4401,42 @@
                     }
                     updatePreview(item);
                     syncPresetChips(item);
+                    if (autoCopyOnChip && !/\s$/.test(item.input.value)) {
+                        triggerCardCopy(item);
+                    }
+                    return;
+                }
+
+                // Clear single card local input
+                if (e.target.closest('.input-clear-btn')) {
+                    item.input.value = '';
+                    updatePreview(item);
+                    syncPresetChips(item);
+                    item.input.focus();
+                    return;
+                }
+
+                // Add current resolved command to temporary queue
+                if (e.target.closest('.queue-add-btn')) {
+                    const { val } = getEffectiveArg(item);
+                    const errMsg = validateCardArg(item, val);
+                    if (errMsg) {
+                        item.input.classList.remove('is-invalid');
+                        void item.input.offsetWidth;
+                        item.input.classList.add('is-invalid');
+                        item.input.focus();
+                        showToast(errMsg, true);
+                        return;
+                    }
+                    addToExecQueue(item.preview.textContent, item.name, formatItemNote(item, val));
+                    return;
+                }
+
+                // Click terminal box directly to copy (ignores text selection)
+                const termBox = e.target.closest('.terminal-box');
+                if (termBox) {
+                    const sel = window.getSelection ? window.getSelection().toString() : '';
+                    if (!sel) triggerCardCopy(item);
                     return;
                 }
 
@@ -3573,34 +4470,183 @@
                 }
 
                 // Copy button with validation
-                const copyBtn = e.target.closest('.copy-btn');
-                if (copyBtn) {
-                    const { val } = getEffectiveArg(item);
-                    const errMsg = validateCardArg(item, val);
-                    if (errMsg) {
-                        item.input.classList.remove('is-invalid');
-                        void item.input.offsetWidth;
-                        item.input.classList.add('is-invalid');
-                        item.input.focus();
-                        showToast(errMsg, true);
-                        return;
-                    }
-                    if (val) {
-                        if (item.inputType === 'tag' || item.inputType === 'optional_tag') {
-                            recordRecentTag(val.split(' ')[0]);
-                        } else if (['province', 'optional_prov', 'prov_pair', 'embrace_pair'].includes(item.inputType)) {
-                            const pToken = val.split(' ')[0];
-                            if (/^\d+$/.test(pToken)) recordRecentProv(pToken);
-                        } else if (item.inputType === 'cot_pair') {
-                            const pToken = val.split(' ')[1];
-                            if (/^\d+$/.test(pToken || '')) recordRecentProv(pToken);
-                        } else if (item.isReligion) {
-                            if (/^\d+$/.test(val)) recordRecentProv(val);
-                            else recordRecentTag(val);
-                        }
-                    }
-                    handleCopyButton(item.preview.textContent, copyBtn, formatItemNote(item, val));
+                if (e.target.closest('.copy-btn')) {
+                    triggerCardCopy(item);
                 }
+            });
+
+            function syncToggleBadges(head) {
+                const isOn = activeToggleCmds.has(head);
+                for (let i = 0; i < cards.length; i++) {
+                    if (cards[i].toggleBadge && cards[i].cmdHead === head) {
+                        cards[i].toggleBadge.classList.toggle('is-on', isOn);
+                        cards[i].toggleBadge.textContent = isOn ? '开关·已切' : '开关';
+                    }
+                }
+            }
+
+            function triggerCardCopy(item) {
+                const { val } = getEffectiveArg(item);
+                const errMsg = validateCardArg(item, val);
+                if (errMsg) {
+                    item.input.classList.remove('is-invalid');
+                    void item.input.offsetWidth;
+                    item.input.classList.add('is-invalid');
+                    item.input.focus();
+                    showToast(errMsg, true);
+                    return false;
+                }
+                if (val) {
+                    if (item.inputType === 'tag' || item.inputType === 'optional_tag') {
+                        recordRecentTag(val.split(' ')[0]);
+                    } else if (['province', 'optional_prov', 'prov_pair', 'embrace_pair'].includes(item.inputType)) {
+                        const pToken = val.split(' ')[0];
+                        if (/^\d+$/.test(pToken)) recordRecentProv(pToken);
+                    } else if (item.inputType === 'cot_pair') {
+                        const pToken = val.split(' ')[1];
+                        if (/^\d+$/.test(pToken || '')) recordRecentProv(pToken);
+                    } else if (item.isReligion) {
+                        if (/^\d+$/.test(val)) recordRecentProv(val);
+                        else recordRecentTag(val);
+                    }
+                }
+                if (!item.isCustom && TOGGLE_CMD_SET.has(item.cmdHead)) {
+                    if (activeToggleCmds.has(item.cmdHead)) activeToggleCmds.delete(item.cmdHead);
+                    else activeToggleCmds.add(item.cmdHead);
+                    syncToggleBadges(item.cmdHead);
+                }
+                item.termBox.classList.add('is-flash');
+                setTimeout(() => item.termBox.classList.remove('is-flash'), 420);
+                handleCopyButton(item.preview.textContent, item.copyBtn, formatItemNote(item, val));
+                return true;
+            }
+
+            // === Temporary Execution Queue Dock ===
+            let execQueue = []; // [{ cmd, name, note, done }]
+            let execQueueCursor = 0;
+            const queueDock = document.getElementById('queueDock');
+            const queueDockTitle = document.getElementById('queueDockTitle');
+            const queueDockCmd = document.getElementById('queueDockCmd');
+            const queueNextBtnText = document.getElementById('queueNextBtnText');
+            const queueListEl = document.getElementById('queueList');
+
+            function renderExecQueue() {
+                if (execQueue.length === 0) {
+                    queueDock.classList.remove('is-open', 'is-expanded');
+                    return;
+                }
+                if (comboDock) comboDock.classList.remove('is-open');
+                queueDock.classList.add('is-open');
+                const doneCount = execQueue.filter((x) => x.done).length;
+                queueDockTitle.textContent = `临时待执行队列 · ${doneCount}/${execQueue.length} (Alt+Q)`;
+
+                let targetIdx = execQueue.findIndex((x, i) => i >= execQueueCursor && !x.done);
+                if (targetIdx < 0) targetIdx = execQueue.findIndex((x) => !x.done);
+                if (targetIdx < 0) {
+                    queueDockCmd.textContent = '✓ 队列指令已全部复制完成';
+                    queueNextBtnText.textContent = '重来';
+                } else {
+                    execQueueCursor = targetIdx;
+                    queueDockCmd.textContent = `${targetIdx + 1}. ${execQueue[targetIdx].cmd}`;
+                    queueNextBtnText.textContent = `复制 #${targetIdx + 1}`;
+                }
+
+                const frag = document.createDocumentFragment();
+                execQueue.forEach((step, idx) => {
+                    const row = document.createElement('div');
+                    row.className = 'queue-item' + (idx === execQueueCursor && !step.done ? ' is-cur' : '') + (step.done ? ' is-done' : '');
+                    row.dataset.qIdx = String(idx);
+                    const body = document.createElement('div');
+                    body.className = 'queue-item-body';
+                    const code = document.createElement('code');
+                    code.textContent = `${idx + 1}. ${step.cmd}`;
+                    const sub = document.createElement('div');
+                    sub.className = 'queue-item-sub';
+                    sub.textContent = step.note || step.name;
+                    body.append(code, sub);
+
+                    const rm = document.createElement('button');
+                    rm.type = 'button';
+                    rm.className = 'tool-btn is-ghost';
+                    rm.style.cssText = 'padding:0.1rem 0.38rem;font-size:11px;flex-shrink:0;';
+                    rm.textContent = '✕';
+                    rm.dataset.qRemove = String(idx);
+                    rm.setAttribute('aria-label', `移除第 ${idx + 1} 条`);
+                    row.append(body, rm);
+                    frag.appendChild(row);
+                });
+                queueListEl.replaceChildren(frag);
+            }
+
+            function addToExecQueue(cmd, name, note) {
+                const clean = sanitizeArg(cmd);
+                if (!clean) return;
+                if (execQueue.length >= MAX_COMBO_STEPS) {
+                    showToast(`临时队列已达上限 (${MAX_COMBO_STEPS} 条)`, true);
+                    return;
+                }
+                execQueue.push({ cmd: clean, name, note, done: false });
+                renderExecQueue();
+                showToast(`已加入临时队列 (${execQueue.length})：${clean}`);
+            }
+
+            async function copyExecQueueAt(idx) {
+                const step = execQueue[idx];
+                if (!step) return;
+                try {
+                    await copyText(step.cmd);
+                    pushHistory(step.cmd, step.note || resolveCommandNote(step.cmd));
+                    step.done = true;
+                    execQueueCursor = idx + 1;
+                    const doneCount = execQueue.filter((x) => x.done).length;
+                    showToast(`队列已复制 (${doneCount}/${execQueue.length})：${step.cmd}`);
+                    renderExecQueue();
+                } catch (_) {
+                    showToast('复制失败，请检查剪贴板权限', true);
+                }
+            }
+
+            async function triggerExecQueueNext() {
+                if (execQueue.length === 0) return;
+                let idx = execQueue.findIndex((x, i) => i >= execQueueCursor && !x.done);
+                if (idx < 0) idx = execQueue.findIndex((x) => !x.done);
+                if (idx < 0) {
+                    execQueue.forEach((x) => { x.done = false; });
+                    execQueueCursor = 0;
+                    idx = 0;
+                }
+                await copyExecQueueAt(idx);
+            }
+
+            document.getElementById('queueCopyNextBtn').addEventListener('click', triggerExecQueueNext);
+            document.getElementById('queueToggleListBtn').addEventListener('click', () => queueDock.classList.toggle('is-expanded'));
+            document.getElementById('queueClearBtn').addEventListener('click', () => {
+                execQueue = [];
+                execQueueCursor = 0;
+                renderExecQueue();
+                showToast('已清空临时队列');
+            });
+            queueListEl.addEventListener('click', (e) => {
+                const rm = e.target.closest('[data-q-remove]');
+                if (rm) {
+                    execQueue.splice(Number(rm.dataset.qRemove), 1);
+                    renderExecQueue();
+                    return;
+                }
+                const row = e.target.closest('[data-q-idx]');
+                if (row) copyExecQueueAt(Number(row.dataset.qIdx));
+            });
+            document.getElementById('queueSaveComboBtn').addEventListener('click', () => {
+                if (!execQueue.length) return;
+                const seed = {
+                    name: '我的快捷队列',
+                    desc: `从临时队列保存（共 ${execQueue.length} 步）`,
+                    requireTag: false,
+                    steps: execQueue.map((x) => ({ cmd: x.cmd, note: x.note || x.name }))
+                };
+                queueDock.classList.remove('is-open');
+                openComboEditorMode(true, seed, false);
+                openModal('comboModalOverlay', openComboModalBtn);
             });
 
             // === Accessible Modal & Drawer Management (Scroll Lock + Focus Restore) ===
@@ -4332,9 +5378,10 @@
 
             document.getElementById('comboMinimizeBtn').addEventListener('click', () => {
                 closeAllModals();
+                queueDock.classList.remove('is-open', 'is-expanded');
                 comboDock.classList.add('is-open');
                 renderComboDock();
-                showToast('已收起为底部连招条，点「复制」即可连按');
+                showToast('已收起为底部连招条，点「复制」或按 Alt+Q 即可连按');
             });
             document.getElementById('comboDockExpandBtn').addEventListener('click', () => {
                 comboDock.classList.remove('is-open');
@@ -4664,14 +5711,46 @@
             document.addEventListener('keydown', (e) => {
                 const tag = document.activeElement ? document.activeElement.tagName : '';
                 const isEditable = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+                if (e.altKey && !e.ctrlKey && !e.metaKey) {
+                    const k = e.key.toLowerCase();
+                    if (k >= '1' && k <= '7') {
+                        e.preventDefault();
+                        const idx = Number(k) - 1;
+                        if (filterBtns[idx]) switchMainFilter(filterBtns[idx].dataset.filter);
+                        return;
+                    }
+                    if (k === 't') { e.preventDefault(); openTagDrawerBtn.click(); return; }
+                    if (k === 'c') { e.preventDefault(); openComboModalBtn.click(); return; }
+                    if (k === 'g') { e.preventDefault(); toggleGlobalLinkBtn.click(); return; }
+                    if (k === 'l') { e.preventDefault(); toggleCompactBtn.click(); return; }
+                    if (k === 'q') {
+                        if (queueDock.classList.contains('is-open') && execQueue.length > 0) {
+                            e.preventDefault();
+                            triggerExecQueueNext();
+                        } else if (comboDock.classList.contains('is-open')) {
+                            e.preventDefault();
+                            triggerComboNext();
+                        }
+                        return;
+                    }
+                }
+
                 if (e.key === ' ' && !isEditable && !e.ctrlKey && !e.metaKey && !e.altKey && comboModalOverlay.classList.contains('is-open') && !comboEditorForm.classList.contains('is-open')) {
                     e.preventDefault();
                     triggerComboNext();
                 } else if (e.key === '/' && !isEditable && !e.ctrlKey && !e.metaKey && !e.altKey) {
                     e.preventDefault();
+                    if (window.scrollY > 240) window.scrollTo({ top: 0, behavior: 'smooth' });
                     searchInput.focus();
+                    searchInput.select();
+                } else if (e.key === '?' && !isEditable && !e.ctrlKey && !e.metaKey && !e.altKey && !document.querySelector('.overlay.is-open')) {
+                    e.preventDefault();
+                    openModal('kbdModalOverlay', openKbdModalBtn);
                 } else if (e.key === 'Escape') {
-                    if (document.querySelector('.overlay.is-open')) {
+                    if (globalTagDropdown.classList.contains('is-open') || globalProvDropdown.classList.contains('is-open')) {
+                        closeGlobalDropdowns();
+                    } else if (document.querySelector('.overlay.is-open')) {
                         closeAllModals();
                     } else if (historyPanel.classList.contains('is-open')) {
                         closeHistory();
