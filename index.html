@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="referrer" content="no-referrer">
     <meta name="color-scheme" content="dark">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://i.ibb.co data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
     <title>EU4 控制台指令全收录 | 特质·转教·破局·事件速查</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1921,6 +1921,40 @@
                 left: calc(50% + var(--sidebar-w) / 2);
                 transition: opacity 0.2s, transform 0.2s, left 0.24s cubic-bezier(0.22, 1, 0.36, 1);
             }
+        }
+
+
+        /* === Nation Rise Flag Badges === */
+        .rise-tag-pill.has-flag {
+            padding: 0;
+            width: 42px;
+            height: 28px;
+            min-width: 42px;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.38);
+            border-color: rgba(255, 214, 10, 0.48);
+        }
+        .rise-flag-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .rise-detail-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.38rem;
+        }
+        .rise-detail-flag {
+            width: 24px;
+            height: 16px;
+            border-radius: 3px;
+            object-fit: cover;
+            display: block;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -8274,6 +8308,125 @@
                 }
             }
 
+            const RISE_COMMONS_FLAGS = {
+                "TUR": [
+                                "8/8e",
+                                "Flag_of_the_Ottoman_Empire_(1844–1922).svg"
+                ],
+                "BYZ": [
+                                "f/f2",
+                                "Byzantine_imperial_flag,_14th_century.svg"
+                ],
+                "FRA": [
+                                "8/82",
+                                "Royal_flag_of_France.svg"
+                ],
+                "PRU": [
+                                "0/00",
+                                "Flag_of_Prussia_(1892-1918,_3-2).svg"
+                ],
+                "HAB": [
+                                "7/7a",
+                                "Flag_of_the_Habsburg_Monarchy.svg"
+                ],
+                "SPA": [
+                                "f/f5",
+                                "Flag_of_Cross_of_Burgundy.svg"
+                ],
+                "GBR": [
+                                "f/f2",
+                                "Flag_of_Great_Britain_(1707–1800).svg"
+                ],
+                "RUS": [
+                                "f/f3",
+                                "Flag_of_Russia.svg"
+                ],
+                "PLC": [
+                                "0/0c",
+                                "Chorągiew_królewska_króla_Zygmunta_III_Wazy.svg"
+                ],
+                "SWE": [
+                                "4/4c",
+                                "Flag_of_Sweden.svg"
+                ],
+                "NED": [
+                                "5/5a",
+                                "Prinsenvlag.svg"
+                ],
+                "ITA": [
+                                "5/58",
+                                "Flag_of_the_Kingdom_of_Italy.svg"
+                ],
+                "POR": [
+                                "8/8b",
+                                "Flag_of_Portugal_1578.svg"
+                ],
+                "PER": [
+                                "4/40",
+                                "Safavid_Flag.svg"
+                ],
+                "MUG": [
+                                "d/d1",
+                                "Flag_of_the_Mughal_Empire_(triangular).svg"
+                ],
+                "QNG": [
+                                "b/b6",
+                                "Flag_of_China_(1889–1912).svg"
+                ],
+                "JAP": [
+                                "9/9e",
+                                "Flag_of_Japan.svg"
+                ],
+                "KOR": [
+                                "6/63",
+                                "Flag_of_Korea_(1882–1910).svg"
+                ],
+                "YUA": [
+                                "2/2f",
+                                "Flag_of_the_Mongol_Empire_3.svg"
+                ],
+                "AZT": [
+                                "8/8e",
+                                "Bandera_del_Imperio_Azteca.png"
+                ]
+            };
+
+            function createRiseFlagImg(tag, clsName, onAllFailed) {
+                const entry = RISE_COMMONS_FLAGS[tag];
+                if (!entry) {
+                    if (typeof onAllFailed === 'function') onAllFailed();
+                    return null;
+                }
+                const [hashPath, fileName] = entry;
+                const enc = encodeURIComponent(fileName).replace(/%2C/g, ',');
+                const isSvg = fileName.toLowerCase().endsWith('.svg');
+                const thumbSuffix = isSvg ? `120px-${enc}.png` : `120px-${enc}`;
+                const thumbUrl = `https://upload.wikimedia.org/wikipedia/commons/thumb/${hashPath}/${enc}/${thumbSuffix}`;
+                const directUrl = `https://upload.wikimedia.org/wikipedia/commons/${hashPath}/${enc}`;
+                const wsrvUrl = `https://wsrv.nl/?url=${encodeURIComponent(thumbUrl)}&w=120&output=webp`;
+                const filePathUrl = `https://commons.wikimedia.org/wiki/Special:FilePath/${enc}?width=120`;
+                const sources = [thumbUrl, wsrvUrl, directUrl, filePathUrl];
+
+                const img = document.createElement('img');
+                img.className = clsName;
+                img.alt = tag;
+                img.loading = 'lazy';
+                img.decoding = 'async';
+                img.referrerPolicy = 'no-referrer';
+                let srcIdx = 0;
+                img.onerror = () => {
+                    srcIdx += 1;
+                    if (srcIdx < sources.length) {
+                        img.src = sources[srcIdx];
+                    } else {
+                        img.onerror = null;
+                        if (typeof onAllFailed === 'function') onAllFailed();
+                    }
+                };
+                img.src = sources[0];
+                return img;
+            }
+
             function renderNationRise(scrollCurrentIntoView = false) {
                 const preset = getActiveRise();
                 const st = getRiseState(preset);
@@ -8313,8 +8466,13 @@
                         btn.setAttribute('aria-selected', String(r.id === preset.id));
 
                         const tagPill = document.createElement('span');
-                        tagPill.className = 'rise-tag-pill';
-                        tagPill.textContent = r.mainTag;
+                        tagPill.className = 'rise-tag-pill has-flag';
+                        tagPill.title = r.mainTag;
+                        const flagImg = createRiseFlagImg(r.mainTag, 'rise-flag-img', () => {
+                            tagPill.classList.remove('has-flag');
+                            tagPill.replaceChildren(document.createTextNode(r.mainTag));
+                        });
+                        if (flagImg) tagPill.appendChild(flagImg);
 
                         const meta = document.createElement('div');
                         meta.className = 'rise-nation-meta';
@@ -8338,7 +8496,10 @@
                 riseNationList.replaceChildren(listFrag);
 
                 // 3. Right detail header & progress
-                riseDetailTag.textContent = preset.mainTag;
+                riseDetailTag.replaceChildren();
+                const dFlag = createRiseFlagImg(preset.mainTag, 'rise-detail-flag', () => { if (dFlag) dFlag.remove(); });
+                if (dFlag) riseDetailTag.appendChild(dFlag);
+                riseDetailTag.appendChild(document.createTextNode(preset.mainTag));
                 riseDetailName.textContent = preset.name;
                 riseDetailEra.textContent = preset.era;
                 riseDetailDesc.textContent = preset.desc;
