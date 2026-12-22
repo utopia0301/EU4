@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer">
     <meta name="color-scheme" content="dark">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://i.ibb.co data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
-    <title>EU4 控制台指令全收录 | 特质·转教·破局·事件速查 (优化版)</title>
+    <title>EU4 控制台指令全收录 | 官方Wiki核验·智能意图·特质事件速查</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -660,7 +660,7 @@
         /* Mobile refinements: prevent iOS auto-zoom on input focus & tighten narrow-screen spacing */
         @media (max-width: 767px) {
             .search-input, .target-id-input, .event-runner-input, .event-runner-select, .form-control { font-size: 16px; }
-            .global-field input { font-size: 16px; width: 76px; }
+            .global-field input { font-size: 16px; }
             .event-runner-input { flex: 1 1 100%; max-width: none !important; }
             .event-runner-preview { width: 100%; }
             .hero-panel { padding: 1.1rem; border-radius: 20px; }
@@ -920,12 +920,147 @@
 
         body.is-compact .term-copy-hint { display: none; }
         @media (max-width: 767px) {
-            .global-field input { width: 116px; }
+            .global-field input { width: 108px; font-size: 15px; }
+            #globalProvDropdown { left: auto; right: 0; }
+            .ac-dropdown { width: min(296px, calc(100vw - 2rem)); }
             .term-copy-hint { display: none; }
             .queue-dock {
                 left: 0.75rem; right: 0.75rem; width: auto;
                 bottom: calc(max(env(safe-area-inset-bottom), 1rem) + 3.4rem);
             }
+        }
+        .empty-state.is-smart-active { padding: 1.8rem 1rem 2.2rem; opacity: 0.85; }
+
+
+        /* === v14 Smart Engine Styles === */
+        /* 1. Smart Natural-Language Intent & Command Inspector Banner */
+        .smart-intent-panel {
+            display: none; flex-direction: column; gap: 0.65rem;
+            margin: 0 auto 1.15rem; padding: 0.9rem 1.05rem; border-radius: 20px;
+            background: linear-gradient(135deg, rgba(10,132,255,0.14) 0%, rgba(191,90,242,0.11) 100%);
+            border: 1px solid rgba(10,132,255,0.42);
+            box-shadow: 0 10px 28px -10px rgba(10,132,255,0.28);
+        }
+        .smart-intent-panel.is-visible { display: flex; }
+        .smart-intent-panel.is-warn-panel {
+            background: linear-gradient(135deg, rgba(255,159,10,0.14) 0%, rgba(255,69,58,0.1) 100%);
+            border-color: rgba(255,159,10,0.48);
+        }
+        .smart-intent-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;
+        }
+        .smart-intent-badge {
+            display: inline-flex; align-items: center; gap: 0.35rem;
+            font-size: 12px; font-weight: 700; color: #8AC8FF;
+        }
+        .smart-intent-panel.is-warn-panel .smart-intent-badge { color: #FFD082; }
+        .smart-intent-hint { font-size: 11.5px; color: var(--text-muted); }
+        .smart-intent-list { display: flex; flex-direction: column; gap: 0.48rem; }
+        .smart-intent-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; flex-wrap: wrap;
+            padding: 0.56rem 0.72rem; border-radius: 13px;
+            background: rgba(0,0,0,0.42); border: 1px solid rgba(255,255,255,0.09);
+        }
+        .smart-intent-row.is-primary { border-color: rgba(10,132,255,0.52); background: rgba(0,0,0,0.54); }
+        .smart-intent-row.is-fix { border-color: rgba(50,215,75,0.48); }
+        .smart-intent-info { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 0.18rem; }
+        .smart-intent-code { font-family: var(--font-mono); font-size: 13.2px; font-weight: 600; color: #A6E22E; word-break: break-all; }
+        .smart-intent-desc { font-size: 12px; color: rgba(235,235,245,0.78); line-height: 1.4; }
+        .smart-intent-warn { font-size: 11.8px; color: #FFD082; line-height: 1.42; }
+        .smart-intent-actions { display: flex; align-items: center; gap: 0.38rem; flex-wrap: wrap; flex-shrink: 0; }
+
+        /* 2. Context-Aware Smart Recommendations Bar (auto-appears when Global Tag / Prov is active) */
+        .context-smart-bar {
+            display: none; flex-direction: column; gap: 0.55rem;
+            margin-bottom: 1.05rem; padding: 0.78rem 0.95rem; border-radius: 18px;
+            background: rgba(24,24,30,0.9); border: 1px solid rgba(255,214,10,0.28);
+        }
+        .context-smart-bar.is-visible { display: flex; }
+        .context-smart-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;
+        }
+        .context-smart-title {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            font-size: 12.8px; font-weight: 600; color: var(--yellow);
+        }
+        .context-smart-chips {
+            display: flex; flex-wrap: wrap; gap: 0.4rem;
+        }
+        .ctx-chip {
+            display: inline-flex; align-items: center; gap: 0.36rem;
+            padding: 0.32rem 0.62rem; border-radius: 10px; font-size: 12px; font-family: inherit;
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #fff; cursor: pointer;
+            transition: background-color 0.15s, border-color 0.15s, transform 0.12s;
+        }
+        .ctx-chip:hover { background: rgba(10,132,255,0.24); border-color: rgba(10,132,255,0.55); }
+        .ctx-chip:active { transform: scale(0.97); }
+        .ctx-chip.is-flavor { border-color: rgba(255,159,10,0.42); background: rgba(255,159,10,0.11); }
+        .ctx-chip.is-flavor:hover { background: rgba(255,159,10,0.26); border-color: rgba(255,159,10,0.72); }
+        .ctx-chip.is-prov-act { border-color: rgba(100,210,255,0.35); background: rgba(100,210,255,0.09); }
+        .ctx-chip.is-prov-act:hover { background: rgba(100,210,255,0.24); border-color: rgba(100,210,255,0.7); }
+        .ctx-chip code { font-family: var(--font-mono); font-size: 11.2px; color: #A6E22E; }
+        .ctx-chip-q {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 18px; height: 18px; border-radius: 50%; margin-left: 2px;
+            background: rgba(255,255,255,0.09); color: var(--cyan); font-weight: 700; font-size: 12px; line-height: 1;
+        }
+        .ctx-chip-q:hover { background: var(--blue); color: #fff; }
+
+        /* 3. Smart Sort Controls & Card Usage Badge */
+        .results-right { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+        .sort-pills {
+            display: inline-flex; gap: 2px; padding: 2px; border-radius: 10px;
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+        }
+        .sort-pill-btn {
+            padding: 0.22rem 0.55rem; border-radius: 8px; border: none; background: transparent;
+            color: var(--text-muted); font-size: 11.8px; font-weight: 500; font-family: inherit; cursor: pointer;
+            transition: background-color 0.15s, color 0.15s;
+        }
+        .sort-pill-btn:hover:not(.active) { color: #fff; background: rgba(255,255,255,0.07); }
+        .sort-pill-btn.active { background: rgba(10,132,255,0.28); color: #fff; }
+        .usage-badge {
+            display: none; font-size: 10px; font-family: var(--font-mono); font-weight: 600;
+            color: #A6E22E; background: rgba(50,215,75,0.14); border: 1px solid rgba(50,215,75,0.32);
+            padding: 0 5px; border-radius: 999px; line-height: 1.45;
+        }
+        .usage-badge.is-show { display: inline-block; }
+
+        /* 4. Active Toggle Guard FAB & Panel */
+        .toggle-guard-fab {
+            display: none; align-items: center; gap: 0.38rem;
+            padding: 0.58rem 0.85rem; border-radius: 999px;
+            background: rgba(26,34,28,0.96); border: 1px solid rgba(50,215,75,0.58); color: #A6E22E;
+            font-size: 12.5px; font-weight: 600; font-family: inherit; cursor: pointer;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.55);
+        }
+        .toggle-guard-fab.is-visible { display: inline-flex; }
+        .toggle-guard-fab:hover { background: rgba(50,215,75,0.2); color: #fff; }
+        .toggle-pulse-dot {
+            width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+            box-shadow: 0 0 8px var(--green);
+        }
+        .toggle-guard-panel {
+            position: fixed; right: 1rem; bottom: calc(max(env(safe-area-inset-bottom), 1rem) + 3.3rem); z-index: 67;
+            width: min(370px, calc(100vw - 2rem)); max-height: 55dvh; overflow-y: auto;
+            background: rgba(20,24,22,0.98); border: 1px solid rgba(50,215,75,0.45); border-radius: 20px; padding: 0.9rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.72); display: none; flex-direction: column; gap: 0.55rem;
+        }
+        @media (min-width: 640px) {
+            .toggle-guard-panel { right: 1.25rem; bottom: calc(max(env(safe-area-inset-bottom), 1.25rem) + 3.3rem); }
+        }
+        .toggle-guard-panel.is-open { display: flex; }
+        .toggle-guard-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+            padding: 0.5rem 0.65rem; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+        }
+        .toggle-guard-info { min-width: 0; flex: 1; }
+        .toggle-guard-cmd { font-family: var(--font-mono); font-size: 12.5px; color: #A6E22E; font-weight: 600; }
+        .toggle-guard-sub { font-size: 11.2px; color: var(--text-muted); }
+
+        @media (max-width: 767px) {
+            .smart-intent-panel { padding: 0.78rem; border-radius: 16px; }
+            .context-smart-bar { padding: 0.68rem 0.78rem; border-radius: 16px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -981,7 +1116,7 @@
                 <div class="nav-controls">
                     <div class="search-wrap">
                         <svg class="ico search-icon" aria-hidden="true"><use href="#i-search"/></svg>
-                        <input id="searchInput" type="search" autocomplete="off" spellcheck="false" aria-label="搜索指令或黑话别名" placeholder="搜索指令/黑话/拼音 (快捷键 /)" class="search-input">
+                        <input id="searchInput" type="search" autocomplete="off" spellcheck="false" aria-label="搜索指令或黑话别名" placeholder="搜指令 / 说人话如「加10万人力」「给土鸡砸彗星」/ 粘贴纠错 (/)" class="search-input">
                         <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="清除搜索" title="清除搜索 (Esc)">
                             <svg class="ico"><use href="#i-close"/></svg>
                         </button>
@@ -1101,13 +1236,13 @@
                     </div>
                 </div>
                 <p style="margin:0 0 1rem;font-size:13.5px;color:var(--text-muted);">
-                    神君继承人就位后，可用 <code class="inline-code is-red">die</code> 送走现任君主直接登基；完整 200 条全 DLC 事件库（已按 Wiki 排查修正省份事件联动、ideagroups.506 误标、prices.38/39 错位及参数顺序）已收录在下方「经典事件」分类中。
+                    神君继承人就位后，可用 <code class="inline-code is-red">die</code> 送走现任君主直接登基；完整 200 条全 DLC 事件库（已按官方 Wiki 与原版脚本逐条核验：修正普鲁士 10 条事件 ID、大明大报恩寺事件、省份事件联动、prices.38/39 错位及参数顺序）已收录在下方「经典事件」分类中。
                 </p>
 
                 <div class="events-grid" id="eventsGridPrimary">
                     <article class="event-card">
                         <h3 class="event-title"><svg class="ico" style="color:var(--orange)"><use href="#i-crown"/></svg>无嗣补位：芦苇丛中的孩子</h3>
-                        <p class="event-desc">Child in the Reeds，无继承人时收养新继承人 (原误标 ideagroups.506 实为谍报理念事件)。</p>
+                        <p class="event-desc">Child in the Reeds，无继承人时收养新继承人（通用度高于需基督教无嗣条件的 ideagroups.506）。</p>
                         <div class="event-codebar">
                             <code class="event-code">event 9457</code>
                             <button type="button" class="event-copy-btn" data-copy="event 9457" data-note="芦苇丛中的孩子 · 无继承人时收养新继承人" aria-label="复制 event 9457"><svg class="ico"><use href="#i-copy"/></svg></button>
@@ -1149,16 +1284,29 @@
             </div>
         </section>
 
+        <!-- Smart Natural-Language Intent & Paste Inspector Bar -->
+        <section id="smartIntentPanel" class="smart-intent-panel" aria-live="polite" aria-label="智能指令识别与纠错建议"></section>
+
+        <!-- Context-Aware Smart Recommendations Bar (auto-appears for selected Country / Province) -->
+        <section id="contextSmartBar" class="context-smart-bar" aria-live="polite" aria-label="当前目标智能推荐"></section>
+
         <div class="results-bar">
             <span class="results-count" id="resultsCount" aria-live="polite"></span>
-            <span style="font-size:12px;">支持搜索「蓝点 / 君主buff / 商品价格 / 希南 / 腓特烈 / 孝庄 / 彗星 / 宫廷与国家 / 炸明」等关键词</span>
+            <div class="results-right">
+                <span style="font-size:11.8px;">试试搜：「给奥斯曼砸彗星」「加10万人力」「罗马升3级港」「君主永生」</span>
+                <div class="sort-pills" id="sortPills" role="group" aria-label="指令排序方式">
+                    <button type="button" class="sort-pill-btn active" data-sort="default" aria-pressed="true">默认排序</button>
+                    <button type="button" class="sort-pill-btn" data-sort="smart" aria-pressed="false" title="根据你的复制频率自动把最常用指令排到前面">常用优先</button>
+                    <button type="button" class="sort-pill-btn" data-sort="fav" aria-pressed="false" title="优先置顶收藏的指令">收藏优先</button>
+                </div>
+            </div>
         </div>
 
         <div id="eventSubfilterBar" class="subfilter-bar" role="group" aria-label="按事件子类型筛选">
             <button type="button" class="subfilter-btn active" data-subfilter="all">全部事件 (200)</button>
-            <button type="button" class="subfilter-btn" data-subfilter="ev_ruler">神君与朝代 (25)</button>
+            <button type="button" class="subfilter-btn" data-subfilter="ev_ruler">神君与朝代 (26)</button>
             <button type="button" class="subfilter-btn" data-subfilter="ev_great">女性与伟人顾问 (17)</button>
-            <button type="button" class="subfilter-btn" data-subfilter="ev_buff">通用·文化·理念 (33)</button>
+            <button type="button" class="subfilter-btn" data-subfilter="ev_buff">通用·文化·理念 (32)</button>
             <button type="button" class="subfilter-btn" data-subfilter="ev_price">商品价格变动 (31)</button>
             <button type="button" class="subfilter-btn" data-subfilter="ev_euro">欧美中东大国 (44)</button>
             <button type="button" class="subfilter-btn" data-subfilter="ev_asia">东亚特色 (24)</button>
@@ -1170,7 +1318,7 @@
         <section class="traits-grid" id="traitsGrid" aria-label="控制台指令列表"></section>
 
         <div id="noResult" class="empty-state" role="status" aria-live="polite">
-            <h3 style="margin:0 0 0.35rem;font-size:18px;color:#fff;">未发现匹配指令</h3>
+            <h3 id="noResultTitle" style="margin:0 0 0.35rem;font-size:18px;color:#fff;">未发现匹配指令</h3>
             <p id="noResultDesc" style="margin:0;font-size:14px;color:var(--text-muted);">请尝试精简关键词，或切换到「全部」分类。</p>
             <div id="noResultActions" class="empty-actions"></div>
         </div>
@@ -1403,7 +1551,8 @@
             <div class="kbd-grid">
                 <kbd>/</kbd><span>聚焦搜索框并全选旧词，直接打字覆盖</span>
                 <kbd>↑ / ↓</kbd><span>在搜索结果卡片间上下切换高亮框</span>
-                <kbd>Enter</kbd><span>在搜索框中直接复制当前高亮（或首条）指令</span>
+                <kbd>Enter</kbd><span>复制高亮卡片（无匹配卡片时直接复制智能意图指令）</span>
+                <kbd>Shift + Enter</kbd><span>强制直接复制顶部「智能意图直出」首条指令</span>
                 <kbd>Esc</kbd><span>清空搜索 → 再按切回「全部」/ 关闭弹窗</span>
                 <kbd>Alt + 1~7</kbd><span>快速切换顶部 7 个指令分类</span>
                 <kbd>Alt + T</kbd><span>打开国家 Tag / 热门省份速查抽屉</span>
@@ -1416,6 +1565,18 @@
         </div>
     </div>
 
+    <!-- Active Toggle Guard Popover -->
+    <div id="toggleGuardPanel" class="toggle-guard-panel" role="region" aria-label="已开启的开关类指令提醒">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+            <div>
+                <strong style="font-size:13.5px;color:#A6E22E;">防忘关 · 开关指令卫士</strong>
+                <span style="display:block;font-size:11px;color:var(--text-muted);margin-top:1px;">点击「复制关闭」再次粘贴到控制台即可关闭</span>
+            </div>
+            <button type="button" id="resetToggleGuardBtn" class="tool-btn is-ghost" style="padding:0.2rem 0.5rem;font-size:11.5px;">全部重置</button>
+        </div>
+        <div id="toggleGuardList" style="display:flex;flex-direction:column;gap:0.42rem;"></div>
+    </div>
+
     <!-- Floating Recent History -->
     <div id="historyPanel" class="history-panel" role="region" aria-label="最近复制记录">
         <div style="display:flex;align-items:center;justify-content:space-between;">
@@ -1425,6 +1586,11 @@
         <div id="historyList" style="display:flex;flex-direction:column;gap:0.4rem;"></div>
     </div>
     <div class="fab-group">
+        <button type="button" id="toggleGuardFab" class="toggle-guard-fab" aria-expanded="false" aria-controls="toggleGuardPanel" title="查看并一键关闭已开启的开关类指令">
+            <span class="toggle-pulse-dot" aria-hidden="true"></span>
+            <span>已开开关</span>
+            <span id="toggleGuardCount">(0)</span>
+        </button>
         <button type="button" id="searchFab" class="back-top-fab" aria-label="回到顶部并搜索指令" title="回到顶部并搜索指令 (快捷键 /)">
             <svg class="ico" style="color:var(--orange)"><use href="#i-search"/></svg>
         </button>
@@ -1452,9 +1618,20 @@
             recentTargets: 'eu4_console_recent_targets_v1',
             compact: 'eu4_console_compact_v1',
             collapsed: 'eu4_console_collapsed_v1',
-            autoCopy: 'eu4_console_autocopy_v1'
+            autoCopy: 'eu4_console_autocopy_v1',
+            usage: 'eu4_console_usage_v1',
+            sortMode: 'eu4_console_sort_v1'
         };
         const TOGGLE_CMD_SET = new Set(['yesman', 'ti', 'fow', 'fast_colonize', 'ai', 'aiview', 'debug_mode']);
+        const TOGGLE_DESC_MAP = {
+            yesman: 'AI无条件接受（忘关会导致外交异常）',
+            fast_colonize: '极速殖民（对 AI 同样生效，用完建议关闭）',
+            ti: '消除未探索黑云',
+            fow: '消除战争迷雾',
+            ai: '冻结/恢复 AI 行动',
+            aiview: 'AI 视野调试评分',
+            debug_mode: '悬停显示省份 ID 与国家 Tag'
+        };
         const WARN_CMD_SET = new Set(['annex_all', 'bearhaslanded', 'combat_dice']);
         const activeToggleCmds = new Set();
         const MAX_IMPORT_BYTES = 512 * 1024;
@@ -1464,7 +1641,7 @@
         const SAFE_COMBO_ID_RE = /^combo_[a-zA-Z0-9_-]{1,40}$/;
         const MAX_FAV_ITEMS = 500;
         const VALID_TYPES = new Set(['breakthrough', 'monarch', 'general', 'religion', 'event']);
-        const VALID_INPUTS = new Set(['none', 'number', 'tag', 'optional_tag', 'province', 'optional_prov', 'prov_pair', 'embrace_pair', 'cot_pair', 'cb_pair', 'num_opt_tag', 'estate_pair', 'idea_pair', 'leader_pips', 'date_str', 'text']);
+        const VALID_INPUTS = new Set(['none', 'number', 'tag', 'optional_tag', 'province', 'optional_prov', 'colonize_target', 'prov_pair', 'embrace_pair', 'cot_pair', 'cb_pair', 'num_opt_tag', 'estate_pair', 'idea_pair', 'leader_pips', 'date_str', 'text']);
         const SAFE_CUSTOM_ID_RE = /^custom_[a-zA-Z0-9_-]{1,40}$/;
 
         const BUILTIN_DATA = [
@@ -1474,40 +1651,40 @@
             { name: "消除未探索区域", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "驱散全地图黑云，开启/关闭全图视野", cmd: "ti", inputType: "none", alias: "全图 开图 地图 黑云" },
             { name: "消除战争迷雾", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "开启后看清全世界所有军队与舰队动向", cmd: "fow", inputType: "none", alias: "迷雾 视野 透视" },
             { name: "满战争分数", type: "breakthrough", subtype: "magic", polarity: "pos", effect: "在当前参与的所有战争中获得最大战争分数 (100%)", cmd: "winwars", inputType: "none", alias: "ww 100 战分 必胜" },
-            { name: "获取金钱", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加杜卡特金钱 (不填默认给 5000)", cmd: "cash", inputType: "number", presets: ["5000", "20000", "100000"], alias: "钱 金币 杜卡特 jq" },
-            { name: "获取人力", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加人力，单位为“千”(如填 50 即 5 万人力)", cmd: "manpower", inputType: "number", presets: ["50", "200", "1000"], alias: "rl 兵力 兵源" },
-            { name: "获取水手", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加水手数量", cmd: "sailors", inputType: "number", presets: ["5000", "50000"], alias: "ss 海军" },
-            { name: "三围点数全满", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "行政、外交、军事点数同时增加 (留空直接拉满)", cmd: "powerpoints", inputType: "number", presets: ["999"], alias: "pp 君主点数 蓝点 红点 绿点 全满" },
-            { name: "增加行政点数", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加行政点数 (留空默认 999)", cmd: "adm", inputType: "number", presets: ["500", "999"], alias: "绿点 造核 纸点" },
-            { name: "增加外交点数", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加外交点数 (留空默认 999)", cmd: "dip", inputType: "number", presets: ["500", "999"], alias: "蓝点 鸟点 鸽子点" },
-            { name: "增加军事点数", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加军事点数 (留空默认 999)", cmd: "mil", inputType: "number", presets: ["500", "999"], alias: "红点 剑点" },
-            { name: "增加稳定度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增减稳定度 (可填负数，留空默认拉满 +3)", cmd: "stability", inputType: "number", presets: ["1", "3", "-1"], alias: "stab 稳定 wd" },
-            { name: "增加威望", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加威望 (留空默认 +5)", cmd: "prestige", inputType: "number", presets: ["50", "100"], alias: "ww 声望" },
-            { name: "设置正统性", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "设置君主制正统性数值 (共和/游牧/神权无效)", cmd: "legitimacy", inputType: "number", presets: ["100"], alias: "zt 正统" },
-            { name: "增加共和传统", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加共和国的共和传统", cmd: "add_republican_tradition", inputType: "number", presets: ["50", "100"], alias: "共和 传统 rt" },
-            { name: "设置游牧团结", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "直接设置游牧政体的游牧团结度", cmd: "horde_unity", inputType: "number", presets: ["100"], alias: "游牧 团结 烧地" },
-            { name: "设置神权虔诚度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "直接设置神权制国家的虔诚度", cmd: "devotion", inputType: "number", presets: ["100"], alias: "虔诚 神权 教皇" },
-            { name: "设置腐败度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "直接设置腐败度数值 (清零请填 0)", cmd: "corrupt", inputType: "number", presets: ["0"], alias: "腐败 清零 fb" },
-            { name: "调整厌战度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增减厌战度 (清厌战请填负数如 -20)", cmd: "exhaust", inputType: "number", presets: ["-10", "-20"], alias: "厌战 we yz" },
-            { name: "调整通货膨胀", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增减通货膨胀 (降通胀请填负数如 -10)", cmd: "inflation", inputType: "number", presets: ["-5", "-10", "-20"], alias: "通胀 通货 tz" },
-            { name: "增减天命", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增减中华皇帝的天命值 (大明/大清等)", cmd: "mandate", inputType: "number", presets: ["50", "100"], alias: "tm 中华 大明 大清 天朝" },
-            { name: "增加帝国权威", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加神圣罗马帝国皇帝的帝国权威", cmd: "imperial_authority", inputType: "number", presets: ["50", "100"], alias: "ia 神罗 皇帝 改革" },
-            { name: "增减专制度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加专制度 (支持填负数)", cmd: "absolutism", inputType: "number", presets: ["50", "100"], alias: "zzd 专制 行政效率" },
-            { name: "增加政府改革进度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加政府改革进度点数 (建议填写具体数值，如 200 或 500)", cmd: "reformprogress", inputType: "number", presets: ["200", "500"], alias: "zfgg 改革进度 政府改革" },
-            { name: "设置陆军职业度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "设置陆军职业度 (0~100，留空默认 100；需文明的摇篮 DLC)", cmd: "army_professionalism", inputType: "number", minVal: 0, maxVal: 100, presets: ["100"], alias: "职业度 练兵 操练" },
-            { name: "增加陆军传统", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加陆军传统 (留空默认 50)", cmd: "army_tradition", inputType: "number", presets: ["50", "100"], alias: "陆军传统 刷将" },
-            { name: "增加海军传统", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加海军传统", cmd: "navy_tradition", inputType: "number", presets: ["50", "100"], alias: "海军传统" },
-            { name: "增减革新度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增减革新度 (建议填写数值如 50 或 100；需 Rule Britannia DLC)", cmd: "innovativeness", inputType: "number", presets: ["50", "100"], alias: "革新 gxd" },
-            { name: "增加时代辉煌", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加时代辉煌点数 (留空默认给 1000，需天命 DLC)", cmd: "splendor", inputType: "number", presets: ["800", "1000"], alias: "辉煌 时代能力" },
+            { name: "获取金钱", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加杜卡特金钱 (不填默认给 5000)", cmd: "cash", inputType: "number", allowOptTag: true, presets: ["5000", "20000", "100000"], alias: "钱 金币 杜卡特 jq" },
+            { name: "获取人力", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加人力，单位为“千”(如填 50 即 5 万人力)", cmd: "manpower", inputType: "number", allowOptTag: true, presets: ["50", "200", "1000"], alias: "rl 兵力 兵源" },
+            { name: "获取水手", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加水手数量", cmd: "sailors", inputType: "number", allowOptTag: true, presets: ["5000", "50000"], alias: "ss 海军" },
+            { name: "三围点数全满", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "行政、外交、军事点数同时增加 (留空直接拉满)", cmd: "powerpoints", inputType: "number", allowOptTag: true, presets: ["999"], alias: "pp 君主点数 蓝点 红点 绿点 全满" },
+            { name: "增加行政点数", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加行政点数 (留空默认 999)", cmd: "adm", inputType: "number", allowOptTag: true, presets: ["500", "999"], alias: "绿点 造核 纸点" },
+            { name: "增加外交点数", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加外交点数 (留空默认 999)", cmd: "dip", inputType: "number", allowOptTag: true, presets: ["500", "999"], alias: "蓝点 鸟点 鸽子点" },
+            { name: "增加军事点数", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加军事点数 (留空默认 999)", cmd: "mil", inputType: "number", allowOptTag: true, presets: ["500", "999"], alias: "红点 剑点" },
+            { name: "增加稳定度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增减稳定度 (可填负数，留空默认拉满 +3)", cmd: "stability", inputType: "number", allowOptTag: true, presets: ["1", "3", "-1"], alias: "stab 稳定 wd" },
+            { name: "增加威望", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加威望 (留空默认 +5)", cmd: "prestige", inputType: "number", allowOptTag: true, presets: ["50", "100"], alias: "ww 声望" },
+            { name: "设置正统性", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "设置君主制正统性数值 (共和/游牧/神权无效)", cmd: "legitimacy", inputType: "number", allowOptTag: true, presets: ["100"], alias: "zt 正统" },
+            { name: "增加共和传统", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加共和国的共和传统", cmd: "add_republican_tradition", inputType: "number", allowOptTag: true, presets: ["50", "100"], alias: "共和 传统 rt" },
+            { name: "设置游牧团结", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "直接设置游牧政体的游牧团结度", cmd: "horde_unity", inputType: "number", allowOptTag: true, presets: ["100"], alias: "游牧 团结 烧地" },
+            { name: "设置神权虔诚度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "直接设置神权制国家的虔诚度", cmd: "devotion", inputType: "number", allowOptTag: true, presets: ["100"], alias: "虔诚 神权 教皇" },
+            { name: "设置腐败度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "直接设置腐败度数值 (清零请填 0)", cmd: "corrupt", inputType: "number", allowOptTag: true, presets: ["0"], alias: "腐败 清零 fb" },
+            { name: "调整厌战度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增减厌战度 (清厌战请填负数如 -20)", cmd: "exhaust", inputType: "number", allowOptTag: true, presets: ["-10", "-20"], alias: "厌战 we yz" },
+            { name: "调整通货膨胀", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增减通货膨胀 (降通胀请填负数如 -10)", cmd: "inflation", inputType: "number", allowOptTag: true, presets: ["-5", "-10", "-20"], alias: "通胀 通货 tz" },
+            { name: "增减天命", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增减中华皇帝的天命值 (大明/大清等)", cmd: "mandate", inputType: "number", allowOptTag: true, presets: ["50", "100"], alias: "tm 中华 大明 大清 天朝" },
+            { name: "增加帝国权威", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加神圣罗马帝国皇帝的帝国权威", cmd: "imperial_authority", inputType: "number", allowOptTag: true, presets: ["50", "100"], alias: "ia 神罗 皇帝 改革" },
+            { name: "增减专制度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加专制度 (支持填负数)", cmd: "absolutism", inputType: "number", allowOptTag: true, presets: ["50", "100"], alias: "zzd 专制 行政效率" },
+            { name: "增加政府改革进度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加政府改革进度点数 (留空默认 +500，可选填数值与国家 Tag)", cmd: "reformprogress", inputType: "number", allowOptTag: true, presets: ["200", "500"], alias: "zfgg 改革进度 政府改革" },
+            { name: "设置陆军职业度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "设置陆军职业度 (0~100，留空默认 100；需文明的摇篮 DLC)", cmd: "army_professionalism", inputType: "number", allowOptTag: true, minVal: 0, maxVal: 100, presets: ["100"], alias: "职业度 练兵 操练" },
+            { name: "增加陆军传统", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加陆军传统 (留空默认 50)", cmd: "army_tradition", inputType: "number", allowOptTag: true, presets: ["50", "100"], alias: "陆军传统 刷将" },
+            { name: "增加海军传统", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加海军传统", cmd: "navy_tradition", inputType: "number", allowOptTag: true, presets: ["50", "100"], alias: "海军传统" },
+            { name: "增减革新度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增减革新度 (建议填写数值如 50 或 100；需 Rule Britannia DLC)", cmd: "innovativeness", inputType: "number", allowOptTag: true, presets: ["50", "100"], alias: "革新 gxd" },
+            { name: "增加时代辉煌", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加时代辉煌点数 (留空默认给 1000，需天命 DLC)", cmd: "splendor", inputType: "number", allowOptTag: true, presets: ["800", "1000"], alias: "辉煌 时代能力" },
             { name: "提升科技等级", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "在当前基础上同时提升三项科技等级", cmd: "tech", inputType: "number", presets: ["1", "3", "5"], alias: "科技 升级 kj" },
             { name: "切换操控国家", type: "breakthrough", subtype: "breakthrough", polarity: "neutral", effect: "切换到指定国家代码操控 (必填国家代码)", cmd: "tag", inputType: "tag", alias: "换国 切国 切换" },
-            { name: "瞬间吞并", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "瞬间吞并目标国家并自动获得全部核心", cmd: "integrate", inputType: "tag", alias: "吞并 吃地 合并" },
-            { name: "瞬间附庸", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "立刻将目标国家变为你的附庸国", cmd: "vassalize", inputType: "tag", alias: "附庸 属国 小弟" },
-            { name: "瞬间联统", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "立刻与目标国家建立联合统治 (目标为小弟)", cmd: "form_union", inputType: "tag", alias: "联统 pu 联合统治" },
-            { name: "清空包围网 (AE)", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "清空全世界对指定国家的侵略扩张 AE (必填国家代码)", cmd: "clearae", inputType: "tag", alias: "ae 包围网 消ae 侵略扩张" },
-            { name: "直接割地并加核", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "获得指定省份所有权并立刻添加核心 (保留原文化宗教)", cmd: "own_core", inputType: "province", alias: "割地 占领 加核" },
-            { name: "同化省份", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "直接获得省份并转为本国主流文化、国教及核心", cmd: "assimilate", inputType: "province", alias: "同化 洗地 核心" },
-            { name: "添加核心", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "为指定省份立刻添加本国核心", cmd: "add_core", inputType: "province", alias: "核心 造核" },
+            { name: "瞬间吞并", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "瞬间吞并目标国家并自动获得全部核心", cmd: "integrate", inputType: "tag", allowOptTag: true, alias: "吞并 吃地 合并" },
+            { name: "瞬间附庸", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "立刻将目标国家变为你的附庸国", cmd: "vassalize", inputType: "tag", allowOptTag: true, alias: "附庸 属国 小弟" },
+            { name: "瞬间联统", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "立刻与目标国家建立联合统治 (目标为小弟)", cmd: "form_union", inputType: "tag", allowOptTag: true, alias: "联统 pu 联合统治" },
+            { name: "清空包围网 (AE)", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "清空全世界对指定国家的侵略扩张 AE (必填国家代码)", cmd: "clearae", inputType: "tag", allowOptTag: true, alias: "ae 包围网 消ae 侵略扩张" },
+            { name: "直接割地并加核", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "获得指定省份所有权并立刻添加核心 (保留原文化宗教)", cmd: "own_core", inputType: "province", allowOptTag: true, alias: "割地 占领 加核" },
+            { name: "同化省份", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "直接获得省份并转为本国主流文化、国教及核心", cmd: "assimilate", inputType: "province", allowOptTag: true, alias: "同化 洗地 核心" },
+            { name: "添加核心", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "为指定省份立刻添加本国核心", cmd: "add_core", inputType: "province", allowOptTag: true, alias: "核心 造核" },
             { name: "转变文化", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "目标省份瞬间转变为你的主流文化", cmd: "culture", inputType: "province", alias: "洗文化 文化" },
             { name: "省份接纳思潮", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "使指定省份接纳思潮 (仅填省份ID即接纳全部；点击思潮胶囊自动拼接当前/全局省份ID)", cmd: "embrace", inputType: "embrace_pair", allowExtraArgs: true, presets: [{ label: "全部思潮", val: "" }, { label: "封建制", val: "feudalism" }, { label: "文艺复兴", val: "renaissance" }, { label: "殖民主义", val: "new_world_i" }, { label: "印刷机", val: "printing_press" }, { label: "全球贸易", val: "global_trade" }, { label: "工厂制度", val: "manufactories" }, { label: "启蒙运动", val: "enlightenment" }, { label: "工业化", val: "industrialization" }], alias: "思潮 刷思潮 文艺复兴 殖民 印刷 全球贸易 工厂 启蒙 工业化" },
             { name: "君主暴毙", type: "breakthrough", subtype: "breakthrough", polarity: "neutral", effect: "现任君主立刻死亡 (可选填国家代码，如 TUR)", cmd: "die", inputType: "optional_tag", alias: "杀君主 退位 换君主" },
@@ -1515,39 +1692,39 @@
 
 
             // === 新增：地图 / 战争 / 调试 / 外交 / 思潮 / 政体 / 宗教 / 经济 / 整活（按官方 Wiki 核对）===
-            { name: "直接控制省份 (无核)", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "直接获得省份所有权但不加核心 (适合凑成立国/任务)", cmd: "own", inputType: "province", alias: "占领 割地 无核" },
-            { name: "战争中占领省份", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "改变省份当前占领控制者 (不影响和平归属)", cmd: "control", inputType: "province", alias: "控制 占领 涂色" },
-            { name: "添加宣称", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "为指定省份添加普通宣称", cmd: "add_claim", inputType: "province", alias: "宣称 假宣称 造宣称" },
-            { name: "添加永久宣称", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "为指定省份添加永久宣称 (减造核花费与时间)", cmd: "add_permanent_claim", inputType: "province", alias: "永宣 永久宣称" },
-            { name: "殖民指定省份/大区", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "直接殖民并加核 (填省份ID，或点胶囊一键殖民整片殖民大区)", cmd: "colonize", inputType: "province", allowExtraArgs: true, presets: ["colonial_eastern_america", "colonial_mexico", "colonial_brazil", "colonial_peru", "colonial_the_carribean", "colonial_canada"], alias: "殖民 殖民领 殖民区 新大陆" },
+            { name: "直接控制省份 (无核)", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "直接获得省份所有权但不加核心 (适合凑成立国/任务)", cmd: "own", inputType: "province", allowOptTag: true, alias: "占领 割地 无核" },
+            { name: "战争中占领省份", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "改变省份当前占领控制者 (不影响和平归属)", cmd: "control", inputType: "province", allowOptTag: true, alias: "控制 占领 涂色" },
+            { name: "添加宣称", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "为指定省份添加普通宣称", cmd: "add_claim", inputType: "province", allowOptTag: true, alias: "宣称 假宣称 造宣称" },
+            { name: "添加永久宣称", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "为指定省份添加永久宣称 (减造核花费与时间)", cmd: "add_permanent_claim", inputType: "province", allowOptTag: true, alias: "永宣 永久宣称" },
+            { name: "殖民指定省份/大区", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "直接殖民并加核 (填纯数字省份ID，或点胶囊一键殖民整片殖民大区)", cmd: "colonize", inputType: "colonize_target", presets: ["colonial_eastern_america", "colonial_mexico", "colonial_brazil", "colonial_peru", "colonial_the_carribean", "colonial_canada"], alias: "殖民 殖民领 殖民区 新大陆" },
             { name: "开启/关闭指定国 AI", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "冻结或恢复 AI 行动 (留空冻结全世界，填 Tag 针对单国)", cmd: "ai", inputType: "optional_tag", alias: "冻结 暂停ai 关ai" },
             { name: "AI 视野调试", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "开启后悬停可查看 AI 对外交提案的详细评分与想法", cmd: "aiview", inputType: "none", alias: "ai评分 调试" },
             { name: "吞并全世界 (整活)", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "一键直接吞并地球上所有国家 (极度卡顿，慎用)", cmd: "annex_all", inputType: "none", alias: "球长 wc 一统" },
-            { name: "无核直接吞并", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "直接吞并目标国家 (与 integrate 不同，不自动加核心)", cmd: "annex", inputType: "tag", alias: "吞并 无核" },
-            { name: "瞬间变更为卫戍国", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "将目标国家直接变成你的卫戍国 (March)", cmd: "create_march", inputType: "tag", alias: "卫戍 附庸 小弟" },
+            { name: "无核直接吞并", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "直接吞并目标国家 (与 integrate 不同，不自动加核心)", cmd: "annex", inputType: "tag", allowOptTag: true, alias: "吞并 无核" },
+            { name: "瞬间变更为卫戍国", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "将目标国家直接变成你的卫戍国 (March)", cmd: "create_march", inputType: "tag", allowOptTag: true, alias: "卫戍 附庸 小弟" },
             { name: "提升贸易中心等级", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "创建或升降贸易中心 (格式：等级[0-3] 省份ID，如 3 151；联动全局省份时自动拼为 3 <ID>)", cmd: "center_of_trade", inputType: "cot_pair", pairDefault: "3", presets: [{ label: "3级", val: "3" }, { label: "2级", val: "2" }, { label: "1级", val: "1" }, { label: "移除 0", val: "0" }], alias: "cot 贸易中心 港口 升港" },
             { name: "加省份繁荣度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增加省份所在直属州的繁荣度 (格式：省份ID 数值，如 151 100)", cmd: "add_prosperity", inputType: "prov_pair", pairDefault: "100", presets: ["100", "50", "-100"], alias: "繁荣度" },
             { name: "消除省份荒废度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增减省份荒废度 (格式：省份ID 数值，如 151 -100 清零)", cmd: "add_devastation", inputType: "prov_pair", pairDefault: "-100", presets: ["-100", "-50", "100"], alias: "荒废度 恢复" },
             { name: "调整省份自治度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "增减省份自治度 (格式：省份ID 数值，如 151 -100 降自治)", cmd: "add_local_autonomy", inputType: "prov_pair", pairDefault: "-100", presets: ["-100", "-50", "50"], alias: "自治度 降自治" },
             { name: "改变省份动乱度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "为省份增减基础动乱 (格式：省份ID 数值，如 151 -5)", cmd: "add_baseunrest", inputType: "prov_pair", pairDefault: "-5", presets: ["-5", "-10", "5"], alias: "叛乱 动乱" },
-            { name: "刷满所有陆军操练度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "设置全国所有部队的操练度 (0.0~100.0；需文明的摇篮 DLC)", cmd: "army_drill", inputType: "number", minVal: 0, maxVal: 100, presets: ["100", "0"], alias: "操练度 练兵 drill" },
+            { name: "刷满所有陆军操练度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "设置全国所有部队的操练度 (0.0~100.0；需文明的摇篮 DLC)", cmd: "army_drill", inputType: "number", allowOptTag: true, minVal: 0, maxVal: 100, presets: ["100", "0"], alias: "操练度 练兵 drill" },
             { name: "添加宣战理由 (CB)", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "格式：CB代码 目标Tag [可选发起国Tag] (点击胶囊自动拼接全局Tag，已收录 10 条高频 CB)", cmd: "add_cb", inputType: "cb_pair", presets: [{ label: "征服", val: "cb_conquest" }, { label: "收复核心", val: "cb_core" }, { label: "附庸", val: "cb_vassalize_mission" }, { label: "复辟联统", val: "cb_restore_personal_union" }, { label: "帝国主义", val: "cb_imperial" }, { label: "圣战", val: "cb_crusade" }, { label: "夺取天命", val: "cb_take_mandate" }, { label: "传播革命", val: "cb_spread_the_revolution" }, { label: "贸易冲突", val: "cb_trade_war_triggered" }, { label: "羞辱宿敌", val: "cb_humiliate_rotw" }], alias: "cb 宣战 借口 理由 圣战 帝国主义 天命 革命 联统 收复核心" },
             { name: "增加好感度", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "增加好感度 (+100/次；格式：来源Tag [可选目标Tag，默认本国])", cmd: "add_opinion", inputType: "tag", allowExtraArgs: true, alias: "好感 关系 外交" },
             { name: "调整附庸独立倾向", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "格式：数值 [附庸Tag] (独立倾向存于附庸国自身，不填Tag仅改当前操控国)", cmd: "add_liberty_desire", inputType: "num_opt_tag", presets: ["-50", "-100", "100"], alias: "独立倾向 忠诚 ld" },
             { name: "添加阶层忠诚度", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "格式：阶层代码 数值 (已收录原版全 15 阶层，点胶囊自动沿用当前数值或默认 +50)", cmd: "add_loyalty", inputType: "estate_pair", presets: [{ label: "贵族", val: "estate_nobles" }, { label: "市民", val: "estate_burghers" }, { label: "教士", val: "estate_church" }, { label: "宦官", val: "estate_eunuchs" }, { label: "哥萨克", val: "estate_cossacks" }, { label: "齐米", val: "estate_dhimmi" }, { label: "游牧部落", val: "estate_nomadic_tribes" }, { label: "婆罗门", val: "estate_brahmins" }, { label: "马拉塔", val: "estate_maratha" }, { label: "吠舍", val: "estate_vaisyas" }, { label: "耆那教", val: "estate_jains" }, { label: "拉杰普特", val: "estate_rajput" }, { label: "耶尼切里", val: "estate_janissaries" }, { label: "红头军", val: "estate_qizilbash" }, { label: "古拉姆", val: "estate_ghulams" }], alias: "阶层 忠诚 贵族 市民 教士 宦官 哥萨克 齐米 游牧 婆罗门 马拉塔 吠舍 耆那 拉杰普特 耶尼切里 红头军 古拉姆" },
-            { name: "调整王室领地占比", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "直接增加或减少王室领地百分比 (如 20)", cmd: "crownland", inputType: "number", presets: ["20", "50", "100"], alias: "王领 王室领地 土地" },
+            { name: "调整王室领地占比", type: "breakthrough", subtype: "resource", polarity: "pos", effect: "直接增加或减少王室领地百分比 (如 20)", cmd: "crownland", inputType: "number", allowOptTag: true, presets: ["20", "50", "100"], alias: "王领 王室领地 土地" },
             { name: "添加指定理念组", type: "breakthrough", subtype: "breakthrough", polarity: "pos", effect: "格式：理念组代码 [可选Tag] (已收录原版全 25 理念组，点胶囊一键填入)", cmd: "add_idea_group", inputType: "idea_pair", presets: [{ label: "行政", val: "administrative_ideas" }, { label: "外交", val: "diplomatic_ideas" }, { label: "数量", val: "quantity_ideas" }, { label: "质量", val: "quality_ideas" }, { label: "进攻", val: "offensive_ideas" }, { label: "防御", val: "defensive_ideas" }, { label: "宗教", val: "religious_ideas" }, { label: "人文", val: "humanist_ideas" }, { label: "经济", val: "economic_ideas" }, { label: "创新", val: "innovativeness_ideas" }, { label: "基础设施", val: "infrastructure_ideas" }, { label: "扩张", val: "expansion_ideas" }, { label: "探索", val: "exploration_ideas" }, { label: "贸易", val: "trade_ideas" }, { label: "影响", val: "influence_ideas" }, { label: "谍报", val: "spy_ideas" }, { label: "宫廷", val: "court_ideas" }, { label: "海运", val: "maritime_ideas" }, { label: "海军", val: "naval_ideas" }, { label: "贵族", val: "aristocracy_ideas" }, { label: "财阀", val: "plutocracy_ideas" }, { label: "雇佣兵", val: "mercenary_ideas" }, { label: "神权", val: "theocracy_gov_ideas" }, { label: "游牧", val: "horde_gov_ideas" }, { label: "土著", val: "indigenous_ideas" }], alias: "理念 解锁理念 理念组 行政 外交 数量 质量 进攻 防御 宗教 人文 经济 创新 基础设施 扩张 探索 贸易 影响 谍报 宫廷 海运 海军 贵族 财阀 雇佣兵 神权 游牧 土著" },
             { name: "设置游戏时代", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "0=地理大发现, 1=宗教改革, 2=专制主义, 3=革命 (仅限 0~3)", cmd: "age", inputType: "number", minVal: 0, maxVal: 3, presets: ["0", "1", "2", "3"], alias: "时代 切换时代" },
-            { name: "修改君主年龄", type: "breakthrough", subtype: "monarch", polarity: "neutral", effect: "直接设置当前君主的年龄 (如 15)", cmd: "age_ruler", inputType: "number", presets: ["15", "20", "30"], alias: "年龄 返老还童" },
-            { name: "修改继承人年龄", type: "breakthrough", subtype: "monarch", polarity: "neutral", effect: "直接设置当前继承人的年龄 (填 15 立刻成年)", cmd: "age_heir", inputType: "number", presets: ["15", "18", "25"], alias: "成年 继承人年龄" },
+            { name: "修改君主年龄", type: "breakthrough", subtype: "monarch", polarity: "neutral", effect: "直接设置当前君主的年龄 (如 15)", cmd: "age_ruler", inputType: "number", allowOptTag: true, presets: ["15", "20", "30"], alias: "年龄 返老还童" },
+            { name: "修改继承人年龄", type: "breakthrough", subtype: "monarch", polarity: "neutral", effect: "直接设置当前继承人的年龄 (填 15 立刻成年)", cmd: "age_heir", inputType: "number", allowOptTag: true, presets: ["15", "18", "25"], alias: "成年 继承人年龄" },
             { name: "生成极品陆军将领", type: "breakthrough", subtype: "army", polarity: "pos", effect: "格式：火力 冲击 机动 围城 [可选Tag] (常规上限 6 6 6 6)", cmd: "leader", inputType: "leader_pips", presets: ["6 6 6 6", "6 6 6 2", "0 6 6 0"], alias: "将领 刷将 神将 6666" },
             { name: "生成极品海军提督", type: "breakthrough", subtype: "navy", polarity: "pos", effect: "格式：火力 冲击 机动 围城 [可选Tag] (常规上限 6 6 6 6)", cmd: "admiral", inputType: "leader_pips", presets: ["6 6 6 6", "6 6 6 0"], alias: "提督 海军将领 刷将" },
             { name: "固定战斗骰子点数", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "填 0~9 固定全图双方战斗骰子 (注意对敌我均生效，并非单方必赢)；填 -1 恢复随机", cmd: "combat_dice", inputType: "number", minVal: -1, maxVal: 9, presets: ["9", "0", "-1"], alias: "骰子 战斗 9点" },
-            { name: "增加天主教教廷影响力", type: "breakthrough", subtype: "religion", polarity: "pos", effect: "为天主教国家增加教廷影响力 (约 +100/次，留空默认本国，可填国家 Tag)", cmd: "add_pi", inputType: "optional_tag", alias: "教廷 教宗 影响力" },
+            { name: "增加天主教教廷影响力", type: "breakthrough", subtype: "religion", polarity: "pos", effect: "为指定天主教国家增加 +100 教廷影响力 (按官方 Wiki 需填国家 Tag，支持全局联动)", cmd: "add_pi", inputType: "tag", alias: "教廷 教宗 影响力" },
             { name: "添加红衣主教", type: "breakthrough", subtype: "religion", polarity: "pos", effect: "为天主教国家增加 1 名新的红衣主教", cmd: "add_cardinal", inputType: "none", alias: "红衣主教 主教 教廷" },
-            { name: "增加教会力量", type: "breakthrough", subtype: "religion", polarity: "pos", effect: "适用于新教、圣公宗、胡斯派、犹太教", cmd: "church_power", inputType: "number", presets: ["100", "200"], alias: "教会力量 新教 圣公" },
-            { name: "增加东正教牧首权威", type: "breakthrough", subtype: "religion", polarity: "pos", effect: "增加东正教国家的牧首权威 (留空默认本国，可填国家 Tag)", cmd: "add_pa", inputType: "optional_tag", alias: "东正 牧首权威 宗主权威" },
-            { name: "增加因蒂权威 (印加)", type: "breakthrough", subtype: "religion", polarity: "pos", effect: "为因蒂教 (Inti) 国家增加权威 (黄金国 DLC；神权国家请用 devotion)", cmd: "authority", inputType: "number", presets: ["100"], alias: "因蒂 印地 印加 权威" },
+            { name: "增加教会力量", type: "breakthrough", subtype: "religion", polarity: "pos", effect: "适用于新教、圣公宗、胡斯派、犹太教", cmd: "church_power", inputType: "number", allowOptTag: true, presets: ["100", "200"], alias: "教会力量 新教 圣公" },
+            { name: "增加东正教牧首权威", type: "breakthrough", subtype: "religion", polarity: "pos", effect: "为指定东正教国家增加 +10% 牧首权威 (按官方 Wiki 需填国家 Tag，支持全局联动)", cmd: "add_pa", inputType: "tag", alias: "东正 牧首权威 宗主权威" },
+            { name: "增加因蒂权威 (印加)", type: "breakthrough", subtype: "religion", polarity: "pos", effect: "为因蒂教 (Inti) 国家增加权威 (黄金国 DLC；神权国家请用 devotion)", cmd: "authority", inputType: "number", allowOptTag: true, presets: ["100"], alias: "因蒂 印地 印加 权威" },
             { name: "清空控制台屏幕", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "清空控制台窗口的历史输出文字", cmd: "clear", inputType: "none", alias: "清屏 cls" },
             { name: "触发自动存档", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "立刻执行一次游戏自动保存", cmd: "autosave", inputType: "none", alias: "存档 保存 save" },
             { name: "修改当前游戏日期", type: "breakthrough", subtype: "magic", polarity: "neutral", effect: "格式 yyyy.mm.dd (如 1500.1.1，大幅跳跃或回退可能触发异常)", cmd: "date", inputType: "date_str", presets: ["1450.1.1", "1500.1.1", "1600.1.1", "1700.1.1"], alias: "时间 日期 穿越" },
@@ -1659,7 +1836,7 @@
             // === 经典可复制事件库（200条全DLC，已排查修复）===
             {"name": "闪耀的星 (Lux Stella)", "type": "event", "subtype": "ev_ruler", "polarity": "pos", "effect": "Born Under a Star，经典三选一神君事件，可选行政/外交/军事其中一项为 6 的继承人", "cmd": "9469", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "神君 继承人 666 星星"},
             {"name": "才华横溢的女儿", "type": "event", "subtype": "ev_ruler", "polarity": "pos", "effect": "获得高三围女继承人 (Talented and Ambitious Daughter)，极易出 6/6/6", "cmd": "dynastic_events.3", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "神君 女继承人 女儿 666"},
-            {"name": "谍报理念：参谋部内线 (原误标神君)", "type": "event", "subtype": "ev_buff", "polarity": "neutral", "effect": "纠错：ideagroups.506 属谍报理念组脉冲事件 (并非 6/6/6 神君继承人)，刷神君请用 9469 或 dynastic_events.3", "cmd": "ideagroups.506", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "谍报 理念 误标 666"},
+            {"name": "新继承人候选 (仅基督教无嗣)", "type": "event", "subtype": "ev_ruler", "polarity": "neutral", "effect": "说明：ideagroups.506 要求基督教君主制且无继承人（非稳定 6/6/6 神君）；刷高属性继承人仍优先推荐 9469 或 dynastic_events.3", "cmd": "ideagroups.506", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "继承人 基督教 666 误标"},
             {"name": "官僚阴谋 (转共和)", "type": "event", "subtype": "ev_ruler", "polarity": "neutral", "effect": "Scheming Bureaucracy，可选官僚政变转为共和政体或处决叛徒", "cmd": "9462", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "共和 政体 官僚"},
             {"name": "共和国换届大选", "type": "event", "subtype": "ev_ruler", "polarity": "pos", "effect": "立刻触发共和国换届大选，可连任现任执政官刷高三围", "cmd": "700", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "共和 选举 连任 刷点"},
             {"name": "执政官去世重选", "type": "event", "subtype": "ev_ruler", "polarity": "neutral", "effect": "共和国执政官逝世触发的紧急新选举", "cmd": "701", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}], "alias": "共和 选举 换人"},
@@ -1778,23 +1955,23 @@
             {"name": "沙罗莱伯爵与血腥敕令", "type": "event", "subtype": "ev_euro", "polarity": "neutral", "effect": "勃艮第低地高压统治历史事件", "cmd": "flavor_bur.14", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃艮第 BUR", "val": "BUR"}], "alias": "勃艮第 低地"},
             {"name": "荷兰邦国加入尼德兰", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "低地小国自愿并入尼德兰事件", "cmd": "flavor_bur.16", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "尼德兰 NED", "val": "NED"}], "alias": "尼德兰 荷兰 吞并"},
             {"name": "德·维特 (强力君主Buff)", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "荷兰名臣德·维特：君主生命周期内 外交声誉 +1、外交关系上限 +1", "cmd": "flavor_hol.3713", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "尼德兰 NED", "val": "NED"}], "alias": "荷兰 尼德兰 君主buff 外交关系"},
-            {"name": "勃兰登堡合并普鲁士", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "勃兰登堡联统/合并普鲁士公国历史事件", "cmd": "flavor_brapru.3636", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃兰登堡 BRA", "val": "BRA"}], "alias": "勃兰登堡 普鲁士 联统 合并"},
-            {"name": "勃兰登堡陆军改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "勃兰登堡早期陆军军事改革事件", "cmd": "flavor_brapru.3518", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃兰登堡 BRA", "val": "BRA"}], "alias": "勃兰登堡 普鲁士 军事"},
-            {"name": "勃兰登堡非洲贸易公司", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "勃兰登堡/普鲁士海外贸易公司事件", "cmd": "flavor_brapru.3523", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 贸易"},
-            {"name": "普鲁士专制主义", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士专制与中央集权强化事件", "cmd": "flavor_brapru.3525", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 专制"},
-            {"name": "普鲁士陆军改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士核心军事改革 Buff", "cmd": "flavor_brapru.3526", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 陆军 战神"},
-            {"name": "腓特烈大帝开明改革(经典)", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士腓特烈大帝开明专制历史事件", "cmd": "flavor_brapru.3530", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 腓特烈 改革"},
-            {"name": "腓特烈开明改革 (待testevent复核)", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "社区流传科技花费 -25% 君主 Buff (建议先用 testevent 确认当前版本；已确认经典版为 flavor_brapru.3530)", "cmd": "flavor_brapru.7", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 君主buff 科技 省点"},
-            {"name": "沙恩霍斯特与施泰因改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士后期军政现代化大改革", "cmd": "flavor_brapru.3532", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 改革 军事"},
-            {"name": "伊曼努尔·康德", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士启蒙哲人康德，带来科技与学术增益", "cmd": "flavor_brapru.5140", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 康德 哲学 科技"},
-            {"name": "柯尼斯堡大学", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士柯尼斯堡大学建立增益事件", "cmd": "flavor_brapru.3", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 大学"},
-            {"name": "普鲁士星历表", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "天文星历表与科技花费加成事件", "cmd": "flavor_brapru.6", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 天文 科技"},
+            {"name": "勃兰登堡合并普鲁士", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "勃兰登堡联统普鲁士公国历史事件 (原版脚本真 ID，非误传 3636)", "cmd": "flavor_brapru.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃兰登堡 BRA", "val": "BRA"}], "alias": "勃兰登堡 普鲁士 联统 合并 3636"},
+            {"name": "勃兰登堡陆军改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "大选帝侯陆军改革，获永久军事传统/陆军修正 (真 ID，非 3518)", "cmd": "flavor_brapru.2", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃兰登堡 BRA", "val": "BRA"}], "alias": "勃兰登堡 普鲁士 军事 3518"},
+            {"name": "勃兰登堡非洲贸易公司", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "勃兰登堡/普鲁士海外贸易公司事件，获商人与贸易加成 (真 ID，非 3523)", "cmd": "flavor_brapru.3", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 贸易 3523"},
+            {"name": "伊曼努尔·康德", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士启蒙哲人康德，带来科技花费减免与学术增益 (真 ID，非 5140)", "cmd": "flavor_brapru.4", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 康德 哲学 科技 5140"},
+            {"name": "普鲁士专制主义", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士专制与中央集权强化，+20 最大专制度等 (真 ID，非 3525)", "cmd": "flavor_brapru.5", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 专制 3525"},
+            {"name": "普鲁士陆军改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士核心陆军改革，大幅提升步兵与陆军战力 (真 ID，非 3526)", "cmd": "flavor_brapru.6", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 陆军 战神 3526"},
+            {"name": "腓特烈大帝的开明改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "超强君主 Buff：科技花费 -25% 等 (原版脚本真 ID，非误传 3530)", "cmd": "flavor_brapru.7", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 腓特烈 改革 君主buff 科技 省点 3530"},
+            {"name": "沙恩霍斯特与施泰因改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士后期军政现代化大改革，减科技/理念花费 (真 ID，非 3532)", "cmd": "flavor_brapru.8", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 改革 军事 3532"},
+            {"name": "柯尼斯堡大学", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士柯尼斯堡大学建立，获行政/外交/军事点数或思潮增益 (真 ID)", "cmd": "flavor_brapru.11", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 大学"},
+            {"name": "普鲁士星历表", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "普鲁士皇家天文星历表，获科技/革新与威望加成 (真 ID)", "cmd": "flavor_brapru.14", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "普鲁士 PRU", "val": "PRU"}], "alias": "普鲁士 天文 科技"},
+            {"name": "新马克的命运", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "条顿骑士团向勃兰登堡出售新马克 (Neumark) 开局核心历史事件", "cmd": "flavor_brapru.15", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "勃兰登堡 BRA", "val": "BRA"}, {"label": "条顿 TEU", "val": "TEU"}], "alias": "勃兰登堡 条顿 新马克 买地"},
             {"name": "米马尔·希南的伟大建造", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "超强君主 Buff：发展度花费 -10%、建造花费 -10% (配合长生不老封神)", "cmd": "flavor_tur.3374", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "奥斯曼 TUR", "val": "TUR"}], "alias": "奥斯曼 种地 发展度 建筑 君主buff"},
             {"name": "娶一位希腊妻子", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "超强君主 Buff：科技花费 -10%、理念花费 -10% (配合永生极强)", "cmd": "flavor_tur.3377", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "奥斯曼 TUR", "val": "TUR"}], "alias": "奥斯曼 君主buff 科技 理念 省点"},
             {"name": "梅尔希奥·克莱西", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "奥地利君主 Buff：传教力量 +1%、+1 传教士、+15 政府改革进度", "cmd": "flavor_hab.16", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "奥地利 HAB", "val": "HAB"}], "alias": "奥地利 传教 君主buff 改革"},
             {"name": "永久税制的诞生", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "法兰西王室建立永久税制，增强财政与税收能力", "cmd": "flavor_fra.9100", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "法兰西 FRA", "val": "FRA"}], "alias": "法国 法兰西 税收 财政"},
             {"name": "美人心计 (法国宫廷)", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "君主 Buff：敌方间谍察觉 +50%、人情增长 +25%", "cmd": "flavor_fra.105", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "法兰西 FRA", "val": "FRA"}], "alias": "法国 君主buff 人情 间谍"},
-            {"name": "英国内战终结 (光荣收尾)", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "英格兰内战收尾与政体定型历史事件", "cmd": "flavor_eng.9236", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "英格兰 ENG", "val": "ENG"}, {"label": "大不列颠 GBR", "val": "GBR"}], "alias": "英国 英格兰 政体"},
+            {"name": "百年战争终结", "type": "event", "subtype": "ev_euro", "polarity": "neutral", "effect": "End of the Hundred Years War，英格兰退出或决战法兰西的经典开局事件 (英国内战终结请用 english_civil_war.100)", "cmd": "flavor_eng.9104", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "英格兰 ENG", "val": "ENG"}, {"label": "大不列颠 GBR", "val": "GBR"}], "alias": "英国 英格兰 百年战争 法国"},
             {"name": "圣城 (波斯)", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "波斯君主 Buff：传教力量 +2%", "cmd": "flavor_per.50", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "波斯 PER", "val": "PER"}], "alias": "波斯 传教 君主buff"},
             {"name": "波兰-立陶宛联统", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "波兰开局雅盖隆王朝联统立陶宛事件 (或改选强力本地贵族)", "cmd": "flavor_pol.18", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "波兰 POL", "val": "POL"}], "alias": "波兰 立陶宛 雅盖隆 联统"},
             {"name": "胡斯派进军布拉格", "type": "event", "subtype": "ev_euro", "polarity": "neutral", "effect": "波希米亚开局胡斯派事件链起点", "cmd": "flavor_boh.1", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "波希米亚 BOH", "val": "BOH"}], "alias": "波希米亚 胡斯派"},
@@ -1807,7 +1984,7 @@
             {"name": "斯堪的纳维亚宪法", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "丹麦/卡尔马联盟宪政强化事件", "cmd": "flavor_dan.3287", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "丹麦 DAN", "val": "DAN"}], "alias": "丹麦 斯堪的纳维亚 卡尔马"},
             {"name": "丹麦海军大改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "丹麦海军战力与造船强化事件", "cmd": "flavor_dan.3288", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "丹麦 DAN", "val": "DAN"}], "alias": "丹麦 海军"},
             {"name": "克里斯蒂安四世重商改革", "type": "event", "subtype": "ev_euro", "polarity": "pos", "effect": "丹麦贸易效率与重商主义增益事件", "cmd": "flavor_dan.3296", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "丹麦 DAN", "val": "DAN"}], "alias": "丹麦 贸易 重商"},
-            {"name": "大明盛世 (延长黄金时代)", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "统御 DLC 大明专属：延长黄金时代 10 年或获得丰厚三围点数", "cmd": "flavor_mng.41", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 黄金时代 天朝 点数"},
+            {"name": "大报恩寺琉璃塔 (君主Buff)", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "统御 DLC 大明专属：获君主生命周期 Buff（全点数花费 -2.5%、顾问花费 -10%）；延长黄金时代为前置达成后的分支", "cmd": "flavor_mng.41", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 大报恩寺 琉璃塔 君主buff 黄金时代 天朝"},
             {"name": "宦官效劳", "type": "event", "subtype": "ev_asia", "polarity": "neutral", "effect": "中华帝国宦官派系互动与内政事件", "cmd": "11000", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 天朝 宦官"},
             {"name": "黄河贸易", "type": "event", "subtype": "ev_asia", "polarity": "pos", "effect": "天朝内河贸易繁荣与额外金币收益", "cmd": "11008", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 天朝 贸易 赚钱"},
             {"name": "宦官科举高中", "type": "event", "subtype": "ev_asia", "polarity": "neutral", "effect": "天朝宦官与文官朝堂派系事件", "cmd": "11016", "inputType": "optional_tag", "presets": [{"label": "本国", "val": ""}, {"label": "大明 MNG", "val": "MNG"}], "alias": "大明 天朝 科举"},
@@ -2107,15 +2284,83 @@
             ["OAH", "瓦胡", "O'ahu", "americas"], ["KAA", "考艾", "Kaua'i", "americas"], ["TOG", "汤加", "Tonga", "americas"], ["SAM", "萨摩亚", "Samoa", "americas"],
             ["VIT", "斐济", "Viti", "americas"], ["VIL", "维提岛", "Viti Levu", "americas"], ["VNL", "瓦努阿岛", "Vanua Levu", "americas"], ["LAI", "劳群岛", "Lau", "americas"]
         ];
+        const COUNTRY_SLANG = {
+            TUR: ['土鸡', '绿鸡', '奥斯曼帝国', 'asm', 'tuji'],
+            FRA: ['法妖', '法爷', '法国', '蓝妖', 'fg', 'fayao'],
+            MNG: ['明朝', '明帝国', '天朝', 'dm', 'daming'],
+            QNG: ['清朝', '满清', 'dq', 'daqing'],
+            MCH: ['女真', '满洲', 'mz', 'manzhou'],
+            RUS: ['毛子', '俄国', '沙俄', 'els', 'maozi'],
+            MOS: ['毛子', '莫斯科大公国', 'msk'],
+            ENG: ['带英', '英国', '牛牛', 'yg', 'ygl', 'daiying'],
+            GBR: ['带英', '英国', '不列颠', 'dbld', 'yingguo'],
+            HAB: ['奥皇', '白妖', '哈布斯堡', 'adl', 'aohuang'],
+            HLR: ['神罗', '神圣罗马', 'hre', 'sl'],
+            PRU: ['普妖', '普鲁士王国', 'pls', 'puyao'],
+            BRA: ['勃兰登堡', '老勃', 'bldb', 'blb'],
+            BUR: ['大勃', '勃艮第', 'bgd', 'dabo'],
+            NED: ['荷兰', '低地', 'ndl', 'helan'],
+            CAS: ['卡卡', '卡斯蒂利亚', 'ksdly', 'kaka'],
+            SPA: ['板鸭', '西板鸭', 'xby', 'banya'],
+            ARA: ['阿拉贡', 'alg'],
+            POR: ['葡萄', '牙牙', 'pty', 'putao'],
+            POL: ['大波波', '波波', 'bl', 'bobo'],
+            PLC: ['波立', '波立联', 'blf', 'boli'],
+            BYZ: ['拜拜', '紫凤凰', '东罗', '东罗马', 'bzt', 'zifenghuang'],
+            MAM: ['麻木', '马穆鲁克', 'mmlk', 'mamu'],
+            JAP: ['幕府', '鬼子', '东瀛', 'rb', 'riben'],
+            ASK: ['足利幕府', '幕府', 'zl'],
+            ODA: ['织田信长', '信长', 'zt'],
+            KOR: ['棒子', '高丽', 'cx', 'chaoxian'],
+            SWE: ['瑞妖', '瑞典', 'rd', 'ruiyao'],
+            DAN: ['丹麦', '卡尔马', 'dm2'],
+            BOH: ['波西米亚', '波希米亚', '红白', 'bxmy'],
+            VEN: ['威尼斯', '威妖', 'wns'],
+            PAP: ['教皇', '教宗', 'jhg'],
+            ITA: ['意呆', '意大利', 'ydl'],
+            ROM: ['罗马', '大罗马', 'lm'],
+            MUG: ['鸡爪', '莫卧儿', 'mwe', 'jizhua'],
+            TIM: ['帖木儿', '帖爷', 'tme'],
+            PER: ['波斯', '伊朗', 'bs'],
+            OIR: ['瓦剌', '蒙古', 'wl'],
+            YUA: ['大元', '元朝', 'dy'],
+            USA: ['美国', '美帝', 'mg', 'meiguo'],
+            AZT: ['阿兹特克', '阿兹', 'aztk'],
+            INC: ['印加', 'yj']
+        };
+        const PROV_SLANG = {
+            '151': ['君堡', '伊斯坦布尔', '君士坦丁', 'jstd', 'junbao'],
+            '118': ['罗马城', '教廷', 'lm', 'luoma'],
+            '183': ['巴黎', 'bl', 'bali'],
+            '236': ['伦敦', 'ld', 'lundun'],
+            '134': ['维也纳', 'wyn'],
+            '50': ['柏林', 'bolin'],
+            '1816': ['顺天', '京师', 'bj', 'beijing'],
+            '1821': ['应天', '金陵', 'nj', 'nanjing'],
+            '667': ['广州', 'gz', 'guangzhou'],
+            '1020': ['京都', '平安京', 'jd', 'kyoto'],
+            '1028': ['江户', '东京', 'jh', 'edo'],
+            '223': ['阿尔罕布拉', '阿宫', 'glnd'],
+            '126': ['马耳他要塞', 'met'],
+            '379': ['圣城', 'ylsl'],
+            '385': ['天房', 'mj'],
+            '73': ['奥地利金矿', 'tle'],
+            '1766': ['塞尔维亚金矿', 'ksw'],
+            '2754': ['西班牙金矿', 'lmc'],
+            '795': ['波托西银矿', 'btx'],
+            '2315': ['苏伊士运河', 'sys'],
+            '835': ['巴拿马运河', 'bnm']
+        };
         const COUNTRY_TAGS = COUNTRY_TAGS_RAW.map(([tag, cn, en, rc]) => {
             const region = REGION_LABELS[rc] || rc;
             const isHot = HOT_COUNTRY_SET.has(tag);
+            const slang = COUNTRY_SLANG[tag] || [];
             return {
-                tag, cn, en, rc, region, isHot,
+                tag, cn, en, rc, region, isHot, slang,
                 tagLower: tag.toLowerCase(),
                 cnLower: cn.toLowerCase(),
                 enLower: en.toLowerCase(),
-                searchStr: `${tag} ${cn} ${en} ${region}`.toLowerCase()
+                searchStr: `${tag} ${cn} ${en} ${region} ${slang.join(' ')}`.toLowerCase()
             };
         });
 
@@ -2148,11 +2393,12 @@
         ];
         const HOT_PROVINCES = HOT_PROVINCES_RAW.map(([id, cn, en, cat, note]) => {
             const catLabel = PROV_CAT_LABELS[cat] || cat;
+            const slang = PROV_SLANG[id] || [];
             return {
-                id, cn, en, cat, catLabel, note,
+                id, cn, en, cat, catLabel, note, slang,
                 cnLower: cn.toLowerCase(),
                 enLower: en.toLowerCase(),
-                searchStr: `${id} ${cn} ${en} ${catLabel} ${note}`.toLowerCase()
+                searchStr: `${id} ${cn} ${en} ${catLabel} ${note} ${slang.join(' ')}`.toLowerCase()
             };
         });
         const PROV_NAME_MAP = Object.create(null);
@@ -2226,7 +2472,7 @@
                     { cmd: "add_trait immortal_personality", note: "先给现任君主赋予长生不老（保证君主 Buff 长期生效）" },
                     { cmd: "event flavor_tur.3374", note: "米马尔·希南：发展度花费 -10%、建造花费 -10%", taggable: true },
                     { cmd: "event flavor_tur.3377", note: "希腊妻子：科技花费 -10%、理念花费 -10%", taggable: true },
-                    { cmd: "event flavor_brapru.3530", note: "腓特烈大帝开明改革（Wiki 已确认事件 ID）", taggable: true },
+                    { cmd: "event flavor_brapru.7", note: "腓特烈大帝开明改革：君主科技花费 -25%（原版脚本真 ID）", taggable: true },
                     { cmd: "event flavor_hol.3713", note: "德·维特：外交声誉 +1、外交关系 +1", taggable: true },
                     { cmd: "event cultural_event.5", note: "最后的骑士比武：陆军士气 +10%、陆军传统与威望", taggable: true }
                 ]
@@ -2234,14 +2480,14 @@
             {
                 id: "celestial_empire",
                 name: "天朝大明/大清天命稳局",
-                desc: "适合中华皇帝开局稳天命、清腐败，并触发传国玉玺、科举大考与大明盛世延长黄金时代。",
+                desc: "适合中华皇帝开局稳天命、清腐败，并触发传国玉玺、科举大考与大报恩寺琉璃塔君主 Buff。",
                 steps: [
                     { cmd: "mandate 100", note: "中华天命拉满至 100", taggable: true },
                     { cmd: "stability 3", note: "稳定度拉满 +3", taggable: true },
                     { cmd: "corrupt 0", note: "腐败度清零", taggable: true },
                     { cmd: "event 11102", note: "传国玉玺：提升正统/天命与威望", taggable: true },
                     { cmd: "event 11100", note: "科举大考：获取行政点数或贤能", taggable: true },
-                    { cmd: "event flavor_mng.41", note: "大明盛世：延长黄金时代 10 年或获丰厚三围点数（统御 DLC）", taggable: true }
+                    { cmd: "event flavor_mng.41", note: "大报恩寺琉璃塔：君主全点数花费 -2.5%、顾问花费 -10%（统御 DLC）", taggable: true }
                 ]
             },
             {
@@ -2475,6 +2721,28 @@
         let customCombos = Array.isArray(rawCombos)
             ? rawCombos.map((x, idx) => normalizeCustomCombo(x, idx)).filter(Boolean).slice(0, MAX_CUSTOM_COMBOS)
             : [];
+
+        const UNSAFE_OBJ_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+        function sanitizeUsageMap(raw) {
+            const safe = Object.create(null);
+            if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return safe;
+            Object.keys(raw).slice(0, 600).forEach((k) => {
+                const key = String(k || '').slice(0, 120);
+                if (!key || UNSAFE_OBJ_KEYS.has(key)) return;
+                const v = raw[k];
+                if (v && typeof v === 'object' && Number.isFinite(Number(v.count)) && Number(v.count) > 0) {
+                    const last = Number(v.last);
+                    safe[key] = {
+                        count: Math.min(9999, Math.floor(Number(v.count))),
+                        last: Number.isFinite(last) && last > 0 ? last : 0
+                    };
+                }
+            });
+            return safe;
+        }
+        let usageStats = sanitizeUsageMap(loadStorage(STORAGE_KEYS.usage, null));
+        let currentSortMode = loadStorage(STORAGE_KEYS.sortMode, 'default');
+        if (!['default', 'smart', 'fav'].includes(currentSortMode)) currentSortMode = 'default';
 
         let globalTag = '';
         let globalProv = '';
@@ -2842,7 +3110,9 @@
             historyList.replaceChildren(frag);
         }
 
-        function pushHistory(cmd, explicitNote = '') {
+        let onHistoryPushHook = null;
+
+        function pushHistory(cmd, explicitNote = '', opts = {}) {
             const clean = sanitizeArg(cmd).slice(0, 160);
             if (!clean) return;
             const prev = copyHistory.find((x) => x.cmd === clean);
@@ -2851,15 +3121,21 @@
             copyHistory = [{ cmd: clean, note: resolvedNote }, ...copyHistory.filter((x) => x.cmd !== clean)].slice(0, 12);
             saveStorage(STORAGE_KEYS.history, copyHistory);
             renderHistory();
+            if (typeof onHistoryPushHook === 'function') {
+                onHistoryPushHook(clean, opts || {});
+            }
         }
 
-        async function handleCopyButton(text, btn, explicitNote = '') {
+        async function handleCopyButton(text, btn, explicitNote = '', opts = {}) {
             const svg = btn.querySelector('svg');
             const textSpan = btn.querySelector('.btn-text');
+            if (textSpan && !btn.dataset.origLabel) {
+                btn.dataset.origLabel = textSpan.textContent || '复制代码';
+            }
             if (btnTimers.has(btn)) clearTimeout(btnTimers.get(btn));
             try {
                 await copyText(text);
-                pushHistory(text, explicitNote);
+                pushHistory(text, explicitNote, opts);
                 btn.classList.remove('is-error');
                 btn.classList.add('is-copied');
                 setIcon(svg, '#i-check');
@@ -2874,7 +3150,7 @@
             const t = setTimeout(() => {
                 btn.classList.remove('is-copied', 'is-error');
                 setIcon(svg, '#i-copy');
-                if (textSpan) textSpan.textContent = '复制代码';
+                if (textSpan) textSpan.textContent = btn.dataset.origLabel || '复制代码';
                 btnTimers.delete(btn);
             }, 1400);
             btnTimers.set(btn, t);
@@ -2893,7 +3169,7 @@
             if ((item.inputType === 'tag' || item.inputType === 'optional_tag') && globalTag) {
                 return { val: globalTag, isGlobal: true };
             }
-            if ((item.inputType === 'province' || item.inputType === 'optional_prov' || item.inputType === 'embrace_pair') && globalProv) {
+            if ((item.inputType === 'province' || item.inputType === 'optional_prov' || item.inputType === 'colonize_target' || item.inputType === 'embrace_pair') && globalProv) {
                 return { val: globalProv, isGlobal: true };
             }
             if (item.inputType === 'prov_pair' && globalProv && item.pairDefault) {
@@ -2943,7 +3219,7 @@
                     item.linkBadge.textContent = isProvVal ? `联动省: ${val}` : `联动国: ${val}`;
                     item.linkBadge.classList.toggle('is-prov', isProvVal);
                 } else {
-                    const isProvType = ['province', 'optional_prov', 'prov_pair', 'embrace_pair', 'cot_pair'].includes(item.inputType);
+                    const isProvType = ['province', 'optional_prov', 'colonize_target', 'prov_pair', 'embrace_pair', 'cot_pair'].includes(item.inputType);
                     item.linkBadge.textContent = isProvType ? `联动省: ${val}` : `联动: ${val}`;
                     item.linkBadge.classList.toggle('is-prov', isProvType);
                 }
@@ -2978,10 +3254,16 @@
             }
             if (!val) return '';
             if (item.inputType === 'number') {
-                if (!/^-?\d+(\.\d+)?$/.test(val)) {
-                    return `「${item.name}」的参数应为数字 (如 100 或 -10)`;
+                const numRe = item.allowOptTag
+                    ? /^(-?\d+(?:\.\d+)?)(?:\s+([a-zA-Z0-9_]{2,6}))?$/
+                    : /^(-?\d+(?:\.\d+)?)$/;
+                const m = val.match(numRe);
+                if (!m) {
+                    return item.allowOptTag
+                        ? `「${item.name}」格式应为“数值”或“数值 国家Tag” (如 100 或 100 TUR)`
+                        : `「${item.name}」的参数应为数字 (如 100 或 -10)`;
                 }
-                const num = Number(val);
+                const num = Number(m[1]);
                 if (item.minVal !== null && num < item.minVal) {
                     return `「${item.name}」的参数不能小于 ${item.minVal}`;
                 }
@@ -2990,22 +3272,33 @@
                 }
             }
             if (item.inputType === 'tag' || item.inputType === 'optional_tag') {
-                const re = item.allowExtraArgs ? /^[a-zA-Z0-9_]{2,6}(\s+[a-zA-Z0-9_]{2,6})?$/ : /^[a-zA-Z0-9_]{2,6}$/;
+                const allowTwo = item.allowExtraArgs || item.allowOptTag;
+                const re = allowTwo ? /^[a-zA-Z0-9_]{2,6}(\s+[a-zA-Z0-9_]{2,6})?$/ : /^[a-zA-Z0-9_]{2,6}$/;
                 if (!re.test(val)) {
-                    return item.allowExtraArgs
-                        ? `「${item.name}」格式应为“国家Tag”或“来源Tag 目标Tag”`
+                    return allowTwo
+                        ? `「${item.name}」格式应为“国家Tag”或“目标Tag [可选国家Tag]”`
                         : `「${item.name}」的国家代码格式无效 (应为 3 位字母/数字，如 FRA)`;
                 }
             }
             if (item.inputType === 'optional_prov' && !/^\d+$/.test(val)) {
                 return `「${item.name}」需要填写纯数字省份 ID (如 151)`;
             }
-            if (item.inputType === 'province' || item.inputType === 'embrace_pair') {
-                const re = item.allowExtraArgs ? /^[a-zA-Z0-9_]+(\s+[a-zA-Z0-9_-]+)*$/ : /^\d+$/;
+            if (item.inputType === 'colonize_target') {
+                if (!/^(\d+|colonial_[a-z_]+)$/i.test(val)) {
+                    return `「${item.name}」仅支持数字省份 ID (如 852) 或殖民大区代码 (如 colonial_canada)`;
+                }
+            }
+            if (item.inputType === 'province') {
+                const re = item.allowOptTag ? /^\d+(\s+[a-zA-Z0-9_]{2,6})?$/ : /^\d+$/;
                 if (!re.test(val)) {
-                    return item.allowExtraArgs
-                        ? `「${item.name}」参数格式无效 (如 151 或 colonial_canada)`
+                    return item.allowOptTag
+                        ? `「${item.name}」格式应为“省份ID”或“省份ID 国家Tag” (如 151 或 151 TUR)`
                         : `「${item.name}」的省份 ID 应为纯数字 (如 151)`;
+                }
+            }
+            if (item.inputType === 'embrace_pair') {
+                if (!/^\d+(\s+[a-zA-Z0-9_-]+)?$/.test(val)) {
+                    return `「${item.name}」格式应为“省份ID [可选思潮名]” (如 151 或 151 renaissance)`;
                 }
             }
             if (item.inputType === 'prov_pair' && !/^\d+\s+-?\d+(\.\d+)?$/.test(val)) {
@@ -3083,7 +3376,10 @@
                     placeholder = '必填：国家代码 (如 FRA，支持全局联动)';
                 } else if (it === 'province') {
                     inputRequired = true;
-                    placeholder = trait.allowExtraArgs ? '必填：省份ID (可追加思潮名)' : '必填：省份ID (如 151，支持全局联动)';
+                    placeholder = trait.allowOptTag ? '必填：省份ID [可选Tag] (如 151，支持全局联动)' : '必填：省份ID (如 151，支持全局联动)';
+                } else if (it === 'colonize_target') {
+                    inputRequired = true;
+                    placeholder = '必填：省份ID 或 殖民大区代码 (如 852 或点胶囊)';
                 } else if (it === 'optional_tag') {
                     placeholder = '可选：国家代码 (支持全局联动)';
                 } else if (it === 'optional_prov') {
@@ -3207,9 +3503,17 @@
             const copyHint = document.createElement('span');
             copyHint.className = 'term-copy-hint';
             copyHint.textContent = '点击复制';
+            const usageBadge = document.createElement('span');
+            usageBadge.className = 'usage-badge';
+            const uRec = usageStats[cardKey];
+            if (uRec && uRec.count > 0) {
+                usageBadge.textContent = `×${uRec.count}`;
+                usageBadge.title = `你已使用过 ${uRec.count} 次`;
+                if (currentSortMode === 'smart') usageBadge.classList.add('is-show');
+            }
             const linkBadge = document.createElement('span');
             linkBadge.className = 'global-link-badge';
-            termMeta.append(copyHint, linkBadge);
+            termMeta.append(copyHint, usageBadge, linkBadge);
             termBar.append(dotsWrap, termMeta);
 
             const preview = document.createElement('code');
@@ -3304,6 +3608,7 @@
                 cmdHead,
                 inputType: trait.inputType || 'none',
                 allowExtraArgs: Boolean(trait.allowExtraArgs),
+                allowOptTag: Boolean(trait.allowOptTag),
                 pairDefault: trait.pairDefault || '',
                 minVal: typeof trait.minVal === 'number' ? trait.minVal : null,
                 maxVal: typeof trait.maxVal === 'number' ? trait.maxVal : null,
@@ -3319,10 +3624,12 @@
                 toggleBadge,
                 preview,
                 previewNodes: { before: beforeNode, arg: argSpan, after: afterNode },
+                usageBadge,
                 linkBadge,
                 presetChips,
                 favBtn,
                 copyBtn,
+                defaultOrder: 0,
                 visible: true
             };
             updatePreview(item);
@@ -3534,15 +3841,18 @@
                 updateGlobalFieldStyles();
                 updateEventRunnerPreview();
                 renderComboDock();
+                renderContextSmartBar();
+                if (currentSearch) renderSmartIntentBar(searchInput.value);
                 for (let i = 0; i < cards.length; i++) {
                     const item = cards[i];
-                    if (['tag', 'optional_tag', 'province', 'optional_prov', 'prov_pair', 'embrace_pair', 'cot_pair'].includes(item.inputType) || item.isReligion) {
+                    if (['tag', 'optional_tag', 'province', 'optional_prov', 'colonize_target', 'prov_pair', 'embrace_pair', 'cot_pair'].includes(item.inputType) || item.isReligion) {
                         updatePreview(item);
                     }
                 }
             }
 
             const catSubfilterBar = document.getElementById('catSubfilterBar');
+            const noResultTitle = document.getElementById('noResultTitle');
             const noResultDesc = document.getElementById('noResultDesc');
             const noResultActions = document.getElementById('noResultActions');
             const CAT_SUBFILTERS = {
@@ -3729,7 +4039,9 @@
                 }
                 clearKbdFocus();
                 noResult.classList.toggle('is-visible', visibleCount === 0);
+                noResult.classList.remove('is-smart-active');
                 if (visibleCount === 0) {
+                    noResultTitle.textContent = '未发现匹配指令';
                     const actionFrag = document.createDocumentFragment();
                     if (terms.length > 0 && currentFilter !== 'all') {
                         let allMatches = 0;
@@ -3760,6 +4072,7 @@
                         searchInput.value = '';
                         currentSearch = '';
                         clearSearchBtn.classList.remove('is-visible');
+                        renderSmartIntentBar('');
                         currentEventSubfilter = 'all';
                         subfilterBtns.forEach((b) => b.classList.toggle('active', b.dataset.subfilter === 'all'));
                         switchMainFilter('all');
@@ -3777,17 +4090,96 @@
                 );
             }
 
+            const sortPills = document.getElementById('sortPills');
+            const sortPillBtns = Array.from(sortPills.querySelectorAll('.sort-pill-btn'));
+
+            function applyCardSort(persist = false) {
+                sortPillBtns.forEach((b) => {
+                    const active = b.dataset.sort === currentSortMode;
+                    b.classList.toggle('active', active);
+                    b.setAttribute('aria-pressed', String(active));
+                });
+                if (persist) saveStorage(STORAGE_KEYS.sortMode, currentSortMode);
+
+                const sorted = [...cards];
+                if (currentSortMode === 'smart') {
+                    sorted.sort((a, b) => {
+                        const ua = usageStats[a.key] ? usageStats[a.key].count : 0;
+                        const ub = usageStats[b.key] ? usageStats[b.key].count : 0;
+                        if (ub !== ua) return ub - ua;
+                        const la = usageStats[a.key] ? usageStats[a.key].last : 0;
+                        const lb = usageStats[b.key] ? usageStats[b.key].last : 0;
+                        if (lb !== la) return lb - la;
+                        return a.defaultOrder - b.defaultOrder;
+                    });
+                } else if (currentSortMode === 'fav') {
+                    sorted.sort((a, b) => {
+                        const fa = favSet.has(a.key) ? 1 : 0;
+                        const fb = favSet.has(b.key) ? 1 : 0;
+                        if (fb !== fa) return fb - fa;
+                        return a.defaultOrder - b.defaultOrder;
+                    });
+                } else {
+                    sorted.sort((a, b) => a.defaultOrder - b.defaultOrder);
+                }
+
+                cards = sorted;
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < cards.length; i++) {
+                    const item = cards[i];
+                    const uRec = usageStats[item.key];
+                    const hasCount = uRec && uRec.count > 0;
+                    if (item.usageBadge) {
+                        if (hasCount) {
+                            item.usageBadge.textContent = `×${uRec.count}`;
+                            item.usageBadge.title = `你已使用过 ${uRec.count} 次`;
+                        }
+                        item.usageBadge.classList.toggle('is-show', Boolean(hasCount && currentSortMode === 'smart'));
+                    }
+                    frag.appendChild(item.el);
+                }
+                grid.appendChild(frag);
+            }
+
+            function recordCardUsage(cardKey) {
+                if (!cardKey) return;
+                const prev = usageStats[cardKey] && typeof usageStats[cardKey] === 'object'
+                    ? usageStats[cardKey]
+                    : { count: 0, last: 0 };
+                usageStats[cardKey] = { count: Math.min(9999, (Number(prev.count) || 0) + 1), last: Date.now() };
+                saveStorage(STORAGE_KEYS.usage, usageStats);
+                const item = cards.find((c) => c.key === cardKey);
+                if (item && item.usageBadge) {
+                    item.usageBadge.textContent = `×${usageStats[cardKey].count}`;
+                    item.usageBadge.title = `你已使用过 ${usageStats[cardKey].count} 次`;
+                    if (currentSortMode === 'smart') item.usageBadge.classList.add('is-show');
+                }
+            }
+
+            sortPills.addEventListener('click', (e) => {
+                const btn = e.target.closest('.sort-pill-btn');
+                if (!btn) return;
+                const next = btn.dataset.sort;
+                if (next === currentSortMode) return;
+                currentSortMode = next;
+                applyCardSort(true);
+                const labels = { default: '默认顺序', smart: '常用优先（按使用频次智能学习）', fav: '收藏优先' };
+                showToast(`已切换排序：${labels[next]}`);
+            });
+
             function rebuildGrid() {
                 rebuildCommandIndex();
                 const allData = [...customItems, ...BUILTIN_DATA];
                 const frag = document.createDocumentFragment();
-                cards = allData.map((trait) => {
+                cards = allData.map((trait, idx) => {
                     const item = buildCard(trait);
+                    item.defaultOrder = idx;
                     cardMap.set(item.el, item);
                     frag.appendChild(item.el);
                     return item;
                 });
                 grid.replaceChildren(frag);
+                applyCardSort(false);
                 updateFavBadge();
                 updateGlobalFieldStyles();
                 updateDisplay();
@@ -4130,19 +4522,18 @@
                 setTimeout(() => {
                     globalTagDropdown.classList.remove('is-open');
                     const raw = globalTagInput.value.trim();
-                    if (!raw) return;
-                    if (!/^[a-zA-Z0-9_]{2,6}$/.test(raw)) {
-                        if (tagAcItems.length > 0) {
-                            selectGlobalTagQuick(tagAcItems[0].tag);
-                        } else {
-                            globalTagInput.value = globalTag;
-                        }
-                    } else {
+                    if (!raw) {
+                        tagAcItems = [];
+                        return;
+                    }
+                    if (/^[a-zA-Z0-9_]{2,6}$/.test(raw)) {
                         const upper = raw.toUpperCase();
                         globalTagInput.value = upper;
                         globalTag = upper;
                         recordRecentTag(upper);
                         refreshGlobalLinkedPreviews();
+                    } else {
+                        globalTagInput.value = globalTag;
                     }
                 }, 120);
             });
@@ -4210,17 +4601,16 @@
                 setTimeout(() => {
                     globalProvDropdown.classList.remove('is-open');
                     const raw = globalProvInput.value.trim();
-                    if (!raw) return;
-                    if (!/^\d{1,6}$/.test(raw)) {
-                        if (provAcItems.length > 0) {
-                            selectGlobalProvQuick(provAcItems[0].id);
-                        } else {
-                            globalProvInput.value = globalProv;
-                        }
-                    } else {
+                    if (!raw) {
+                        provAcItems = [];
+                        return;
+                    }
+                    if (/^\d{1,6}$/.test(raw)) {
                         globalProv = raw;
                         recordRecentProv(raw);
                         refreshGlobalLinkedPreviews();
+                    } else {
+                        globalProvInput.value = globalProv;
                     }
                 }, 120);
             });
@@ -4251,6 +4641,7 @@
                 globalProvInput.value = '';
                 globalTag = '';
                 globalProv = '';
+                contextBarHiddenForKey = '';
                 refreshGlobalLinkedPreviews();
                 renderRecentTargets();
                 showToast('已清空全局目标参数');
@@ -4268,7 +4659,8 @@
                 searchTimer = setTimeout(() => {
                     currentSearch = raw.trim().toLowerCase();
                     updateDisplay();
-                    if (currentSearch) moveKbdFocus(0);
+                    renderSmartIntentBar(raw);
+                    if (currentSearch && getVisibleCardItems().length > 0) moveKbdFocus(0);
                 }, 90);
             });
             searchInput.addEventListener('keydown', (e) => {
@@ -4280,6 +4672,12 @@
                     moveKbdFocus(kbdFocusIndex <= 0 ? getVisibleCardItems().length - 1 : kbdFocusIndex - 1);
                 } else if (e.key === 'Enter') {
                     const vis = getVisibleCardItems();
+                    // If Shift+Enter OR zero card matches (natural language intent), trigger primary smart intent directly
+                    if (primarySmartAction && (e.shiftKey || vis.length === 0)) {
+                        e.preventDefault();
+                        primarySmartAction();
+                        return;
+                    }
                     if (!vis.length) return;
                     e.preventDefault();
                     const target = vis[kbdFocusIndex >= 0 && kbdFocusIndex < vis.length ? kbdFocusIndex : 0];
@@ -4302,6 +4700,7 @@
                 searchInput.value = '';
                 currentSearch = '';
                 clearSearchBtn.classList.remove('is-visible');
+                renderSmartIntentBar('');
                 updateDisplay();
                 searchInput.focus();
             });
@@ -4499,7 +4898,7 @@
                 if (val) {
                     if (item.inputType === 'tag' || item.inputType === 'optional_tag') {
                         recordRecentTag(val.split(' ')[0]);
-                    } else if (['province', 'optional_prov', 'prov_pair', 'embrace_pair'].includes(item.inputType)) {
+                    } else if (['province', 'optional_prov', 'colonize_target', 'prov_pair', 'embrace_pair'].includes(item.inputType)) {
                         const pToken = val.split(' ')[0];
                         if (/^\d+$/.test(pToken)) recordRecentProv(pToken);
                     } else if (item.inputType === 'cot_pair') {
@@ -4510,14 +4909,9 @@
                         else recordRecentTag(val);
                     }
                 }
-                if (!item.isCustom && TOGGLE_CMD_SET.has(item.cmdHead)) {
-                    if (activeToggleCmds.has(item.cmdHead)) activeToggleCmds.delete(item.cmdHead);
-                    else activeToggleCmds.add(item.cmdHead);
-                    syncToggleBadges(item.cmdHead);
-                }
                 item.termBox.classList.add('is-flash');
                 setTimeout(() => item.termBox.classList.remove('is-flash'), 420);
-                handleCopyButton(item.preview.textContent, item.copyBtn, formatItemNote(item, val));
+                handleCopyButton(item.preview.textContent, item.copyBtn, formatItemNote(item, val), { cardKey: item.key });
                 return true;
             }
 
@@ -4648,6 +5042,970 @@
                 openComboEditorMode(true, seed, false);
                 openModal('comboModalOverlay', openComboModalBtn);
             });
+
+
+            // === Active Toggle Guard (Anti-Forget Tracker for yesman/fow/ti/fast_colonize) ===
+            const toggleGuardFab = document.getElementById('toggleGuardFab');
+            const toggleGuardCount = document.getElementById('toggleGuardCount');
+            const toggleGuardPanel = document.getElementById('toggleGuardPanel');
+            const toggleGuardList = document.getElementById('toggleGuardList');
+
+            function closeToggleGuard() {
+                if (!toggleGuardPanel.classList.contains('is-open')) return;
+                toggleGuardPanel.classList.remove('is-open');
+                toggleGuardFab.setAttribute('aria-expanded', 'false');
+            }
+
+            function renderToggleGuard() {
+                const list = Array.from(activeToggleCmds);
+                toggleGuardCount.textContent = `(${list.length})`;
+                toggleGuardFab.classList.toggle('is-visible', list.length > 0);
+                if (list.length === 0) {
+                    closeToggleGuard();
+                    toggleGuardList.replaceChildren();
+                    return;
+                }
+                const frag = document.createDocumentFragment();
+                list.forEach((cmd) => {
+                    const row = document.createElement('div');
+                    row.className = 'toggle-guard-row';
+                    const info = document.createElement('div');
+                    info.className = 'toggle-guard-info';
+                    const code = document.createElement('div');
+                    code.className = 'toggle-guard-cmd';
+                    code.textContent = cmd;
+                    const sub = document.createElement('div');
+                    sub.className = 'toggle-guard-sub';
+                    sub.textContent = TOGGLE_DESC_MAP[cmd] || '控制台开关指令';
+                    info.append(code, sub);
+
+                    const offBtn = document.createElement('button');
+                    offBtn.type = 'button';
+                    offBtn.className = 'tool-btn is-accent';
+                    offBtn.style.cssText = 'padding:0.28rem 0.62rem;font-size:11.5px;flex-shrink:0;';
+                    offBtn.dataset.turnOffToggle = cmd;
+                    offBtn.textContent = '复制关闭';
+                    row.append(info, offBtn);
+                    frag.appendChild(row);
+                });
+                toggleGuardList.replaceChildren(frag);
+            }
+
+            toggleGuardFab.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeHistory();
+                const open = toggleGuardPanel.classList.toggle('is-open');
+                toggleGuardFab.setAttribute('aria-expanded', String(open));
+            });
+            document.getElementById('resetToggleGuardBtn').addEventListener('click', () => {
+                const prev = Array.from(activeToggleCmds);
+                activeToggleCmds.clear();
+                prev.forEach(syncToggleBadges);
+                renderToggleGuard();
+                showToast('已重置全部开关追踪状态');
+            });
+            toggleGuardList.addEventListener('click', async (e) => {
+                const btn = e.target.closest('[data-turn-off-toggle]');
+                if (!btn) return;
+                const cmd = btn.dataset.turnOffToggle;
+                try {
+                    await copyText(cmd);
+                    pushHistory(cmd, `关闭开关：${TOGGLE_DESC_MAP[cmd] || cmd}`, { trackToggle: false, trackUsage: false });
+                    activeToggleCmds.delete(cmd);
+                    syncToggleBadges(cmd);
+                    renderToggleGuard();
+                    showToast(`已复制「${cmd}」，粘贴回控制台即可关闭`);
+                } catch (_) {
+                    showToast('复制失败', true);
+                }
+            });
+            document.addEventListener('click', (e) => {
+                if (toggleGuardPanel.classList.contains('is-open') && !toggleGuardPanel.contains(e.target) && !toggleGuardFab.contains(e.target)) {
+                    closeToggleGuard();
+                }
+            });
+
+
+            function resolveCardKeyFromCmd(cleanCmd) {
+                const tokens = cleanCmd.split(' ');
+                const head = (tokens[0] || '').toLowerCase();
+                for (let i = 0; i < customItems.length; i++) {
+                    const lc = customItems[i].cmd.toLowerCase();
+                    if (cleanCmd.toLowerCase() === lc || cleanCmd.toLowerCase().startsWith(`${lc} `)) {
+                        return customItems[i].id;
+                    }
+                }
+                if ((head === 'event' || head === 'testevent') && tokens[1]) {
+                    const ev = cmdIndex.byEventId.get(tokens[1].toLowerCase());
+                    if (ev) return getCardKey(ev);
+                } else if (head === 'add_trait' && tokens[1]) {
+                    const tr = cmdIndex.byMonarchTrait.get(tokens[1].toLowerCase());
+                    if (tr) return getCardKey(tr);
+                } else if (head === 'set_leader_trait' && tokens[1]) {
+                    const tr = cmdIndex.byLeaderTrait.get(tokens[1].toLowerCase());
+                    if (tr) return getCardKey(tr);
+                } else if (head === 'change_religion' && tokens[1]) {
+                    const relTok = tokens.length === 2 ? tokens[1] : tokens[2];
+                    const rel = relTok ? cmdIndex.byReligion.get(relTok.toLowerCase()) : null;
+                    if (rel) return getCardKey(rel);
+                } else {
+                    const base = cmdIndex.byBaseCmd.get(head);
+                    if (base) return getCardKey(base);
+                }
+                return '';
+            }
+
+            onHistoryPushHook = (cleanCmd, opts) => {
+                const head = (cleanCmd.split(' ')[0] || '').toLowerCase();
+                if (opts.trackToggle !== false && TOGGLE_CMD_SET.has(head)) {
+                    if (activeToggleCmds.has(head)) activeToggleCmds.delete(head);
+                    else activeToggleCmds.add(head);
+                    syncToggleBadges(head);
+                    renderToggleGuard();
+                }
+                if (opts.trackUsage !== false) {
+                    const key = opts.cardKey || resolveCardKeyFromCmd(cleanCmd);
+                    if (key) recordCardUsage(key);
+                }
+            };
+
+            // === Context-Aware Smart Recommendations Bar ===
+            const contextSmartBar = document.getElementById('contextSmartBar');
+            const COUNTRY_FAMILY_MAP = {
+                PRU: ['PRU', 'BRA'], BRA: ['BRA', 'PRU'],
+                SPA: ['SPA', 'CAS', 'ARA'], CAS: ['CAS', 'SPA'],
+                GBR: ['GBR', 'ENG'], ENG: ['ENG', 'GBR'],
+                RUS: ['RUS', 'MOS'], MOS: ['MOS', 'RUS'],
+                QNG: ['QNG', 'MCH', 'MNG'], MCH: ['MCH', 'QNG'],
+                NED: ['NED', 'BUR'], BUR: ['BUR', 'NED'],
+                JAP: ['JAP', 'ASK', 'ODA'], ASK: ['ASK', 'JAP'], ODA: ['ODA', 'JAP'],
+                PLC: ['PLC', 'POL'], POL: ['POL', 'PLC']
+            };
+            let contextBarHiddenForKey = '';
+
+            function renderContextSmartBar() {
+                const activeTag = globalLinkEnabled ? globalTag : '';
+                const activeProv = globalLinkEnabled ? globalProv : '';
+                const ctxKey = `${activeTag}|${activeProv}`;
+                if ((!activeTag && !activeProv) || contextBarHiddenForKey === ctxKey) {
+                    contextSmartBar.classList.remove('is-visible');
+                    contextSmartBar.replaceChildren();
+                    return;
+                }
+
+                const chips = [];
+                if (activeTag) {
+                    const cn = COUNTRY_TAG_MAP[activeTag] || describeDynamicTag(activeTag) || activeTag;
+                    const fam = new Set(COUNTRY_FAMILY_MAP[activeTag] || [activeTag]);
+                    // Auto-discover country-specific flavor events from BUILTIN_DATA
+                    const flavorEvents = BUILTIN_DATA.filter((entry) => {
+                        if (entry.type !== 'event' || !Array.isArray(entry.presets)) return false;
+                        return entry.presets.some((p) => typeof p === 'object' && p.val && fam.has(p.val.toUpperCase()));
+                    }).slice(0, 5);
+
+                    flavorEvents.forEach((ev) => {
+                        chips.push({
+                            kind: 'flavor',
+                            label: ev.name,
+                            cmd: `event ${ev.cmd} ${activeTag}`,
+                            note: `${ev.name} · ${cn} (${activeTag})`
+                        });
+                    });
+                    chips.push(
+                        { kind: 'country', label: `切换操控 ${cn}`, cmd: `tag ${activeTag}`, note: `切换操控国家 · ${cn} (${activeTag})` },
+                        { kind: 'country', label: `吞并 ${cn}`, cmd: `integrate ${activeTag}`, note: `瞬间吞并 · ${cn} (${activeTag})` },
+                        { kind: 'country', label: `附庸 ${cn}`, cmd: `vassalize ${activeTag}`, note: `瞬间附庸 · ${cn} (${activeTag})` },
+                        { kind: 'country', label: `清 ${cn} AE`, cmd: `clearae ${activeTag}`, note: `清空包围网 · ${cn} (${activeTag})` },
+                        { kind: 'country', label: `给 ${cn} 砸彗星`, cmd: `event 5060 ${activeTag}`, note: `彗星掠过 · ${cn} (${activeTag})` }
+                    );
+                }
+
+                if (activeProv) {
+                    const pLabel = PROV_NAME_MAP[activeProv] ? `${PROV_NAME_MAP[activeProv]} (${activeProv})` : `省份 ${activeProv}`;
+                    chips.push(
+                        { kind: 'prov', label: `割地加核`, cmd: `own_core ${activeProv}`, note: `直接割地并加核 · ${pLabel}` },
+                        { kind: 'prov', label: `同化省份`, cmd: `assimilate ${activeProv}`, note: `同化省份 · ${pLabel}` },
+                        { kind: 'prov', label: `3级贸易中心`, cmd: `center_of_trade 3 ${activeProv}`, note: `提升贸易中心 · ${pLabel} 设为 3 级` },
+                        { kind: 'prov', label: `清自治度`, cmd: `add_local_autonomy ${activeProv} -100`, note: `调整自治度 · ${pLabel} (-100)` },
+                        { kind: 'prov', label: `刷全思潮`, cmd: `embrace ${activeProv}`, note: `省份接纳全部思潮 · ${pLabel}` },
+                        { kind: 'prov', label: `洗主流文化`, cmd: `culture ${activeProv}`, note: `转变文化 · ${pLabel}` }
+                    );
+                }
+
+                const head = document.createElement('div');
+                head.className = 'context-smart-head';
+                const title = document.createElement('span');
+                title.className = 'context-smart-title';
+                const parts = [];
+                if (activeTag) parts.push(`国家：${formatTargetLabel(activeTag)}`);
+                if (activeProv) parts.push(`省份：${formatTargetLabel(activeProv, true)}`);
+                title.append(createIcon('#i-magic'), document.createTextNode(`智能推荐 · ${parts.join(' + ')}（点胶囊即复制，点 + 入队列）`));
+
+                const hideBtn = document.createElement('button');
+                hideBtn.type = 'button';
+                hideBtn.className = 'tool-btn is-ghost';
+                hideBtn.style.cssText = 'padding:0.16rem 0.48rem;font-size:11px;';
+                hideBtn.textContent = '隐藏';
+                hideBtn.addEventListener('click', () => {
+                    contextBarHiddenForKey = ctxKey;
+                    renderContextSmartBar();
+                });
+                head.append(title, hideBtn);
+
+                const wrap = document.createElement('div');
+                wrap.className = 'context-smart-chips';
+                chips.forEach((c) => {
+                    const chipBtn = document.createElement('button');
+                    chipBtn.type = 'button';
+                    chipBtn.className = 'ctx-chip' + (c.kind === 'flavor' ? ' is-flavor' : (c.kind === 'prov' ? ' is-prov-act' : ''));
+                    chipBtn.dataset.ctxCopy = c.cmd;
+                    chipBtn.dataset.ctxNote = c.note;
+                    chipBtn.dataset.ctxLabel = c.label;
+                    const code = document.createElement('code');
+                    code.textContent = c.cmd;
+                    const qPlus = document.createElement('span');
+                    qPlus.className = 'ctx-chip-q';
+                    qPlus.dataset.ctxQueue = '1';
+                    qPlus.title = '加入临时队列';
+                    qPlus.textContent = '+';
+                    chipBtn.append(document.createTextNode(c.label + ' '), code, qPlus);
+                    wrap.appendChild(chipBtn);
+                });
+
+                contextSmartBar.replaceChildren(head, wrap);
+                contextSmartBar.classList.add('is-visible');
+            }
+
+            contextSmartBar.addEventListener('click', async (e) => {
+                const chip = e.target.closest('.ctx-chip');
+                if (!chip) return;
+                const cmd = chip.dataset.ctxCopy;
+                const note = chip.dataset.ctxNote || resolveCommandNote(cmd);
+                const label = chip.dataset.ctxLabel || cmd;
+                if (e.target.closest('[data-ctx-queue]')) {
+                    addToExecQueue(cmd, label, note);
+                    return;
+                }
+                try {
+                    await copyText(cmd);
+                    pushHistory(cmd, note);
+                    showToast(`已复制：${cmd}`);
+                } catch (_) {
+                    showToast('复制失败', true);
+                }
+            });
+
+            // === Offline Natural-Language Intent Engine & Paste Command Diagnostics ===
+            const smartIntentPanel = document.getElementById('smartIntentPanel');
+            let primarySmartAction = null;
+
+            // Pre-sorted longest-first country & province matchers for NLP entity extraction
+            const NLP_COUNTRIES = [];
+            COUNTRY_TAGS.forEach((c) => {
+                NLP_COUNTRIES.push({ kw: c.cnLower, tag: c.tag, cn: c.cn, len: c.cnLower.length });
+                c.slang.forEach((s) => {
+                    const sl = s.toLowerCase();
+                    if (sl.length >= 2) NLP_COUNTRIES.push({ kw: sl, tag: c.tag, cn: c.cn, len: sl.length });
+                });
+            });
+            NLP_COUNTRIES.sort((a, b) => b.len - a.len);
+
+            const NLP_PROVS = [];
+            HOT_PROVINCES.forEach((p) => {
+                const baseCn = p.cnLower.replace(/\s*\([^)]*\)/g, '').trim();
+                if (baseCn.length >= 2) NLP_PROVS.push({ kw: baseCn, id: p.id, cn: p.cn, len: baseCn.length });
+                p.slang.forEach((s) => {
+                    const sl = s.toLowerCase();
+                    if (sl.length >= 2) NLP_PROVS.push({ kw: sl, id: p.id, cn: p.cn, len: sl.length });
+                });
+            });
+            NLP_PROVS.sort((a, b) => b.len - a.len);
+
+            const NLP_RELIGIONS = BUILTIN_DATA.filter((x) => x.type === 'religion').map((r) => ({
+                cmd: r.cmd,
+                name: r.name,
+                kws: [r.name.toLowerCase(), r.cmd.toLowerCase(), ...(r.alias ? r.alias.toLowerCase().split(/\s+/) : [])]
+                    .filter((k) => k.length >= 2)
+            }));
+            const NLP_TRAITS = BUILTIN_DATA.filter((x) => x.type === 'monarch').map((t) => ({
+                cmd: t.cmd,
+                name: t.name,
+                effect: t.effect,
+                kws: [t.name.toLowerCase(), t.cmd.toLowerCase(), ...(t.name === '长生不老' ? ['永生', '不死'] : [])]
+            }));
+            const NLP_ESTATES = [
+                ['贵族', 'estate_nobles'], ['市民', 'estate_burghers'], ['教士', 'estate_church'], ['宦官', 'estate_eunuchs'],
+                ['哥萨克', 'estate_cossacks'], ['齐米', 'estate_dhimmi'], ['游牧', 'estate_nomadic_tribes'], ['婆罗门', 'estate_brahmins'],
+                ['马拉塔', 'estate_maratha'], ['吠舍', 'estate_vaisyas'], ['耆那', 'estate_jains'], ['拉杰普特', 'estate_rajput'],
+                ['耶尼切里', 'estate_janissaries'], ['红头军', 'estate_qizilbash'], ['古拉姆', 'estate_ghulams']
+            ];
+            const NLP_IDEAS = [
+                ['行政', 'administrative_ideas'], ['外交', 'diplomatic_ideas'], ['数量', 'quantity_ideas'], ['质量', 'quality_ideas'],
+                ['进攻', 'offensive_ideas'], ['防御', 'defensive_ideas'], ['宗教', 'religious_ideas'], ['人文', 'humanist_ideas'],
+                ['经济', 'economic_ideas'], ['创新', 'innovativeness_ideas'], ['基础设施', 'infrastructure_ideas'], ['扩张', 'expansion_ideas'],
+                ['探索', 'exploration_ideas'], ['贸易', 'trade_ideas'], ['影响', 'influence_ideas'], ['谍报', 'spy_ideas'],
+                ['宫廷', 'court_ideas'], ['海运', 'maritime_ideas'], ['海军', 'naval_ideas'], ['贵族', 'aristocracy_ideas'],
+                ['财阀', 'plutocracy_ideas'], ['雇佣兵', 'mercenary_ideas'], ['神权', 'theocracy_gov_ideas'], ['游牧', 'horde_gov_ideas'], ['土著', 'indigenous_ideas']
+            ];
+            const NLP_INSTITUTIONS = [
+                ['封建', 'feudalism', '封建制'], ['文艺复兴', 'renaissance', '文艺复兴'], ['殖民主义', 'new_world_i', '殖民主义'],
+                ['印刷', 'printing_press', '印刷机'], ['全球贸易', 'global_trade', '全球贸易'], ['工厂', 'manufactories', '工厂制度'],
+                ['启蒙', 'enlightenment', '启蒙运动'], ['工业', 'industrialization', '工业化']
+            ];
+
+            function parseSmartNumber(str) {
+                const m = str.match(/(-?\d+(?:\.\d+)?)\s*(万|w|千|k|百)?/i);
+                if (!m) return null;
+                let num = parseFloat(m[1]);
+                const unit = (m[2] || '').toLowerCase();
+                if (unit === '万' || unit === 'w') num *= 10000;
+                else if (unit === '千' || unit === 'k') num *= 1000;
+                else if (unit === '百') num *= 100;
+                return { value: Math.round(num * 100) / 100, hasUnit: Boolean(unit), unit };
+            }
+
+            function matchKeywordSafely(lowerText, kw) {
+                if (!kw) return false;
+                // Pure ASCII keywords (e.g. 'dm', 'bl', 'fg') require word boundaries so 'adm' or 'stability' won't falsely match!
+                if (/^[a-z0-9_]+$/.test(kw)) {
+                    const re = new RegExp(`(?:^|[^a-z0-9_])${kw}(?:$|[^a-z0-9_])`, 'i');
+                    return re.test(lowerText);
+                }
+                return lowerText.includes(kw);
+            }
+
+            function extractCountryEntity(raw) {
+                const lower = raw.toLowerCase();
+                // Check explicit 3-char uppercase/delimited Tag first
+                const tagMatch = raw.match(/(?:^|\s)([A-Z]{3}|[CDKTE]\d{2})(?:\s|$)/);
+                if (tagMatch && (COUNTRY_TAG_MAP[tagMatch[1]] || describeDynamicTag(tagMatch[1]))) {
+                    return { tag: tagMatch[1], cn: COUNTRY_TAG_MAP[tagMatch[1]] || describeDynamicTag(tagMatch[1]) };
+                }
+                for (let i = 0; i < NLP_COUNTRIES.length; i++) {
+                    const c = NLP_COUNTRIES[i];
+                    if (matchKeywordSafely(lower, c.kw)) return { tag: c.tag, cn: c.cn };
+                }
+                return null;
+            }
+
+            function extractProvEntity(raw) {
+                const lower = raw.toLowerCase();
+                for (let i = 0; i < NLP_PROVS.length; i++) {
+                    const p = NLP_PROVS[i];
+                    if (matchKeywordSafely(lower, p.kw)) return { id: p.id, cn: p.cn };
+                }
+                const idMatch = raw.match(/(?:省份?|id|#)\s*(\d{1,4})/i);
+                if (idMatch) return { id: idMatch[1], cn: PROV_NAME_MAP[idMatch[1]] || `省份 ${idMatch[1]}` };
+                return null;
+            }
+
+            const BRAPRU_EVTNAME_FIX = {
+                'flavor_brapru.3636': ['flavor_brapru.1', '勃兰登堡合并普鲁士'],
+                'flavor_brapru.3518': ['flavor_brapru.2', '勃兰登堡陆军改革'],
+                'flavor_brapru.3523': ['flavor_brapru.3', '勃兰登堡非洲贸易公司'],
+                'flavor_brapru.5140': ['flavor_brapru.4', '伊曼努尔·康德'],
+                'flavor_brapru.3525': ['flavor_brapru.5', '普鲁士专制主义'],
+                'flavor_brapru.3526': ['flavor_brapru.6', '普鲁士陆军改革'],
+                'flavor_brapru.3530': ['flavor_brapru.7', '腓特烈大帝的开明改革'],
+                'flavor_brapru.3532': ['flavor_brapru.8', '沙恩霍斯特与施泰因改革']
+            };
+            const SINGLE_TOKEN_CMD_SET = new Set([
+                'yesman', 'fast_colonize', 'ti', 'fow', 'winwars', 'aiview', 'annex_all',
+                'powerpoints', 'adm', 'dip', 'mil', 'cash', 'manpower', 'stability', 'prestige',
+                'reformprogress', 'splendor', 'die', 'kill_heir', 'ai', 'add_cardinal',
+                'clear', 'autosave', 'bearhaslanded', 'debug_mode'
+            ]);
+
+            // A. Inspect pasted raw console commands & detect common pitfalls
+            function inspectRawConsoleCommand(raw) {
+                const clean = sanitizeArg(raw);
+                if (!clean || /[\u4e00-\u9fa5]/.test(clean)) return null;
+                const tokens = clean.split(' ');
+                const head = tokens[0].toLowerCase();
+                const knownHeads = new Set([
+                    'event', 'testevent', 'add_trait', 'set_leader_trait', 'change_religion',
+                    'center_of_trade', 'manpower', 'cash', 'sailors', 'powerpoints', 'adm', 'dip', 'mil',
+                    'stability', 'prestige', 'legitimacy', 'add_republican_tradition', 'horde_unity',
+                    'devotion', 'corrupt', 'exhaust', 'inflation', 'mandate', 'imperial_authority',
+                    'absolutism', 'reformprogress', 'army_professionalism', 'army_tradition',
+                    'navy_tradition', 'innovativeness', 'splendor', 'tech', 'army_drill', 'crownland',
+                    'own_core', 'assimilate', 'own', 'control', 'add_core', 'add_claim',
+                    'add_permanent_claim', 'culture', 'embrace', 'colonize', 'tag', 'integrate',
+                    'annex', 'vassalize', 'create_march', 'form_union', 'clearae', 'add_cb',
+                    'add_opinion', 'add_liberty_desire', 'add_loyalty', 'add_idea_group',
+                    'add_prosperity', 'add_devastation', 'add_local_autonomy', 'add_baseunrest',
+                    'leader', 'admiral', 'die', 'kill_heir', 'age_ruler', 'age_heir',
+                    'add_pi', 'add_pa', 'church_power', 'authority', 'date', 'age', 'combat_dice',
+                    'bearhaslanded', 'yesman', 'fast_colonize', 'ti', 'fow', 'winwars', 'ai',
+                    'aiview', 'annex_all', 'add_cardinal', 'clear', 'autosave', 'debug_mode'
+                ]);
+                if (!knownHeads.has(head)) return null;
+                if (tokens.length < 2 && !SINGLE_TOKEN_CMD_SET.has(head)) return null;
+
+                const results = [];
+                let isWarn = false;
+
+                // Pitfall 1: center_of_trade <prov> <level> reversed
+                if (head === 'center_of_trade' && tokens.length === 3 && Number(tokens[1]) > 3 && /^[0-3]$/.test(tokens[2])) {
+                    const fixed = `center_of_trade ${tokens[2]} ${tokens[1]}`;
+                    isWarn = true;
+                    results.push({
+                        cmd: fixed,
+                        desc: `检测到参数顺序写反：应为「等级[0-3] 省份ID」→ ${resolveCommandNote(fixed)}`,
+                        warn: `你输入的「${clean}」会把等级当省份，建议一键使用上方修正指令。`,
+                        isFix: true
+                    });
+                }
+                // Pitfall 2: change_religion <religion> <target> reversed
+                if (head === 'change_religion' && tokens.length === 3 && cmdIndex.byReligion.has(tokens[1].toLowerCase()) && !cmdIndex.byReligion.has(tokens[2].toLowerCase())) {
+                    const fixed = `change_religion ${tokens[2]} ${tokens[1].toLowerCase()}`;
+                    isWarn = true;
+                    results.push({
+                        cmd: fixed,
+                        desc: `检测到转教参数写反：带目标时应为「change_religion 目标 宗教」→ ${resolveCommandNote(fixed)}`,
+                        warn: `原输入「${clean}」在游戏内无法生效，已自动调整顺序。`,
+                        isFix: true
+                    });
+                }
+                // Pitfall 3: Province event given a Country Tag
+                if ((head === 'event' || head === 'testevent') && tokens[1] && PROVINCE_EVENT_IDS.has(tokens[1].toLowerCase()) && tokens[2] && !/^\d+$/.test(tokens[2])) {
+                    isWarn = true;
+                    const fixedProv = globalProv || '151';
+                    const fixed = `${head} ${tokens[1]} ${fixedProv}`;
+                    results.push({
+                        cmd: fixed,
+                        desc: `纠错建议：${tokens[1]} 是省份事件，不能填国家代码「${tokens[2]}」，需填数字省份 ID`,
+                        warn: globalProv ? `已自动替换为你当前的全局省份 ${formatTargetLabel(globalProv, true)}` : '示例使用 151（君士坦丁堡），请改为目标省份 ID',
+                        isFix: true
+                    });
+                }
+                // Pitfall 4: ideagroups.506 / flavor_brapru EVTNAME / flavor_eng.9236 / prices.39 traps
+                if ((head === 'event' || head === 'testevent') && tokens[1] && tokens[1].toLowerCase() === 'ideagroups.506') {
+                    isWarn = true;
+                    results.push({
+                        cmd: 'event 9469',
+                        desc: '闪耀的星 (Lux Stella) · 通用三选一单项为 6 的神君继承人',
+                        warn: '提示：ideagroups.506 仅限基督教无嗣君主制触发，且不保证高属性；刷神君推荐上方 9469 或 dynastic_events.3。',
+                        isFix: true
+                    });
+                    results.push({
+                        cmd: 'event dynastic_events.3',
+                        desc: '才华横溢的女儿 · 高三围女继承人（极易出 6/6/6）'
+                    });
+                }
+                if ((head === 'event' || head === 'testevent') && tokens[1] && BRAPRU_EVTNAME_FIX[tokens[1].toLowerCase()]) {
+                    const [trueId, evName] = BRAPRU_EVTNAME_FIX[tokens[1].toLowerCase()];
+                    const suffix = tokens[2] ? ` ${tokens[2]}` : '';
+                    isWarn = true;
+                    results.push({
+                        cmd: `${head} ${trueId}${suffix}`,
+                        desc: `${evName} · 原版脚本真实事件 ID`,
+                        warn: `避坑提示：${tokens[1]} 是旧攻略误将本地化键名 EVTNAME 当成事件 ID，控制台无法触发，请使用修正后的 ${trueId}。`,
+                        isFix: true
+                    });
+                }
+                if ((head === 'event' || head === 'testevent') && tokens[1] && tokens[1].toLowerCase() === 'flavor_eng.9236') {
+                    const suffix = tokens[2] ? ` ${tokens[2]}` : '';
+                    isWarn = true;
+                    results.push({
+                        cmd: `${head} english_civil_war.100${suffix}`,
+                        desc: '英国内战·结束（现行版本真实事件 ID）',
+                        warn: '避坑提示：flavor_eng.9236 为已废弃的旧版 ID，现行版本英国内战结算已迁至 english_civil_war.100。',
+                        isFix: true
+                    });
+                }
+                if ((head === 'event' || head === 'testevent') && tokens[1] && tokens[1].toLowerCase() === 'prices.39') {
+                    isWarn = true;
+                    results.push({
+                        cmd: 'event prices.38',
+                        desc: '宝石切面 (Faceting) · 真正拉升宝石价格的事件',
+                        warn: '避坑提示：prices.39 实为「新世界的钻石」，会大幅拉低宝石价格！',
+                        isFix: true
+                    });
+                }
+                // Pitfall 5: manpower unit confusion (>= 5000)
+                if (head === 'manpower' && /^\d+$/.test(tokens[1]) && Number(tokens[1]) >= 5000) {
+                    const num = Number(tokens[1]);
+                    const converted = Math.max(1, Math.round(num / 1000));
+                    isWarn = true;
+                    results.push({
+                        cmd: `manpower ${converted}`,
+                        desc: `单位纠偏：获取 ${converted >= 10 ? (converted / 10) + ' 万' : (converted * 1000)} 人力`,
+                        warn: `注意：manpower 单位为“千”，输入 ${num} 等于 ${(num / 10).toLocaleString()} 万人力（易溢出），若只需 ${num.toLocaleString()} 请用上方指令。`,
+                        isFix: true
+                    });
+                }
+
+                // Always include plain translation of the pasted command if not already purely replaced
+                if (results.length === 0) {
+                    const note = resolveCommandNote(clean);
+                    results.push({
+                        cmd: clean,
+                        desc: `指令释义：${note}`,
+                        isPrimary: true
+                    });
+                }
+
+                return {
+                    badge: isWarn ? '🛡️ 智能指令体检 · 发现易错坑点' : '🔍 指令智能翻译器',
+                    hint: '直接点击复制或加入队列',
+                    isWarn,
+                    items: results
+                };
+            }
+
+            // B. Natural Language EU4 Intent Parser
+            function parseNaturalIntent(raw) {
+                const q = sanitizeArg(raw);
+                if (!q || q.length < 2) return null;
+
+                // First check pasted raw console command inspection
+                const inspected = inspectRawConsoleCommand(q);
+                if (inspected) return inspected;
+
+                const lower = q.toLowerCase();
+                const country = extractCountryEntity(q);
+                const prov = extractProvEntity(q);
+                const numInfo = parseSmartNumber(q);
+                const effTag = (country && country.tag) || (globalLinkEnabled ? globalTag : '');
+                const effTagLabel = effTag ? formatTargetLabel(effTag) : '本国';
+                const effProv = (prov && prov.id) || (globalLinkEnabled ? globalProv : '');
+                const effProvLabel = effProv ? formatTargetLabel(effProv, true) : '';
+
+                const items = [];
+                let queuePack = null;
+
+                // 1. Multi-step scenario intents
+                if (/刷神君|我要神君|666神君|完美神君/.test(q)) {
+                    items.push({ cmd: 'event 9469', desc: '闪耀的星 · 三选一单项为 6 神君继承人', isPrimary: true });
+                    items.push({ cmd: 'event dynastic_events.3', desc: '才华横溢的女儿 · 高三围女继承人 (易出 6/6/6)' });
+                    queuePack = {
+                        label: '导入神君 4 步队列',
+                        steps: [
+                            { cmd: 'event 9469', name: '闪耀的星', note: '刷出高属性继承人' },
+                            { cmd: 'die', name: '君主暴毙', note: '让新神君立刻登基' },
+                            { cmd: 'add_trait immortal_personality', name: '长生不老', note: '赋予永生特质' },
+                            { cmd: 'add_trait strict_personality', name: '严厉', note: '训练度 +5.0%' }
+                        ]
+                    };
+                } else if (/开局起飞|怎么破局|穷死了|一键破局|缺钱缺兵/.test(q)) {
+                    items.push({ cmd: 'cash 10000', desc: '启动资金 +10,000 杜卡特', isPrimary: true });
+                    queuePack = {
+                        label: '导入起飞 5 步队列',
+                        steps: [
+                            { cmd: 'cash 10000', name: '获取金钱', note: '10000 起步资金' },
+                            { cmd: 'manpower 100', name: '获取人力', note: '10 万预备人力' },
+                            { cmd: 'powerpoints', name: '三围点数全满', note: '行政/外交/军事全满' },
+                            { cmd: 'stability 3', name: '增加稳定度', note: '稳定度拉满 +3' },
+                            { cmd: 'corrupt 0', name: '设置腐败度', note: '腐败清零' }
+                        ]
+                    };
+                } else if (/宫廷与国家|拿满专制|专制毕业/.test(q)) {
+                    items.push({ cmd: 'absolutism 100', desc: '第一步：先将当前专制度拉满至 100（结算需 ≥65）', isPrimary: true });
+                    queuePack = {
+                        label: '导入宫廷与国家 3 步队列',
+                        steps: [
+                            { cmd: 'absolutism 100', name: '专制度拉满', note: '确保当前专制度 ≥65' },
+                            { cmd: 'event court_and_country.1', name: '宫廷与国家·爆发', note: '强制爆发灾难' },
+                            { cmd: 'event court_and_country.100', name: '宫廷与国家·结算', note: '永久 +20 最大专制度' }
+                        ]
+                    };
+                } else if (/打不过|秒赢|无敌|全图战神/.test(q)) {
+                    items.push({ cmd: 'winwars', desc: '当前所有战争分数直接拉满 100%', isPrimary: true });
+                    queuePack = {
+                        label: '导入战神 4 步队列',
+                        steps: [
+                            { cmd: 'winwars', name: '满战争分数', note: '所有战争分数 100%' },
+                            { cmd: 'leader 6 6 6 6', name: '6666 陆军神将', note: '生成满属性将领' },
+                            { cmd: 'army_tradition 100', name: '陆军传统拉满', note: '陆军传统 100' },
+                            { cmd: 'army_professionalism 100', name: '陆军职业度拉满', note: '陆军职业度 100' }
+                        ]
+                    };
+                }
+
+                // 2. Comet / Wreck rival / Ming explosion
+                if (/彗星|砸/.test(q) && (country || /彗星/.test(q))) {
+                    const t = country ? country.tag : (globalLinkEnabled ? globalTag : '');
+                    const cmd = t ? `event 5060 ${t}` : 'event 5060';
+                    items.push({
+                        cmd,
+                        desc: t ? `定向给 ${formatTargetLabel(t)} 砸彗星（稳定度 -1）` : '彗星掠过（稳定度 -1；加上国名可定向砸宿敌）',
+                        isPrimary: items.length === 0,
+                        setTag: country ? country.tag : ''
+                    });
+                    if (country) {
+                        queuePack = {
+                            label: `导入搞崩 ${country.cn} 队列`,
+                            steps: [
+                                { cmd: `event 5060 ${country.tag}`, name: '砸彗星', note: `${country.cn} 稳定度 -1` },
+                                { cmd: `event civil_war.1 ${country.tag}`, name: '引爆内战', note: `${country.cn} 触发内战灾难` },
+                                { cmd: `die ${country.tag}`, name: '君主暴毙', note: `${country.cn} 君主死亡` },
+                                { cmd: `kill_heir ${country.tag}`, name: '继承人暴毙', note: `${country.cn} 继承人死亡` }
+                            ]
+                        };
+                    }
+                }
+                if (/炸明|明爆/.test(q)) {
+                    items.push({ cmd: 'event ming_crisis.1 MNG', desc: '触发大明危机灾难（炸明）', isPrimary: items.length === 0, setTag: 'MNG' });
+                }
+
+                // 3. Resources with smart Chinese unit conversion
+                if (/(?:钱|金币|杜卡特|资金)/.test(q) && !/省钱|赚钱/.test(q)) {
+                    const amt = numInfo ? Math.round(numInfo.value) : 5000;
+                    items.push({ cmd: `cash ${amt}`, desc: `增加 ${amt.toLocaleString()} 杜卡特金钱`, isPrimary: items.length === 0 });
+                }
+                if (/(?:人力|兵源|兵力)/.test(q)) {
+                    let amt = 50;
+                    let note = '增加 5 万人力（默认 50 × 千）';
+                    if (numInfo) {
+                        if (numInfo.hasUnit || numInfo.value >= 1000) {
+                            amt = Math.max(1, Math.round(numInfo.value / 1000));
+                            note = `已自动按千换算：${numInfo.value.toLocaleString()} 人力 = manpower ${amt}`;
+                        } else {
+                            amt = Math.round(numInfo.value);
+                            note = `增加 ${amt} 千（${(amt / 10).toFixed(1)} 万）人力`;
+                        }
+                    }
+                    items.push({ cmd: `manpower ${amt}`, desc: note, isPrimary: items.length === 0 });
+                }
+                if (/水手/.test(q)) {
+                    const amt = numInfo ? Math.round(numInfo.value) : 5000;
+                    items.push({ cmd: `sailors ${amt}`, desc: `增加 ${amt.toLocaleString()} 水手`, isPrimary: items.length === 0 });
+                }
+                if (/满三围|三围全满|拉满点数|全点数/.test(q)) {
+                    items.push({ cmd: 'powerpoints', desc: '行政 / 外交 / 军事点数同时拉满', isPrimary: items.length === 0 });
+                } else {
+                    if (/(?:行政点|绿点|纸点)/.test(q)) {
+                        const amt = numInfo ? Math.round(numInfo.value) : 999;
+                        items.push({ cmd: `adm ${amt}`, desc: `增加 ${amt} 行政点数`, isPrimary: items.length === 0 });
+                    }
+                    if (/(?:外交点|蓝点|鸟点|鸽子点)/.test(q)) {
+                        const amt = numInfo ? Math.round(numInfo.value) : 999;
+                        items.push({ cmd: `dip ${amt}`, desc: `增加 ${amt} 外交点数`, isPrimary: items.length === 0 });
+                    }
+                    if (/(?:军事点|红点|剑点)/.test(q)) {
+                        const amt = numInfo ? Math.round(numInfo.value) : 999;
+                        items.push({ cmd: `mil ${amt}`, desc: `增加 ${amt} 军事点数`, isPrimary: items.length === 0 });
+                    }
+                }
+                if (/(?:清腐败|降腐败|去腐败|零腐败)/.test(q)) {
+                    items.push({ cmd: 'corrupt 0', desc: '立刻将腐败度清零', isPrimary: items.length === 0 });
+                }
+                if (/(?:清厌战|降厌战|减厌战)/.test(q)) {
+                    const amt = numInfo ? -Math.abs(Math.round(numInfo.value)) : -20;
+                    items.push({ cmd: `exhaust ${amt}`, desc: `降低厌战度 (${amt})`, isPrimary: items.length === 0 });
+                }
+                if (/(?:清通胀|降通胀|减通胀|通货膨胀)/.test(q)) {
+                    const amt = numInfo ? -Math.abs(Math.round(numInfo.value)) : -10;
+                    items.push({ cmd: `inflation ${amt}`, desc: `降低通货膨胀 (${amt})`, isPrimary: items.length === 0 });
+                }
+                if (/(?:满稳定|加稳定|稳定)/.test(q) && (numInfo || /满|加|拉满/.test(q))) {
+                    const amt = numInfo ? Math.round(numInfo.value) : 3;
+                    items.push({ cmd: `stability ${amt}`, desc: `调整稳定度 (${amt > 0 ? '+' + amt : amt})`, isPrimary: items.length === 0 });
+                }
+                if (/(?:满专制|加专制|专制度)/.test(q) && (numInfo || /满|加/.test(q))) {
+                    const amt = numInfo ? Math.round(numInfo.value) : 100;
+                    items.push({ cmd: `absolutism ${amt}`, desc: `增加 ${amt} 专制度`, isPrimary: items.length === 0 });
+                }
+                if (/(?:改革进度|政府改革)/.test(q) && (numInfo || /加|满/.test(q))) {
+                    const amt = numInfo ? Math.round(numInfo.value) : 500;
+                    items.push({ cmd: `reformprogress ${amt}`, desc: `增加 ${amt} 政府改革进度`, isPrimary: items.length === 0 });
+                }
+                if (/(?:满天命|加天命)/.test(q) || (/天命/.test(q) && numInfo)) {
+                    const amt = numInfo ? Math.round(numInfo.value) : 100;
+                    items.push({ cmd: `mandate ${amt}`, desc: `增加 ${amt} 中华天命`, isPrimary: items.length === 0 });
+                }
+                if (/(?:满权威|帝国权威)/.test(q) && (numInfo || /满|加/.test(q))) {
+                    const amt = numInfo ? Math.round(numInfo.value) : 100;
+                    items.push({ cmd: `imperial_authority ${amt}`, desc: `增加 ${amt} 神罗帝国权威`, isPrimary: items.length === 0 });
+                }
+                if (/(?:升|加|提).*科技/.test(q)) {
+                    const amt = numInfo ? Math.round(numInfo.value) : 1;
+                    items.push({ cmd: `tech ${amt}`, desc: `同时提升三项科技 +${amt} 级`, isPrimary: items.length === 0 });
+                }
+
+                // 4. Country Diplomacy & Tag actions
+                if (country && /(?:切换|切到|切|换国|换|玩)/.test(q)) {
+                    items.push({ cmd: `tag ${country.tag}`, desc: `切换操控国家为 ${country.cn} (${country.tag})`, isPrimary: items.length === 0, setTag: country.tag });
+                }
+                if (country && /(?:吞并|吃掉|合并|吃)/.test(q)) {
+                    items.push({ cmd: `integrate ${country.tag}`, desc: `瞬间吞并 ${country.cn} 并自动加核`, isPrimary: items.length === 0, setTag: country.tag });
+                    items.push({ cmd: `annex ${country.tag}`, desc: `无核直接吞并 ${country.cn}` });
+                }
+                if (country && /(?:附庸|小弟|属国)/.test(q)) {
+                    items.push({ cmd: `vassalize ${country.tag}`, desc: `立刻附庸 ${country.cn} (${country.tag})`, isPrimary: items.length === 0, setTag: country.tag });
+                }
+                if (country && /(?:卫戍|马奇)/.test(q)) {
+                    items.push({ cmd: `create_march ${country.tag}`, desc: `将 ${country.cn} 设为卫戍国`, isPrimary: items.length === 0, setTag: country.tag });
+                }
+                if (country && /(?:联统|pu)/i.test(q)) {
+                    items.push({ cmd: `form_union ${country.tag}`, desc: `立刻与 ${country.cn} 建立联合统治`, isPrimary: items.length === 0, setTag: country.tag });
+                }
+                if (/(?:消|清|去).*(?:ae|包围网)/i.test(q)) {
+                    const t = effTag;
+                    items.push({
+                        cmd: t ? `clearae ${t}` : 'clearae <国家Tag>',
+                        desc: t ? `清空全世界对 ${formatTargetLabel(t)} 的侵略扩张 AE` : '请输入目标国家名或 3 位 Tag（如「消奥斯曼AE」）',
+                        isPrimary: items.length === 0,
+                        setTag: country ? country.tag : ''
+                    });
+                }
+                if (country && /好感|关系/.test(q)) {
+                    items.push({ cmd: `add_opinion ${country.tag}`, desc: `增加 ${country.cn} 对本国的好感度 (+100)`, isPrimary: items.length === 0, setTag: country.tag });
+                }
+                if (country && /(?:宣战|借口|cb)/i.test(q)) {
+                    let cb = 'cb_conquest', cbName = '征服';
+                    if (/天命/.test(q)) { cb = 'cb_take_mandate'; cbName = '夺取天命'; }
+                    else if (/联统|复辟/.test(q)) { cb = 'cb_restore_personal_union'; cbName = '复辟联统'; }
+                    else if (/圣战/.test(q)) { cb = 'cb_crusade'; cbName = '圣战'; }
+                    else if (/附庸/.test(q)) { cb = 'cb_vassalize_mission'; cbName = '附庸'; }
+                    else if (/帝国主义/.test(q)) { cb = 'cb_imperial'; cbName = '帝国主义'; }
+                    else if (/核心|收复/.test(q)) { cb = 'cb_core'; cbName = '收复核心'; }
+                    else if (/革命/.test(q)) { cb = 'cb_spread_the_revolution'; cbName = '传播革命'; }
+                    items.push({ cmd: `add_cb ${cb} ${country.tag}`, desc: `获得对 ${country.cn} 的「${cbName}」宣战理由`, isPrimary: items.length === 0, setTag: country.tag });
+                }
+                if (/(?:杀|送走|暴毙).*(?:继承人|太子|储君)/.test(q)) {
+                    const cmd = effTag ? `kill_heir ${effTag}` : 'kill_heir';
+                    items.push({ cmd, desc: `令 ${effTagLabel} 的现任继承人暴毙`, isPrimary: items.length === 0 });
+                } else if (/(?:杀|送走|暴毙).*(?:君主|国王|皇帝|苏丹)/.test(q)) {
+                    const cmd = effTag ? `die ${effTag}` : 'die';
+                    items.push({ cmd, desc: `令 ${effTagLabel} 的现任君主暴毙`, isPrimary: items.length === 0 });
+                }
+
+                // 5. Province operations
+                if (effProv && /(?:贸易中心|升港|商港|几级港|\d级港)/.test(q)) {
+                    const lvM = q.match(/([0-3])\s*级/);
+                    const lv = /移除|删除|0级/.test(q) ? '0' : (lvM ? lvM[1] : '3');
+                    items.push({ cmd: `center_of_trade ${lv} ${effProv}`, desc: `将 ${effProvLabel} 设为 ${lv} 级贸易中心`, isPrimary: items.length === 0, setProv: prov ? prov.id : '' });
+                }
+                if (effProv && /(?:割地|割|占领)/.test(q) && !/战争/.test(q)) {
+                    items.push({ cmd: `own_core ${effProv}`, desc: `获得 ${effProvLabel} 并立刻加核`, isPrimary: items.length === 0, setProv: prov ? prov.id : '' });
+                }
+                if (effProv && /同化/.test(q)) {
+                    items.push({ cmd: `assimilate ${effProv}`, desc: `完全同化 ${effProvLabel}（文化 + 宗教 + 核心）`, isPrimary: items.length === 0, setProv: prov ? prov.id : '' });
+                }
+                if (effProv && /洗文化|转文化|改文化/.test(q)) {
+                    items.push({ cmd: `culture ${effProv}`, desc: `将 ${effProvLabel} 转为本国主流文化`, isPrimary: items.length === 0, setProv: prov ? prov.id : '' });
+                }
+                if (effProv && /(?:降自治|清自治|自治度)/.test(q)) {
+                    const v = numInfo ? -Math.abs(Math.round(numInfo.value)) : -100;
+                    items.push({ cmd: `add_local_autonomy ${effProv} ${v}`, desc: `调整 ${effProvLabel} 自治度 (${v})`, isPrimary: items.length === 0, setProv: prov ? prov.id : '' });
+                }
+                if (effProv && /(?:加繁荣|满繁荣|繁荣度)/.test(q)) {
+                    const v = numInfo ? Math.round(numInfo.value) : 100;
+                    items.push({ cmd: `add_prosperity ${effProv} ${v}`, desc: `增加 ${effProvLabel} 直属州繁荣度 (+${v})`, isPrimary: items.length === 0, setProv: prov ? prov.id : '' });
+                }
+                if (effProv && /(?:清荒废|降荒废|荒废度)/.test(q)) {
+                    items.push({ cmd: `add_devastation ${effProv} -100`, desc: `清空 ${effProvLabel} 荒废度`, isPrimary: items.length === 0, setProv: prov ? prov.id : '' });
+                }
+                if (/(?:思潮|接纳)/.test(q) || NLP_INSTITUTIONS.some(([kw]) => lower.includes(kw) && /刷|接纳|给/.test(q))) {
+                    const inst = NLP_INSTITUTIONS.find(([kw]) => lower.includes(kw));
+                    if (effProv) {
+                        const cmd = inst ? `embrace ${effProv} ${inst[1]}` : `embrace ${effProv}`;
+                        items.push({ cmd, desc: `使 ${effProvLabel} 接纳${inst ? inst[2] : '全部思潮'}`, isPrimary: items.length === 0, setProv: prov ? prov.id : '' });
+                    }
+                }
+
+                // 6. Religion conversion
+                if (/转教|转信|改教|转成|转为|转/.test(q)) {
+                    const rel = NLP_RELIGIONS.find((r) => r.kws.some((k) => lower.includes(k)));
+                    if (rel) {
+                        const tgt = prov ? prov.id : (country ? country.tag : (globalLinkEnabled ? (globalProv || globalTag) : ''));
+                        const cmd = tgt ? `change_religion ${tgt} ${rel.cmd}` : `change_religion ${rel.cmd}`;
+                        const tgtDesc = tgt ? formatTargetLabel(tgt, /^\d+$/.test(tgt)) : '本国国教';
+                        items.push({ cmd, desc: `将 ${tgtDesc} 转为「${rel.name}」`, isPrimary: items.length === 0 });
+                    }
+                }
+
+                // 7. Monarch Trait + Role (heir / consort / ruler)
+                if (/(?:继承人|配偶|皇后|王后|君主|特质|永生|不死)/.test(q)) {
+                    const matchedTrait = NLP_TRAITS.find((t) => t.kws.some((k) => lower.includes(k)));
+                    if (matchedTrait) {
+                        const role = /继承人|太子|储君|heir/i.test(q) ? 'heir' : (/配偶|皇后|王后|consort/i.test(q) ? 'consort' : '');
+                        const cmd = role ? `add_trait ${matchedTrait.cmd} ${role}` : `add_trait ${matchedTrait.cmd}`;
+                        const roleLabel = role === 'heir' ? '继承人' : (role === 'consort' ? '配偶' : '当前君主');
+                        items.push({ cmd, desc: `为${roleLabel}添加「${matchedTrait.name}」· ${matchedTrait.effect}`, isPrimary: items.length === 0 });
+                    }
+                }
+
+                // 8. Estate loyalty & Idea groups & Leaders & Date/Age
+                if (/忠诚/.test(q)) {
+                    const est = NLP_ESTATES.find(([kw]) => lower.includes(kw));
+                    if (est) {
+                        const amt = numInfo ? Math.round(numInfo.value) : 50;
+                        items.push({ cmd: `add_loyalty ${est[1]} ${amt}`, desc: `${est[0]}阶层忠诚度 ${amt >= 0 ? '+' + amt : amt}`, isPrimary: items.length === 0 });
+                    }
+                }
+                if (/理念/.test(q) && /解锁|加|添加|开/.test(q)) {
+                    const idea = NLP_IDEAS.find(([kw]) => lower.includes(kw));
+                    if (idea) {
+                        const cmd = country ? `add_idea_group ${idea[1]} ${country.tag}` : `add_idea_group ${idea[1]}`;
+                        items.push({ cmd, desc: `解锁「${idea[0]}理念组」${country ? ' (' + country.cn + ')' : ''}`, isPrimary: items.length === 0 });
+                    }
+                }
+                if (/(?:6666|神将|极品将领|刷将)/.test(q)) {
+                    const isNavy = /海军|提督/.test(q);
+                    items.push({ cmd: isNavy ? 'admiral 6 6 6 6' : 'leader 6 6 6 6', desc: isNavy ? '生成 6/6/6/6 极品海军提督' : '生成 6/6/6/6 极品陆军将领', isPrimary: items.length === 0 });
+                }
+                if (/(?:跳到|改日期|穿越|日期)/.test(q)) {
+                    const dm = q.match(/(1[4-8]\d{2})(?:[./年-](\d{1,2})(?:[./月-](\d{1,2}))?)?/);
+                    if (dm) {
+                        const dStr = `${dm[1]}.${dm[2] || '1'}.${dm[3] || '1'}`;
+                        items.push({ cmd: `date ${dStr}`, desc: `将游戏日期修改为 ${dStr}`, isPrimary: items.length === 0 });
+                    }
+                }
+                if (/时代/.test(q) && /切|改|跳|进/.test(q)) {
+                    const ageMap = [['地理大发现', '0'], ['宗教改革', '1'], ['专制', '2'], ['革命', '3']];
+                    const foundAge = ageMap.find(([kw]) => lower.includes(kw));
+                    if (foundAge) {
+                        items.push({ cmd: `age ${foundAge[1]}`, desc: `切换到「${foundAge[0]}时代」`, isPrimary: items.length === 0 });
+                    }
+                }
+
+                // Deduplicate by cmd
+                const uniq = [];
+                const seen = new Set();
+                items.forEach((it) => {
+                    if (!seen.has(it.cmd)) { seen.add(it.cmd); uniq.push(it); }
+                });
+                if (uniq.length === 0 && !queuePack) return null;
+
+                return {
+                    badge: '✨ 智能意图直出',
+                    hint: getVisibleCardItems().length === 0 ? '按 Enter 直接复制首条建议' : '按 Shift+Enter 可直接复制首条建议',
+                    isWarn: false,
+                    items: uniq.slice(0, 4),
+                    queuePack
+                };
+            }
+
+            function renderSmartIntentBar(rawQuery) {
+                const parsed = parseNaturalIntent(rawQuery);
+                primarySmartAction = null;
+                if (!parsed || (!parsed.items.length && !parsed.queuePack)) {
+                    smartIntentPanel.classList.remove('is-visible', 'is-warn-panel');
+                    smartIntentPanel.replaceChildren();
+                    noResult.classList.remove('is-smart-active');
+                    return;
+                }
+
+                smartIntentPanel.classList.toggle('is-warn-panel', Boolean(parsed.isWarn));
+
+                const head = document.createElement('div');
+                head.className = 'smart-intent-head';
+                const badge = document.createElement('span');
+                badge.className = 'smart-intent-badge';
+                badge.textContent = parsed.badge;
+                const hint = document.createElement('span');
+                hint.className = 'smart-intent-hint';
+                hint.textContent = parsed.hint || '';
+                head.append(badge, hint);
+
+                const listEl = document.createElement('div');
+                listEl.className = 'smart-intent-list';
+
+                parsed.items.forEach((it, idx) => {
+                    const row = document.createElement('div');
+                    row.className = 'smart-intent-row' + (it.isPrimary || idx === 0 ? ' is-primary' : '') + (it.isFix ? ' is-fix' : '');
+
+                    const info = document.createElement('div');
+                    info.className = 'smart-intent-info';
+                    const code = document.createElement('code');
+                    code.className = 'smart-intent-code';
+                    code.textContent = it.cmd;
+                    const desc = document.createElement('div');
+                    desc.className = 'smart-intent-desc';
+                    desc.textContent = it.desc;
+                    info.append(code, desc);
+                    if (it.warn) {
+                        const warn = document.createElement('div');
+                        warn.className = 'smart-intent-warn';
+                        warn.textContent = it.warn;
+                        info.appendChild(warn);
+                    }
+
+                    const actions = document.createElement('div');
+                    actions.className = 'smart-intent-actions';
+
+                    const canCopy = !/[<>]/.test(it.cmd);
+                    if (canCopy) {
+                        const cpBtn = document.createElement('button');
+                        cpBtn.type = 'button';
+                        cpBtn.className = 'tool-btn is-accent';
+                        cpBtn.style.cssText = 'padding:0.34rem 0.72rem;font-size:12px;';
+                        const span = document.createElement('span');
+                        span.className = 'btn-text';
+                        span.textContent = it.isFix ? '复制修正版' : '复制指令';
+                        cpBtn.append(createIcon('#i-copy'), span);
+                        const doCopy = () => handleCopyButton(it.cmd, cpBtn, it.desc);
+                        cpBtn.addEventListener('click', doCopy);
+                        if (idx === 0) primarySmartAction = doCopy;
+                        actions.appendChild(cpBtn);
+
+                        const qBtn = document.createElement('button');
+                        qBtn.type = 'button';
+                        qBtn.className = 'tool-btn';
+                        qBtn.style.cssText = 'padding:0.34rem 0.62rem;font-size:12px;';
+                        qBtn.textContent = '+ 入队列';
+                        qBtn.addEventListener('click', () => addToExecQueue(it.cmd, it.cmd, it.desc));
+                        actions.appendChild(qBtn);
+                    }
+                    if (it.setTag && it.setTag !== globalTag) {
+                        const setT = document.createElement('button');
+                        setT.type = 'button';
+                        setT.className = 'tool-btn is-warn';
+                        setT.style.cssText = 'padding:0.34rem 0.62rem;font-size:12px;';
+                        setT.textContent = `设为全局 ${it.setTag}`;
+                        setT.addEventListener('click', () => selectGlobalTagQuick(it.setTag));
+                        actions.appendChild(setT);
+                    }
+                    if (it.setProv && it.setProv !== globalProv) {
+                        const setP = document.createElement('button');
+                        setP.type = 'button';
+                        setP.className = 'tool-btn is-warn';
+                        setP.style.cssText = 'padding:0.34rem 0.62rem;font-size:12px;';
+                        setP.textContent = `设为全局省 ${it.setProv}`;
+                        setP.addEventListener('click', () => selectGlobalProvQuick(it.setProv));
+                        actions.appendChild(setP);
+                    }
+
+                    row.append(info, actions);
+                    listEl.appendChild(row);
+                });
+
+                if (parsed.queuePack) {
+                    const packRow = document.createElement('div');
+                    packRow.className = 'smart-intent-row';
+                    const info = document.createElement('div');
+                    info.className = 'smart-intent-info';
+                    const desc = document.createElement('div');
+                    desc.className = 'smart-intent-desc';
+                    desc.textContent = `场景连招建议：${parsed.queuePack.steps.map((s) => s.cmd).join(' → ')}`;
+                    info.appendChild(desc);
+
+                    const packBtn = document.createElement('button');
+                    packBtn.type = 'button';
+                    packBtn.className = 'tool-btn is-orange';
+                    packBtn.style.cssText = 'padding:0.36rem 0.78rem;font-size:12px;';
+                    packBtn.textContent = parsed.queuePack.label;
+                    packBtn.addEventListener('click', () => {
+                        execQueue = parsed.queuePack.steps.map((s) => ({ ...s, done: false }));
+                        execQueueCursor = 0;
+                        renderExecQueue();
+                        showToast(`已导入 ${execQueue.length} 步队列，按 Alt+Q 或点底部浮条顺次复制`);
+                    });
+                    packRow.append(info, packBtn);
+                    listEl.appendChild(packRow);
+                }
+
+                smartIntentPanel.replaceChildren(head, listEl);
+                smartIntentPanel.classList.add('is-visible');
+                if (getVisibleCardItems().length === 0) {
+                    noResult.classList.add('is-smart-active');
+                    noResultTitle.textContent = '已由上方「智能意图」直接生成可用指令';
+                    noResultDesc.textContent = '按 Enter 可直接复制首条建议，或点击下方按钮重置回到完整指令表。';
+                }
+            }
 
             // === Accessible Modal & Drawer Management (Scroll Lock + Focus Restore) ===
             let lastTriggerEl = null;
@@ -5615,7 +6973,7 @@
             });
 
             document.getElementById('exportJsonBtn').addEventListener('click', () => {
-                const payload = { version: 4, exportedAt: new Date().toISOString(), favs: Array.from(favSet), custom: customItems, combos: customCombos };
+                const payload = { version: 5, exportedAt: new Date().toISOString(), favs: Array.from(favSet), custom: customItems, combos: customCombos, usage: usageStats };
                 const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
@@ -5676,6 +7034,10 @@
                         customCombos = nextCombos;
                         saveStorage(STORAGE_KEYS.combos, customCombos);
                     }
+                    if (parsed.usage && typeof parsed.usage === 'object' && !Array.isArray(parsed.usage)) {
+                        usageStats = sanitizeUsageMap(parsed.usage);
+                        saveStorage(STORAGE_KEYS.usage, usageStats);
+                    }
                     rebuildGrid();
                     renderCombo();
                     closeAllModals();
@@ -5693,6 +7055,7 @@
             }
             historyFab.addEventListener('click', (e) => {
                 e.stopPropagation();
+                closeToggleGuard();
                 const open = historyPanel.classList.toggle('is-open');
                 historyFab.setAttribute('aria-expanded', String(open));
             });
@@ -5744,14 +7107,22 @@
                     if (window.scrollY > 240) window.scrollTo({ top: 0, behavior: 'smooth' });
                     searchInput.focus();
                     searchInput.select();
-                } else if (e.key === '?' && !isEditable && !e.ctrlKey && !e.metaKey && !e.altKey && !document.querySelector('.overlay.is-open')) {
-                    e.preventDefault();
-                    openModal('kbdModalOverlay', openKbdModalBtn);
+                } else if (e.key === '?' && !isEditable && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                    const kbdOv = document.getElementById('kbdModalOverlay');
+                    if (kbdOv.classList.contains('is-open')) {
+                        e.preventDefault();
+                        closeAllModals();
+                    } else if (!document.querySelector('.overlay.is-open')) {
+                        e.preventDefault();
+                        openModal('kbdModalOverlay', openKbdModalBtn);
+                    }
                 } else if (e.key === 'Escape') {
                     if (globalTagDropdown.classList.contains('is-open') || globalProvDropdown.classList.contains('is-open')) {
                         closeGlobalDropdowns();
                     } else if (document.querySelector('.overlay.is-open')) {
                         closeAllModals();
+                    } else if (toggleGuardPanel.classList.contains('is-open')) {
+                        closeToggleGuard();
                     } else if (historyPanel.classList.contains('is-open')) {
                         closeHistory();
                     } else if (document.activeElement === searchInput && searchInput.value) {
@@ -5787,6 +7158,8 @@
             hydrateHistoryNotes();
             renderHistory();
             renderRecentTargets();
+            renderContextSmartBar();
+            renderToggleGuard();
             updateEventRunnerPreview();
         }
 
