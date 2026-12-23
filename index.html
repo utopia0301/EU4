@@ -2434,6 +2434,218 @@
             .wiki-detail-scroll { flex: none; max-height: 44vh; max-height: 44dvh; }
         }
 
+
+        /* === Hand-Holding Step Cards, Combat Tables & Army Comp Calculator === */
+        .wiki-tip-pill.is-combat {
+            background: linear-gradient(135deg, #FFD60A, #FF9F0A);
+            color: #161005;
+        }
+        .wiki-list-btn.is-featured {
+            border-color: rgba(255, 159, 10, 0.3);
+        }
+        .wiki-list-btn.is-featured .wiki-list-badge {
+            color: #FFD082;
+            background: rgba(255, 159, 10, 0.16);
+            border-color: rgba(255, 159, 10, 0.42);
+        }
+
+        .wiki-step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.48rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .wiki-step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            padding: 0.56rem 0.72rem;
+            border-radius: 11px;
+            background: rgba(0, 0, 0, 0.34);
+            border: 1px solid rgba(255, 255, 255, 0.075);
+        }
+        .wiki-step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 48px;
+            padding: 0.14rem 0.42rem;
+            border-radius: 7px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: #06131d;
+            background: linear-gradient(135deg, #8AE1FF, #38BDF8);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .wiki-step-body {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.16rem;
+        }
+        .wiki-step-head {
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.38;
+        }
+        .wiki-step-desc {
+            font-size: 12.5px;
+            color: rgba(235, 240, 248, 0.86);
+            line-height: 1.52;
+        }
+
+        /* Quick Reference Table inside Wiki Guide */
+        .wiki-table-wrap {
+            overflow-x: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            background: rgba(0, 0, 0, 0.36);
+        }
+        .wiki-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            line-height: 1.45;
+            min-width: 420px;
+        }
+        .wiki-table th {
+            text-align: left;
+            padding: 0.46rem 0.62rem;
+            background: rgba(100, 210, 255, 0.12);
+            color: #A8EAFF;
+            font-weight: 700;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            white-space: nowrap;
+        }
+        .wiki-table td {
+            padding: 0.44rem 0.62rem;
+            color: rgba(242, 244, 248, 0.9);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            vertical-align: top;
+        }
+        .wiki-table tr:last-child td { border-bottom: none; }
+        .wiki-table td:first-child {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: #FFE08A;
+            white-space: nowrap;
+        }
+
+        /* Interactive Mil Tech Army Composition Calculator */
+        .wiki-block.is-calc {
+            background: linear-gradient(145deg, rgba(255, 159, 10, 0.11) 0%, rgba(10, 132, 255, 0.1) 100%);
+            border-color: rgba(255, 180, 40, 0.42);
+        }
+        .wiki-block.is-calc .wiki-block-title { color: #FFE08A; }
+        .calc-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        .calc-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.48rem;
+        }
+        .calc-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 245, 224, 0.92);
+            white-space: nowrap;
+        }
+        .calc-tech-badge {
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #161005;
+            background: linear-gradient(135deg, #FFD60A, #FF9F0A);
+            padding: 0.14rem 0.52rem;
+            border-radius: 7px;
+            min-width: 78px;
+            text-align: center;
+        }
+        .calc-slider {
+            flex: 1 1 160px;
+            accent-color: var(--orange);
+            cursor: pointer;
+            height: 6px;
+        }
+        .calc-preset-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+        .calc-pill {
+            padding: 0.2rem 0.52rem;
+            border-radius: 8px;
+            font-size: 11.4px;
+            font-weight: 600;
+            font-family: inherit;
+            background: rgba(0, 0, 0, 0.36);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+        }
+        .calc-pill:hover { color: #fff; border-color: rgba(255, 180, 40, 0.55); }
+        .calc-pill.is-active {
+            background: rgba(255, 159, 10, 0.26);
+            border-color: rgba(255, 180, 40, 0.85);
+            color: #FFE57F;
+        }
+        .calc-result-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.48rem;
+            margin-top: 0.15rem;
+        }
+        @media (max-width: 640px) {
+            .calc-result-grid { grid-template-columns: 1fr; }
+        }
+        .calc-stat-card {
+            padding: 0.54rem 0.66rem;
+            border-radius: 11px;
+            background: rgba(0, 0, 0, 0.46);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 0.18rem;
+        }
+        .calc-stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .calc-stat-val {
+            font-family: var(--font-mono);
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #A6E22E;
+            line-height: 1.3;
+        }
+        .calc-stat-val.is-gold { color: #FFE08A; }
+        .calc-stat-val.is-cyan { color: #8AE1FF; }
+        .calc-stat-sub {
+            font-size: 11px;
+            color: rgba(235, 235, 245, 0.72);
+            line-height: 1.38;
+        }
+        .calc-advice-box {
+            padding: 0.52rem 0.68rem;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.36);
+            border-left: 3px solid var(--orange);
+            font-size: 12.2px;
+            color: rgba(255, 244, 224, 0.92);
+            line-height: 1.5;
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
         }
@@ -2519,8 +2731,8 @@
                 <button type="button" id="openTagDrawerBtn" class="tool-btn is-accent" title="国家代码与热门省份速查 (Alt+T)">
                     <svg class="ico"><use href="#i-flag"/></svg> 国家 / 省份速查
                 </button>
-                <button type="button" id="openWikiModalBtn" class="tool-btn is-cyan" title="官方 Wiki 硬核机制公式、高阶策略与避坑指南 (Alt+W)">
-                    <svg class="ico"><use href="#i-book"/></svg> Wiki 进阶指南 (24)
+                <button type="button" id="openWikiModalBtn" class="tool-btn is-cyan" title="手把手实战教学：配兵计算器、最高伤害打法与官方 Wiki 进阶机制 (Alt+W)">
+                    <svg class="ico"><use href="#i-book"/></svg> 配兵与实战教学 (28)
                 </button>
                 <button type="button" id="openCustomModalBtn" class="tool-btn">
                     <svg class="ico"><use href="#i-plus"/></svg> 自定义 / 备份
@@ -2708,17 +2920,18 @@
         </section>
         </div>
 
-        <!-- Rotating Official Wiki Pro-Tip Strip -->
-        <section id="wikiTipStrip" class="wiki-tip-strip" aria-label="EU4 官方 Wiki 进阶小贴士">
-            <button type="button" id="wikiTipOpenBtn" class="wiki-tip-main" title="点击展开该条官方 Wiki 完整机制解析">
-                <span class="wiki-tip-pill">Wiki 进阶贴士</span>
-                <span id="wikiTipCat" class="wiki-tip-cat">扩张造核</span>
+        <!-- Rotating Hands-On Combat & Official Wiki Pro-Tip Strip -->
+        <section id="wikiTipStrip" class="wiki-tip-strip" aria-label="配兵与高伤实战小贴士">
+            <button type="button" id="wikiTipOpenBtn" class="wiki-tip-main" title="点击打开手把手图文步骤与配兵速算">
+                <span id="wikiTipPill" class="wiki-tip-pill is-combat">配兵/实战贴士</span>
+                <span id="wikiTipCat" class="wiki-tip-cat">配兵编队</span>
                 <span id="wikiTipText" class="wiki-tip-text"></span>
             </button>
             <div class="wiki-tip-actions">
-                <button type="button" id="wikiTipDetailBtn" class="tool-btn is-cyan" style="padding:0.24rem 0.56rem;font-size:11.5px;">看详解</button>
-                <button type="button" id="wikiTipNextBtn" class="tool-btn is-ghost" style="padding:0.24rem 0.54rem;font-size:11.5px;" title="切换到下一条进阶贴士">换一条</button>
-                <button type="button" id="wikiTipDismissBtn" class="tool-btn is-ghost" style="padding:0.22rem 0.45rem;font-size:11.5px;" title="隐藏顶部贴士条（随时可在 Wiki 进阶指南中重新开启）" aria-label="隐藏顶部贴士条">✕</button>
+                <button type="button" id="wikiTipCalcBtn" class="tool-btn is-orange" style="padding:0.24rem 0.56rem;font-size:11.5px;" title="直接打开按军科一键配兵计算器">配兵速算</button>
+                <button type="button" id="wikiTipDetailBtn" class="tool-btn is-cyan" style="padding:0.24rem 0.56rem;font-size:11.5px;">看步骤</button>
+                <button type="button" id="wikiTipNextBtn" class="tool-btn is-ghost" style="padding:0.24rem 0.54rem;font-size:11.5px;" title="切换到下一条实战贴士">换一条</button>
+                <button type="button" id="wikiTipDismissBtn" class="tool-btn is-ghost" style="padding:0.22rem 0.45rem;font-size:11.5px;" title="隐藏顶部贴士条（随时可在配兵与实战教学中重新开启）" aria-label="隐藏顶部贴士条">✕</button>
             </div>
         </section>
 
@@ -2882,33 +3095,33 @@
         </div>
     </div>
 
-    <!-- Standalone Official Wiki Advanced Guide & Pro Tips Modal -->
+    <!-- Standalone Official Wiki Hands-On Combat & Advanced Guide Modal -->
     <div id="wikiModalOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="wikiModalTitle">
         <div class="modal-box wiki-modal-box">
             <div class="modal-head" style="margin-bottom:0;">
                 <div style="display:flex;align-items:center;gap:0.55rem;min-width:0;">
-                    <span class="badge-circle is-blue" style="width:28px;height:28px;font-size:15px;" aria-hidden="true"><svg class="ico"><use href="#i-book"/></svg></span>
-                    <h2 id="wikiModalTitle" class="modal-title">EU4 官方 Wiki · 硬核进阶指南与小贴士</h2>
+                    <span class="badge-circle is-orange" style="width:28px;height:28px;font-size:15px;" aria-hidden="true"><svg class="ico"><use href="#i-sword"/></svg></span>
+                    <h2 id="wikiModalTitle" class="modal-title">EU4 手把手实战教学 · 配兵 · 最高伤害打法 · Wiki 机制</h2>
                 </div>
                 <div class="combo-head-actions">
-                    <button type="button" id="wikiToggleStripBtn" class="tool-btn is-ghost" style="padding:0.28rem 0.6rem;font-size:11.8px;" title="显示或隐藏主页顶部的单行进阶贴士条">顶部贴士条：开</button>
+                    <button type="button" id="wikiToggleStripBtn" class="tool-btn is-ghost" style="padding:0.28rem 0.6rem;font-size:11.8px;" title="显示或隐藏主页顶部的单行实战贴士条">顶部贴士条：开</button>
                     <button type="button" class="close-modal-btn" data-close="wikiModalOverlay" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button>
                 </div>
             </div>
 
             <div class="wiki-split">
-                <aside class="wiki-sidebar" aria-label="按主题筛选官方 Wiki 进阶指南">
-                    <input id="wikiSearchInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜公式 / 黑话 / 机制 (如 造核、ZoC、TC、破产)" class="form-control" style="padding:0.44rem 0.68rem;font-size:12.5px;">
-                    <div id="wikiCatBar" class="wiki-cat-pills" role="group" aria-label="Wiki 指南分类">
-                        <button type="button" class="wiki-cat-btn is-active" data-wiki-cat="all">全部 (24)</button>
+                <aside class="wiki-sidebar" aria-label="按主题筛选手把手教学">
+                    <input id="wikiSearchInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜配兵 / 添油 / 伤害 / 军科 / 全歼 / ZoC" class="form-control" style="padding:0.44rem 0.68rem;font-size:12.5px;">
+                    <div id="wikiCatBar" class="wiki-cat-pills" role="group" aria-label="实战教学分类">
+                        <button type="button" class="wiki-cat-btn is-active" data-wiki-cat="all">全部 (28)</button>
+                        <button type="button" class="wiki-cat-btn" data-wiki-cat="comp">配兵编队 (5)</button>
+                        <button type="button" class="wiki-cat-btn" data-wiki-cat="combat">高伤打法 (6)</button>
                         <button type="button" class="wiki-cat-btn" data-wiki-cat="expansion">扩张造核 (4)</button>
-                        <button type="button" class="wiki-cat-btn" data-wiki-cat="combat">战斗ZoC (4)</button>
                         <button type="button" class="wiki-cat-btn" data-wiki-cat="economy">贸易破产 (4)</button>
                         <button type="button" class="wiki-cat-btn" data-wiki-cat="internal">专制种地 (4)</button>
-                        <button type="button" class="wiki-cat-btn" data-wiki-cat="diplomacy">外交神罗 (5)</button>
-                        <button type="button" class="wiki-cat-btn" data-wiki-cat="console">控制台 (3)</button>
+                        <button type="button" class="wiki-cat-btn" data-wiki-cat="diplomacy">外交控制台 (5)</button>
                     </div>
-                    <div id="wikiGuideList" class="wiki-guide-list" role="listbox" aria-label="Wiki 指南条目列表"></div>
+                    <div id="wikiGuideList" class="wiki-guide-list" role="listbox" aria-label="教学条目列表"></div>
                 </aside>
 
                 <div class="wiki-detail">
@@ -2923,18 +3136,77 @@
                             <p id="wikiDetailSummary" class="wiki-detail-summary"></p>
                         </div>
 
-                        <div class="wiki-block is-formula">
-                            <h4 class="wiki-block-title">核心数值与底层公式</h4>
-                            <div id="wikiDetailFormula" class="wiki-formula-code"></div>
+                        <!-- Interactive Army Composition Calculator (Auto-shown on Army Comp Guide) -->
+                        <div id="wikiCompCalcSection" class="wiki-block is-calc" style="display:none;">
+                            <h4 class="wiki-block-title">交互式配兵速算器（按官方 Wiki 战场宽度实时换算）</h4>
+                            <div class="calc-controls">
+                                <div class="calc-row">
+                                    <span class="calc-label">当前军事科技：</span>
+                                    <span id="compTechBadge" class="calc-tech-badge">军科 16</span>
+                                    <input id="compTechSlider" type="range" min="1" max="32" value="16" class="calc-slider" aria-label="选择当前军事科技等级">
+                                </div>
+                                <div class="calc-row">
+                                    <span class="calc-label">快捷节点：</span>
+                                    <div id="compTechQuickBar" class="calc-preset-pills">
+                                        <button type="button" class="calc-pill" data-comp-tech="3">1444 开局(3)</button>
+                                        <button type="button" class="calc-pill" data-comp-tech="7">解锁炮兵(7)</button>
+                                        <button type="button" class="calc-pill" data-comp-tech="13">炮兵起步(13)</button>
+                                        <button type="button" class="calc-pill is-active" data-comp-tech="16">炮兵质变(16)</button>
+                                        <button type="button" class="calc-pill" data-comp-tech="22">后期火力(22)</button>
+                                        <button type="button" class="calc-pill" data-comp-tech="26">满战宽40(26+)</button>
+                                    </div>
+                                </div>
+                                <div class="calc-row">
+                                    <span class="calc-label">国家流派：</span>
+                                    <div id="compStyleBar" class="calc-preset-pills">
+                                        <button type="button" class="calc-pill is-active" data-comp-style="standard">常规步炮流</button>
+                                        <button type="button" class="calc-pill" data-comp-style="cav">骑兵特化流(波兰/游牧)</button>
+                                        <button type="button" class="calc-pill" data-comp-style="budget">穷国省钱流</button>
+                                    </div>
+                                </div>
+                                <div class="calc-result-grid">
+                                    <div class="calc-stat-card">
+                                        <span class="calc-stat-label">主力决战满编（步 / 骑 / 炮）</span>
+                                        <span id="compMainVal" class="calc-stat-val">34 / 0 / 30</span>
+                                        <span id="compMainSub" class="calc-stat-sub"></span>
+                                    </div>
+                                    <div class="calc-stat-card">
+                                        <span class="calc-stat-label">防损耗行军拆队</span>
+                                        <span id="compSplitVal" class="calc-stat-val is-gold">2 队 × (17/0/15)</span>
+                                        <span id="compSplitSub" class="calc-stat-sub"></span>
+                                    </div>
+                                    <div class="calc-stat-card">
+                                        <span class="calc-stat-label">纯步兵添油预备队</span>
+                                        <span id="compReinfVal" class="calc-stat-val is-cyan">2~3 队 × 16 步</span>
+                                        <span id="compReinfSub" class="calc-stat-sub"></span>
+                                    </div>
+                                </div>
+                                <div id="compAdviceBox" class="calc-advice-box"></div>
+                            </div>
                         </div>
 
                         <div class="wiki-block">
-                            <h4 class="wiki-block-title">进阶机制拆解</h4>
-                            <ul id="wikiDetailList" class="wiki-ul"></ul>
+                            <h4 class="wiki-block-title">手把手操作步骤（照着做就行）</h4>
+                            <ol id="wikiDetailSteps" class="wiki-step-list"></ol>
+                        </div>
+
+                        <div id="wikiTableSection" class="wiki-block" style="display:none;">
+                            <h4 id="wikiTableTitle" class="wiki-block-title">实战速查表</h4>
+                            <div class="wiki-table-wrap">
+                                <table class="wiki-table">
+                                    <thead id="wikiTableHead"></thead>
+                                    <tbody id="wikiTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="wiki-block is-formula">
+                            <h4 class="wiki-block-title">底层判定数值与官方公式（为什么这样伤害最高）</h4>
+                            <div id="wikiDetailFormula" class="wiki-formula-code"></div>
                         </div>
 
                         <div class="wiki-block is-pitfall">
-                            <h4 class="wiki-block-title">老手避坑 / 实战要点</h4>
+                            <h4 class="wiki-block-title">常见翻车点 / 老手避坑</h4>
                             <p id="wikiDetailPitfall" class="wiki-pitfall-text"></p>
                         </div>
 
@@ -2945,7 +3217,7 @@
                     </div>
 
                     <div class="wiki-footer">
-                        <span style="font-size:11.5px;color:var(--text-muted);">依据 EU4 官方 Wiki（eu4.paradoxwikis.com）机制整理 · 弹窗内可用 <span class="combo-kbd">←</span> / <span class="combo-kbd">→</span> 切换条目</span>
+                        <span style="font-size:11.5px;color:var(--text-muted);">依据 EU4 官方 Wiki（eu4.paradoxwikis.com）底层公式整理 · 按 <span class="combo-kbd">←</span> / <span class="combo-kbd">→</span> 快速翻页</span>
                         <div style="display:flex;gap:0.4rem;">
                             <button type="button" id="wikiPrevBtn" class="tool-btn is-ghost" style="padding:0.36rem 0.72rem;font-size:12px;">上一条</button>
                             <button type="button" id="wikiNextBtn" class="tool-btn is-cyan" style="padding:0.36rem 0.78rem;font-size:12px;">下一条</button>
@@ -3171,7 +3443,7 @@
                 <kbd>Alt + B</kbd><span>收起 / 展开左侧工作台导航栏（窄屏双屏神器）</span>
                 <kbd>Alt + T</kbd><span>打开国家 Tag / 热门省份速查抽屉</span>
                 <kbd>Alt + R</kbd><span>打开「国家崛起」历史模拟工作台（按 Space 顺次复制）</span>
-                <kbd>Alt + W</kbd><span>打开「官方 Wiki 进阶指南」（弹窗内按 ← / → 切条目）</span>
+                <kbd>Alt + W</kbd><span>打开「配兵与实战教学 / Wiki 指南」（弹窗内按 ← / → 翻页）</span>
                 <kbd>Alt + C</kbd><span>打开开局连招助手（弹窗内按 Space 顺次推进）</span>
                 <kbd>Alt + G</kbd><span>一键开启 / 暂停全局参数联动</span>
                 <kbd>Alt + L</kbd><span>切换紧凑列表 / 完整卡片视图</span>
@@ -10351,8 +10623,28 @@
             });
 
 
-            // === Official Wiki Advanced Guides & Rotating Pro-Tip Strip ===
-            const WIKI_GUIDES = [{"id": "wiki_ccr", "cat": "expansion", "catLabel": "扩张造核", "badge": "-80% / 6月", "title": "造核减免上限 (-80%) 与最短 6 个月造核时间", "source": "EU4 Wiki: Core", "summary": "单省造核计费在 30 发展度封顶；加法 CCR 上限 -80% 且同步缩短造核时间，行政效率不缩时。", "slang": "造核 ccr 行政点 造核时间 过扩 36个月 6个月 行政效率", "formula": "基础造核费 = min(省份发展度, 30) × 10 行政点\n加法 CCR 上限 = -80%（再与 领地 -50% / 行政效率 乘算）\n基础造核时间 = 36 个月（下限 6 个月；同文化组享 -50% 时间）", "details": ["省份发展度超过 30 后，造核行政点数仍按 30 发展度封顶计费，但该省产生的过扩 (OE) 与战争分数依然按真实发展度计算。", "行政效率、革新度、腐败度只影响造核花费的行政点数，完全不缩短造核月数；只有加法类造核花费减免 (CCR) 与同文化组减半能缩短造核时间。", "极限堆高加法 CCR（如莫卧儿、奥斯曼、大元、玛雅、印度教湿婆 + 行政理念）可将造核压到 6~10 个月，让高过扩 (100%+ OE) 叛军还没涨满 100% 进度就完成造核。"], "pitfall": "很多老手误以为拉满 90% 行政效率就能秒造核——实际上没堆 CCR 时依然要扛满 36 个月过扩，期间大量过扩负面事件会持续轰炸国家。", "cmds": [{"cmd": "add_idea_group administrative_ideas", "note": "解锁行政理念（核心 -25% CCR）"}, {"cmd": "adm 999", "note": "补充行政点数用于造核测试"}, {"cmd": "add_permanent_claim {PROV}", "note": "给目标省份加永久宣称（-25% 造核费与时间）"}]}, {"id": "wiki_adm_eff", "cat": "expansion", "catLabel": "扩张造核", "badge": "90% 上限", "title": "行政效率 (90% 上限) 五重乘算与超容惩罚", "source": "EU4 Wiki: Administrative efficiency", "summary": "每 1% 行政效率同步压低造核、外吞、战分、AE 与过扩；但行政容量超限 100% 会直接倒扣 50% 行政效率。", "slang": "行政效率 行政容量 超容 过扩 专制度 阿尔罕布拉 90%", "formula": "硬上限 = 90%（基础 30% 来自行政科技 17/23/27 + 最高 30% 来自 100 专制度 + 奇观/任务/理念）\n超容惩罚（每超 100% 行政容量）：行政效率 -50%、稳定度花费 +100%、造核费 +20%、顾问费 +20%", "details": ["行政效率与同类减免为「乘算」关系：同样 +10% 行政效率，在 70%→80% 区间能让单次战争可割取的发展度直接放大 50%（剩余比例从 30% 压到 20%）。", "核心通用来源：行政 17/23/27 级各 +10%、100 专制度 +30%、格拉纳达阿尔罕布拉宫 3 级 +5%、军事霸权 +5%、德国/撒丁皮埃蒙特/罗马任务线额外叠加。", "在冲刺 90% 行政效率的过程中，行政容量管理优先级高于一切——超容哪怕 20% 都会扣 10% 行政效率，瞬间抵消两个顶级任务修正。"], "pitfall": "后期吞并大片直属州后如果忘了在低产省拆直属或狂铺市政厅/州议会，行政容量爆表倒扣行政效率，会导致和谈战分与过扩瞬间失控。", "cmds": [{"cmd": "absolutism 100", "note": "将专制度拉满至 100（提供 +30% 行政效率）"}, {"cmd": "own_core 223", "note": "拿下格拉纳达（阿尔罕布拉宫 3 级提供 +5% 行政效率）"}]}, {"id": "wiki_diplo_annex", "cat": "expansion", "catLabel": "扩张造核", "badge": "0.1 点/发", "title": "外交吞并底价 (0.1/发展度) 与 60% 自治度陷阱", "source": "EU4 Wiki: Vassal", "summary": "叠加影响理念、政策与行政效率可将吞并压至 0.1 外交/发展度且零分离主义，但非核心省合并后固定 60% 自治。", "slang": "外交吞并 吃小弟 附庸 影响理念 60%自治 0.1 分离主义", "formula": "基础吞并费 = 8 外交点 / 发展度（硬下限 0.1 外交点 / 发展度，即 -98.75%）\n无本国核心省份并入后初始自治度 = 60%（高于直割 50%、宣称 40%、收复核心 0%）", "details": ["利用「影响理念 (-25%) + 影响行政政策 (-20%) + 贵族阶层特权 (-5%) + 教廷/任务/理念」叠加行政效率，吞并千发大附庸只需几百外交点且完全不吃过扩与分离主义。", "每个月吞并进度基础为 +2，加上同宗教 (+1)、同文化组 (+1) 及正外交声誉加成；若外交声誉跌成负数，吞并进度甚至会停滞为 0。", "合并多个附庸时，可以通过精准控制开始日期，让多个附庸在「同一个月」同时完成吞并，从而避开吞并第一个附庸带来的 -3 外交声誉惩罚。"], "pitfall": "在点击合并前务必取消「贵族一体化政策」以外会导致外誉暴跌的操作；吞并完成后若想迅速榨干经济，记得先手动压自治或把非核心高发展地保留为贸易公司。", "cmds": [{"cmd": "add_idea_group influence_ideas", "note": "解锁影响理念（-25% 外交吞并花费、+2 外交声誉）"}, {"cmd": "vassalize {TAG}", "note": "瞬间附庸目标国家进行吞并机制测试"}, {"cmd": "dip 999", "note": "补充外交点数用于吞并进度"}]}, {"id": "wiki_half_state", "cat": "expansion", "catLabel": "扩张造核", "badge": "50% 半核", "title": "半核心 (Half-State) 与领地最低自治度压榨", "source": "EU4 Wiki: Autonomy & States", "summary": "设直属州但不点全核只需一半行政容量且自治度下限降至 50%，叠加领地最低自治修正可实现全图低容高产出。", "slang": "半核 半核心 直属州 领地自治度 行政容量 州法令 经济霸权", "formula": "普通领地自治下限 = 90%（占 25% 行政容量）\n半核心（只设直属不点全核）= 50% 自治下限（占 50% 行政容量，可开州法令）\n全核心直属州 = 0% 自治下限（占 100% 行政容量）", "details": ["「领地最低自治度」修正对半核心和贸易公司同样生效！经济霸权 (-20%) + 扩张理念终结 (-10%) + 政府改革 (-5%~-10%) + 阿姆利则金庙/顺化皇城等奇观，可把领地自治度压到 40% 甚至更低，半核心直接压到 0%。", "半核心状态下可以自由开启「促进贸易」「鼓励发展」「传教法令」等州法令，用完再一键降回领地，完全不损失任何已投入的行政点。", "前期快速扩张或转型文化（转文化需主流文化在直属州占比 ≥50%）时，将非目标文化省保持半核心、随时可降回领地是极高效的洗文化手法。"], "pitfall": "半核心在点击「核心全部」快捷键时会被自动补全成全核心，操作时千万不要误点左上角提示横幅的「全部造核」按钮。", "cmds": [{"cmd": "add_idea_group expansion_ideas", "note": "解锁扩张理念（终结理念提供 -10% 领地最低自治度）"}, {"cmd": "add_local_autonomy {PROV} -100", "note": "立即压低目标省份本地自治度"}]}, {"id": "wiki_arty_backrow", "cat": "combat", "catLabel": "战斗ZoC", "badge": "50% / 向下取整", "title": "炮兵后排机制：50% 伤害与防御点向下取整传递", "source": "EU4 Wiki: Land warfare", "summary": "后排炮兵以 50% 战力输出，并把自身防御点数的一半（向下取整）加给正前方步骑；偶数防御点炮兵收益陡增。", "slang": "炮兵 后排 防御点数 向下取整 战宽 步炮比 满编炮", "formula": "后排炮兵输出系数 = 50%（火力与冲击阶段均生效）\n传递给前排的防御点 = floor(炮兵防御点数 / 2)\n例：3 防炮仅传 +1 防给前排，4 防炮直接传 +2 防", "details": ["炮兵位于前排时承受双倍伤害（200% 伤亡），因此只要前排步兵崩溃让炮兵顶到前排，全军会瞬间雪崩；中后期大规模会战务必单独编组纯步兵增援团分批投入。", "在军事科技 13/16 级之后炮兵火力修正大幅跃升，此时将后排铺满当前战场宽度（如 30~40 门炮）是质变节点；13 级之前炮兵主要价值在围城与提供少量防御点数。", "由于防御点数向下取整，选择新炮兵兵种时，优先选防御火力/防御冲击为「偶数」的型号（如 2、4），对前排步兵的减伤效率显著高于奇数型号。"], "pitfall": "一次性把 10 万步兵全塞进 30 战宽的战场，后备队列里闲置的 7 万步兵每天都会白白掉士气；正确做法是按战宽投入首批主力，再每隔数天分批增援满士气步兵。", "cmds": [{"cmd": "army_professionalism 100", "note": "拉满陆军职业度（额外强化围城与伤害）"}, {"cmd": "army_drill 100", "note": "拉满全军操练度（+10% 火力/冲击伤害，-25% 承受伤害）"}, {"cmd": "leader 6 6 6 6", "note": "生成 6/6/6/6 极品将领测试战斗伤害"}]}, {"id": "wiki_siege_cap", "cat": "combat", "catLabel": "战斗ZoC", "badge": "+5 / +8 炮", "title": "围城炮兵上限 (+5 / +8) 与攻城效率公式", "source": "EU4 Wiki: Land warfare (Sieges)", "summary": "常规炮兵围城骰子上限 +5（革命时代能力可升至 +8），达到满加成的炮兵数与目标要塞等级直接挂钩。", "slang": "围城 攻城 炮兵上限 要塞等级 封锁 破墙 拆堡 围城专家", "formula": "常规炮兵围城骰子上限 = +5（革命时代「拿破仑式战争」可提升至 +8）\n满 +5 炮兵需求：1级堡(首都) 5炮 / 2级堡 10炮 / 4级堡 20炮 / 6级堡 30炮 / 8级堡 40炮\n未封锁沿海要塞惩罚 = -2 围城骰子", "details": ["围城兵力下限为「要塞等级 × 3000 人」（如 2 级要塞至少 6000 人、8 级要塞至少 24000 人），少于该人数围城进度完全冻结，哪怕有炮兵也无效。", "沿海要塞如果未用舰队 100% 封锁港口，每次围城判定固定承受 -2 骰子惩罚，等效于白白丢掉 2 级炮兵加成或 2 点将领围城点数。", "围城周期默认 30 天，堆高「围城能力（进攻理念 +20%、间谍 +10%、满职业度 +20%、围城专家 +15%）」可直接压缩每一轮判定的天数，大幅减少围城损耗。"], "pitfall": "在敌方高补给损耗省份放过多步兵围城会白白烧光人力——最佳配置是「刚好够满炮加成的炮兵 + 少量步兵垫人数」，主力大军停在相邻高补给省防敌军解围。", "cmds": [{"cmd": "set_leader_trait siege_specialist_personality", "note": "给选中部队将领附加围城专家 (+15% 围城能力)"}, {"cmd": "add_idea_group offensive_ideas", "note": "解锁进攻理念 (+20% 围城能力、将领+1火/冲)"}]}, {"id": "wiki_naval_combat", "cat": "combat", "catLabel": "战斗ZoC", "badge": "×2 集火", "title": "海战后备掉士气、3 天阶段与残血集火 (×2)", "source": "EU4 Wiki: Naval warfare", "summary": "海战每阶段 3 天，后备船只同样剧烈掉士气；船体低于 50% 耐久被集火权重翻倍，内海桨帆船性价比碾压重船。", "slang": "海战 重船 桨帆船 内海 接战宽度 添油 沉船 士气", "formula": "单次阶段时长 = 3 天（先火力后冲击）\n船只占战宽：重型船 = 3 / 轻船·桨帆·运输 = 1\n内海加成：桨帆船在内海战力翻倍（+100%），3 桨帆同宽度等效 6 桨帆火力对抗 1 重船\n集火权重：船体耐久 < 50% 时被锁定概率 ×2", "details": ["每沉没一艘己方船只，都会对全舰队（包括未接战的后备船）造成剧烈的固定士气打击，因此绝不要把老旧运输船和轻船混在主力决战舰队里当「士气炸弹」。", "同陆战一样，海战也适用「分批添油」：先派刚好填满接战宽度（基础 25 + 提督机动 × 10% + 沿海 +10%）的满血重船/桨帆接战，撤出残血船修船，再派新鲜预备队顶上。", "旗帜舰（Flagship）和提督的「机动」属性在海战中极为关键，每 1 点机动直接提升己方 10% 海战接战宽度，形成局部多打少。"], "pitfall": "跨海登陆作战时，用重船护航运输船一并冲进敌方主力舰队是最常见翻车点——运输船沉一艘全队掉一次士气，瞬间引发连锁崩溃。", "cmds": [{"cmd": "admiral 6 6 6 6", "note": "生成 6/6/6/6 满机动提督（大幅扩张海战接战宽度）"}, {"cmd": "sailors 50000", "note": "补充 50000 水手用于舰队补员与测试"}]}, {"id": "wiki_zoc", "cat": "combat", "catLabel": "战斗ZoC", "badge": "返回省份", "title": "要塞控制区 (ZoC) 底层判定：「返回省份」规则", "source": "EU4 Wiki: Zone of control", "summary": "每支部队都保存隐藏的「返回省份」，两支从不同方向进同省的军队可走路线完全不同；善用登船与合编可破局。", "slang": "zoc 控制区 要塞 卡死 穿堡 返回省份 围城 路径", "formula": "铁律 1：部队永远可以走回「上一省份」或登上相邻海域的运输船\n铁律 2：在敌方 ZoC 内，只要未站在敌方要塞上，永远可以走向相邻的非中立要塞\n铁律 3：距离「返回省份」2 步以内且处于同一 ZoC 的格位遵循归属优先级（己方 > 敌方）", "details": ["为什么 AI 看起来能「穿堡」？核心原因不是 AI 作弊，而是 AI 的进入方向使其「返回省份」不同，或者目标地块同时处在己方/盟友要塞的 ZoC 下（本方 ZoC 覆盖敌方 ZoC）。", "部队在敌方要塞刚被攻陷、或宣战瞬间身处敌境时，容易出现「返回省份」重置导致被卡死在局部两三个省之间。", "实操脱困技巧：将一支从外部正常走来的小部队（哪怕 1000 人）移动到被卡死部队所在省，合并后再拆分，即可继承新部队的「返回省份」脱离封锁；或直接调运输船靠岸强行登船撤离。"], "pitfall": "两座己方要塞直接相邻修建时，不仅浪费维护费，还会让敌军触发「可直接走向相邻要塞」的铁律，反而让敌军可以从 A 堡直接跨到 B 堡穿防线；要塞之间最佳间距是隔 2 格。", "cmds": [{"cmd": "fow", "note": "开关战争迷雾，观察 AI 军队行军路线与 ZoC 实际行为"}, {"cmd": "control {PROV}", "note": "切换省份战争占领权，测试要塞易主后的 ZoC 刷新"}]}, {"id": "wiki_tc", "cat": "economy", "catLabel": "贸易破产", "badge": "切忌全拉满", "title": "贸易公司 (TC) 黄金配比：只加商港不拉满全节点", "source": "EU4 Wiki: Trade company", "summary": "只把高商力省份加入 TC 凑满 51% 拿商人，其余普通省就能吃到巨额「附近贸易公司商品产出加成」。", "slang": "贸易公司 tc 商人 商品产出 经纪人交易所 投资 迁都 200%", "formula": "TC 省效果：+100% 本地商力、无视异教异文化惩罚、自治度不削弱贸易与水手、行政容量 +25%\n免费商人门槛：TC 省商力占该节点全部「省份商力」> 50%（不含船只与上游传输）\n非 TC 省加成：获得「附近贸易公司商品产出加成」= TC 商力占比 × 思潮系数（全球贸易后暴涨）", "details": ["把整个贸易节点全部点成贸易公司是经典亏钱操作——TC 省本身吃不到「附近贸易公司商品产出加成」，正确玩法是只把商港、河口或一个最低发展直属州加入 TC 并建 400 块商力投资，凑够 51% 拿商人后，让其余非 TC 省吃满 50%~100%+ 的全局商品产出暴涨。", "贸易公司投资中的「镇区 (+4 商力/省)」和「经纪人交易所 (+0.30 商品产出/全地区每省)」性价比最高，且全地区（Area）生效，包含同地区内的非 TC 省。", "行政容量方面，给 TC 省建法院/市政厅可把额外的 +25% 行政容量成本压回 25% 甚至最低 1%，几乎白嫖。"], "pitfall": "手动将省份移出贸易公司，或把首都迁入已有 TC 的次大陆导致 TC 自动解散时，该省会吃 5 年「-200% 本地商品产出」重罚且永久清空已建的 TC 投资建筑。", "cmds": [{"cmd": "center_of_trade 3 {PROV}", "note": "将目标商港升至 3 级，极速拉高单省 TC 商力占比"}, {"cmd": "cash 5000", "note": "补充 5000 金币用于测试贸易公司投资组合"}]}, {"id": "wiki_goods_produced", "cat": "economy", "catLabel": "贸易破产", "badge": "产贸双吃", "title": "商品产出 (Goods Produced) 的双重放大公式", "source": "EU4 Wiki: Trade goods & Production", "summary": "每 +1 商品产出同时抬高本地生产收入与节点贸易总值，叠加长链路转运乘数后收益远超税收与生产效率。", "slang": "商品产出 工场 繁荣度 生产收入 贸易价值 经纪人交易所 赚钱", "formula": "省份商品产出 = (基础生产 × 0.2 + 工场 1.0 + 经纪人交易所 0.3) × (1 + 商品产出修正)\n生产年收入 = 商品产出 × 商品单价 × (1 + 生产效率) × (1 - 自治度)\n贸易年产值 = 商品产出 × 商品单价（不受自治度削弱！）", "details": ["1 座普通工场提供的 +1.0 基础商品产出，等效于凭空给该省点了 5 点基础生产发展度，且同时放大生产收入和贸易节点总值。", "满繁荣度 (+25% 商品产出)、全球第一产国 (+10%) 与煤炭/铁/布料/丝绸等高价商品事件叠加后，单座工场的真实回本周期往往不到 15 年。", "即便在 90% 高自治度的海外领地，自治度只削减本地税收与生产收入，完全不削减该省注入贸易节点的「贸易价值」，因此高价商品领地建工场 + 向上游引流照样暴富。"], "pitfall": "中后期钱多时切忌先铺满教堂（税收不产生贸易值，后期占比持续萎缩），永远优先按「高价商品工场 → 生产车间 → 贸易公司投资 → 法院」顺序投资。", "cmds": [{"cmd": "add_prosperity {PROV} 100", "note": "拉满目标省份所在直属州繁荣度 (+25% 商品产出)"}, {"cmd": "event prices.38", "note": "触发宝石切面事件（永久拉升宝石单价）"}, {"cmd": "event prices.8", "note": "触发香料贸易热潮（香料价格永久 +50%）"}]}, {"id": "wiki_bankruptcy", "cat": "economy", "catLabel": "贸易破产", "badge": "5 年拆楼", "title": "战略破产 (Tactical Bankruptcy) 的「5 年拆楼」铁律", "source": "EU4 Wiki: Economy (Bankruptcy)", "summary": "破产会强制摧毁过去 5 年内建成的所有建筑；正确节奏是借满贷款铺满工场 → 停建等满 5 年 → 签停战后主动破产。", "slang": "破产 战略破产 贷款 拆楼 5年 工场 债务清零 停战", "formula": "破产持续时间 = 5 年（全君主点扣至 -100、士气 -50%、威望 -100、+10 荒废度）\n建筑摧毁判定 = 破产前 5 年内完工的建筑全部自动拆除；满 5 年的建筑 100% 保留", "details": ["破产本质是「用 5 年虚弱期换取数十倍年收入的巨额无偿建筑投资」：先把利息压低、借满贷款在核心区铺满工场与车间，记下最后一座建筑的完工日期。", "停建等待整整 5 年（这 5 年靠新贷还旧息维持不强制破产），同时对周边所有有威胁的邻国打一轮停战协议（至少 5 年以上停战），把所有君主点数花在点科技/种地/点理念上避免被扣成 -100。", "时间一到点主动破产，5 年后债务清零、通胀大降、全套工场完好无损，经济瞬间起飞。"], "pitfall": "破产瞬间会清除境内所有「近期起义 (-100 叛乱)」保护，且 5 年内陆军士气 -50%（几乎碰谁谁碎）；如果忘了跟邻国签停战或国内正压着大波叛军，破产等于自杀。", "cmds": [{"cmd": "inflation -20", "note": "测试：大幅压低通货膨胀"}, {"cmd": "add_devastation {PROV} -100", "note": "测试：清除破产带来的省份荒废度"}]}, {"id": "wiki_gold_mine", "cat": "economy", "catLabel": "贸易破产", "badge": "10 鸟点", "title": "金矿枯竭期望与 10 生产发展度甜点位", "source": "EU4 Wiki: Trade goods (Gold)", "summary": "金矿基础生产在 10 点时年枯竭率仅 0.49%，是前期收益与防塌矿的最优甜点；注意同步压低自治度与控通胀。", "slang": "金矿 枯竭 塌矿 鸟点 10生产 蒂罗尔 科索沃 拉曼查 波托西", "formula": "金矿年收入 = 基础生产 × 4 杜卡特 × (1 - 自治度)（固定不吃商品单价与生产效率）\n年枯竭概率：生产 10 = 0.49% | 生产 11 = 0.60% | 生产 12 = 0.71% | 生产 13 = 0.84% | 生产 15 = 1.13%\n枯竭后果：该省基础生产直接砍半（向下取整）", "details": ["1444 开局拿到金矿（奥地利蒂罗尔 73、塞尔维亚科索沃 1766、卡斯蒂利亚拉曼查 2754、摩洛哥塔菲拉勒特 346 等）后，立刻压自治并用外交点把基础生产点到 10，单省即可带来月入 6.6 杜卡特的纯现金。", "金矿收入占比越高，每年自动产生的通货膨胀越高（满额 100% 黄金占比为 +0.50%/年），配合铸币大师顾问 (-0.10%/年) 与市民特权可轻松抵消。", "如果走极速种地路线且不在乎偶尔塌矿，10~12 生产区间性价比最高；超过 15 生产后枯竭概率呈平方级上升。"], "pitfall": "金矿收入直接受本地自治度乘法削减（50% 自治就少赚一半钱），占领金矿后若留在领地（90% 自治）几乎赚不到钱，必须第一时间设直属全核并降自治。", "cmds": [{"cmd": "add_local_autonomy 73 -100", "note": "蒂罗尔金矿 (73) 自治度清零"}, {"cmd": "add_local_autonomy 1766 -100", "note": "科索沃金矿 (1766) 自治度清零"}, {"cmd": "add_local_autonomy 2754 -100", "note": "拉曼查金矿 (2754) 自治度清零"}]}, {"id": "wiki_cnc", "cat": "internal", "catLabel": "专制种地", "badge": "≥65 结算", "title": "「宫廷与国家」精准卡线 (+20 永久专制上限)", "source": "EU4 Wiki: Court and Country", "summary": "灾难期间会扣 -20 专制上限，但结算时当前专制 ≥65 才能拿满永久 +20 上限，因此进灾难前至少需 85+ 上限。", "slang": "宫廷与国家 cnc 专制度 专制上限 65 85 灾难 毕业", "formula": "触发门槛：专制时代 + ≥8 城 + 战争中 + 全国叛乱度 ≥ +1 + 稳定度 < +3 + 专制度 ≥ 50\n灾难期间修正：最大专制度 -20、全国叛乱度 +1\n结算奖励（持续 10 年）：当前专制 ≥ 65 → 永久 +20 最大专制 | 30~64 → +10 | < 30 → -10", "details": ["因为灾难激活后会直接扣除 20 点最大专制度，想要在 10 年后结算时把当前专制度维持在 65 以上，必须在灾难前先收回部分阶层特权，把纸面专制上限堆到 85 以上。", "最快触发流程：1610 年专制时代开启并冲到 50 专制后，找一个小国宣无宣称战争（立刻 +2 厌战掉稳定、涨叛乱），保持全国叛乱度 ≥ +1 即可开始走灾难进度条；灾难一旦爆发就可立刻议和并把稳定提回正数。", "毕业拿到永久 +20 最大专制后，你可以把专制上限推到 115~125，从而在吃满 100 专制（+30% 行政效率、+5% 训练度）的同时，重新发回 3~4 个 +1 君主点阶层特权。"], "pitfall": "灾难期间所有弹出的事件一定要选「加专制 / 镇压叛军」选项，不要手滑选掉专制的选项，否则最后差 1~2 点跌破 65 会直接痛失 10 点永久专制上限。", "cmds": [{"cmd": "absolutism 100", "note": "先把当前专制度拉满至 100"}, {"cmd": "event court_and_country.1", "note": "强制爆发「宫廷与国家」灾难"}, {"cmd": "event court_and_country.100", "note": "立刻结算灾难（当前专制 ≥65 即拿永久 +20 上限）"}]}, {"id": "wiki_abs_farm", "cat": "internal", "catLabel": "专制种地", "badge": "100 封顶", "title": "专制度属性封顶 (100) 与特殊主义叛军极速拉满", "source": "EU4 Wiki: Absolutism", "summary": "专制度实际属性在 100 封顶（多出的上限做特权缓冲池）；1610 开时代靠接受特殊主义叛军再全图降自治可数月拉满。", "slang": "刷专制 特殊主义 叛军 降自治 1610 100封顶 专制时代", "formula": "属性收益上限 = 100 专制（+30% 行政效率、+5% 训练度、-50% 外国核心时长）\n降自治收益 = 每降低 20 发展度省份的自治度 → +1 专制度\n严厉镇压 = +1 专制 / 提升稳定 = +1 专制 / 强化政府 = +2 专制", "details": ["基础专制上限 65 + 宗教统一 (+5) + 100 正统性 (+10) + 帝国级 (+5) + 列强 (+5) + 黄金时代 (+5) + 75%+ 王领 (+15) = 110 上限，哪怕不靠事件也能轻松破百。", "老手 1610 秒冲 50+ 专制手法：1605 年前后故意激怒市民/贵族或低自治直属州刷出「特殊主义者」叛军，等叛军占领或直接点「接受要求」让全国直属州统一涨 +20% 自治度，1610 专制时代一开立刻手动全图降自治，几天内白嫖 50~100 专制。", "若不想惹叛军，也可配合「-50% 严厉镇压花费」的时代能力 + 政府改革，花极少军事点反复点严厉镇压，同样能快速堆满。"], "pitfall": "在专制时代开启前 10 年记得提前把多余的阶层特权逐步撤掉（提前把阶层忠诚拉高于影响力），否则 1610 年专制上限被锁在 40 以下连「宫廷与国家」都触发不了。", "cmds": [{"cmd": "age 2", "note": "切换到专制主义时代 (2)"}, {"cmd": "absolutism 50", "note": "直接增加 +50 专制度"}, {"cmd": "crownland 100", "note": "拉满王室领地占比（获得 +15 最大专制度）"}]}, {"id": "wiki_dev_inst", "cat": "internal", "catLabel": "专制种地", "badge": "+0.2% 王领", "title": "王室领地 (Crownland) 与种地刷思潮阶梯公式", "source": "EU4 Wiki: Development & Institutions", "summary": "每次种地 +0.2% 王领；总发展度过 9/19/29 后花费阶梯跳涨，每次种地提供「新发展度 / 6」思潮进度（单次上限 10%）。", "slang": "种地 种思潮 王室领地 王领 发展度 阶梯 农田 思潮", "formula": "种地附加王领 = +0.2% / 次（王领 < 20% 触发月度自治度惩罚，0% 高达 +0.4/月）\n发展度阶梯税：总发展 10~19 每级 +3% | 20~29 每级 +6% | 30+ 每级 +9%（持续累加）\n单次种地思潮进度 = min(新发展度 / 6, 10)%", "details": ["开局签完 3 个「+1 君主点」特权后王领会跌到 0%~5%，此时必须卡准时机「没收土地 (+5%)」并配合少量种地，尽快把王领拉回 20% 以上止血，避免全国自治度失控飙升。", "在东亚、印度或美洲手动种思潮时，最省点数的不是 3 发展的荒地，也不是 30 发展的超大都市，而是「初始发展度 7~16 左右 + 农田/草原 + 布料/棉花 + 2级以上商港 + 鼓励发展法令 + 满忠诚市民」的省份。", "单次种地最多加 10% 思潮（对应发展度 60），但通常只需把一块 10~12 发展的优质地种到 35~38 发展度，就能用约 1800~2000 君主点直接种出完整思潮。"], "pitfall": "王领 10% 以下打仗割地时会因为阶层影响力占比高而被自动「反向稀释」王领，如果忘了在和谈前没收土地，割完一大块地王领可能不升反降。", "cmds": [{"cmd": "embrace {PROV} renaissance", "note": "使目标省份立刻接纳文艺复兴思潮"}, {"cmd": "crownland 30", "note": "增加 +30% 王室领地脱离自治惩罚区"}, {"cmd": "powerpoints 999", "note": "拉满三围点数用于种地测试"}]}, {"id": "wiki_horde_oe", "cat": "internal", "catLabel": "专制种地", "badge": "20 点/发", "title": "游牧烧地数学与「零过扩 / 零分离」省份规律", "source": "EU4 Wiki: Steppe nomads & Overextension", "summary": "游牧烧地按 30% 削减发展度并换回 20 君主点/被烧发展度（军事科技 3 级起递减）；常规殖民建成的省永久 0% 过扩。", "slang": "游牧 烧地 掠夺 零过扩 殖民地 原始宗教 分离主义 瓦剌 满洲", "formula": "烧地削减量 = floor(各项发展度 × 30%)（最低保底保留 1 点；每次每被烧 1 发基础给 20 对应点数）\n科技衰减：军事科技 ≥4 级后每级减少 4% 烧地点数，最低保留 25%（即 5 点/发）\n零过扩规则：历史上经普通殖民建成的省份 = 0% OE（不含土著部落自建省）", "details": ["游牧政体吃地后「先烧地再造核」是 EU4 最强扩张引擎：烧掉 30% 发展度不仅立刻白赚海量三围点数和游牧团结，还顺带压低了该省 30% 的造核费与 30% 的过扩，直接实现「越打仗点数越多、球长永动」。", "被其他殖民列强辛辛苦苦殖民成城的海外省份（美洲、非洲、东南亚无主地），只要该省原本不是土著国家自建城，你抢过来哪怕 20 发展度也产生 0% 过扩，可放开手脚超量割地。", "非原始科技组国家征服原始宗教/原始政体省份时，不会产生任何分离主义叛乱，拿下后几乎零维稳成本。"], "pitfall": "已经拥有己方核心的省份无法再烧地！收复核心、或吞并附庸拿到的现成核心地都不能烧；想要吃游牧烧地红利，务必先烧完再点造核。", "cmds": [{"cmd": "horde_unity 100", "note": "拉满游牧团结度"}, {"cmd": "add_idea_group horde_gov_ideas", "note": "解锁游牧政府理念组"}, {"cmd": "colonize 1177", "note": "殖民好望角 (1177) 体验殖民成城省份属性"}]}, {"id": "wiki_truce_coalition", "cat": "diplomacy", "catLabel": "外交神罗", "badge": "5~15 年", "title": "停战锁精确公式 (5~15 年) 与包围网秒退机制", "source": "EU4 Wiki: Diplomatic feedback & Coalition", "summary": "停战时长 = 5 年 + 战争分数 × 0.1 年（0% 给 5 年，100% 给 15 年）；AI 一旦与你停战会立刻强制退出包围网。", "slang": "停战 停战锁 包围网 ae 5年 15年 白和 错峰 侵略扩张", "formula": "停战年数 = 5 + (和谈战争分数 / 10)（白和 0% = 5 年 | 50% = 10 年 | 100% = 15 年）\n包围网成立门槛：至少 4 个无停战独立国，对你 AE ≥ 50 且好感为负", "details": ["遏制包围网的核心不是「永不吃 AE」，而是「停战锁错峰」：对强敌打满 100% 拿 15 年长停战，对其不想吃地的盟友单独签白和拿 5 年短停战，让各强国停战到期时间完全错开。", "只要某个国家与你的关系保持正数（≥ +1，哪怕 AE 已经 200），它就绝不会主动加入包围网；若已经入网，需要把好感拉到 +50 以上它才会自动退出。", "面对已经成型的超大包围网，若其中一个强国刚满停战、其他国家还没到期，可在停战结束的「当天」抢先单宣它或宣它的盟友，直接把它踢出网外。"], "pitfall": "打完大仗别忘了看停战到期月份提示——如果同时有 5 个高 AE 强敌在同一天到期，哪怕你军力第一，AI 也会在几天内秒建包围网。", "cmds": [{"cmd": "clearae {TAG}", "note": "清空全世界对指定国家的侵略扩张 AE"}, {"cmd": "add_opinion {TAG}", "note": "拉升与目标国家好感度（好感 > 0 不入包围网）"}, {"cmd": "aiview", "note": "开启 AI 外交视野调试，实时查看 AI 判定权重"}]}, {"id": "wiki_cobelligerent", "cat": "diplomacy", "catLabel": "外交神罗", "badge": "零掉信任", "title": "非共同交战国代价与「零掉信任」白嫖盟友", "source": "EU4 Wiki: Warfare (Peace terms)", "summary": "割非共同交战国地块承受 +50% AE 与 +100% 战分；许诺土地拉盟友后若把其想要的地全移交占领再零分地，不掉信任。", "slang": "共同交战国 信任度 许诺土地 盟友 白嫖 移交占领 ae翻倍", "formula": "非共同交战国割地惩罚：侵略扩张 (AE) +50%、省份战争分数花费 +100%（翻倍）\n例外：神罗皇帝保护帝国成员参战时默认自带「共同交战国」身份", "details": ["打仗前想吃敌方盟友的地，但又不想勾选它为共同交战国拉来一整串大盟友时，如果只是为了断盟、要钱或强转宗教，单独和谈不受战分翻倍影响。", "Wiki 隐藏外交技巧：开战前勾选「许诺土地」白嫖盟友参战，但和谈时你其实一块地都不想分给它？只要把盟友标记为「核心兴趣（红地）」的省份全部移交占领权给盟友，且和谈条款里你自己拿地时它处于「无法分给它的状态」或把它的兴趣地留在敌国，往往可避免掉信任；更稳妥的做法是干脆只拿钱/断盟不割地，同样 0 掉信任。", "强行把非共同交战国的附庸抢过来，同样会吃满 +50% AE 惩罚，和谈窗口左下角一定要先悬停 AE 图标核对潜在入网名单。"], "pitfall": "在神圣罗马帝国境内宣战帝国成员时，勾选另一名帝国成员为共同交战国并不会让神罗皇帝参战两次，但会把对方的非神罗大盟友（如法国、波兰）全部拉进战场。", "cmds": [{"cmd": "yesman", "note": "测试和谈条款与盟友信任变动（用完务必关闭）"}, {"cmd": "winwars", "note": "满 100% 战分直接测试不同和谈方案的 AE 与战分消耗"}]}, {"id": "wiki_annul_guarantee", "cat": "diplomacy", "catLabel": "外交神罗", "badge": "10年 / 15年", "title": "断盟 10 年错峰技巧与 15 年免费独立保障", "source": "EU4 Wiki: Diplomacy & Peace terms", "summary": "和谈「废除条约」仅持续 10 年，签 15 年停战会让敌国提前复盟；和谈强行释放国家自带 15 年免费单向保独。", "slang": "断盟 废除条约 10年 释放国家 保障独立 停战 复盟", "formula": "废除条约 (Annul Treaties) 冷却 = 10 年（不影响王室联姻）\n强行释放国家自带保障独立 = 15 年（不占用你的外交关系槽）", "details": ["如果你在和谈里一边点「废除条约（10 年）」拆散奥斯曼与法兰西，一边又割到 100% 战分签了 15 年停战，那么第 10 年停战还没结束时，奥法就会重新结盟——纯属白花 10% 战分。", "正确拆盟节奏：把和谈总战分压在 50% 以内（停战 ≤ 10 年），或者干脆对目标的盟友单独白和（停战 5 年）+ 只点断盟（总共 10% 战分 → 停战 6 年），6 年后直接开战时它们还在 10 年禁盟期内！", "利用「强行释放国家」砸碎宿敌时，被释放的新国家自带 +100 解放好感且对你免关系槽保独 15 年，你可以趁这 15 年直接和平外交附庸它，再反向打宿敌收复核心。"], "pitfall": "单独和谈时如果给敌国强行「废除条约」，只会废除它与指定国家的同盟，不会解除它们的军事通行权或联姻关系；且释放出的国家如果发展度 ≥100，无法和平外交附庸。", "cmds": [{"cmd": "add_cb cb_core {TAG}", "note": "给目标添加收复核心 CB（仅 25% AE、75% 战分）"}, {"cmd": "add_opinion {TAG}", "note": "提升目标好感测试和平外交附庸阈值"}]}, {"id": "wiki_hre", "cat": "diplomacy", "catLabel": "外交神罗", "badge": "神罗权威/解散", "title": "神罗权威速率、宗教战争与一键解散神罗机制", "source": "EU4 Wiki: Holy Roman Empire", "summary": "帝国成员数与自由市直接决定月度权威增速，异端诸侯每国扣权威；占领皇帝与所有未结盟选帝侯首都即可解散神罗。", "slang": "神罗 神圣罗马帝国 帝国权威 选帝侯 解散神罗 宗教战争 三十年战争 自由市", "formula": "月度帝国权威关键项：和平 +0.10 | 每多 1 成员（25 国以上）+0.005 | 每自由市 +0.005\n扣分重灾区：异端诸侯每国 -0.01/月、选帝侯少于 7 个每缺 1 个 -0.10/月、帝国领土被外国占据扣权威\n解散神罗条件：占领皇帝首都 + 所有选帝侯均满足「与你同盟 / 附庸 / 首都被你占领」", "details": ["玩神罗皇帝速推「撤销特权」的核心节奏：1500 宗改爆发时第一时间对生成「宗教改革中心」的小国宣战，在和谈中点「强制改变宗教」——只要改革中心位于该国首都，强制转回天主教就会立刻永久摧毁该改革中心！", "通过将非神罗邻国拆成一堆小国并拉入帝国，不仅白涨海量帝国成员月度权威，还能在点完「撤销特权」后一次性白嫖上百个不占外交槽、不互相叠加独立倾向的超级附庸群。", "不想当皇帝？开局或中期只要跟尽可能多的选帝侯结盟，再宣战皇帝（把剩下没结盟的选帝侯一并拉进战场），同时踩住皇帝和敌对选帝侯的首都，在神罗界面点「解散神圣罗马帝国」即可永久消除神罗 +50% AE 惩罚。"], "pitfall": "若改革中心刷在非首都省份，强制转教不会立刻洗掉该省，必须把该省割下来自己传教，或迫使该国割掉原首都让改革中心变成它的新首都后再强制转教。", "cmds": [{"cmd": "imperial_authority 100", "note": "拉满神圣罗马帝国权威（测试改革表决）"}, {"cmd": "event religious_leagues.1", "note": "触发神罗宗教同盟与三十年战争机制"}, {"cmd": "event 2001", "note": "立即爆发新教宗教改革并生成改革中心"}]}, {"id": "wiki_pu", "cat": "diplomacy", "catLabel": "外交神罗", "badge": "负好感即断", "title": "联统 (PU) 三阶段轮换机制与防断联铁律", "source": "EU4 Wiki: Personal union", "summary": "基督教国家无嗣时按隐藏三阶段周期决定归属（75% 同宗 / 20% 直接联统 / 5% 直接继承）；君主死亡时小弟好感 <0 必断联。", "slang": "联统 pu 联合统治 继承 断联 好感 宣称王位 朝代", "formula": "隐藏三阶段周期（按目标国 ID + 教皇控制者/神罗皇帝等周期轮转，共 100 年循环）：\n75 年：本国王朝贵族登基 | 20 年：直接联统 / 继承战争 | 5 年：直接免费吞并继承\n断联唯一硬条件：宗主国君主死亡瞬间，联统小弟对宗主国好感 < 0（哪怕 -1 也断）", "details": ["只有「同属基督教组」的国家之间才能触发无嗣联统与宣称王位；而且被联统目标在处于「战争状态」时，君主无嗣死亡不会直接被和平联统，只会刷出同宗新贵族。", "强行联统拿到手的小弟初始通常带 -100~-200 恶劣好感，此时最怕己方老君主暴毙直接断联！必须在和谈瞬间立刻派外交官改善关系、送礼、给补贴、拉满信任，在君主去世前把好感抬到 ≥ 0。", "联统小弟满 50 年后即可手动外交吞并，且每次己方君主换代时还有概率根据「小弟省份数、宗主外交声誉、同文化组」直接 0 点数免费继承（省份数每多 1 省 -1% 继承率，每 +1 外誉 +5% 继承率）。"], "pitfall": "很多玩家看到联统小弟独立倾向 >50% 就慌了——其实独立倾向高只会让小弟不帮打仗或找人支持独立，并不会在君主去世时自动断联；真正导致换代瞬间断联的唯一凶手是「好感度为负」。", "cmds": [{"cmd": "form_union {TAG}", "note": "瞬间与目标基督教国家建立联统"}, {"cmd": "add_cb cb_restore_personal_union {TAG}", "note": "添加复辟联统宣战理由"}, {"cmd": "add_opinion {TAG}", "note": "拉升小弟好感（防止君主去世瞬间断联）"}]}, {"id": "wiki_debug_testevent", "cat": "console", "catLabel": "控制台", "badge": "无损试跑", "title": "debug_mode 隐藏信息与 testevent 条件自检", "source": "EU4 Wiki: Console commands", "summary": "debug_mode 不止显 ID/Tag，还能看边境距离与 AI 标记；用 testevent 先查事件触发条件，避免强刷无效或炸档。", "slang": "debug_mode testevent 事件条件 省份id 国家tag 调试 控制台", "formula": "debug_mode → 悬停省份显 Province ID / Owner Tag / 地形与隐藏 flag\ntestevent <事件ID> [Tag/省份ID] → 仅检测条件是否满足，不实际弹窗修改存档", "details": ["许多大国风味事件（如伊比利亚婚礼、勃艮第继承危机、大明琉璃塔）在强行 `event` 触发时，如果前置 flag 或目标对象缺失，弹出窗口后点选项可能无事发生；先用 `testevent` 可精确看到缺哪一条前置条件。", "在控制台开启 `debug_mode` 后，悬停在国家盾徽、事件选项甚至任务树按钮上，都能直接看到底层脚本 ID、DLC 依赖与国家 Flag，非常适合排查 Mod 或定制历史路线。", "省份事件（如大学落成 `9464`、殖民扩张 `colonial.16`）必须在事件 ID 后填「省份 ID」而非国家 Tag，填错成 Tag 会直接失效。"], "pitfall": "部分事件链（如勃艮第继承 `incidents_bur_inheritance.1`）必须指定事件主角 Tag（`BUR`）触发，如果对玩家本国（如 `FRA`）直接触发会导致继承逻辑错乱。", "cmds": [{"cmd": "debug_mode", "note": "开启/关闭调试悬停信息（ID / Tag / Flag）"}, {"cmd": "testevent flavor_spa.3716 CAS", "note": "无损测试卡斯蒂利亚伊比利亚婚礼触发条件"}]}, {"id": "wiki_run_script", "cat": "console", "catLabel": "控制台", "badge": "批量脚本", "title": "run <脚本.txt> 外部批量 Effect 脚本工作流", "source": "EU4 Wiki: Console commands (run)", "summary": "控制台单行不支持分号串联多条指令，但把 EU4 Effect 脚本放进文档目录，用 `run test.txt` 即可一键批量改全图。", "slang": "run 批处理 批量执行 脚本 txt 文档目录 effect 改派", "formula": "文件存放路径：Documents/Paradox Interactive/Europa Universalis IV/<文件名>.txt\n控制台执行指令：run <文件名>.txt（如 run setup.txt）", "details": ["EU4 控制台本身不支持用 `;` 一次粘贴多条普通控制台指令（所以本站提供了「开局连招 / 国家崛起 / 临时队列」帮你逐条顺次复制）。", "如果你要做大规模自定义剧本（例如一次性把 50 个省改成核心、批量加君主点数和修改多个国家外交关系），可以直接在游戏文档根目录新建 `setup.txt`，写入 Paradox Effect 脚本语法，进游戏输入 `run setup.txt` 一秒全部生效。", "`run` 指令执行期间不会破坏铁人外存档结构，但建议执行前先敲一次 `autosave` 留底，方便随时回档重测。"], "pitfall": "注意 `run` 文件里写的是 Paradox 剧本 Effect 语法（如 `add_treasury = 5000`），而不是控制台缩写（`cash 5000`）；日常单国调参直接用本站连招和队列更省心。", "cmds": [{"cmd": "autosave", "note": "批量操作前先手动触发一次自动存档留底"}, {"cmd": "run setup.txt", "note": "示例：执行文档目录下的 setup.txt 批量脚本"}]}, {"id": "wiki_toggle_pitfalls", "cat": "console", "catLabel": "控制台", "badge": "开关避坑", "title": "全局开关指令副作用与跨版本 Tab 补全自检", "source": "EU4 Wiki: Console commands", "summary": "yesman、fast_colonize、combat_dice 对全球 AI 同步生效，用完不关会毁掉整局生态；不同版本可在控制台按 Tab 核对指令。", "slang": "开关 yesman fast_colonize combat_dice 忘关 副作用 tab补全", "formula": "高危全局生效指令：\nyesman → 全世界 AI 互相无条件同意和谈/同盟\nfast_colonize → AI 殖民队同步秒建城\ncombat_dice 9 → 敌我双方同时锁 9 点骰子（输入 combat_dice -1 恢复）", "details": ["每次打开 `yesman` 谈完停战或强行附庸后，一定要在「取消游戏暂停」之前再次输入 `yesman` 关闭！哪怕只放走一天时间，全世界 AI 之间也会疯狂互签离谱条约。", "`combat_dice 9` 是很多玩家最容易踩的坑——它并不是只给玩家锁 9 点，而是把全图所有交战双方都锁死在 9 点；想恢复正常随机骰子必须输入 `combat_dice -1`。", "使用本站复制任意开关指令后，右下角「防忘关 · 开关指令卫士」绿灯会自动亮起提醒，点击「复制关闭」即可一键关闭防忘。"], "pitfall": "不同 EU4 版本或大型大修 Mod（如安本纳尔 Anbennar）可能新增/调整部分指令名，遇到提示 Unknown command 时在游戏控制台敲前几个字母按 `Tab` 键即可查看当前版本完整拼写。", "cmds": [{"cmd": "yesman", "note": "开关 AI 无条件同意（切记暂停时用完即关）"}, {"cmd": "combat_dice -1", "note": "立刻恢复战斗骰子为正常随机"}, {"cmd": "clear", "note": "清空控制台窗口文字"}]}];
+            // === Official Wiki Hands-On Combat Guides, Army Comp Calculator & Rotating Tip Strip ===
+            const WIKI_GUIDES = [{"id": "wiki_army_comp", "cat": "comp", "catLabel": "配兵编队", "featured": true, "hasCompCalc": true, "badge": "必看 · 速算器", "title": "全时期最标准配兵手把手（带军科配兵计算器）", "source": "EU4 Wiki: Army & Land warfare", "summary": "先看当前「战场宽度」，前排步骑刚好填满再多留 2~4 团防减员，军科 16 起后排炮兵直接铺满战宽，伤害翻倍。", "tipOneLiner": "军科 16 起炮兵迎来质变：前排步兵填满战宽+4团余量，后排炮兵直接铺满战宽（如 34步+30炮），伤害直接翻倍！", "slang": "配兵 编队 步骑炮 战场宽度 战宽 满炮 军科16 步炮比 怎么配兵 伤害最高", "steps": [{"h": "查当前「战场宽度」(F1→军事界面)", "d": "所有配兵都以当前战场宽度（Combat Width）为基准：1444 开局是 20，军科 7 为 24，军科 13 为 27，军科 16 为 30，军科 26 封顶 40。超过战宽的步兵只能干坐后排白掉士气。"}, {"h": "按时代配前排（步兵 + 骑兵）", "d": "军科 1~12：步兵配「战宽 - 2」+ 骑兵配 4 团（骑兵放两翼白嫖侧翼冲击，额外多带 2 步防前排被打空）。军科 13~15：把骑兵缩到 2 团或 0 团。军科 16+：非骑兵特化国直接全步兵（战宽 + 4 团缓冲），把钱和兵员全砸给满编炮。"}, {"h": "卡准 3 个炮兵分水岭（决定中后期伤害天花板）", "d": "① 军科 7~12：炮兵战斗伤害很低，只带 1 门拿 +1 围城，或带 5 门拆 2 级堡，千万别花冤枉钱满编；② 军科 13~15：炮兵火力起飞，经济够就开始配「半战宽~满战宽」炮；③ 军科 16 起：炮兵火力修正翻倍，主力决战团必须无条件铺满「等于战场宽度」的炮兵！"}, {"h": "平时「对半拆队」走邻省，开打前 1 天合兵", "d": "满编步炮团（如 34步+30炮=6.4万人）会远超省份补给上限，站着就会疯狂白掉人力。平时一定拆成 2 个半编团（各 17步+15炮）走相邻省份，撞上敌军前一天再点进同一块地合兵接战。"}, {"h": "后方永远备好 2~3 队「纯步兵添油团」", "d": "炮兵绝不能顶到前排（站前排吃双倍伤亡）。大决战时主力步炮团先顶上去，后方留 2~3 队 15~20 团的纯步兵每隔 4~6 天分批增援，保住前排不断、后排满炮持续轰炸。"}], "tableTitle": "全时期标准步炮流配兵速查表（常规国家直接抄）", "table": {"headers": ["军科阶段", "战场宽度", "主力决战编队 (步/骑/炮)", "行军拆队建议", "核心要点"], "rows": [["军科 1~6", "20 ~ 24", "(战宽-2) / 4 / 0", "1 队直推（不超补给）", "无炮期，靠 4 骑侧翼冲击打爆发"], ["军科 7~12", "24 ~ 27", "(战宽-2) / 4 / 1~5", "主力 + 单独 5 炮拆堡", "炮兵仅用于围城，省钱堆步兵和佣兵"], ["军科 13~15", "27 ~ 29", "战宽+2 / 0~2 / 14~27", "拆成 2 队半编走邻省", "炮兵伤害起步，经济富余先铺满炮"], ["军科 16~21", "30 ~ 34", "(战宽+4) / 0 / 满战宽", "拆成 2 队半编合击", "炮兵质变期！满炮后排决定胜负"], ["军科 22~32", "36 ~ 40", "44 / 0 / 40（满编40炮）", "2 队 × (22/0/20)", "决战满炮齐射 + 纯步兵分批添油"]]}, "formula": "战宽公式：15(基础) + 军科加成（Tech1:20 | Tech5:22 | Tech6:24 | Tech9:25 | Tech11:27 | Tech14:29 | Tech16:30 | Tech18:32 | Tech20:34 | Tech22:36 | Tech24:38 | Tech26+:40）\n后排炮兵输出 = 50% 面板火力/冲击伤害 + 将 floor(炮兵防御点/2) 传给正前方步兵", "pitfall": "两大最亏配兵错法：① 军科 7 刚出炮就倾家荡产拉满 24 门炮——不仅维护费炸穿，伤害还不如多带 10 团步兵；② 军科 16 后还只带 4~6 门炮跟 AI 决战——对面满后排炮一轮火力阶段能直接把你前排轰蒸发。", "cmds": [{"cmd": "manpower 100", "note": "补充 10 万人力用于按表编组测试"}, {"cmd": "cash 10000", "note": "补充 10000 金币拉满后排炮兵"}, {"cmd": "leader 6 6 6 6", "note": "刷出 6/6/6/6 极品将领测试满编步炮伤害"}]}, {"id": "wiki_cav_build", "cat": "comp", "catLabel": "配兵编队", "featured": true, "badge": "防-25%惩罚", "title": "骑兵流（波兰/游牧/满洲）手把手配兵与防惩罚技巧", "source": "EU4 Wiki: Land warfare (Cavalry ratio)", "summary": "骑兵冲击伤害前期无敌，但开打后步兵掉血一旦导致步骑比超线，全军立刻吃 -25% 军事战术重罚（多挨 33% 伤）！", "tipOneLiner": "带骑兵千万别刚好卡死 50% 步骑比：开打两天前排步兵一减员，骑兵占比超线直接吃 -25% 战术重罚，至少多留 10% 步兵垫底！", "slang": "骑兵 步骑比 游牧 波兰 翼骑兵 满洲 侧翼 冲击 惩罚 长生天", "steps": [{"h": "第 1 步：打开军事界面看清本国「步骑比上限」", "d": "常规基督教/东亚国上限是 50%；波兰/穆斯林逊尼派 60%；游牧政体 75%；无次级信仰的纯长生天游牧是 100%（可无脑全骑兵）。"}, {"h": "第 2 步：实际编队必须比上限「多留 10%~15% 步兵」", "d": "步骑比不是按「团数」算，而是按战斗中每一天的「实时存活总人数」算！例如 50% 上限的国家如果配 10步+10骑，打完第一天步兵死 300 人变成 9700 步对 9800 骑，第二天全军直接暴毙吃 -25% 战术惩罚。安全线是：50%上限配 ≤40% 骑，60%上限配 ≤50% 骑，75%上限配 ≤65% 骑。"}, {"h": "第 3 步：吃满「侧翼白嫖」与「平原作战」红利", "d": "骑兵核心优势是侧翼攻击范围（初始 2 格，军科 18/23/30 分别涨到 3/4/5 格）：当你兵力比敌军宽时，两侧多出的骑兵能斜着白打敌军边路而自己不受反击。游牧国家务必尽量把敌军引到平原/草原开战，直接白嫖 +25% 冲击伤害（山地/丘陵反而倒扣 -25%）。"}, {"h": "第 4 步：军科 16 后同样要给骑兵配满后排炮", "d": "哪怕是波兰翼骑兵或纯骑游牧，到了军科 16 之后后排依然必须铺满「等于战场宽度」的炮兵；没有后排炮的纯骑兵会被同级满炮步炮流在火力阶段直接融化。"}], "tableTitle": "常见国家骑兵流安全配比速查（以战宽 24 为例）", "table": {"headers": ["国家 / 政体", "步骑比上限", "安全前排配比 (防超线)", "是否推荐军科16后保留高骑"], "rows": [["常规西欧/大明", "50%", "20 步 + 4 骑（仅打侧翼）", "否，军科 16 直接转纯步+满炮"], ["波兰 / 奥斯曼", "60%", "14 步 + 10 骑（波兰叠骑战）", "波兰叠满贵族+质量+翼骑兵可保留"], ["一般游牧 (瓦剌/建州)", "75%", "10 步 + 16 骑（留足步兵防爆）", "前中期极强，后期记得补满后排炮"], ["纯长生天游牧 (无次级)", "100%", "0 步 + 24 骑（全骑无惩罚）", "是，配满后排炮 + 草原 +25% 冲击"]]}, "formula": "步骑比判定 = 实时存活骑兵人数 / (实时存活步兵人数 + 骑兵人数) > 上限 → 触发「兵力配比不足」\n惩罚数值：军事战术 -25%（由于战术在伤害分母，相当于己方承受伤害立刻暴涨 +33.3%！）\n游牧地形修正：平原/草原/干草原/农田/沙漠 冲击 +25% | 丘陵/山地/树林/丛林/沼泽 冲击 -25%", "pitfall": "打完第一仗后如果步兵残血、骑兵满血，千万不要不合并就直接冲进第二仗——点一下 Shift+K 或手动拉步兵补齐比例，否则刚接战第 1 天就开始吃 -25% 战术重罚。", "cmds": [{"cmd": "set_leader_trait born_to_the_saddle_personality", "note": "给选中部队将领加天生骑兵（侧翼攻击范围 +50%）"}, {"cmd": "add_idea_group horde_gov_ideas", "note": "解锁游牧理念（+25% 骑战力、-33% 骑兵花费）"}, {"cmd": "add_idea_group aristocracy_ideas", "note": "解锁贵族理念（+15% 骑战力、+1 将领围城）"}]}, {"id": "wiki_arty_backrow", "cat": "comp", "catLabel": "配兵编队", "featured": true, "badge": "50% / 偶数防", "title": "炮兵后排机制手把手：选偶数防兵种、绝不让炮兵上墙", "source": "EU4 Wiki: Land warfare (Artillery)", "summary": "后排炮兵打 50% 伤害并把「一半防御点（向下取整）」加给前排步兵；一旦前排被打空，炮兵上墙会吃 200% 双倍伤亡！", "tipOneLiner": "挑炮兵兵种优先选「偶数防御点数」（2防或4防）：炮兵传给前排的防御点向下取整，4防炮比3防炮整整多送前排 +1 防御！", "slang": "炮兵 后排 防御点数 向下取整 炮兵上墙 满炮 炮兵选择", "steps": [{"h": "第 1 步：选炮兵兵种时，重点看「偶数防御点」与「进攻火力」", "d": "因为后排炮兵传给正前方步兵的防御点数 = floor(防御点数 ÷ 2)（向下取整）：3 点防御火力和 2 点防御火力传给前排的效果一模一样（都是 +1），而 4 点防御直接传 +2！所以升级新炮兵时，优先挑「进攻火力高 + 防御点为偶数」的型号。"}, {"h": "第 2 步：保证前排步兵永远比后排炮兵多至少 4 团", "d": "千万别配「30步+30炮」这种严丝合缝的编队。开战第 1 轮只要有 1 个步兵团被打撤退，后排炮兵就会被系统强行拉到前排顶线！站上前排的炮兵不仅输出照旧，还要承受整整 200% 双倍伤亡，几秒钟就烧光几千金币。"}, {"h": "第 3 步：战斗中紧盯交战界面，看到前排出现炮兵图标立刻补步兵或撤退", "d": "打大仗时点开战斗面板看网格：第一排全应该是步/骑图标，第二排全是炮图标。只要第一排开始零星出现炮兵图标（说明前排步兵打光了），立刻把邻省的纯步兵预备队送进场，如果没预备队就直接手动点撤退保炮。"}, {"h": "第 4 步：攻城与决战如何共用炮兵", "d": "拆高级要塞时，把主力编队里的步兵拆出大部分停在邻省防消耗，只留「刚好够围城下限的步兵 + 满编炮」站城下快速破墙；看到敌军主力来解围，提前 2 天把邻省步兵拉回城下迎战。"}], "formula": "后排炮兵输出 = 50% 面板伤害（火力阶段与冲击阶段均生效）\n后排传递给前排的防御点数 = floor(炮兵防御火力 / 2) 与 floor(炮兵防御冲击 / 2)\n炮兵站到前排时承受伤害 = 200%（双倍伤亡！）", "pitfall": "不要用「自动按比例招募」配出 20步+20炮 就直接冲进敌方 5 万人堆里——只要对面第一波把你 3 个步兵团打崩，你的 3 门炮立刻顶上前排瞬间蒸发。", "cmds": [{"cmd": "set_leader_trait cannoneer_personality", "note": "给选中部队将领附加炮手特质（+10% 炮兵作战能力）"}, {"cmd": "army_professionalism 100", "note": "满职业度提供 +10% 火力/冲击伤害与 +20% 围城能力"}]}, {"id": "wiki_reinforce_micro", "cat": "comp", "catLabel": "配兵编队", "featured": true, "badge": "添油战术", "title": "决战「添油战术」手把手：分批增援打出极限伤害", "source": "EU4 Wiki: Land warfare (Reinforcing)", "summary": "把 10 万步兵第 1 天全堆进 30 战宽战场等于白送士气！按「满编步炮先上 + 纯步兵每隔 4~6 天分批进场」能以少打多。", "tipOneLiner": "大决战千万别把 10 万人一次性全塞进去：站后排看戏的预备步兵每天白掉士气！留 2~3 队纯步兵每隔 4~6 天分批进场「添油」伤害最高！", "slang": "添油 增援 分批 预备队 后排掉士气 决战 微操 怎么打赢 以少胜多", "steps": [{"h": "第 1 步：开战前把部队分成「主力步炮团」和「纯步兵添油团」", "d": "假设当前战宽 30：第 1 队配 34步+30炮（主力接战团），另外在相邻省份准备 2~3 队「16~20 团纯步兵」（不要混炮兵，也不要一起点进战场）。"}, {"h": "第 2 步：第 1 天只让主力步炮团接敌", "d": "主力步炮团进场后，正好把 30 个前排格和 30 个后排炮格全部占满，没有任何多余的步兵挤在替补席里白白掉士气。"}, {"h": "第 3 步：掐准第 4~6 天送第 1 队纯步兵进场", "d": "开打后盯着战斗面板：每轮火力 3 天 + 冲击 3 天 = 6 天。在开战第 3~4 天（或看到前排步兵士气掉到一半、部分团开始出现红字撤退前），把邻省第 1 队纯步兵点进战场，让他们在抵达当天正好接替残血步兵，用 100% 满编人数 + 100% 满士气继续猛打！"}, {"h": "第 4 步：交替循环，必要时撤出残血步兵团", "d": "如果是一场十万对十万的世纪会战，继续每隔 4~6 天送下一队满士气纯步兵进场。每次新满血步兵入场，不仅前排瞬间恢复满编最高伤害，全军平均士气条也会立刻回弹一大截，把对面一次灌满的 10 万疲惫之师活活耗崩溃。"}], "formula": "替补席机制：未进入前排接战的后备步骑每天依然承受固定士气衰减（导致开打 10 天后还没上场士气就先空了一半）\n单团伤害 ∝ (当前存活人数 / 1000)：残血 300 人团只打出 30% 伤害，及时换上 1000 人满编新步兵相当于瞬间伤害翻三倍！", "pitfall": "千万别等前排步兵全部溃散、炮兵已经顶上第一排才慢吞吞从 3 个省外调援军——一定要提前把纯步兵预备队就位在相邻 1 格省份，算好 3~5 天行军时间提前点击进场。", "cmds": [{"cmd": "set_leader_trait inspirational_leader_general_personality", "note": "将领特质：陆军士气恢复速度 +10%"}, {"cmd": "set_leader_trait master_of_arms_personality", "note": "将领特质：步兵作战能力 +10%"}]}, {"id": "wiki_shift_k_drill", "cat": "comp", "catLabel": "配兵编队", "featured": true, "badge": "Shift+K 满编", "title": "Shift+K 保留编制合并、操练度与职业度伤害榨干教学", "source": "EU4 Wiki: Army (Consolidate & Drill)", "summary": "半血团伤害直接腰斩！开战前按 Shift+K 合并成满编 1000 人团瞬间拉满伤害，和平期务必挂机练兵叠操练度与职业度。", "tipOneLiner": "两个 500 人残血团占 2 格战宽却只打 1 个团的伤害！接战前按住 Shift 点合并（Shift+K），立刻合成满血 1000 人团并保留空壳补员！", "slang": "shift+k 合并 满编 残血 操练度 练兵 职业度 补员 伤害减半", "steps": [{"h": "第 1 步：打完第一仗后，接第二仗前必按「Shift + K」", "d": "EU4 每个团的伤害严格按「当前存活人数 ÷ 1000」缩放：两个 500 人的步兵团站前排占 2 个格子，挨 2 份打，却只打 1 个团的输出！选中残血部队按 Shift+K（保留 0 人空壳团的合并），系统会瞬间把能凑满的团全合并成 1000 人满编，空壳团留着自动补员，不用花钱重招。"}, {"h": "第 2 步：把 0 人空壳团分出去留在安全后方补员", "d": "按完 Shift+K 后，顺手把 0 人的空壳步兵团拆出来放在后方补给高的己方省份慢慢补满，让 100% 满血的主力继续上前线收割，既保住了满额伤害又避免空壳团白占行军补给。"}, {"h": "第 3 步：和平期一定让带将领的主力点「操练部队」", "d": "只要不打仗且财政允许，立刻给主力挂上将领点操练：满 100 操练度的部队直接享受 +10% 火力伤害、+10% 冲击伤害，以及恐怖的 -25% 承受火/冲伤害（等效肉度暴增 33%）！同时每年稳定涨陆军职业度。"}, {"h": "第 4 步：职业度拉到 60~100 迎来质变", "d": "满 100 陆军职业度提供全军 +10% 火力伤害、+10% 冲击伤害、+20% 围城能力，且在缺人力时还能花 5% 职业度直接点「放宽征兵标准」秒换 2 年份人力救场。"}], "formula": "单团实际伤害 = 满编伤害 × (当前存活人数 / 1000)\n100 操练度修正：造成火/冲伤害 +10% | 承受火/冲伤害 -25%（随战斗减员按比例衰减）\n100 职业度修正：造成火/冲伤害 +10% | 围城能力 +20% | 后备士气衰减 -50%", "pitfall": "千万别只按普通 K（直接删除空壳团）！普通合并会把老练的兵团编制直接删掉，打完仗还要重新花金币花时间造兵；记住永远用「Shift + K」保留空壳编制。", "cmds": [{"cmd": "army_drill 100", "note": "瞬间拉满全国所有部队 100 操练度（需摇篮 DLC）"}, {"cmd": "army_professionalism 100", "note": "瞬间拉满 100 陆军职业度"}, {"cmd": "set_leader_trait battlefield_medic_personality", "note": "将领特质：补员速度 +33%"}]}, {"id": "wiki_damage_formula", "cat": "combat", "catLabel": "高伤打法", "featured": true, "badge": "伤害总公式", "title": "EU4 怎么堆属性伤害最高？官方伤害乘区优先级教学", "source": "EU4 Wiki: Land warfare (Casualties)", "summary": "伤害由 6 个独立乘区相乘！优先级：军事战术(军科) > 训练度(攻防双乘) > 火/冲伤害与兵种战力 CA > 士气(前期统治)。", "tipOneLiner": "为什么训练度被称为后期第一神属性？因为它同时乘在「己方伤害」和「军事战术(减伤)」两个位置，+5% 训练度等于攻防双向拉开约 10% 战损差！", "slang": "伤害公式 训练度 士气 战术 兵种战力 步战 炮战 火力伤害 冲击伤害 堆什么", "steps": [{"h": "第 1 优先级：绝不落后「军事战术」军科", "d": "敌方军事战术在伤害公式的「分母」里！哪怕你多 10% 训练度，只要比对面少 1 级带 +0.25 战术的军科（比如军科 3 打军科 4，战术 0.5 vs 0.75），你打对面伤害直接少 33%，对面打你伤害暴增 50%，怎么堆 Buff 都赢不了。"}, {"h": "第 2 优先级：中后期无脑堆「训练度 (Discipline)」", "d": "训练度是唯一同时生效两次的双向神属性：① 直接放大己方造成的伤亡与士气伤害；② 直接乘算己方军事战术，等比例削减己方承受的所有伤亡！120% 训练打 100% 训练，同等人数下战损比能拉开到 1.44 倍。"}, {"h": "第 3 优先级：堆「不同乘区」而非单一乘区死堆", "d": "伤害公式里「兵种战力(如步兵/炮兵战力)」「造成火力/冲击伤害」「承受火力/冲击减伤」是互相乘算的！例如已经有 125% 训练度时，补一条「+10% 火力伤害」或「+10% 炮战力」的边际收益，高于再硬凑 5% 士气。"}, {"h": "第 4 优先级：前期靠「士气」打崩全歼，中后期靠「训练+火力」打穿人力", "d": "1550 年前大家死伤基数低，高士气（防御理念+15%、顾问+10%、满陆军传统+25%、虔诚/威望）能直接把敌军打溃甚至 12 天全歼；1600 年后进入大兵团绞肉，必须转堆训练度（质量+进攻+严厉君主+专制+顾问）和炮兵火力打高杀伤。"}], "tableTitle": "陆战核心属性「收益乘区」优先级速查", "table": {"headers": ["优先级", "核心属性", "作用机制", "主要堆叠来源"], "rows": [["T0 命门", "军事战术 (Tactics)", "伤害分母，差一代直接被吊打", "军科 4/6/7/9/12/15/19/21/23/24/30"], ["T1 双乘", "训练度 (Discipline)", "同时 +伤害 且 +战术(减伤)", "质量+5%、进攻+5%、100专制+5%、顾问+5%、经济质量政策+5%、严厉君主+5%"], ["T1 输出", "火力/冲击伤害 & 减伤", "独立乘区直接放大杀伤或肉度", "满职业度+10%、满操练+10%/-25%、火/冲将领特质+10%、时代能力"], ["T2 战力", "步/骑/炮作战能力 (CA)", "对应兵种独立伤害乘区", "质量理念(三兵种+10%)、创新步兵政策(+15%步战)、国家理念"], ["T2 留场", "陆军士气 (Morale)", "决定留场时间与士气伤害，前期最强", "满陆军传统+25%、防御理念+15%、顾问+10%、满威望+10%、神道/什叶/宗教"]]}, "formula": "基础点数 = 15 + 5 × (骰子 + 将领差 + 兵种差 - 地形/跨河惩罚)\n实际杀伤 = 基础点数 × (人数/1000) × (兵种火/冲修正 ÷ 敌方战术) × (1 + 兵种战力) × (1 + 训练度) × (1 + 造成火/冲伤) × (1 - 敌方火/冲减伤)\n己方有效战术 = 军科基础战术 × (1 + 训练度)", "pitfall": "很多新手玩普鲁士/瑞典光看纸面士气高，但忘了给步兵升级新兵种，或者打仗时没把陆军维持费拉满（维持费未满会疯狂掉士气），开打第一天直接被秒。", "cmds": [{"cmd": "add_trait strict_personality", "note": "君主特质：训练度 +5%"}, {"cmd": "add_trait inspiring_leader_personality", "note": "君主特质：陆军士气 +5%"}, {"cmd": "army_tradition 100", "note": "满 100 陆军传统（提供 +25% 士气、+10% 士气恢复、极品将领）"}]}, {"id": "wiki_mil_tech_spikes", "cat": "combat", "catLabel": "高伤打法", "featured": true, "badge": "7大生死军科", "title": "决定生死的 7 个军科节点：什么时候抢打能 1 打 2？", "source": "EU4 Wiki: Technology (Military)", "summary": "军科 4、6、7、9、12、15、16 是全游戏最暴力的质变点！提前攒点抢先对手 1 级打仗，能轻松打出 1 打 2 甚至直接全歼。", "tipOneLiner": "打宿敌前先打开外交界面看对方军科！如果你刚升 4/6/15 级而对面还差 1 级，立刻强宣开打，此时你的伤害碾压对面 50% 以上！", "slang": "军科 军事科技 抢军科 4级 6级 7级 15级 16级 战术 节点 什么时候打", "steps": [{"h": "第 1 步：开局第 1 天就把国家焦点切到「军事点」", "d": "1444 开局如果想破局强敌（如拜占庭打奥斯曼、勃兰登堡打波兰、日本大名互殴），第一时间把国家焦点切军事点并雇 1 级军事顾问，目标只有一个：比宿敌提前 1~2 年冲到「军科 4」！"}, {"h": "第 2 步：卡死「4 / 6 / 15」三大无敌窗口抢宣强敌", "d": "军科 4（+0.25 战术 +0.5 士气）是全游戏最大单级跨度：军科 4 打军科 3 直接多 50% 战术和 20% 士气，1.5 万人能正面撕碎 2.5 万人！军科 6（+0.25 战术 +0.3 步兵冲击）和军科 15（+0.25 战术 +1.0 士气 + 新步兵）同样具备跨代碾压能力。"}, {"h": "第 3 步：一旦落后关键军科，立刻避战龟缩等升科", "d": "如果看到宿敌已经升了军科 6 而你还是军科 5，宁可让它围你一座堡、甚至放弃边境小城，也绝对不要正面接战！把军事理念先停一停，第一时间把军事点全用来追平军科再反推。"}, {"h": "第 4 步：军科 16 到来前提前 2 年攒钱铺炮", "d": "军科 16 会让炮兵火力修正从 1.4 直接跳到 2.4（接近翻倍），且同步解锁新炮兵；提前攒钱把主力编队补满 30 门炮，一升 16 级就能在欧洲/东亚战场横扫一切没满炮的 AI。"}], "tableTitle": "EU4 最关键 7 个军事科技质变表（抢打/避战参考）", "table": {"headers": ["军科", "核心质变加成", "实战操作建议"], "rows": [["Tech 4", "战术 0.5→0.75 (+50%)、士气 +0.5", "前期最强抢打窗口！早对手 1 年升 4 级直接强宣破局"], ["Tech 6", "战术 0.75→1.0、步兵冲击 +0.3、战宽 24", "第二大抢打窗口，步兵冲击伤害暴涨，正面碾压 5 级军科"], ["Tech 7", "战术 1.0→1.25、解锁炮兵、步兵火力 +0.2", "必带 1~5 门炮加速拆堡，注意 7 打 6 依然有明显战术优势"], ["Tech 9", "战术 1.25→1.5、新步兵兵种、战宽 25", "换装新步兵后立刻压制 8 级军科（注意换兵种掉士气，休整1个月再打）"], ["Tech 12", "战术 1.5→1.75、新步兵(西班牙大方阵等)", "步兵点数大幅跃升，非骑兵国开始逐步减少骑兵占比"], ["Tech 15", "战术 1.75→2.0、士气 +1.0、新步兵", "中期最大单级神科！+1.0 士气配合高战术极易打崩全歼 14 级敌军"], ["Tech 16", "炮兵火力 1.4→2.4、新炮兵、战宽 30", "炮兵正式封神！主力编队必须满炮（30炮）起飞"]]}, "formula": "战术压制效应：己方 0.75 战术 vs 敌方 0.50 战术（军科 4 打 3）\n→ 敌方打你伤害乘以 (0.50/0.75) = 0.67 倍；你打敌方伤害乘以 (0.75/0.50) = 1.50 倍！\n单凭这一级军科，同等兵力交换比直接变成 2.25 : 1！", "pitfall": "刚升完带「新兵种」的军科（如 5/9/12/15/19）并在军事界面切换新兵种时，全国部队士气会瞬间清零！千万别在接战前 2 天换兵种，换完后至少等 2~3 个月士气回满再出击。", "cmds": [{"cmd": "mil 999", "note": "补充军事点数抢升关键军科"}, {"cmd": "tech 1", "note": "直接提升 1 级全科技用于对比跨代伤害差距"}]}, {"id": "wiki_dice_terrain", "cat": "combat", "catLabel": "高伤打法", "featured": true, "badge": "白赚+3~+5骰", "title": "地形、要塞解围与将领点数：怎么白赚 +3~+5 骰子打爆强敌", "source": "EU4 Wiki: Land warfare (Dice roll & Terrain)", "summary": "每净赚 +1 骰子就能多打约 15%~25% 伤害！用「山地要塞解围机制」让进攻的敌人吃 -2/-3 惩罚，能轻松越级反杀强敌。", "tipOneLiner": "记住「要塞解围铁律」：敌军围你山地要塞时，你冲上去打他算「你是防守方」，敌军白吃山地 -2 甚至渡河 -1 惩罚！", "slang": "地形 山地 渡河 要塞解围 将领点数 火力 冲击 机动 骰子 绞肉机", "steps": [{"h": "第 1 步：把边境要塞修在「山地 / 高地 / 丘陵 + 河边」", "d": "在 EU4 里，只要敌军正在围攻你的要塞，你派军队冲上去打他，系统会强制判定「你是防守方、敌军是进攻方」！把要塞修在山地（如阿尔卑斯、高加索、比利牛斯、安纳托利亚山地），敌军每次围城都被迫吃 -2 山地惩罚，如果还隔着河就是 -3 惩罚！"}, {"h": "第 2 步：按时期选对将领（前期看冲击，后期看火力，过河看机动）", "d": "军科 1~12：步骑伤害 70% 以上靠「冲击阶段」，一个 0/4 冲击将吊打 4/0 火力将！军科 16+：满炮火力阶段才是大头，优先上高「火力」将领。此外，只要己方将领「机动点数 > 敌方将领机动」，己方渡河/跨海峡进攻直接「免疫 -1/-2 惩罚」！"}, {"h": "第 3 步：没山地要塞时，用「小队诱饵 + 焦土」逼敌军进攻", "d": "把一支 4000~8000 人的小部队放在山地/高地省当诱饵，主力大军藏在相邻 1 格省；AI 看到兵少往往会主动进攻，等敌军行军锁死（箭头出现小锁头图标，说明无法取消移动）的一瞬间，立刻把主力拉进山地，敌军撞上来直接白吃地形惩罚。"}, {"h": "第 4 步：绝不拿主力硬冲敌方山地要塞", "d": "如果敌军主力正蹲在敌方山地要塞旁随时准备解围，不要硬围硬碰——先用小部队骚扰敌方平原经济区逼敌军回防，或者先集结绝对兵力把敌军主力在平原打残再回来安心拆山地堡。"}], "tableTitle": "常见地形与跨河骰子惩罚速查表", "table": {"headers": ["地形 / 跨河类型", "进攻方骰子惩罚", "伤害影响估算", "实战打法"], "rows": [["山地 (Mountains)", "-2 骰子", "输出暴跌约 -30%~40%", "顶级要塞绞肉机，绝不主动仰攻"], ["高地 / 丘陵 / 树林 / 丛林 / 沼泽", "-1 骰子", "输出下降约 -15%~20%", "优先在此类地块修要塞或防守接敌"], ["渡河进攻 (River Crossing)", "-1 骰子（可与地形叠加）", "山地+渡河 = -3 致命重罚", "上「机动点数高于敌将」的将领可完全免疫"], ["跨海峡 / 海上登陆", "-2 骰子（可与地形叠加）", "登陆山地 = -4 几乎必败", "跨海峡用高机动将免罚；登陆优先找无守军邻省"], ["农田 / 草原 / 平原 / 干草原", "0 惩罚", "纯拼战力与兵种", "游牧国家额外享 +25% 冲击伤害！"]]}, "formula": "净点数差 = 己方骰子(0~9) - 敌方骰子(0~9) + (己将火/冲 - 敌将火/冲) + (己兵进攻点 - 敌兵防御点) - 地形/跨河惩罚\n每多 +1 净点数 = 基础伤害 +5（默认基数仅 15，因此每赚 +1 骰子 ≈ +15%~25% 实际伤害！）", "pitfall": "当你攻陷了敌方要塞后，该要塞在战争结束前归你控制——此时敌军冲回来反攻要塞时，依然算你防守、敌军吃地形惩罚！所以抢占敌方山地要塞后一定要守住，变成己方的免费绞肉机。", "cmds": [{"cmd": "leader 6 6 6 6", "note": "刷出 6 火/6 冲/6 机动极品将（6 机动可免疫绝大多数渡河惩罚）"}, {"cmd": "set_leader_trait ruthless_personality", "note": "将领特质：造成火力伤害 +10%（后期满炮神技）"}, {"cmd": "set_leader_trait defensive_planner_personality", "note": "将领特质：受到冲击伤害 -10%（前期肉盾神技）"}]}, {"id": "wiki_stackwipe", "cat": "combat", "catLabel": "高伤打法", "featured": true, "badge": "12天秒杀", "title": "「全歼 (Stackwipe)」手把手教学：如何一波把敌军彻底蒸发", "source": "EU4 Wiki: Land warfare (Stackwipe)", "summary": "满足「10倍兵力首日秒杀」或「前 12 天打空士气 + 兵力 ≥ 2 倍」即可全歼敌军，直接把敌军整支编制清空！", "tipOneLiner": "想把敌军整编全歼？要么首日兵力 ≥ 对面 10 倍，要么在开战前 12 天内把对面士气打空且己方兵力 ≥ 对面残兵的 2 倍！", "slang": "全歼 stackwipe 秒杀 蒸发 追击 溃军 12天 2倍 10倍 怎么全歼", "steps": [{"h": "第 1 步：记死两条官方全歼铁律", "d": "条件 A（首日蒸发）：开战第 1 天己方兵力 ≥ 敌军 10 倍，连骰子都不用掷直接秒杀。条件 B（12 天全歼，最常用）：开战前 12 天（前 4 个阶段：火-冲-火-冲）内将敌军士气打到 0，且在打空士气那一瞬间己方人数 ≥ 敌军残余人数的 2 倍，整支敌军立刻灰飞烟灭！"}, {"h": "第 2 步：首战打赢后，千万别傻追——看敌军撤退方向截胡", "d": "敌军打输后会挂着白旗（溃退状态）一路跑回后方要塞或首都，路上无法被拦截。打开战争迷雾观察它的目的地，提前把你的主力或高机动骑兵压向它落脚的终点省。"}, {"h": "第 3 步：掐准「落脚当月」撞上去，100% 触发 12 天全歼", "d": "溃军刚抵达终点省时，士气条只有可怜的 0.5（不到 15%），而且要等到「下个月 1 号」才会回一次士气！只要你在它抵达后的 1~15 天内（跨月前）带 ≥ 2 倍兵力撞上去，2~3 天内就能打空它残存的士气，直接整编全歼！"}, {"h": "第 4 步：利用「海峡封锁 / 孤岛 / 无路可退」零条件全歼", "d": "如果敌军战败时没有任何可撤退的安全陆地（例如海峡被你舰队封锁了、或者你在岛上打赢了它），哪怕兵力没到 2 倍、打了超过 12 天，只要打输也必定 100% 全歼！"}], "formula": "全歼判定 1：开战首日 己方人数 ≥ 10 × 敌方人数 → 瞬间蒸发\n全歼判定 2：战斗 ≤ 12 天内打空敌军士气 且 己方人数 ≥ 2 × 敌方残余人数 → 立刻全歼\n全歼判定 3：敌军士气归零但周围无任何合法撤退省份（如岛屿/海峡被封锁）→ 强制全歼", "pitfall": "在极速 5 倍速打仗时，很容易放跑落脚在 2 格外的 0.5 士气残军，等它跨过 2 个月 1 号回满士气又满血复活；打赢大仗后把速度降到 2~3 速，顺手追击收掉溃军能直接提前 5 年结束战争。", "cmds": [{"cmd": "fow", "note": "开关战争迷雾，直观追踪敌军白旗溃退的终点省份"}, {"cmd": "set_leader_trait goal_oriented_personality", "note": "将领特质：陆军移速 +10%（追击截胡神技）"}]}, {"id": "wiki_siege_zoc", "cat": "combat", "catLabel": "高伤打法", "badge": "+5/+8炮 · ZoC", "title": "极速拆堡围城（+5/+8 炮）与要塞控制区 (ZoC) 脱困实操", "source": "EU4 Wiki: Land warfare & Zone of control", "summary": "配足满炮 + 封锁港口消 -2 罚可让拆堡速度翻倍；军队被敌方要塞 ZoC 卡死时，用「合编继承返回省」或「登船」秒脱困。", "tipOneLiner": "沿海要塞不派船封锁会白吃 -2 围城骰子惩罚！打仗时派 2 艘轻船/运输船堵住敌港，拆堡速度直接快一截！", "slang": "围城 拆堡 炮兵上限 要塞 zoc 控制区 卡死 穿堡 封锁 破墙", "steps": [{"h": "第 1 步：按要塞等级配足「刚好满加成的炮兵」", "d": "围城炮兵常规上限是 +5（革命时代解锁「拿破仑式战争」后升至 +8）。想拿满 +5 骰子加成：1级首都堡配 5 炮，2级堡配 10 炮，4级堡配 20 炮，6级堡配 30 炮，8级堡配 40 炮。步兵只需刚好垫够「要塞等级×3000+1000防损耗」，其余步兵放邻省省人力！"}, {"h": "第 2 步：沿海要塞必派舰队 100% 封锁", "d": "只要要塞靠海且没被封锁，你每轮围城都会白吃 -2 骰子惩罚。哪怕派几艘廉价运输船/轻船开去把封锁度拉满 100%，也能瞬间抹掉 -2 惩罚，等效白送一个 2 围城将领。"}, {"h": "第 3 步：花 50 军事点「炮轰破墙」抢时间", "d": "当军力占优急着赶在敌军大部队回来前拿下关键山地堡时，只要带够满炮就花 50 军事点点「炮轰破墙」，立刻增加 +3 围城进度；如果城内守军剩不到 300 人且缺时间，可直接带高步兵团强攻秒下。"}, {"h": "第 4 步：军队被要塞 ZoC 卡死原地？两招立刻脱困", "d": "① 派 1 支 1000 人的小部队从外部安全区走过来，与被卡死的主力合并再拆分，主力就会继承小部队的「返回省份」脱困；② 靠海省份直接调运输船停在相邻海域，部队永远无视 ZoC 强行登船撤离。"}], "tableTitle": "各等级要塞满额围城炮兵需求表", "table": {"headers": ["要塞等级", "最低围城兵力", "拿满 +5 需炮兵", "革命时代拿满 +8 需炮兵"], "rows": [["1 级（无堡首都）", "3,000 人", "5 门炮", "8 门炮"], ["2 级（城堡）", "6,000 人", "10 门炮", "16 门炮"], ["4 级（棱堡）", "12,000 人", "20 门炮", "32 门炮"], ["6 级（星形堡）", "18,000 人", "30 门炮", "48 门炮"], ["8 级（要塞）", "24,000 人", "40 门炮", "64 门炮"]]}, "formula": "每轮围城周期 = 30 天 ÷ (1 + 围城能力)\n要塞修筑间距铁律：己方两座要塞至少间隔 2 格（相邻修建反而会让敌军触发「可直接从A堡走到相邻B堡」穿防线）", "pitfall": "很多人喜欢把 5 万步炮主力全堆在 2 级敌堡下挂机围城——每月底按 1%~5% 吃围城+超补给双损耗，一座堡围下来白白蒸发 1 万多人力！记住「炮兵+少量步兵围城，大部队停邻省护航」。", "cmds": [{"cmd": "set_leader_trait siege_specialist_personality", "note": "将领特质：围城能力 +15%"}, {"cmd": "add_idea_group offensive_ideas", "note": "进攻理念：+20% 围城能力 + 将领火/冲各 +1"}, {"cmd": "control {PROV}", "note": "切换目标省份占领权，实测 ZoC 路径变化"}]}, {"id": "wiki_naval_combat", "cat": "combat", "catLabel": "高伤打法", "badge": "×2 残血集火", "title": "海战高伤实操：内海桨帆海、清运输船与分批添油", "source": "EU4 Wiki: Naval warfare", "summary": "绝不带运输船进海战（沉一艘全队士气崩）；内海用 3 桨帆同宽度吊打 1 重船，外海配高机动提督+分批换血重船。", "tipOneLiner": "打海战前一定把运输船和轻船拆出主力舰队！每沉一艘脆皮运输船都会给全舰队（含重船）造成巨额士气打击，引发连锁溃败！", "slang": "海战 重船 桨帆船 内海 提督 机动 沉船 运输船 抢船 抓船", "steps": [{"h": "第 1 步：开打前把运输船、商船全部拆离决战舰队", "d": "海战只要沉 1 艘船，全舰队（包括后排没接战的船）就会吃一次全队士气重击。把脆皮运输船混进重船决战，等于给对面免费送士气炸弹，经常导致己方满血重船还没打就集体士气归零溃逃。"}, {"h": "第 2 步：看海域选船型（内海桨帆海 vs 外海重船）", "d": "在波罗的海、地中海、黑海、东亚近海等内海作战，桨帆船享受 +100% 战斗力加成，且 1 艘重船占 3 战宽 = 3 艘桨帆占 3 战宽，3 桨帆在内海等效 6 桨帆火力，造价和维护费却只有重船的零头！外海/大西洋则必须用满战宽重船碾压。"}, {"h": "第 3 步：给决战舰队配「高机动提督」并打满接战宽度", "d": "海战基础接战宽度 25，提督每 +1 点「机动」直接把己方海战宽度拉高 +10%（6 机动提督直接多出 60% 接战宽度！），形成局部多打少；再配合 +1 宽度的旗舰，瞬间建立火力压制。"}, {"h": "第 4 步：采用「重船分批添油」并及时拉残血回港修船", "d": "海战每阶段 3 天，船体耐久低于 50% 的船会被敌舰以 ×2 权重集火点杀。先派刚好填满接战宽度的满血主力（如 9~11 艘重船）开打，等前排掉血到 40%~50% 时送第二批满血重船进场、把残血队撤回邻港修船，可零沉船全歼敌国皇家海军。"}], "formula": "海战战宽 = 25 × (1 + 0.1 × 提督机动 + 0.1[沿海]) | 重船占 3 宽，桨帆/轻船/运输占 1 宽\n集火机制：船体耐久 < 50% 被锁定概率 ×2，且优先互锁同类型船只\n阶段时长：每阶段 3 天（先火力后冲击）", "pitfall": "很多玩家给舰队升了新船型科技后，忘了点界面上的「升级船只」按钮（需在己方港口停靠并花钱升级），拿着 1444 年的老旧卡拉克帆船去撞 1650 年的战列舰，瞬间被清零。", "cmds": [{"cmd": "admiral 6 6 6 6", "note": "生成 6/6/6/6 满机动提督（直接 +60% 海战接战宽度）"}, {"cmd": "sailors 50000", "note": "补充 50000 水手用于扩建舰队"}, {"cmd": "set_leader_trait naval_gunner_personality", "note": "提督特质：重型船作战能力 +10%"}]}, {"id": "wiki_ccr", "cat": "expansion", "catLabel": "扩张造核", "badge": "-80% / 6月", "title": "造核减免上限 (-80%) 与 6 个月极限造核手把手", "source": "EU4 Wiki: Core", "summary": "加法 CCR 上限 -80% 且同步缩短造核时间（最短 6 个月），行政效率只省点数不缩时间；单省计费在 30 发展度封顶。", "tipOneLiner": "想无伤硬吃 150%+ 过扩？核心是把加法造核减免 (CCR) 堆到 -75%~-80% 把造核压缩到 6~9 个月，在叛军涨满前全部造完！", "slang": "造核 ccr 行政点 造核时间 过扩 36个月 6个月 行政效率", "steps": [{"h": "第 1 步：分清「能缩时间」和「只省点数」的两类减免", "d": "加法 CCR（行政理念 -25%、国家理念、宗教/任务/永久宣称 -25%）既省行政点又同步缩短造核月数（36个月最低可压到 6 个月）；而行政效率、革新度、腐败度只影响点数，1 天时间都不减！"}, {"h": "第 2 步：冲极速球长优先叠加法 CCR 到 75%~80%", "d": "常规组合：行政理念 (-25%) + 永久宣称 (-25%) + 国家理念 (-20%~-25%，如奥斯曼/莫卧儿/大元/罗马) + 宗教/中华皇帝 (-10%~-20%)，轻松触及 -80% 上限，造核时间压到 7.2 个月，叛军还没涨到 100% 就全部消掉过扩。"}, {"h": "第 3 步：大城市造核别慌，单省计费在 30 发展度封顶", "d": "吞下 45 发展度的巴黎或北京时，造核点数只按 30 发展度计费（基础 300 行政），但过扩 (OE) 和战争分数仍按真实 45 发展度算，吃多座超大都市时要盯紧总过扩别爆 100%。"}], "formula": "基础造核费 = min(省份发展度, 30) × 10 行政点\n加法 CCR 上限 = -80%（再与 领地 -50% / 行政效率 乘算）\n基础造核时间 = 36 个月（下限 6 个月；同文化组享 -50% 时间）", "pitfall": "很多老手误以为拉满 90% 行政效率就能秒造核——实际上没堆 CCR 时依然要扛满 36 个月过扩，期间大量过扩负面事件会持续轰炸国家。", "cmds": [{"cmd": "add_idea_group administrative_ideas", "note": "解锁行政理念（核心 -25% CCR）"}, {"cmd": "adm 999", "note": "补充行政点数用于造核测试"}, {"cmd": "add_permanent_claim {PROV}", "note": "给目标省份加永久宣称（-25% 造核费与时间）"}]}, {"id": "wiki_adm_eff", "cat": "expansion", "catLabel": "扩张造核", "badge": "90% 上限", "title": "行政效率 (90% 上限) 堆叠路径与防超容实操", "source": "EU4 Wiki: Administrative efficiency", "summary": "每 1% 行政效率同步压低造核、外吞、战分、AE 与过扩；但行政容量超限 100% 会直接倒扣 -50% 行政效率。", "tipOneLiner": "千万别让行政容量爆红！超容 20% 就会倒扣 -10% 行政效率，瞬间抵消两个顶级任务奖励——扩张前先铺法院和州议会！", "slang": "行政效率 行政容量 超容 过扩 专制度 阿尔罕布拉 90%", "steps": [{"h": "第 1 步：拿满通用 65% 行政效率底座", "d": "按时间轴依次拿齐：1610 专制时代冲满 100 专制 (+30%) + 行政科技 17/23/27 级各 +10% (共 +30%) + 拿下格拉纳达把「阿尔罕布拉宫」升到 3 级 (+5%)，任何国家都能轻松摸到 65% 行政效率。"}, {"h": "第 2 步：冲刺 80%~90% 极限（乘算收益翻倍）", "d": "行政效率越往后收益越恐怖（从 70% 升到 80%，剩余比例从 30% 变 20%，单次和谈吃地量直接暴涨 50%！）。可通过军事霸权 (+5%)、转国撒丁皮埃蒙特 (+5%)、普鲁士/德意志/罗马任务线冲击 90% 上限。"}, {"h": "第 3 步：扩张前先铺「法院 / 市政厅 / 州议会」死控行政容量", "d": "只要右上角行政容量爆红超限，每超 100% 就倒扣 -50% 行政效率。第一时间用多余金币在全图（尤其是直属州和贸易公司）狂铺法院 (-25% 容) 和市政厅 (-50% 容)，低产省份保持领地而非全直属。"}], "formula": "硬上限 = 90%（同期同步减免：造核费 / 外吞费 / 省份战分 / AE / 过扩）\n超容惩罚（每超 100% 容量）：行政效率 -50%、稳定度花费 +100%、造核费 +20%", "pitfall": "后期一口气吃下大半个印度或法国并顺手全点成直属州，会瞬间把行政容量撑爆，导致下一仗和谈割地量直接腰斩。", "cmds": [{"cmd": "absolutism 100", "note": "将专制度拉满至 100（提供 +30% 行政效率）"}, {"cmd": "own_core 223", "note": "拿下格拉纳达（阿尔罕布拉宫 3 级提供 +5% 行政效率）"}]}, {"id": "wiki_diplo_annex", "cat": "expansion", "catLabel": "扩张造核", "badge": "0.1 点/发", "title": "外交吞并压至 0.1 点/发 与「同月多吞」避坑步骤", "source": "EU4 Wiki: Vassal", "summary": "叠加影响+行政政策可将吃小弟压至 0.1 外交点/发展度且零叛乱；同时吃多个小弟时要卡在同一个月完成，避开 -3 外誉惩罚。", "tipOneLiner": "同时吞并 2~3 个大附庸时，按进度算好日期让它们在「同一个月」全部完成，可完美绕过吞并第一个小弟后 -3 外交声誉拖慢进度的坑！", "slang": "外交吞并 吃小弟 附庸 影响理念 60%自治 0.1 分离主义 同月多吞", "steps": [{"h": "第 1 步：点出核心降费组合（直奔底价）", "d": "影响理念 (-25%) + 影响行政政策「附庸一体化法案」(-20%) + 贵族阶层特权「贵族一体化政策」(-5%，且免除吞并后的 -3 外誉！)，再叠加天主教教廷/任务与行政效率，轻松把 8 点/发压到 1~2 点甚至 0.1 点底价。"}, {"h": "第 2 步：吞并多个附庸时算好日期「同月收尾」", "d": "如果没点贵族免惩罚特权，每吞完 1 个附庸就会吃 10 年「-3 外交声誉」惩罚，会直接让其他正在吞并的附庸卡死不动。先吞大附庸，等大附庸剩 1~2 年时再点小附庸，让所有附庸在同一个月一起 100% 吞完！"}, {"h": "第 3 步：吞完后第一时间检查 60% 自治度省份", "d": "外交吞并拿到的地虽然 0 分离主义、0 过扩，但对你原本无核心的地块初始自治度固定为 60%（高于直割的 50%），想要立刻回血经济记得在核心区手动压自治。"}], "formula": "基础吞并费 = 8 外交点 / 发展度（硬下限 0.1 外交点 / 发展度，即 -98.75%）\n每月推进速度 = 2(基础) + 1(同宗教) + 1(同文化组) + 外交声誉（外誉跌成负数可能停滞为 0）", "pitfall": "在外交吞并读条期间千万别手滑卖地或触发大幅降外交声誉的事件；若外誉跌到 -3 以下导致进度卡住，雇一个 +1 外誉外交顾问或点教廷/阶层加外誉即可救活。", "cmds": [{"cmd": "add_idea_group influence_ideas", "note": "解锁影响理念（-25% 外交吞并花费、+2 外交声誉）"}, {"cmd": "vassalize {TAG}", "note": "瞬间附庸目标国家进行吞并测试"}, {"cmd": "dip 999", "note": "补充外交点数用于吞并进度"}]}, {"id": "wiki_half_state", "cat": "expansion", "catLabel": "扩张造核", "badge": "50% 半核", "title": "半核心 (Half-State) 与领地低自治度压榨手把手", "source": "EU4 Wiki: Autonomy & States", "summary": "只点「设为直属州」但不点第二段全核=半核心：只占一半行政容量、自治下限直降 50% 且能开州法令，洗文化也超方便。", "tipOneLiner": "扩张缺行政点或行政容量？只设直属州不点全核（半核心），自治度直接从 90% 降到 50%，还能免费开传教/发展法令，用完随时降回领地！", "slang": "半核 半核心 直属州 领地自治度 行政容量 州法令 经济霸权 转文化", "steps": [{"h": "第 1 步：造完第一段领地核后，只点「设为直属州」", "d": "征服新地区造完领地核后，在省份界面点设为直属州，但「不要」再点第二次造核。此时该地区就是半核心：自治度下限从 90% 立刻降到 50%，产出的税收、人力和陆军上限瞬间翻几倍，却省下了整整一半的行政点与行政容量！"}, {"h": "第 2 步：叠加「领地最低自治度」修正把半核压到 0%", "d": "所有「领地最低自治度」修正对半核心照样生效！叠加经济霸权 (-20%) + 扩张理念终结 (-10%) + 政府改革 (-5%~-10%) + 阿姆利则金庙/顺化皇城等奇观，半核心自治度能直接压到 0%~10%，相当于白嫖全核心直属州。"}, {"h": "第 3 步：利用半核心零成本「开关州法令」与「转文化」", "d": "需要传教或种地时，临时把地区点成半核心开「+1%传教法令 / -10%发展法令」，用完直接撤销直属州降回领地，不亏一分行政点；想切主流文化成立强国时，批量撤销非目标文化的半核心即可瞬间让目标文化占比超过 50%。"}], "formula": "普通领地 = 90% 自治下限（占 25% 行政容量）\n半核心（只设直属不点全核）= 50% 自治下限（占 50% 行政容量，可开州法令）\n全核心直属州 = 0% 自治下限（占 100% 行政容量）", "pitfall": "采用半核心打法时，千万不要手滑去点屏幕左上角提示旗帜里的「全部造核」——系统会把你的半核心一口气全补成全核心，瞬间吸干你的行政点并撑爆行政容量。", "cmds": [{"cmd": "add_idea_group expansion_ideas", "note": "解锁扩张理念（终结理念提供 -10% 领地最低自治度）"}, {"cmd": "add_local_autonomy {PROV} -100", "note": "立即压低目标省份本地自治度"}]}, {"id": "wiki_tc", "cat": "economy", "catLabel": "贸易破产", "badge": "只加商港", "title": "贸易公司 (TC) 黄金配比手把手：千万别全节点拉满", "source": "EU4 Wiki: Trade company", "summary": "只把节点里的商港/河口加进贸易公司凑满 51% 拿免费商人，剩下普通省就能白嫖巨额「附近贸易公司商品产出加成」！", "tipOneLiner": "千万别一键把整个贸易节点全点成贸易公司！只加 1 个带商港的地区凑满 51% 拿免费商人，剩下的非 TC 省才能吃到 +50%~100% 商品产出暴涨！", "slang": "贸易公司 tc 商人 商品产出 经纪人交易所 投资 迁都 200% 赚钱", "steps": [{"h": "第 1 步：只挑 1~2 个含「商港 / 河口」的地区加入 TC", "d": "在海外次大陆（如印度、东南亚、东非）打下节点后，先切贸易地图看哪些省份带商港或河口图标，只把这几个高商力省份点成贸易公司，不要点一键全节点加 TC。"}, {"h": "第 2 步：建「镇区 (+4商力)」并升 2 级港凑满 51% 拿免费商人", "d": "给 TC 所在地区买 400 块的「镇区」投资，把商港升到 2 级，很快就能让 TC 省份商力超过节点总省份商力的 50%，立刻白嫖 1 名免费商人（把钱全部往首都终端节点引流）。"}, {"h": "第 3 步：其余非 TC 省份躺赢「附近 TC 商品产出加成」", "d": "点开同节点里未加入 TC 的普通省份，悬停商品产出即可看到巨额「附近贸易公司商品产出加成」（全球贸易后动辄 +50%~+100%！），同时你在 TC 地区建「经纪人交易所 (+0.30 商品产出)」还能惠及同地区内所有省。"}], "formula": "TC 省属性：+100% 本地商力、无视异教异文化惩罚、自治度不削弱贸易与水手、行政容量 +25%\n免费商人门槛：TC 省商力 > 该节点全部「省份商力」的 50%\n移出惩罚：手动移出 TC 或迁都导致 TC 解散 → 5 年 -200% 商品产出并清空已建投资！", "pitfall": "打完一圈想把首都迁到亚非次大陆时一定要三思——只要你把首都迁进已有 TC 的次大陆，该次大陆所有贸易公司会瞬间自动解散，清空你花几万块建的 TC 投资并吃 5 年 -200% 产出重罚。", "cmds": [{"cmd": "center_of_trade 3 {PROV}", "note": "将目标商港升至 3 级，极速拉高单省 TC 商力占比"}, {"cmd": "cash 5000", "note": "补充 5000 金币测试贸易公司投资收益"}]}, {"id": "wiki_goods_produced", "cat": "economy", "catLabel": "贸易破产", "badge": "工场 > 教堂", "title": "赚钱建筑顺序手把手：为什么铺工场比铺教堂富十倍", "source": "EU4 Wiki: Trade goods & Production", "summary": "1 座工场 = 凭空 +5 生产发展度，同时放大本地生产收入和节点贸易总值，而且贸易价值完全不受自治度削弱！", "tipOneLiner": "1500 年后有钱别先铺教堂！优先在高价商品（布料/丝绸/纸/铁/宝石/香料）省铺「工场 + 车间」，生产和贸易双倍赚钱！", "slang": "商品产出 工场 车间 教堂 繁荣度 生产收入 贸易价值 怎么赚钱 经济", "steps": [{"h": "第 1 步：建建筑永远按「高价工场 → 生产车间 → 法院」排优先级", "d": "打开建造宏（快捷键 B）→ 选工场，只看商品单价 ≥ 3.0 的省份（丝绸、布料、染料、宝石、纸张、铁、铜、香料、象牙、可可、玻璃），优先全铺满工场，再在同省补上生产车间 (+50% 生产效率)。"}, {"h": "第 2 步：把核心经济州拉满「100 繁荣度」", "d": "保持稳定度 ≥ +1 且核心州不被敌军踩出荒废度，满繁荣度直接给全州所有省份白送 +25% 商品产出和 -10% 发展度花费，赚钱效率瞬间再涨一截。"}, {"h": "第 3 步：哪怕是 90% 自治度的海外领地，高价商品照样铺工场", "d": "很多玩家以为 90% 自治度的领地建工场亏本——其实自治度只削本地生产税，完全不削减该省注入贸易节点的「贸易价值」！只要你控制了该节点并把贸易流引回首都，领地工场的贸易回本一样极快。"}], "formula": "省份商品产出 = (基础生产 × 0.2 + 工场 1.0 + 经纪人交易所 0.3) × (1 + 商品产出修正)\n生产年收入 = 商品产出 × 单价 × (1 + 生产效率) × (1 - 自治度)\n贸易年产值 = 商品产出 × 单价（不受自治度削弱！）", "pitfall": "中后期最常见的经济误区是狂建教堂（税收不产生任何贸易价值，到了 1600 年后占比连总收入 15% 都不到）；前期只给净收益 ≥ +0.15/月 的核心省建教堂，其余资金全留着铺工场和拉满炮兵。", "cmds": [{"cmd": "add_prosperity {PROV} 100", "note": "拉满目标省份所在直属州繁荣度 (+25% 商品产出)"}, {"cmd": "event prices.38", "note": "触发宝石切面事件（永久拉升宝石单价）"}, {"cmd": "event prices.8", "note": "触发香料贸易热潮（香料价格永久 +50%）"}]}, {"id": "wiki_bankruptcy", "cat": "economy", "catLabel": "贸易破产", "badge": "5 年拆楼", "title": "战略破产 (Tactical Bankruptcy) 手把手安全时间表", "source": "EU4 Wiki: Economy (Bankruptcy)", "summary": "破产会强制拆除过去 5 年内完工的所有建筑；照着「狂贷铺楼 → 停建等满 5 年 → 签停战花光点数 → 破产」可无损清债起飞。", "tipOneLiner": "战略破产前务必记死「5 年拆楼」铁律：最后一座工场完工后必须等满整整 5 年再点破产，否则花大钱建的楼会被系统全拆光！", "slang": "破产 战略破产 贷款 拆楼 5年 工场 债务清零 停战", "steps": [{"h": "第 1 步（第 0 年）：借满贷款把核心区工场、车间一口气铺满", "d": "快扛不住巨额利息时，干脆一不做二不休：借满所有可用贷款（顺手刷市民低息债），把钱全部砸进核心省份的工场、车间、兵营和商港升 2 级，记下「最后一座建筑完工的精确年月日」。"}, {"h": "第 2 步（第 1~5 年）：绝对停建任何新建筑，靠借新还旧撑满 5 年", "d": "这 5 年内一座新建筑都不要建（防止被连带拆掉）。同时主动找周边所有可能趁火打劫的强邻打一场速胜或白和，全部签上 5 年以上的停战协议，顺手把境内快爆的叛军提前挑出来全镇压干净。"}, {"h": "第 3 步（满 5 年前一天）：把三围君主点数全部花光", "d": "破产瞬间会把行政/外交/军事点数强制扣到 -100（不管你原本存了 900 点还是 0 点），所以点破产前一天务必把所有点数全花在点科技、点理念、降通胀或种地上。"}, {"h": "第 4 步（满 5 年当天）：点击主动破产，5 倍速挂机 5 年起飞", "d": "破产期间陆军士气 -50%，安心停战挂机 5 年。5 年到期后所有债务清零、全套工场完好无损，月收入直接原地起飞！"}], "formula": "破产时长 = 5 年（全君主点置 -100、士气 -50%、威望 -100、清除近期起义保护）\n建筑销毁判定：破产前 5 年内完工的建筑 100% 销毁；完工满 5 年的建筑 100% 保留", "pitfall": "破产瞬间会清除全国的「近期起义 (-100 叛乱)」标记，且 5 年内军队士气减半几乎谁都打不过——千万别在没有周边停战协议、或者刚割完高过扩地的时候点破产！", "cmds": [{"cmd": "inflation -20", "note": "测试：大幅压低通货膨胀"}, {"cmd": "add_devastation {PROV} -100", "note": "测试：清除破产造成的省份荒废度"}]}, {"id": "wiki_gold_mine", "cat": "economy", "catLabel": "贸易破产", "badge": "10 鸟点甜点", "title": "开局金矿 10 鸟点速富与防塌矿手把手", "source": "EU4 Wiki: Trade goods (Gold)", "summary": "开局拿金矿立刻设为直属全核、压自治并把外交生产点到 10（年枯竭率仅 0.49%），单省即可养活一整支满编军队！", "tipOneLiner": "拿到金矿（如蒂罗尔 73 / 科索沃 1766 / 拉曼查 2754）后立刻直属全核 + 压自治 + 点到 10 生产，月入直接 +6.6 金且年塌矿率仅 0.49%！", "slang": "金矿 枯竭 塌矿 鸟点 10生产 蒂罗尔 科索沃 拉曼查 波托西 通胀", "steps": [{"h": "第 1 步：第一时间设直属全核 + 手动降自治度", "d": "金矿年收入严格按「(1 - 自治度)」打折！如果把打下来的科索沃或塔菲拉勒特留在 90% 自治度的领地里，几乎赚不到钱。必须第一时间设直属、点全核、把自治度压到 0%。"}, {"h": "第 2 步：开「鼓励发展法令」把基础生产（鸟点）点到 10", "d": "在金矿所在直属州打开「鼓励发展 (-10% 发展花费)」法令，把基础生产一口气点到 10。生产 10 时单省每年直接产 40 杜卡特（月入 3.33，若自治 0% 且无其他惩罚净赚极高），而每年塌矿枯竭的概率低至 0.49%，性价比最高。"}, {"h": "第 3 步：顺手控通胀，别让通胀滚雪球", "d": "前期靠金矿吃饭时每年会涨 0.1%~0.3% 通胀；市民阶层发「控制货币政策」或雇一个 1 级「铸币大师 (-0.10%/年)」顾问就能完全抵消，不用白花行政点手动降通胀。"}], "formula": "金矿年收入 = 基础生产 × 4 杜卡特 × (1 - 自治度)（不吃商品单价与生产效率）\n年枯竭概率：10生产 = 0.49% | 11生产 = 0.60% | 12生产 = 0.71% | 13生产 = 0.84% | 15生产 = 1.13%\n枯竭后果：该省基础生产直接砍半（向下取整）", "pitfall": "不要贪心把前期唯一金矿无脑点到 16~20 生产——不仅外交点花费极高，枯竭概率还会呈平方暴涨，一旦塌矿直接砍半血亏。", "cmds": [{"cmd": "add_local_autonomy 73 -100", "note": "蒂罗尔金矿 (73) 自治度清零"}, {"cmd": "add_local_autonomy 1766 -100", "note": "科索沃金矿 (1766) 自治度清零"}, {"cmd": "add_local_autonomy 2754 -100", "note": "拉曼查金矿 (2754) 自治度清零"}]}, {"id": "wiki_cnc", "cat": "internal", "catLabel": "专制种地", "badge": "≥65 拿+20", "title": "「宫廷与国家」精准卡线手把手（必拿永久 +20 专制上限）", "source": "EU4 Wiki: Court and Country", "summary": "灾难期间会临时扣 -20 专制上限，但结束时当前专制 ≥65 才能拿满永久 +20 上限；按以下 4 步走 100% 稳拿毕业奖励。", "tipOneLiner": "打「宫廷与国家」灾难前，纸面专制上限必须先堆到 85 以上（灾难期会扣 -20 上限），保证结束瞬间当前专制 ≥65 拿满永久 +20 上限！", "slang": "宫廷与国家 cnc 专制度 专制上限 65 85 灾难 毕业", "steps": [{"h": "第 1 步（1600~1610）：提前收回阶层特权，把专制上限堆到 85+", "d": "灾难触发后会直接扣除 -20 最大专制度，想要结束时保持当前专制 ≥65，进灾难前纸面专制上限至少要 85（85 - 20 = 65）。提前把不重要的阶层特权撤掉，只留 1~2 个关键特权。"}, {"h": "第 2 步（1610+）：先冲满 50 专制，再用「无宣称宣战」秒触发进度条", "d": "条件是「专制时代 + ≥8 城 + 战争中 + 全国叛乱度 ≥ +1 + 稳定度 < +3 + 专制 ≥ 50」。找个隔很远打不到你的小国宣无宣称战争（瞬间降稳定+涨厌战，全国叛乱度立刻破 +1），灾难进度条就会高速推进。"}, {"h": "第 3 步（灾难期间 10 年）：弹出事件全选「加专制 / 镇压」", "d": "灾难爆发后就可以立刻和谈并把稳定提回正数，安心打 10 年叛军。期间所有灾难事件无脑选「加专制、加叛军」选项，把当前专制死死锁在 65 以上。"}, {"h": "第 4 步（10 年毕业）：拿到永久 +20 上限，发回 +1 君主点特权", "d": "10 年后只要当前专制 ≥65，立刻永久获得 +20 最大专制度！此时你的专制上限突破 115~125，可以放心地把 3 个阶层的「+1 君主点」特权全发回去，同时继续吃满 100 专制（+30% 行政效率、+5% 训练度）！"}], "formula": "触发条件：专制时代 + ≥8 城 + 战争中 + 全国叛乱度 ≥ +1 + 稳定度 < +3 + 专制度 ≥ 50\n结算奖励（持续 10 年）：当前专制 ≥ 65 → 永久 +20 最大专制 | 30~64 → +10 | < 30 → -10", "pitfall": "最痛的失误是在第 9 年手滑选了一个掉 5 专制的选项，或者误给阶层多签了个特权把上限压到了 64，结果 10 年一到只拿了 +10 痛失一半永久上限。", "cmds": [{"cmd": "absolutism 100", "note": "先把当前专制度拉满至 100"}, {"cmd": "event court_and_country.1", "note": "强制爆发「宫廷与国家」灾难"}, {"cmd": "event court_and_country.100", "note": "立刻结算灾难（当前专制 ≥65 即拿永久 +20 上限）"}]}, {"id": "wiki_abs_farm", "cat": "internal", "catLabel": "专制种地", "badge": "1 年冲 100", "title": "1610 专制时代开启瞬间：1 年内冲满 100 专制实操", "source": "EU4 Wiki: Absolutism", "summary": "别傻等每年 +1 专制！1605 年前后故意刷出特殊主义叛军接受要求抬高自治度，1610 开时代当天全图降自治直接秒冲 50~100 专制。", "tipOneLiner": "1610 专制时代开启前先接受一次「特殊主义叛军」要求抬高全国自治，1610 当天全图一键降自治，几天内白嫖 50~100 专制度！", "slang": "刷专制 特殊主义 叛军 降自治 1610 100封顶 专制时代", "steps": [{"h": "第 1 步（1605~1609）：在低自治核心区故意刷出「特殊主义者」叛军", "d": "在专制时代开启前几年，把市民阶层忠诚压低到 30 以下并没收土地，或在刚征服的省份先不压叛乱，只要国内出现哪怕 1 支「特殊主义者 (Particularists)」叛军进度即可（不用等它刷出来，有进度就能处理；若刚刷出来先别打）。"}, {"h": "第 2 步：点击叛军界面的「接受要求」（抬高自治度）", "d": "接受特殊主义者要求后，你全国所有普通直属州自治度会瞬间 +20%（不用心疼，马上全部收回！）。"}, {"h": "第 3 步（1610 时代一开）：打开宏界面「全图一键降自治」", "d": "每降低 20 发展度省份的自治度就给 +1 专制度！如果你此时拥有 1000+ 发展度的直属州，点完一圈降自治当天直接暴涨 +50 甚至 +100 专制度，顺手把自治度全压回 0%。"}, {"h": "第 4 步：缺最后 10~20 点时，用「-50% 严厉镇压」补满", "d": "解锁专制时代的「-50% 严厉镇压花费」时代能力，配合金色时代/革新度，每次只需 15~25 军事点就能点一次严厉镇压 (+1 专制)，几天内彻底拉满 100 专制！"}], "formula": "专制度属性上限 = 100（提供 +30% 行政效率、+5% 训练度、-50% 外国核心时长）\n降自治收益 = 每降低 20 发展度自治 → +1 专制 | 严厉镇压 = +1 | 强化政府 = +2 | 提稳定 = +1", "pitfall": "注意：接受特殊主义者要求会扣 10 威望且必须处于和平状态；而且只有当前自治度 ≥ 10% 的省份才能手动点降自治。", "cmds": [{"cmd": "age 2", "note": "切换到专制主义时代 (2)"}, {"cmd": "absolutism 50", "note": "直接增加 +50 专制度"}, {"cmd": "crownland 100", "note": "拉满王室领地占比（获得 +15 最大专制度）"}]}, {"id": "wiki_dev_inst", "cat": "internal", "catLabel": "专制种地", "badge": "最省点种思潮", "title": "王领控线与种地刷思潮：怎么选省最省君主点数？", "source": "EU4 Wiki: Development & Institutions", "summary": "每次种地 +0.2% 王领；种思潮最省点的不是 3 发展荒地也不是 30 发展大城，而是 7~16 发展的农田/布料/2级商港省。", "tipOneLiner": "东亚/印度手动种思潮怎么最省点？选一块「初始 7~16 发展 + 农田/草原 + 布料/2级商港」的省，开鼓励发展法令再种，能省下近 600 君主点！", "slang": "种地 种思潮 王室领地 王领 发展度 阶梯 农田 思潮 省点", "steps": [{"h": "第 1 步：开局发完 3 个 +1 点特权后，第一时间卡 5 年冷却没收王领", "d": "开局发完 3 个阶层 +1 君主点特权后王领会跌到 0%~5%，每月自动暴涨自治度（0% 时高达 +0.4/月）。每 5 年冷却一到立刻点「没收土地 (+5%)」，打仗前先没收再割地，尽快拉回 20% 脱离自治度惩罚区。"}, {"h": "第 2 步：种思潮前先按 4 条件挑「天选种地省」", "d": "按优先级叠满减费：① 地形选农田 (-5%) 或草原 (0%)，绝不选山地/沙漠；② 优先选产布料/棉花 (-10%) 或 2级商港 (-5%)、3级商港 (-10%)；③ 初始总发展度在 7~16 之间最省点（太低点太多次、太高触发阶梯重税）；④ 选首都或带大学/奇观省。"}, {"h": "第 3 步：开种前必须叠齐 3 个免费临时减费 Buff", "d": "开点之前别忘了：① 在该直属州开「鼓励发展法令 (-10%)」；② 把市民阶层忠诚拉到 60%+（且高影响力享最高 -10% 发展花费）；③ 攒满 100 繁荣度 (-10%)。三项叠齐白省 30% 点数！"}, {"h": "第 4 步：攒够约 1800~2000 混合三围点一口气种到 100% 思潮", "d": "尽量在思潮刚诞生的 1~2 年内一口气把这 1 块省从 10 发展种到 35~38 发展直接种出 100% 思潮，随后让它向周围高发展核心省自然扩散，千万别同时分散种 3 块省（分散种全作废）。"}], "formula": "种地附赠王领 = +0.2% / 次（王领 <20% 触发月度自治度上涨）\n阶梯税：总发展 10~19 每级 +3% | 20~29 每级 +6% | 30+ 每级 +9%\n单次种地思潮进度 = min(新发展度 / 6, 10)%", "pitfall": "千万别在「思潮还没在世界上诞生」之前就开始狂点种地！例如文艺复兴 1450 年才诞生，1449 年把北京点到 40 发展度一丁点思潮进度都不会涨，纯白费点数。", "cmds": [{"cmd": "embrace {PROV} renaissance", "note": "使目标省份立刻接纳文艺复兴思潮"}, {"cmd": "crownland 30", "note": "增加 +30% 王室领地脱离自治惩罚区"}, {"cmd": "powerpoints 999", "note": "拉满三围点数用于种地测试"}]}, {"id": "wiki_horde_oe", "cat": "internal", "catLabel": "专制种地", "badge": "烧地永动机", "title": "游牧「先烧后造」永动机步骤与 0% 过扩省份识别", "source": "EU4 Wiki: Steppe nomads & Overextension", "summary": "游牧吃地先烧掉 30% 发展度换海量三围点数 + 降 30% 造核/过扩，实现越打越富；殖民建成的省份永久 0% 过扩。", "tipOneLiner": "玩瓦剌/满洲/大元等游牧国吃下新地后，绝对要先点「掠夺烧地」再点造核——一旦点出核心就不能烧了，直接白亏几百三围点！", "slang": "游牧 烧地 掠夺 零过扩 殖民地 原始宗教 分离主义 瓦剌 满洲", "steps": [{"h": "第 1 步：和谈割地当天，第一件事是把所有新省全部「烧地」", "d": "游牧政体打下非核心省份后，立刻点省份上的火把图标「掠夺省份 (Raze)」。每烧 1 点发展度基础换回 20 点对应君主点，同时补满游牧团结度，还顺手把该省的造核费和过扩全砍掉 30%！"}, {"h": "第 2 步：烧完之后再点「全部造核」", "d": "此时你会发现：烧地赚回来的行政点经常比你造核花掉的行政点还要多！多余的外交和军事点可以直接拿来种思潮、秒降厌战、刷极品将领或提前冲军科。"}, {"h": "第 3 步：盯紧「零过扩」殖民地和原始省放心超量吃", "d": "中后期和西葡英法打仗时，他们在非洲、东南亚、美洲由殖民队建成的海外省（只要原本不是土著国家自建城），你一口气割 100% 战分全拿也是 0% 过扩，完全不用担心爆叛军！"}], "formula": "烧地削减 = floor(各项发展度 × 30%)（最低保留 1 点）\n烧地换点：基础 20 点/发（军科 ≥4 级每级降 4%，最低保底 5 点/发）\n零过扩：历史上经殖民队建成的省份 = 0% OE；非原始国征服原始国省份 = 0 分离主义", "pitfall": "已经带己方核心的省份无法烧地！所以玩游牧不要盲目吞并大附庸或用收复核心吃肥地——直接宣战割地→烧地→造核才是最强永动节奏。", "cmds": [{"cmd": "horde_unity 100", "note": "拉满游牧团结度"}, {"cmd": "add_idea_group horde_gov_ideas", "note": "解锁游牧政府理念组"}, {"cmd": "colonize 1177", "note": "殖民好望角 (1177) 体验殖民成城省份属性"}]}, {"id": "wiki_truce_coalition", "cat": "diplomacy", "catLabel": "外交控制台", "badge": "5~15年锁", "title": "停战锁错峰 (5~15 年) 手把手：把大包围网拆成一盘散沙", "source": "EU4 Wiki: Coalition & Diplomatic feedback", "summary": "和谈 0% 给 5 年停战、100% 给 15 年；AI 只要进入停战或好感 >0 就无法入网，通过错峰停战与到期当天秒宣可瓦解任意包围网。", "tipOneLiner": "防包围网最狠的一招不是少吃地，而是「停战到期当天秒宣」：盯着强敌停战到期月份，结束当天立刻单宣它，永远不给它建网机会！", "slang": "停战 停战锁 包围网 ae 5年 15年 白和 错峰 侵略扩张 拆网", "steps": [{"h": "第 1 步：和谈前悬停左下角 AE 数字，只盯「无停战且会转负好感」的强国", "d": "包围网必须同时满足 4 个条件才会建：① 至少 4 个独立国；② 对你 AE ≥ 50；③ 对你好感 < 0；④ 与你没有停战协议。只要提前派外交官把几个大国好感拉到吃地后依然 ≥ +1，哪怕 AE 150 它也绝不入网！"}, {"h": "第 2 步：对不想吃地的敌方盟友「单独白和」，人为制造时间差", "d": "打大仗时，对敌方的大盟友（如法国、奥地利）别跟着主敌一起签 15 年停战——提前单独给它签个白和（5 年停战）或只断盟（6 年停战），而主敌割满 100% 拿 15 年停战，两家强敌从此永远错峰。"}, {"h": "第 3 步：在右侧记事本盯死强敌停战到期月，到期当天立刻抢宣", "d": "如果一大票国家因为 AE 爆表全盯着你，只要其中 1 个大国停战刚到期，在到期当月立刻强宣它或宣它的盟友，强行把它拖入新停战循环。"}, {"h": "第 4 步：万一已经成型超大包围网，靠「刷好感 >+50」或「宣网外盟友」解体", "d": "已入网国家好感刷到 +50 以上会自动退网；如果对方不退，找一个「网内大国的网外盟友」宣战把网内大国单独拉出来白和，只要它进停战就会立刻被强制踢出包围网！"}], "formula": "停战年数 = 5 + (和谈战争分数 ÷ 10)（0% 白和 = 5 年 | 50% = 10 年 | 100% = 15 年）\n入网门槛：≥ 4 个无停战独立国、AE ≥ 50、好感 < 0（退网需好感 > +50 或进入停战）", "pitfall": "最容易炸档的操作是把 6 个神罗周边大国在同一年签下同样 15 年的停战——15 年后同一天全部到期，瞬间 6 国秒拉 20 国超级包围网直接宣你。", "cmds": [{"cmd": "clearae {TAG}", "note": "清空全世界对指定国家的侵略扩张 AE"}, {"cmd": "add_opinion {TAG}", "note": "拉升与目标国家好感度（好感 > 0 绝不入网）"}, {"cmd": "aiview", "note": "开启 AI 外交视野调试，查看 AI 实时想法"}]}, {"id": "wiki_cobelligerent", "cat": "diplomacy", "catLabel": "外交控制台", "badge": "10年断盟", "title": "断盟 10 年错峰、非共同交战避坑与零掉信任白嫖盟友", "source": "EU4 Wiki: Warfare & Diplomacy", "summary": "和谈「废除条约」只管 10 年，签 15 年停战等于白点；非共同交战国割地战分翻倍、AE +50%；善用移交占领可防掉盟友信任。", "tipOneLiner": "千万别一边点「废除条约(10年)」一边割满 100% 签 15 年停战！停战还剩 5 年时它们就又重新结盟了——要拆盟就把停战压在 10 年内！", "slang": "断盟 废除条约 10年 共同交战国 信任度 许诺土地 释放国家 保障独立", "steps": [{"h": "第 1 步：拆散宿敌强盟，把和谈战分死死控制在 50% 以内", "d": "和谈「废除条约」强制冷却 10 年。如果你只点断盟 (10% 战分 → 6 年停战) 或割地总分 ≤ 50% (≤ 10 年停战)，等停战一结束立刻再宣战，对方还在 10 年禁盟期内，只能孤立无援任你宰割！"}, {"h": "第 2 步：不勾共同交战国时，对敌方盟友只「要钱 / 断盟 / 强转教」不割地", "d": "割取未勾选共同交战国的敌方盟友地块会吃 +50% AE 和 +100% 战争分数（战分翻倍血亏）；但要钱、赔款、废除条约和强转宗教不吃战分翻倍，最适合白嫖敌方大盟友并把它先踢出战场。"}, {"h": "第 3 步：用「许诺土地」白嫖盟友后，两招避免掉信任", "d": "① 如果这场仗你本来就只打算要钱/断盟/释放国家（自己一块地都不割），哪怕许诺了土地也 0 掉信任；② 如果你自己要割地但不想分给盟友，和谈前把盟友标为红地（核心兴趣）的地块占领权全移交给它，只要在和谈条里让它处于无地可分或仅保留红地在敌国，可大幅规避背刺扣信任。"}, {"h": "第 4 步：和谈「强行释放国家」后趁 15 年免费保独直接外交附庸", "d": "和谈强迫敌国释放小国时，胜方自带 15 年免费单向独立保障（不占外交关系槽）+ 100 解放好感，拉满好感直接和平外交附庸，下一次再用它的核心打宿敌收复核心（仅 25% AE）。"}], "formula": "废除条约冷却 = 10 年（不影响联姻）| 释放国家保独 = 15 年（不占关系槽）\n非共同交战国割地惩罚：AE +50%、省份战分 +100%（神罗皇帝护帝国自动算共同交战国）", "pitfall": "在神罗内部打小国时，勾选另一个神罗小国当共同交战国虽然不会让奥皇参战两次，但会把那个小国在神罗外的大盟友（如法国、波兰）全拉进战场！", "cmds": [{"cmd": "add_cb cb_core {TAG}", "note": "添加收复核心 CB（仅 25% AE、75% 战分）"}, {"cmd": "yesman", "note": "测试和谈与盟友信任机制（用完务必关闭）"}]}, {"id": "wiki_hre", "cat": "diplomacy", "catLabel": "外交控制台", "badge": "毁宗改/解散神罗", "title": "神罗速推「撤销特权」与 1 仗直接解散神罗手把手", "source": "EU4 Wiki: Holy Roman Empire", "summary": "当皇帝：宗改一爆发立刻宣改革中心小国点「强制转教」秒毁改革中心；不想当皇帝：结盟选帝侯+踩住皇帝与敌对选帝侯首都一键解散！", "tipOneLiner": "玩神罗皇帝防异端最神的操作：1500 宗改一刷出「宗教改革中心」，立刻宣战那个小国点「强制转教」——只要改革中心在它首都，直接永久摧毁！", "slang": "神罗 神圣罗马帝国 帝国权威 选帝侯 解散神罗 宗教战争 改革中心 撤销特权", "steps": [{"h": "【路线 A：速推神罗大一统】第 1 步：开局立刻收回外国占据的帝国地", "d": "只要有非神罗国家（如丹麦、勃艮第、威尼斯、波兰）占着神罗省份，每月都会扣帝国权威。前期优先打回收复帝国领土，并把大诸侯拆成一堆一城小国，帝国成员数越多月度权威涨得越快。"}, {"h": "【路线 A】第 2 步：1500 宗改一刷出改革中心，立刻强宣「强制转教」秒毁", "d": "新教/改革宗改革中心如果刷在一城小国（或其首都），立刻对它（或它的盟友）宣战并在和谈里点「强制改变宗教」——首都一旦转回天主教，该宗教改革中心会瞬间永久消失！连毁 3~6 个改革中心，宗教战争根本打不起来。"}, {"h": "【路线 B：不想玩神罗，直接解散】第 1 步：跟尽量多的选帝侯结盟", "d": "解散神罗只需同时满足两件事：① 占领皇帝首都（如维也纳）；② 所有选帝侯均满足「与你同盟 / 是你附庸 / 首都被你占领」。所以开战前先跟 4~5 个选帝侯结盟（不用拉他们参战，只要同盟关系在就行！）。"}, {"h": "【路线 B】第 2 步：宣战皇帝把剩下选帝侯一并拉进战场，踩完首都秒点解散", "d": "如果某个敌对选帝侯没被拉进战争，单独补宣它的盟友把它拉进同一场时间线；只要皇帝首都和所有未结盟选帝侯首都同时插上你的旗子，点右下角神罗界面「解散神圣罗马帝国」，从此全德意志吃地彻底告别 +50% 神罗 AE！"}], "formula": "月度权威：和平 +0.10 | 每自由市 +0.005 | 超过 25 成员每多 1 国 +0.005\n扣分项：异端诸侯每国 -0.01/月 | 选帝侯缺编每缺 1 个 -0.10/月\n解散条件：占领皇帝首都 + 全部选帝侯均满足(己方盟友 / 己方附庸 / 首都被占)", "pitfall": "若宗教改革中心刷在多城诸侯的「非首都省份」，强制转教不会顺手洗掉改革中心——必须把那块省割下来自己强传，或者先割掉它原首都逼它迁都到改革中心省，下次再强制转教秒毁。", "cmds": [{"cmd": "imperial_authority 100", "note": "拉满神罗帝国权威（测试改革表决）"}, {"cmd": "event religious_leagues.1", "note": "触发神罗宗教同盟与三十年战争"}, {"cmd": "event 2001", "note": "立即爆发新教宗教改革并生成改革中心"}]}, {"id": "wiki_pu", "cat": "diplomacy", "catLabel": "外交控制台", "badge": "负好感即断", "title": "基督教联统 (PU) 抢王位手把手与「防断联」铁律", "source": "EU4 Wiki: Personal union", "summary": "抢联统盯紧「同王朝无嗣」立刻宣称王位强宣；强行联统到手后，君主去世前必须把小弟好感抬到 ≥0（高独立倾向不断联，负好感必断！）。", "tipOneLiner": "联统小弟独立倾向 100% 也不会在换代时断联，真正导致君主一死就断联的唯一凶手是「小弟对你好感 < 0（哪怕 -1 也必断）」！", "slang": "联统 pu 联合统治 继承 断联 好感 宣称王位 朝代 基督教", "steps": [{"h": "第 1 步：盯紧右上角「无嗣国家」提示，提前联姻同宗", "d": "只有同属基督教组的君主制国家可以互相联统。看到法国、西班牙、俄罗斯等大国老君主无嗣且年纪 ≥55 岁时，立刻跟它王室联姻（最好本国威望高于其他联姻国），等它君主老死就有机会直接把你的王朝换上它的王位，甚至直接触发和平联统或继承战争。"}, {"h": "第 2 步：一旦换上同王朝且对方无嗣/弱宣称继承人，立刻抢「宣称王位」", "d": "在外交界面点「宣称王位」获得强迫联统 CB。注意：如果你和它是盟友，先断盟等 5 年停战期间对方很可能生出新继承人，所以看准目标大龄无嗣时提前不要结盟、只保持王室联姻，拿到 CB 当天直接开打！"}, {"h": "第 3 步：打赢强行联统当天，倾尽一切手段把好感抬过 0", "d": "强行联统和谈完，小弟对你好感往往是 -150~-200。如果此时你老君主突然暴毙，联统瞬间白打断联！立刻做完 5 件事：① 外交官常驻改善关系 (+200)；② 送现金礼物 (+25)；③ 影响大国/发补贴 (+15)；④ 附庸界面点支持效忠派/还债；⑤ 赐军事通行权 (+10)，务必在换代前把好感抬到正数！"}], "formula": "无嗣死亡隐藏 100 年周期：75 年同宗贵族登基 | 20 年直接联统/继承战 | 5 年直接免费吞并\n换代断联唯一硬条件：宗主君主死亡瞬间，联统小弟对宗主好感 < 0\n换代免费继承率 = 5% × 外交声誉 + 5%(同文化组) + 1% × 稳定度 - 1% × 小弟省份数（需满 50 年）", "pitfall": "目标国家处于「战争状态」时，老君主无嗣死亡永远不会和平直接联统，只会刷出新贵族！所以如果你盯上的无嗣老国王正在打仗，帮他早点打完停战反而更利于触发联统。", "cmds": [{"cmd": "form_union {TAG}", "note": "瞬间与目标基督教国家建立联统"}, {"cmd": "add_cb cb_restore_personal_union {TAG}", "note": "添加复辟联统宣战理由"}, {"cmd": "add_opinion {TAG}", "note": "立刻拉升小弟好感（防换代断联）"}]}, {"id": "wiki_console_pro", "cat": "diplomacy", "catLabel": "外交控制台", "badge": "调试/批处理", "title": "控制台高阶联调手把手：debug_mode、testevent、run 批处理与开关防忘", "source": "EU4 Wiki: Console commands", "summary": "调数据/测配兵时，先开 debug_mode 查底层 ID、用 testevent 无损自检事件条件、用 run 批量改图，并死守「暂停时开关 yesman」铁律。", "tipOneLiner": "用 yesman、fast_colonize、combat_dice 时切记在游戏暂停状态用完即关——哪怕放走 1 天，全世界 AI 也会同步享受效果把整局生态搞崩！", "slang": "控制台 debug_mode testevent run 批处理 脚本 yesman fast_colonize combat_dice 开关", "steps": [{"h": "第 1 步：测试配兵/事件前先敲 autosave 和 debug_mode", "d": "敲 `autosave` 留个安全底档，再敲 `debug_mode`：悬停省份能直接看到省份 ID、国家 Tag、地形和隐藏国家 Flag，悬停事件选项还能看到 DLC 依赖和脚本名。"}, {"h": "第 2 步：强刷大国风味事件前，先用 testevent 无损验条件", "d": "像伊比利亚婚礼、勃艮第继承危机这类复杂事件，直接硬刷可能因为缺少前置条件导致选项无效；先输入 `testevent <事件ID> <Tag>`，控制台会直接列出哪几条前置条件打了红叉，一目了然。"}, {"h": "第 3 步：大批量自定义改图用 run <脚本.txt> 一步到位", "d": "EU4 控制台单行不支持分号拼接多条指令（日常连按用本站「国家崛起 / 开局连招 / 临时队列」最快）；如果要一次性改 50 个省，在 `Documents/Paradox Interactive/Europa Universalis IV/` 下新建 `setup.txt` 写 Effect 语法，游戏内敲 `run setup.txt` 一秒跑完。"}, {"h": "第 4 步：死守三大高危开关防忘铁律", "d": "`yesman`（AI 互签离谱和谈）、`fast_colonize`（AI 同步秒殖新大陆）、`combat_dice 9`（敌我双方同时锁 9 点并非单方必赢，需输 `combat_dice -1` 恢复）。在本站复制开关指令后，右下角「防忘关卫士」绿灯会一直亮着提醒你一键关闭。"}], "formula": "debug_mode → 悬停显 Province ID / Tag / 隐藏 Flag\ntestevent <ID> [Tag/省份ID] → 仅测条件不弹窗改档\nrun <文件名.txt> → 批量执行 EU4 文档目录下的 Effect 脚本\ncombat_dice -1 → 恢复正常随机战斗骰子", "pitfall": "部分事件（如勃艮第继承 `incidents_bur_inheritance.1 BUR`、新马克的命运 `flavor_brapru.15 TEU`）必须填事件主角 Tag 触发，对着自己本国直接敲会导致事件逻辑错乱；省份事件则必须填数字省份 ID。", "cmds": [{"cmd": "debug_mode", "note": "开关悬停调试信息（省份 ID / Tag / Flag）"}, {"cmd": "testevent flavor_spa.3716 CAS", "note": "无损检测卡斯蒂利亚伊比利亚婚礼条件"}, {"cmd": "combat_dice -1", "note": "立刻恢复战斗骰子为正常随机"}]}];
+
+            const CW_BY_TECH = [
+                20,
+                20, 20, 20, 20, 22, 24, 24, 24,
+                25, 25, 27, 27, 27, 29, 29, 30,
+                30, 32, 32, 34, 34, 36, 36, 38,
+                38, 40, 40, 40, 40, 40, 40, 40
+            ];
+            const TECH_SPIKE_NOTES = {
+                4: '🔥 当前处于【军科 4 超级质变点】（战术 +50%、士气 +0.5）！如果敌军还在 3 级，立刻强宣开打能轻松 1 打 2。',
+                6: '🔥 当前处于【军科 6 强打窗口】（战术 0.75→1.0、步兵冲击 +0.3、战宽 24）！步兵近战输出暴涨，趁对手还在 5 级果断决战。',
+                7: '🎯 当前【军科 7 解锁炮兵】！但此时炮兵战斗伤害极低，切忌满编——只带 1~5 门用于加速拆堡，省钱堆步兵。',
+                9: '🔥 当前【军科 9 换装新步兵 + 战术 1.5】！换新兵种后记得等 2 个月回满士气再压制 8 级敌军。',
+                12: '🔥 当前【军科 12 新步兵 + 战术 1.75】！步兵点数起飞，常规国家开始逐步缩减骑兵，准备向步炮流过渡。',
+                13: '⚡ 当前【军科 13 炮兵起步节点】！炮兵火力显著增强，经济宽裕的国家可开始给主力配半满编至满编炮兵。',
+                15: '🔥 当前处于【军科 15 中期最强神科】（战术 2.0 + 士气 +1.0 + 新步兵）！领先 14 级敌军时极易正面打崩全歼。',
+                16: '💥 当前处于【军科 16 炮兵封神质变点】（炮兵火力 1.4→2.4 翻倍、战宽 30）！主力必须无条件铺满 30 门后排炮！',
+                22: '💥 当前【军科 22 后期重火力节点】（炮兵火力再跃升、战宽 36）！满后排炮 + 偶数防炮兵 + 添油纯步兵横扫战场。',
+                26: '👑 当前【军科 26+ 战宽封顶 40】！终极标准编队 44步+40炮（平时拆两队 22/0/20 防损耗），外加 2~3 队纯步兵添油。'
+            };
 
             const openWikiModalBtn = document.getElementById('openWikiModalBtn');
             const wikiModalOverlay = document.getElementById('wikiModalOverlay');
@@ -10366,18 +10658,37 @@
             const wikiDetailSource = document.getElementById('wikiDetailSource');
             const wikiDetailTitle = document.getElementById('wikiDetailTitle');
             const wikiDetailSummary = document.getElementById('wikiDetailSummary');
+            const wikiDetailSteps = document.getElementById('wikiDetailSteps');
+            const wikiTableSection = document.getElementById('wikiTableSection');
+            const wikiTableTitle = document.getElementById('wikiTableTitle');
+            const wikiTableHead = document.getElementById('wikiTableHead');
+            const wikiTableBody = document.getElementById('wikiTableBody');
             const wikiDetailFormula = document.getElementById('wikiDetailFormula');
-            const wikiDetailList = document.getElementById('wikiDetailList');
             const wikiDetailPitfall = document.getElementById('wikiDetailPitfall');
             const wikiCmdSection = document.getElementById('wikiCmdSection');
             const wikiDetailCmds = document.getElementById('wikiDetailCmds');
             const wikiPrevBtn = document.getElementById('wikiPrevBtn');
             const wikiNextBtn = document.getElementById('wikiNextBtn');
 
+            const wikiCompCalcSection = document.getElementById('wikiCompCalcSection');
+            const compTechBadge = document.getElementById('compTechBadge');
+            const compTechSlider = document.getElementById('compTechSlider');
+            const compTechQuickBar = document.getElementById('compTechQuickBar');
+            const compStyleBar = document.getElementById('compStyleBar');
+            const compMainVal = document.getElementById('compMainVal');
+            const compMainSub = document.getElementById('compMainSub');
+            const compSplitVal = document.getElementById('compSplitVal');
+            const compSplitSub = document.getElementById('compSplitSub');
+            const compReinfVal = document.getElementById('compReinfVal');
+            const compReinfSub = document.getElementById('compReinfSub');
+            const compAdviceBox = document.getElementById('compAdviceBox');
+
             const wikiTipStrip = document.getElementById('wikiTipStrip');
             const wikiTipOpenBtn = document.getElementById('wikiTipOpenBtn');
+            const wikiTipPill = document.getElementById('wikiTipPill');
             const wikiTipCat = document.getElementById('wikiTipCat');
             const wikiTipText = document.getElementById('wikiTipText');
+            const wikiTipCalcBtn = document.getElementById('wikiTipCalcBtn');
             const wikiTipDetailBtn = document.getElementById('wikiTipDetailBtn');
             const wikiTipNextBtn = document.getElementById('wikiTipNextBtn');
             const wikiTipDismissBtn = document.getElementById('wikiTipDismissBtn');
@@ -10386,7 +10697,14 @@
             let activeWikiId = WIKI_GUIDES[0].id;
             let wikiSearchQuery = '';
             let wikiTipHidden = Boolean(loadStorage(STORAGE_KEYS.wikiTipHidden, false));
-            let currentTipIdx = Math.floor(Math.random() * WIKI_GUIDES.length);
+            let compTech = 16;
+            let compStyle = 'standard';
+
+            // Default landing tip prefers the combat/army-comp guides (indices 0..10)
+            const combatTipIndices = WIKI_GUIDES.map((g, i) => (g.cat === 'comp' || g.cat === 'combat') ? i : -1).filter((i) => i >= 0);
+            let currentTipIdx = combatTipIndices.length
+                ? combatTipIndices[Math.floor(Math.random() * combatTipIndices.length)]
+                : 0;
 
             function resolveWikiCmd(rawCmd) {
                 const tagVal = (globalLinkEnabled && globalTag) ? globalTag : 'TUR';
@@ -10394,6 +10712,109 @@
                 return String(rawCmd || '')
                     .replace(/\{TAG\}/g, tagVal)
                     .replace(/\{PROV\}/g, provVal);
+            }
+
+            function renderArmyCompCalc() {
+                const t = Math.max(1, Math.min(32, Number(compTech) || 16));
+                const cw = CW_BY_TECH[t] || 30;
+                const cavFlank = t >= 30 ? 5 : (t >= 23 ? 4 : (t >= 18 ? 3 : 2));
+                compTechBadge.textContent = `军科 ${t} · 宽${cw}`;
+                if (Number(compTechSlider.value) !== t) compTechSlider.value = String(t);
+
+                compTechQuickBar.querySelectorAll('[data-comp-tech]').forEach((b) => {
+                    b.classList.toggle('is-active', Number(b.dataset.compTech) === t);
+                });
+                compStyleBar.querySelectorAll('[data-comp-style]').forEach((b) => {
+                    b.classList.toggle('is-active', b.dataset.compStyle === compStyle);
+                });
+
+                let inf = cw, cav = 0, art = 0, noteExtra = '';
+                if (compStyle === 'standard') {
+                    if (t <= 6) {
+                        cav = 4;
+                        inf = Math.max(cw - 2, cw - cav + 2);
+                        art = 0;
+                        noteExtra = `前排共 ${inf + cav} 团（含 2 团备用步兵），4 骑站两翼打满 ${cavFlank} 格侧翼冲击。`;
+                    } else if (t <= 12) {
+                        cav = 4;
+                        inf = Math.max(cw - 2, cw - cav + 2);
+                        art = t >= 10 ? 5 : 1;
+                        noteExtra = `此时炮兵战伤低，只配 ${art} 门加速拆堡（2级堡配满 10 门亦可），别浪费钱满炮。`;
+                    } else if (t <= 15) {
+                        cav = 2;
+                        inf = cw;
+                        art = Math.round(cw * 0.6);
+                        noteExtra = `军科 13 起炮兵伤害起飞：经济富余可直接把后排炮补满至 ${cw} 门！`;
+                    } else {
+                        cav = 0;
+                        inf = cw + 4;
+                        art = cw;
+                        noteExtra = `满编后排 ${cw} 炮打满 50% 火力齐射，前排多留 4 团步兵死防炮兵上墙！`;
+                    }
+                } else if (compStyle === 'cav') {
+                    const safeCav = Math.floor(cw * 0.42);
+                    const safeInf = cw - safeCav + 4;
+                    inf = safeInf;
+                    cav = safeCav;
+                    if (t <= 6) {
+                        art = 0;
+                        noteExtra = `按 50%~60% 步骑比安全线配比；若为 100% 步骑比纯长生天游牧，直接配 0/${cw}/0 全骑！`;
+                    } else if (t <= 12) {
+                        art = 4;
+                        noteExtra = `留足步兵防打着打着超步骑比吃 -25% 战术重罚；纯长生天游牧可配 0/${cw}/${art}。`;
+                    } else if (t <= 15) {
+                        art = Math.round(cw * 0.6);
+                        noteExtra = `高骑兵冲击配合后排炮火；纯游牧可配 0/${cw}/${art}，优先在平原/草原开战 (+25%冲击)。`;
+                    } else {
+                        art = cw;
+                        noteExtra = `后期再强骑兵也要配满 ${cw} 门后排炮！纯长生天游牧可配 0/${cw + 2}/${cw}。`;
+                    }
+                } else {
+                    // budget
+                    if (t <= 6) {
+                        inf = cw;
+                        cav = 2;
+                        art = 0;
+                        noteExtra = `穷国省钱：省下昂贵骑兵钱，可雇「免费公司」佣兵扛前期伤亡省人力。`;
+                    } else if (t <= 15) {
+                        inf = cw;
+                        cav = 0;
+                        art = t >= 13 ? Math.round(cw * 0.4) : 1;
+                        noteExtra = `零骑兵压低维护费，只带 ${art} 门炮帮拆堡/补伤害，把钱留给建筑与步兵数量。`;
+                    } else {
+                        inf = cw + 2;
+                        cav = 0;
+                        art = Math.ceil(cw * 0.6);
+                        noteExtra = `先凑半满编以上炮兵保证不断档，经济转正后第一时间把炮补满到 ${cw} 门。`;
+                    }
+                }
+
+                const totalMain = inf + cav + art;
+                compMainVal.textContent = `${inf}步 / ${cav}骑 / ${art}炮`;
+                compMainSub.textContent = `总计 ${totalMain}k 人 · 当前战宽 ${cw}（侧翼 ${cavFlank} 格）`;
+
+                if (totalMain >= 32) {
+                    const hInf = Math.ceil(inf / 2);
+                    const hCav = Math.ceil(cav / 2);
+                    const hArt = Math.ceil(art / 2);
+                    compSplitVal.textContent = `2 队 × (${hInf}/${hCav}/${hArt})`;
+                    compSplitSub.textContent = `单队约 ${hInf + hCav + hArt}k 人，平时走相邻两省防损耗，开打前 1 天合兵！`;
+                } else {
+                    compSplitVal.textContent = `整队直推 (${totalMain}k)`;
+                    compSplitSub.textContent = `未超常见补给上限，注意避开冬季/山地高损耗地块即可。`;
+                }
+
+                const reinfSize = Math.max(10, Math.round(cw / 2));
+                const reinfWaves = t >= 16 ? '2~3 队' : '1~2 队';
+                compReinfVal.textContent = `${reinfWaves} × ${reinfSize} 步`;
+                compReinfSub.textContent = `停在邻省待命，开打后每隔 4~6 天分批「添油」进场顶住前排！`;
+
+                const spikeMsg = TECH_SPIKE_NOTES[t]
+                    || (t < 4 ? '⏳ 距离【军科 4 超级质变点】很近：把国家焦点切军事点，抢先宿敌升 4 级立刻开战！'
+                    : t < 6 ? '⏳ 下一个大窗口是【军科 6】（战术 1.0 + 步兵冲击 +0.3），可提前攒军事点抢升。'
+                    : t < 15 ? '⏳ 下一个中期神科是【军科 15（士气+1.0）】与【军科 16（满炮质变）】，注意提前蓄钱铺炮。'
+                    : '💡 军科 16+ 核心原则：前排步兵不断、后排满炮不撤、大仗坚持「纯步兵分批添油」+「Shift+K 满编合并」。');
+                compAdviceBox.textContent = `${noteExtra} ${spikeMsg}`;
             }
 
             function syncWikiTipStrip() {
@@ -10405,8 +10826,13 @@
                 }
                 const tip = WIKI_GUIDES[currentTipIdx] || WIKI_GUIDES[0];
                 if (!tip) return;
+                const isCombat = tip.cat === 'comp' || tip.cat === 'combat';
+                if (wikiTipPill) {
+                    wikiTipPill.classList.toggle('is-combat', isCombat);
+                    wikiTipPill.textContent = tip.cat === 'comp' ? '配兵教学' : (tip.cat === 'combat' ? '高伤打法' : 'Wiki 进阶');
+                }
                 wikiTipCat.textContent = tip.catLabel;
-                wikiTipText.textContent = `${tip.title} — ${tip.summary}`;
+                wikiTipText.textContent = tip.tipOneLiner || `${tip.title} — ${tip.summary}`;
             }
 
             function getFilteredWikiGuides() {
@@ -10414,7 +10840,8 @@
                 return WIKI_GUIDES.filter((g) => {
                     if (activeWikiCat !== 'all' && g.cat !== activeWikiCat) return false;
                     if (q) {
-                        const hay = `${g.title} ${g.catLabel} ${g.badge} ${g.summary} ${g.slang || ''} ${g.formula} ${g.pitfall} ${g.source}`.toLowerCase();
+                        const stepsHay = Array.isArray(g.steps) ? g.steps.map((s) => `${s.h} ${s.d}`).join(' ') : '';
+                        const hay = `${g.title} ${g.catLabel} ${g.badge} ${g.summary} ${g.tipOneLiner || ''} ${g.slang || ''} ${stepsHay} ${g.formula} ${g.pitfall} ${g.source}`.toLowerCase();
                         if (!hay.includes(q) && !isSubsequence(q, hay)) return false;
                     }
                     return true;
@@ -10440,13 +10867,15 @@
                 if (!filtered.length) {
                     const empty = document.createElement('p');
                     empty.style.cssText = 'margin:0.8rem 0;font-size:12px;color:var(--text-muted);text-align:center;';
-                    empty.textContent = '未找到匹配的 Wiki 指南，请尝试精简关键词';
+                    empty.textContent = '未找到匹配的教学条目，请尝试精简关键词';
                     listFrag.appendChild(empty);
                 } else {
                     filtered.forEach((g) => {
                         const btn = document.createElement('button');
                         btn.type = 'button';
-                        btn.className = 'wiki-list-btn' + (g.id === activeWikiId ? ' is-active' : '');
+                        btn.className = 'wiki-list-btn'
+                            + (g.featured ? ' is-featured' : '')
+                            + (g.id === activeWikiId ? ' is-active' : '');
                         btn.dataset.wikiId = g.id;
                         btn.setAttribute('role', 'option');
                         btn.setAttribute('aria-selected', String(g.id === activeWikiId));
@@ -10477,15 +10906,67 @@
                 wikiDetailSource.textContent = current.source;
                 wikiDetailTitle.textContent = current.title;
                 wikiDetailSummary.textContent = current.summary;
-                wikiDetailFormula.textContent = current.formula;
 
-                const ulFrag = document.createDocumentFragment();
-                current.details.forEach((line) => {
+                // Show/hide interactive Army Comp Calculator
+                if (wikiCompCalcSection) {
+                    const showCalc = Boolean(current.hasCompCalc);
+                    wikiCompCalcSection.style.display = showCalc ? '' : 'none';
+                    if (showCalc) renderArmyCompCalc();
+                }
+
+                // Render numbered hand-holding steps
+                const stepsFrag = document.createDocumentFragment();
+                const stepsArr = Array.isArray(current.steps) ? current.steps : [];
+                stepsArr.forEach((st, idx) => {
                     const li = document.createElement('li');
-                    li.textContent = line;
-                    ulFrag.appendChild(li);
+                    li.className = 'wiki-step-item';
+                    const num = document.createElement('span');
+                    num.className = 'wiki-step-num';
+                    num.textContent = `步骤 ${idx + 1}`;
+                    const body = document.createElement('div');
+                    body.className = 'wiki-step-body';
+                    const head = document.createElement('div');
+                    head.className = 'wiki-step-head';
+                    head.textContent = st.h;
+                    const desc = document.createElement('div');
+                    desc.className = 'wiki-step-desc';
+                    desc.textContent = st.d;
+                    body.append(head, desc);
+                    li.append(num, body);
+                    stepsFrag.appendChild(li);
                 });
-                wikiDetailList.replaceChildren(ulFrag);
+                wikiDetailSteps.replaceChildren(stepsFrag);
+
+                // Optional quick reference table
+                if (current.table && Array.isArray(current.table.headers) && Array.isArray(current.table.rows)) {
+                    wikiTableSection.style.display = '';
+                    wikiTableTitle.textContent = current.tableTitle || '实战速查表';
+                    const trH = document.createElement('tr');
+                    current.table.headers.forEach((h) => {
+                        const th = document.createElement('th');
+                        th.textContent = h;
+                        trH.appendChild(th);
+                    });
+                    wikiTableHead.replaceChildren(trH);
+
+                    const tbFrag = document.createDocumentFragment();
+                    current.table.rows.forEach((row) => {
+                        const tr = document.createElement('tr');
+                        row.forEach((cell) => {
+                            const td = document.createElement('td');
+                            td.textContent = cell;
+                            tr.appendChild(td);
+                        });
+                        tbFrag.appendChild(tr);
+                    });
+                    wikiTableBody.replaceChildren(tbFrag);
+                } else {
+                    wikiTableSection.style.display = 'none';
+                    wikiTableHead.replaceChildren();
+                    wikiTableBody.replaceChildren();
+                }
+
+                wikiDetailFormula.textContent = current.formula;
                 wikiDetailPitfall.textContent = current.pitfall;
 
                 const cmds = Array.isArray(current.cmds) ? current.cmds : [];
@@ -10577,6 +11058,9 @@
                     openWikiModal(tip.id, wikiTipOpenBtn);
                 });
             }
+            if (wikiTipCalcBtn) {
+                wikiTipCalcBtn.addEventListener('click', () => openWikiModal('wiki_army_comp', wikiTipCalcBtn));
+            }
             if (wikiTipDetailBtn) {
                 wikiTipDetailBtn.addEventListener('click', () => {
                     const tip = WIKI_GUIDES[currentTipIdx] || WIKI_GUIDES[0];
@@ -10594,7 +11078,7 @@
                     wikiTipHidden = true;
                     saveStorage(STORAGE_KEYS.wikiTipHidden, true);
                     syncWikiTipStrip();
-                    showToast('已隐藏顶部贴士条，可随时在「Wiki 进阶指南」内重新开启');
+                    showToast('已隐藏顶部贴士条，可随时在「配兵与实战教学」内重新开启');
                 });
             }
             if (wikiToggleStripBtn) {
@@ -10602,6 +11086,28 @@
                     wikiTipHidden = !wikiTipHidden;
                     saveStorage(STORAGE_KEYS.wikiTipHidden, wikiTipHidden);
                     syncWikiTipStrip();
+                });
+            }
+            if (compTechSlider) {
+                compTechSlider.addEventListener('input', () => {
+                    compTech = Number(compTechSlider.value) || 16;
+                    renderArmyCompCalc();
+                });
+            }
+            if (compTechQuickBar) {
+                compTechQuickBar.addEventListener('click', (e) => {
+                    const btn = e.target.closest('[data-comp-tech]');
+                    if (!btn) return;
+                    compTech = Number(btn.dataset.compTech) || 16;
+                    renderArmyCompCalc();
+                });
+            }
+            if (compStyleBar) {
+                compStyleBar.addEventListener('click', (e) => {
+                    const btn = e.target.closest('[data-comp-style]');
+                    if (!btn) return;
+                    compStyle = btn.dataset.compStyle;
+                    renderArmyCompCalc();
                 });
             }
             if (wikiCatBar) {
