@@ -885,31 +885,58 @@
         .army-rule-head { font-size: 12.4px; font-weight: 700; color: #FFE08A; }
         .army-rule-desc { font-size: 11.8px; color: rgba(235, 240, 246, 0.84); line-height: 1.48; }
         .army-step-tag { display: inline-flex; align-items: center; justify-content: center; padding: 0.08rem 0.44rem; border-radius: 6px; background: rgba(50, 215, 75, 0.18); color: #A6F4C5; font-size: 11px; font-weight: 700; flex-shrink: 0; }
-        .army-recipe-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; }
-        @media (max-width: 560px) { .army-recipe-grid { grid-template-columns: 1fr; } }
-        .army-unit-card { padding: 0.68rem 0.78rem; border-radius: 13px; background: rgba(0, 0, 0, 0.46); border: 1px solid rgba(255, 255, 255, 0.1); display: flex; flex-direction: column; gap: 0.14rem; }
-        .army-unit-card.is-inf { border-top: 3px solid #32D74B; }
-        .army-unit-card.is-cav { border-top: 3px solid #FF9F0A; }
-        .army-unit-card.is-art { border-top: 3px solid #64D2FF; }
-        .army-unit-name { font-size: 11.8px; color: var(--text-muted); font-weight: 600; }
-        .army-unit-num { font-family: var(--font-mono); font-size: 22px; font-weight: 700; line-height: 1.2; color: #fff; }
-        .army-unit-card.is-inf .army-unit-num { color: #A6F4C5; }
-        .army-unit-card.is-cav .army-unit-num { color: #FFE08A; }
-        .army-unit-card.is-art .army-unit-num { color: #8AE1FF; }
-        .army-unit-role { font-size: 11px; color: rgba(235, 240, 246, 0.72); line-height: 1.38; }
-        .army-action-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.52rem; }
-        @media (max-width: 640px) { .army-action-grid { grid-template-columns: 1fr; } }
-        .army-why-box { padding: 0.68rem 0.82rem; border-radius: 12px; background: rgba(0, 0, 0, 0.42); border: 1px solid rgba(100, 210, 255, 0.22); display: flex; flex-direction: column; gap: 0.34rem; font-size: 12.2px; line-height: 1.54; color: rgba(235, 244, 252, 0.92); }
-        .army-why-row { display: flex; align-items: baseline; gap: 0.42rem; flex-wrap: wrap; }
-        .army-why-tag { font-size: 10.6px; font-weight: 700; padding: 0.06rem 0.42rem; border-radius: 6px; background: rgba(50, 215, 75, 0.16); color: #A6F4C5; flex-shrink: 0; }
-        .army-why-tag.is-gold { background: rgba(255, 214, 10, 0.18); color: #FFE08A; }
-        .army-why-tag.is-cyan { background: rgba(100, 210, 255, 0.18); color: #8AE1FF; }
-        .army-why-box strong { color: #fff; font-family: var(--font-mono); }
+        .army-own-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; }
+        @media (max-width: 560px) { .army-own-grid { grid-template-columns: 1fr; } }
+        .army-own-card { padding: 0.62rem 0.74rem; border-radius: 13px; background: rgba(0, 0, 0, 0.46); border: 1px solid rgba(255, 255, 255, 0.11); display: flex; flex-direction: column; gap: 0.34rem; }
+        .army-own-card.is-inf { border-top: 3px solid #32D74B; }
+        .army-own-card.is-cav { border-top: 3px solid #FF9F0A; }
+        .army-own-card.is-art { border-top: 3px solid #64D2FF; }
+        .army-own-label { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: rgba(240, 245, 250, 0.92); }
+        .army-own-label small { font-size: 10.8px; color: var(--text-muted); font-weight: 400; }
+        .army-own-ctrl { display: flex; align-items: center; gap: 0.34rem; }
+        .army-own-input { flex: 1; min-width: 0; text-align: center; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 9px; padding: 0.36rem 0.4rem; color: #fff; font-family: var(--font-mono); font-size: 17px; font-weight: 700; }
+        .army-own-card.is-inf .army-own-input { color: #A6F4C5; }
+        .army-own-card.is-cav .army-own-input { color: #FFE08A; }
+        .army-own-card.is-art .army-own-input { color: #8AE1FF; }
+        .army-own-input:focus { outline: none; border-color: var(--green); background: rgba(255, 255, 255, 0.11); }
+        .army-meter-box { padding: 0.68rem 0.84rem; border-radius: 13px; background: rgba(0, 0, 0, 0.46); border: 1px solid rgba(50, 215, 75, 0.28); display: flex; flex-direction: column; gap: 0.4rem; }
+        .army-meter-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem; }
+        .army-meter-title { font-size: 12.5px; font-weight: 700; color: #fff; }
+        .army-meter-pct { font-family: var(--font-mono); font-size: 17px; font-weight: 700; color: #A6E22E; }
+        .army-meter-pct.is-mid { color: #FFD082; }
+        .army-meter-pct.is-low { color: #FF7B72; }
+        .army-meter-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); overflow: hidden; }
+        .army-meter-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #32D74B, #64D2FF); transition: width 0.2s ease; }
+        .army-squad-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.56rem; }
+        @media (max-width: 680px) { .army-squad-grid { grid-template-columns: 1fr; } }
+        .army-squad-card { padding: 0.7rem 0.82rem; border-radius: 13px; background: rgba(0, 0, 0, 0.44); border: 1px solid rgba(255, 255, 255, 0.1); border-left: 4px solid #32D74B; display: flex; flex-direction: column; gap: 0.24rem; }
+        .army-squad-card.is-main { background: linear-gradient(145deg, rgba(50, 215, 75, 0.1) 0%, rgba(0, 0, 0, 0.48) 100%); border-color: rgba(50, 215, 75, 0.34); border-left-color: #32D74B; }
+        .army-squad-card.is-reinf { border-left-color: #64D2FF; }
+        .army-squad-card.is-siege { border-left-color: #FF9F0A; }
+        .army-squad-card.is-warn { background: rgba(255, 69, 58, 0.1); border-color: rgba(255, 69, 58, 0.38); border-left-color: #FF453A; }
+        .army-squad-head { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap; }
+        .army-squad-badge { font-size: 11px; font-weight: 700; padding: 0.08rem 0.46rem; border-radius: 6px; background: rgba(50, 215, 75, 0.18); color: #A6F4C5; }
+        .army-squad-card.is-reinf .army-squad-badge { background: rgba(100, 210, 255, 0.18); color: #8AE1FF; }
+        .army-squad-card.is-siege .army-squad-badge { background: rgba(255, 159, 10, 0.18); color: #FFD082; }
+        .army-squad-card.is-warn .army-squad-badge { background: rgba(255, 69, 58, 0.22); color: #FF948D; }
+        .army-squad-total { font-family: var(--font-mono); font-size: 11.2px; color: var(--text-muted); }
+        .army-squad-comp { font-family: var(--font-mono); font-size: 17px; font-weight: 700; color: #fff; line-height: 1.3; }
+        .army-squad-card.is-main .army-squad-comp { color: #A6E22E; }
+        .army-squad-card.is-reinf .army-squad-comp { color: #8AE1FF; }
+        .army-squad-card.is-siege .army-squad-comp { color: #FFE08A; }
+        .army-squad-card.is-warn .army-squad-comp { color: #FF948D; }
+        .army-squad-desc { font-size: 11.8px; color: rgba(235, 240, 246, 0.84); line-height: 1.48; }
+        .army-squad-split { font-size: 11.4px; color: #FFE08A; background: rgba(255, 214, 10, 0.1); border: 1px solid rgba(255, 214, 10, 0.24); border-radius: 8px; padding: 0.26rem 0.5rem; margin-top: 0.14rem; line-height: 1.4; }
+        .army-diag-list { display: flex; flex-direction: column; gap: 0.34rem; }
+        .army-diag-item { padding: 0.48rem 0.68rem; border-radius: 10px; font-size: 12.1px; line-height: 1.48; background: rgba(0, 0, 0, 0.36); border-left: 3px solid #64D2FF; color: rgba(240, 246, 255, 0.92); }
+        .army-diag-item.is-danger { background: rgba(255, 69, 58, 0.12); border-left-color: #FF453A; color: #FFD2CE; }
+        .army-diag-item.is-tip { background: rgba(255, 159, 10, 0.1); border-left-color: #FF9F0A; color: #FFF0D4; }
+        .army-diag-item.is-ok { background: rgba(50, 215, 75, 0.1); border-left-color: #32D74B; color: #D7FBE2; }
         .army-dmg-bar { height: 9px; border-radius: 999px; overflow: hidden; display: flex; background: rgba(255, 255, 255, 0.08); margin-top: 0.1rem; }
         .army-dmg-seg.is-inf { background: #32D74B; }
         .army-dmg-seg.is-cav { background: #FF9F0A; }
         .army-dmg-seg.is-art { background: #64D2FF; }
-        .army-dmg-legend { display: flex; flex-wrap: wrap; gap: 0.72rem; font-size: 11.5px; color: var(--text-muted); margin-top: 0.22rem; }
+        .army-dmg-legend { display: flex; flex-wrap: wrap; gap: 0.72rem; font-size: 11.5px; color: var(--text-muted); margin-top: 0.2rem; }
         .army-dmg-legend b { font-family: var(--font-mono); }
         .army-adv-details { border-radius: 11px; background: rgba(0, 0, 0, 0.28); border: 1px dashed rgba(255, 255, 255, 0.14); padding: 0.46rem 0.68rem; }
         .army-adv-details summary { cursor: pointer; font-size: 12px; font-weight: 600; color: #9EE5FF; list-style: none; display: flex; align-items: center; justify-content: space-between; user-select: none; }
@@ -925,7 +952,6 @@
         .army-num-input { width: 100%; min-width: 0; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 7px; padding: 0.24rem 0.44rem; color: #FFE08A; font-family: var(--font-mono); font-size: 12.6px; font-weight: 700; }
         .army-num-input:focus { outline: none; border-color: var(--green); }
         .army-unit-tag { font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); flex-shrink: 0; }
-        .army-budget-inline { display: inline-flex; align-items: center; gap: 0.32rem; width: 116px; }
         .army-check-pill { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.22rem 0.54rem; border-radius: 8px; background: rgba(0, 0, 0, 0.34); border: 1px solid rgba(255, 255, 255, 0.12); font-size: 11.4px; color: rgba(242, 245, 248, 0.88); cursor: pointer; user-select: none; }
         .army-check-pill input { accent-color: var(--green); margin: 0; }
         .army-rules-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.52rem; }
@@ -1003,7 +1029,7 @@
                 <button type="button" id="openRiseModalBtn" class="tool-btn is-gold" title="模拟 20 个热门国家的历史崛起路线，逐条复制指令 (Alt+R)"><svg class="ico"><use href="#i-crown"/></svg> 国家崛起 (20)</button>
                 <button type="button" id="openComboModalBtn" class="tool-btn is-orange" title="通用开局连招与自定义连招助手 (Alt+C)"><svg class="ico"><use href="#i-play"/></svg> 开局连招 (9+)</button>
                 <button type="button" id="openTagDrawerBtn" class="tool-btn is-accent" title="国家代码与热门省份速查 (Alt+T)"><svg class="ico"><use href="#i-flag"/></svg> 国家 / 省份速查</button>
-                <button type="button" id="openArmyCompBtn" class="tool-btn is-green" title="1~32 级全军科伤害最大化换算器：支持自定义步骑比、CA 战力与总兵力实时换算 (Alt+A)"><svg class="ico"><use href="#i-sword"/></svg> 配兵换算器 (1~32)</button>
+                <button type="button" id="openArmyCompBtn" class="tool-btn is-green" title="输入现有步兵、骑兵、炮兵，自动按军科智能分配伤害最高编队方案 (Alt+A)"><svg class="ico"><use href="#i-sword"/></svg> 智能配兵 (1~32)</button>
                 <button type="button" id="openWikiModalBtn" class="tool-btn is-cyan" title="手把手实战教学：最高伤害打法与官方 Wiki 进阶机制 (Alt+W)"><svg class="ico"><use href="#i-book"/></svg> 实战教学 / Wiki (28)</button>
                 <button type="button" id="openCustomModalBtn" class="tool-btn"><svg class="ico"><use href="#i-plus"/></svg> 自定义 / 备份</button>
             </div>
@@ -1326,7 +1352,7 @@
             <div class="modal-head" style="margin-bottom:0;">
                 <div style="display:flex;align-items:center;gap:0.55rem;min-width:0;">
                     <span class="badge-circle is-green" style="width:28px;height:28px;font-size:15px;" aria-hidden="true"><svg class="ico"><use href="#i-sword"/></svg></span>
-                    <h2 id="armyCompModalTitle" class="modal-title">EU4 一键配兵换算器 · 选科技直接照抄</h2>
+                    <h2 id="armyCompModalTitle" class="modal-title">EU4 智能配兵分配器 · 输入现有步/骑/炮算最高伤害</h2>
                 </div>
                 <div class="combo-head-actions">
                     <button type="button" id="armyGoCombatGuideBtn" class="tool-btn is-cyan" style="padding:0.28rem 0.62rem;font-size:11.8px;" title="跳转到高伤战斗手把手教学（添油、地形、全歼）">战斗教学 →</button>
@@ -1334,9 +1360,10 @@
                 </div>
             </div>
             <div id="armyScrollBody" class="army-scroll-body">
-                <!-- Simple 3-Step Converter -->
-                <section class="army-panel is-hero" aria-label="三步配兵换算">
+                <!-- Input & Smart Allocator Panel -->
+                <section class="army-panel is-hero" aria-label="输入现有兵力并智能分配">
                     <div class="calc-controls">
+                        <!-- Step 1: Military Tech -->
                         <div class="calc-row">
                             <span class="army-step-tag">第 1 步</span>
                             <span class="calc-label">选当前军事科技：</span>
@@ -1346,7 +1373,7 @@
                             <input id="armyTechSlider" type="range" min="1" max="32" value="16" class="calc-slider" aria-label="拖动选择军事科技等级 1 到 32">
                         </div>
                         <div class="calc-row">
-                            <span class="calc-label" style="color:var(--text-muted);font-weight:500;">常用时期：</span>
+                            <span class="calc-label" style="color:var(--text-muted);font-weight:500;">快捷科技：</span>
                             <div id="armyMilestoneBar" class="calc-preset-pills">
                                 <button type="button" class="calc-pill" data-army-tech="3">1444开局 (3级)</button>
                                 <button type="button" class="calc-pill" data-army-tech="6">前期质变 (6级)</button>
@@ -1356,45 +1383,69 @@
                                 <button type="button" class="calc-pill" data-army-tech="26">后期满宽 (26级+)</button>
                             </div>
                         </div>
+
+                        <!-- Step 2: Enter Owned Infantry / Cavalry / Artillery -->
+                        <div class="calc-row" style="justify-content:space-between;">
+                            <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                                <span class="army-step-tag">第 2 步</span>
+                                <span class="calc-label">输入你现在有多少步兵、骑兵、炮兵（单位：团 / 千人）：</span>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:0.32rem;flex-wrap:wrap;">
+                                <button type="button" id="armyFillIdealBtn" class="tool-btn is-green" style="padding:0.2rem 0.54rem;font-size:11.4px;" title="按当前军科自动填入标准满编兵力">一键填本级理想满编</button>
+                                <button type="button" id="armyClearOwnedBtn" class="tool-btn is-ghost" style="padding:0.2rem 0.48rem;font-size:11.4px;">清零</button>
+                            </div>
+                        </div>
+                        <div class="army-own-grid">
+                            <div class="army-own-card is-inf">
+                                <div class="army-own-label"><span>我有步兵</span><small>前排扛线 / 添油</small></div>
+                                <div class="army-own-ctrl">
+                                    <button type="button" class="army-step-btn" data-own-adj="inf:-4" aria-label="步兵减4">−4</button>
+                                    <input id="armyOwnInfInput" type="number" min="0" max="999" step="1" value="60" class="army-own-input" aria-label="现有步兵团数">
+                                    <button type="button" class="army-step-btn" data-own-adj="inf:4" aria-label="步兵加4">+4</button>
+                                </div>
+                            </div>
+                            <div class="army-own-card is-cav">
+                                <div class="army-own-label"><span>我有骑兵</span><small>两翼冲击 / 踩地</small></div>
+                                <div class="army-own-ctrl">
+                                    <button type="button" class="army-step-btn" data-own-adj="cav:-2" aria-label="骑兵减2">−2</button>
+                                    <input id="armyOwnCavInput" type="number" min="0" max="999" step="1" value="4" class="army-own-input" aria-label="现有骑兵团数">
+                                    <button type="button" class="army-step-btn" data-own-adj="cav:2" aria-label="骑兵加2">+2</button>
+                                </div>
+                            </div>
+                            <div class="army-own-card is-art">
+                                <div class="army-own-label"><span>我有炮兵</span><small>后排轰炸 / 拆堡</small></div>
+                                <div class="army-own-ctrl">
+                                    <button type="button" class="army-step-btn" data-own-adj="art:-5" aria-label="炮兵减5">−5</button>
+                                    <input id="armyOwnArtInput" type="number" min="0" max="999" step="1" value="30" class="army-own-input" aria-label="现有炮兵团数">
+                                    <button type="button" class="army-step-btn" data-own-adj="art:5" aria-label="炮兵加5">+5</button>
+                                </div>
+                            </div>
+                        </div>
                         <div class="calc-row">
-                            <span class="army-step-tag">第 2 步</span>
-                            <span class="calc-label">选你的国家类型：</span>
+                            <span class="calc-label" style="color:var(--text-muted);font-weight:500;">试试常见兵力：</span>
+                            <div id="armySamplePoolBar" class="calc-preset-pills">
+                                <button type="button" class="calc-pill" data-own-sample="16,4,0">开局小军 (16/4/0)</button>
+                                <button type="button" class="calc-pill" data-own-sample="10,10,0">骑兵超标测试 (10/10/0)</button>
+                                <button type="button" class="calc-pill" data-own-sample="30,4,15">中期推进 (30/4/15)</button>
+                                <button type="button" class="calc-pill" data-own-sample="60,4,30">满炮大军 (60/4/30)</button>
+                                <button type="button" class="calc-pill" data-own-sample="110,6,60">帝国双线 (110/6/60)</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Country Type + Collapsible Veteran Tweaks -->
+                        <div class="calc-row">
+                            <span class="army-step-tag">第 3 步</span>
+                            <span class="calc-label">国家类型：</span>
                             <div id="armyPresetBar" class="calc-preset-pills" role="group" aria-label="选择国家类型">
                                 <button type="button" class="calc-pill is-active" data-army-preset="standard">常规国家（法/奥/明/西/英/俄）</button>
                                 <button type="button" class="calc-pill" data-army-preset="prussia">步兵强国（普鲁士/瑞典/日本）</button>
                                 <button type="button" class="calc-pill" data-army-preset="poland">骑兵强国（波兰/游牧/满洲）</button>
                                 <button type="button" class="calc-pill" data-army-preset="horde">纯游牧全骑（纯长生天）</button>
-                                <button type="button" class="calc-pill" data-army-preset="budget">穷国省钱（前期缺金币）</button>
                             </div>
                         </div>
-                        <div class="calc-row">
-                            <span class="army-step-tag">第 3 步</span>
-                            <span class="calc-label">手头有多少兵（可选）：</span>
-                            <div class="army-budget-inline">
-                                <input id="armyTroopBudgetInput" type="number" min="4" max="500" step="2" placeholder="自动满编" class="army-num-input" aria-label="手头可用总兵力，单位千人">
-                                <span class="army-unit-tag">k</span>
-                            </div>
-                            <div id="armyBudgetQuickBar" class="calc-preset-pills">
-                                <button type="button" class="calc-pill is-active" data-army-budget="0">自动按满编算</button>
-                                <button type="button" class="calc-pill" data-army-budget="20">只有 20k</button>
-                                <button type="button" class="calc-pill" data-army-budget="30">只有 30k</button>
-                                <button type="button" class="calc-pill" data-army-budget="50">只有 50k</button>
-                                <button type="button" class="calc-pill" data-army-budget="80">有 80k</button>
-                            </div>
-                        </div>
-
-                        <!-- Collapsible Veteran Tweaks (Hidden by default so beginners stay uncluttered) -->
                         <details class="army-adv-details" id="armyAdvDetails">
-                            <summary>老手进阶微调（可改「不计金币极限 / 步骑比上限 / 步骑炮战力加成」）</summary>
+                            <summary>老手进阶微调（步骑比上限 / 步骑炮战力加成 CA% / 游牧平地）</summary>
                             <div class="army-adv-body">
-                                <div class="calc-row">
-                                    <span class="calc-label">配兵策略：</span>
-                                    <div id="armyStyleBar" class="calc-preset-pills" role="group" aria-label="选择配兵策略">
-                                        <button type="button" class="calc-pill is-active" data-army-style="standard">实战高伤（兼顾金币，新手推荐）</button>
-                                        <button type="button" class="calc-pill" data-army-style="maxdps">不计金币理论极限（有炮就铺满）</button>
-                                        <button type="button" class="calc-pill" data-army-style="budget">极致省钱（尽量少骑少炮）</button>
-                                    </div>
-                                </div>
                                 <div class="calc-row">
                                     <span class="calc-label">步骑比上限：</span>
                                     <div id="armyRatioBar" class="calc-preset-pills" role="group" aria-label="选择步骑比上限">
@@ -1414,58 +1465,45 @@
                         </details>
                     </div>
 
-                    <!-- Big Plain-Language Answer: Infantry / Cavalry / Artillery -->
-                    <div class="army-recipe-grid" aria-label="推荐配兵结果">
-                        <div class="army-unit-card is-inf">
-                            <span class="army-unit-name">步兵（站前排扛伤+输出）</span>
-                            <span id="armyInfVal" class="army-unit-num">34 团</span>
-                            <span id="armyInfSub" class="army-unit-role"></span>
+                    <!-- Output 1: Combat Power Utilization Meter + Damage Share Bar -->
+                    <div class="army-meter-box" aria-label="主力伤害发挥度与伤害构成">
+                        <div class="army-meter-head">
+                            <span id="armyMeterTitle" class="army-meter-title">当前手头共 94k 兵力 · 主力已发挥该科技理论最高伤的</span>
+                            <span id="armyMeterPct" class="army-meter-pct">98%</span>
                         </div>
-                        <div class="army-unit-card is-cav">
-                            <span class="army-unit-name">骑兵（站两翼打侧翼冲击）</span>
-                            <span id="armyCavVal" class="army-unit-num">0 团</span>
-                            <span id="armyCavSub" class="army-unit-role"></span>
-                        </div>
-                        <div class="army-unit-card is-art">
-                            <span class="army-unit-name">炮兵（站后排安全轰炸）</span>
-                            <span id="armyArtVal" class="army-unit-num">30 团</span>
-                            <span id="armyArtSub" class="army-unit-role"></span>
+                        <div class="army-meter-track" aria-hidden="true"><div id="armyMeterFill" class="army-meter-fill" style="width:98%;"></div></div>
+                        <div>
+                            <div class="army-dmg-bar" id="armyDmgBar" aria-label="主力三兵种伤害占比">
+                                <div id="armyBarInf" class="army-dmg-seg is-inf" style="width:60%;"></div>
+                                <div id="armyBarCav" class="army-dmg-seg is-cav" style="width:0%;"></div>
+                                <div id="armyBarArt" class="army-dmg-seg is-art" style="width:40%;"></div>
+                            </div>
+                            <div id="armyDmgLegend" class="army-dmg-legend"></div>
                         </div>
                     </div>
 
-                    <div class="army-action-grid">
-                        <div class="calc-stat-card"><span class="calc-stat-label">平时走路怎么分队（避免站着饿死损耗）</span><span id="armySplitVal" class="calc-stat-val is-gold">2 队 × (17步/0骑/15炮)</span><span id="armySplitSub" class="calc-stat-sub"></span></div>
-                        <div class="calc-stat-card"><span class="calc-stat-label">打大仗怎么增援（添油战术）</span><span id="armyReinfVal" class="calc-stat-val is-cyan">2~3 队 × 16 步</span><span id="armyReinfSub" class="calc-stat-sub"></span></div>
-                    </div>
+                    <!-- Output 2: Smart Squad Allocation Cards -->
+                    <div id="armySquadGrid" class="army-squad-grid" aria-label="智能分配的最高伤害编队方案"></div>
 
-                    <!-- Plain-Chinese "Why This Deals Max Damage" Box + Visual Damage Bar -->
-                    <div id="armyWhyBox" class="army-why-box" aria-label="大白话配兵换算原因"></div>
-                    <div>
-                        <div class="army-dmg-bar" id="armyDmgBar" aria-label="谁在打伤害占比条">
-                            <div id="armyBarInf" class="army-dmg-seg is-inf" style="width:60%;"></div>
-                            <div id="armyBarCav" class="army-dmg-seg is-cav" style="width:0%;"></div>
-                            <div id="armyBarArt" class="army-dmg-seg is-art" style="width:40%;"></div>
-                        </div>
-                        <div id="armyDmgLegend" class="army-dmg-legend"></div>
-                    </div>
+                    <!-- Output 3: Plain-Language Diagnosis & Best Upgrade Suggestion -->
+                    <div id="armyDiagList" class="army-diag-list" aria-label="避坑提醒与补兵提伤建议"></div>
 
-                    <div id="armyAdviceBox" class="calc-advice-box"></div>
                     <div class="army-quick-bar">
                         <div class="army-cmd-chips" id="armyCmdChips">
-                            <button type="button" class="army-cmd-chip" data-army-cmd="manpower 100" data-army-note="补充 10 万人力用于按表编组">manpower 100 <span>补10万人力</span></button>
+                            <button type="button" class="army-cmd-chip" data-army-cmd="manpower 100" data-army-note="补充 10 万人力用于按方案补兵">manpower 100 <span>补10万人力</span></button>
                             <button type="button" class="army-cmd-chip" data-army-cmd="cash 10000" data-army-note="补充 10000 金币铺满炮兵">cash 10000 <span>补1万金币</span></button>
                             <button type="button" class="army-cmd-chip" data-army-cmd="mil 999" data-army-note="补充军事点数抢升军科">mil 999 <span>补军事点</span></button>
                             <button type="button" class="army-cmd-chip" data-army-cmd="leader 6 6 6 6" data-army-note="刷出 6/6/6/6 极品陆军将领">leader 6 6 6 6 <span>刷神将</span></button>
                             <button type="button" class="army-cmd-chip" data-army-cmd="army_drill 100" data-army-note="拉满全军 100 操练度 (+10%伤/-25%承伤)">army_drill 100 <span>满操练</span></button>
                         </div>
-                        <button type="button" id="armyCopyPlanBtn" class="tool-btn is-green" style="padding:0.28rem 0.66rem;font-size:11.8px;"><svg class="ico"><use href="#i-copy"/></svg> <span class="btn-text">复制当前配兵方案</span></button>
+                        <button type="button" id="armyCopyPlanBtn" class="tool-btn is-green" style="padding:0.28rem 0.66rem;font-size:11.8px;"><svg class="ico"><use href="#i-copy"/></svg> <span class="btn-text">复制智能分配方案</span></button>
                     </div>
                 </section>
 
-                <!-- Simplified 5-Column Reference Table -->
-                <section class="army-panel" aria-label="各时期配兵速查表">
+                <!-- Reference Table: Ideal Full-Width Composition by Tech -->
+                <section class="army-panel" aria-label="各科技阶段理想满编参考表">
                     <div class="army-panel-head">
-                        <h3 class="army-panel-title">各科技阶段直接照抄表（点任意一行立刻切换 · ★为打架必抢的关键科技）</h3>
+                        <h3 class="army-panel-title">各科技理想满编参考（点任意一行切换科技重新分配 · ★为打架必抢的关键科技）</h3>
                         <div id="armyTableModeBar" class="calc-preset-pills" role="group" aria-label="表格显示范围">
                             <button type="button" class="calc-pill is-active" data-army-tmode="key">只看关键变化档位（推荐）</button>
                             <button type="button" class="calc-pill" data-army-tmode="all32">展开全部 1~32 级</button>
@@ -1477,7 +1515,7 @@
                                 <tr>
                                     <th>军事科技</th>
                                     <th>战场宽度</th>
-                                    <th>推荐配兵（步 / 骑 / 炮）</th>
+                                    <th>该级理想满编（步 / 骑 / 炮）</th>
                                     <th>平时行军拆队</th>
                                     <th>这一级一句话要点</th>
                                 </tr>
@@ -1489,17 +1527,17 @@
 
                 <!-- 3 Plain-Language Rules for Beginners -->
                 <section class="army-panel" aria-label="新手打赢必记 3 句话">
-                    <h3 class="army-panel-title">新手打赢必记的 3 句大白话</h3>
+                    <h3 class="army-panel-title">照着分配完，打赢必记的 3 句大白话</h3>
                     <div class="army-rules-3">
-                        <div class="army-rule-card"><span class="army-rule-head">1. 前排步兵永远多留 2~4 团</span><span class="army-rule-desc">战场宽度决定了前排最多站多少人。多留几团步兵当替补，绝不让后排炮兵顶上前排（炮兵站前排会吃双倍伤亡，几秒蒸发）。</span></div>
-                        <div class="army-rule-card"><span class="army-rule-head">2. 16 级前少造炮，16 级后必须满炮</span><span class="army-rule-desc">军科 7~12 炮兵伤害很低，只带 1~5 门拆城堡就行；到了军科 16 炮兵伤害直接翻倍，后排铺满等于战场宽度的炮兵就能横着走。</span></div>
-                        <div class="army-rule-card"><span class="army-rule-head">3. 人多拆两队，残血开打前按 Shift+K</span><span class="army-rule-desc">超过 32k 的大军拆成两队走相邻省防饿死，打架前一天合兵；半血团伤害直接腰斩，接战前按 Shift+K 一键合并成满血团。</span></div>
+                        <div class="army-rule-card"><span class="army-rule-head">1. 多出来的步兵千万别第一天全冲进去</span><span class="army-rule-desc">站后排看戏的步兵每天白掉士气！照上方拆成「添油预备队」放旁边省，开打后每隔 4~6 天送一队进场，伤害和士气瞬间拉满。</span></div>
+                        <div class="army-rule-card"><span class="army-rule-head">2. 炮兵绝不能超过前排，骑兵绝不超步骑比</span><span class="army-rule-desc">步兵死光让炮兵顶上前排会吃双倍伤亡瞬间蒸发；骑兵超步骑比会全军吃 -25% 战术重罚。上方分配器已自动帮你把超标兵力拆出避坑。</span></div>
+                        <div class="army-rule-card"><span class="army-rule-head">3. 人多拆两队走，残血开打前按 Shift+K</span><span class="army-rule-desc">超过 32k 的主力拆成两队走相邻省防饿死，接战前一天合兵；半血团伤害腰斩，接战前按 Shift+K 一键合并成满血团并保留空壳补员。</span></div>
                     </div>
                 </section>
             </div>
             <div class="army-footer">
-                <span style="font-size:11.5px;color:var(--text-muted);">按官方 Wiki 1~32 级军科系数实时换算 · 弹窗内按 <span class="combo-kbd">←</span> / <span class="combo-kbd">→</span> 切科技 · 快捷键 <span class="combo-kbd">Alt+A</span></span>
-                <span style="font-size:11.5px;color:#A6F4C5;">已自动记住你的选择</span>
+                <span style="font-size:11.5px;color:var(--text-muted);">按官方 Wiki 1~32 级军科系数实时智能分配 · 弹窗内按 <span class="combo-kbd">←</span> / <span class="combo-kbd">→</span> 切科技 · 快捷键 <span class="combo-kbd">Alt+A</span></span>
+                <span style="font-size:11.5px;color:#A6F4C5;">已自动记住你输入的兵力与科技</span>
             </div>
         </div>
     </div>
@@ -7299,148 +7337,345 @@
             on(wikiNextBtn, 'click', () => stepWikiGuide(1));
             syncWikiTipStrip();
 
-            // === Standalone 1~32 Military Tech Beginner-Friendly Formula Converter ===
+            // === Standalone 1~32 Military Tech Smart Owned-Troops Allocator ===
             const ARMY_PRESETS = {
-                standard: { label: '常规国家', mode: 'standard', ratioPct: 50,  infCa: 0,  cavCa: 0,  artCa: 0,  flatTerrain: false },
-                prussia:  { label: '步兵强国', mode: 'standard', ratioPct: 50,  infCa: 25, cavCa: 0,  artCa: 10, flatTerrain: false },
-                poland:   { label: '骑兵强国', mode: 'standard', ratioPct: 60,  infCa: 0,  cavCa: 40, artCa: 0,  flatTerrain: false },
-                horde:    { label: '纯游牧全骑', mode: 'standard', ratioPct: 100, infCa: 0,  cavCa: 35, artCa: 0,  flatTerrain: true  },
-                budget:   { label: '穷国省钱', mode: 'budget',   ratioPct: 50,  infCa: 0,  cavCa: 0,  artCa: 0,  flatTerrain: false }
+                standard: { label: '常规国家', ratioPct: 50,  infCa: 0,  cavCa: 0,  artCa: 0,  flatTerrain: false },
+                prussia:  { label: '步兵强国', ratioPct: 50,  infCa: 25, cavCa: 0,  artCa: 10, flatTerrain: false },
+                poland:   { label: '骑兵强国', ratioPct: 60,  infCa: 0,  cavCa: 40, artCa: 0,  flatTerrain: false },
+                horde:    { label: '纯游牧全骑', ratioPct: 100, infCa: 0,  cavCa: 35, artCa: 0,  flatTerrain: true  }
             };
-            const ARMY_MODE_LABELS = { standard: '实战高伤', maxdps: '不计金币极限', budget: '穷国省钱' };
             const KEY_TECH_ROWS = [1, 3, 4, 6, 7, 8, 9, 13, 15, 16, 20, 22, 26, 32];
             const openArmyCompBtn = $('openArmyCompBtn'), armyCompModalOverlay = $('armyCompModalOverlay'), armyGoCombatGuideBtn = $('armyGoCombatGuideBtn');
             const wikiJumpArmyCompBtn = $('wikiJumpArmyCompBtn'), armyTechDecBtn = $('armyTechDecBtn'), armyTechIncBtn = $('armyTechIncBtn');
             const armyTechBadge = $('armyTechBadge'), armyTechSlider = $('armyTechSlider'), armyMilestoneBar = $('armyMilestoneBar');
-            const armyStyleBar = $('armyStyleBar'), armyPresetBar = $('armyPresetBar'), armyRatioBar = $('armyRatioBar');
-            const armyBudgetQuickBar = $('armyBudgetQuickBar'), armyFlatTerrainChk = $('armyFlatTerrainChk');
+            const armyOwnInfInput = $('armyOwnInfInput'), armyOwnCavInput = $('armyOwnCavInput'), armyOwnArtInput = $('armyOwnArtInput');
+            const armyFillIdealBtn = $('armyFillIdealBtn'), armyClearOwnedBtn = $('armyClearOwnedBtn'), armySamplePoolBar = $('armySamplePoolBar');
+            const armyPresetBar = $('armyPresetBar'), armyRatioBar = $('armyRatioBar'), armyFlatTerrainChk = $('armyFlatTerrainChk');
             const armyInfCaInput = $('armyInfCaInput'), armyCavCaInput = $('armyCavCaInput'), armyArtCaInput = $('armyArtCaInput');
-            const armyTroopBudgetInput = $('armyTroopBudgetInput');
-            const armyInfVal = $('armyInfVal'), armyInfSub = $('armyInfSub'), armyCavVal = $('armyCavVal'), armyCavSub = $('armyCavSub');
-            const armyArtVal = $('armyArtVal'), armyArtSub = $('armyArtSub');
-            const armySplitVal = $('armySplitVal'), armySplitSub = $('armySplitSub'), armyReinfVal = $('armyReinfVal'), armyReinfSub = $('armyReinfSub');
-            const armyWhyBox = $('armyWhyBox'), armyBarInf = $('armyBarInf'), armyBarCav = $('armyBarCav'), armyBarArt = $('armyBarArt');
-            const armyDmgLegend = $('armyDmgLegend'), armyAdviceBox = $('armyAdviceBox'), armyCmdChips = $('armyCmdChips');
+            const armyMeterTitle = $('armyMeterTitle'), armyMeterPct = $('armyMeterPct'), armyMeterFill = $('armyMeterFill');
+            const armyBarInf = $('armyBarInf'), armyBarCav = $('armyBarCav'), armyBarArt = $('armyBarArt'), armyDmgLegend = $('armyDmgLegend');
+            const armySquadGrid = $('armySquadGrid'), armyDiagList = $('armyDiagList'), armyCmdChips = $('armyCmdChips');
             const armyCopyPlanBtn = $('armyCopyPlanBtn'), armyTableModeBar = $('armyTableModeBar'), armyTableBody = $('armyTableBody');
 
             const savedArmyPref = loadStorage(STORAGE_KEYS.armyCompPref, null) || {};
             let armyTech = (Number(savedArmyPref.tech) >= 1 && Number(savedArmyPref.tech) <= 32) ? Number(savedArmyPref.tech) : 16;
-            let armyStyle = ARMY_MODE_LABELS[savedArmyPref.style] ? savedArmyPref.style : 'standard';
+            let armyOwnInf = Number.isFinite(Number(savedArmyPref.ownInf)) ? Math.max(0, Math.min(999, Math.round(Number(savedArmyPref.ownInf)))) : 60;
+            let armyOwnCav = Number.isFinite(Number(savedArmyPref.ownCav)) ? Math.max(0, Math.min(999, Math.round(Number(savedArmyPref.ownCav)))) : 4;
+            let armyOwnArt = Number.isFinite(Number(savedArmyPref.ownArt)) ? Math.max(0, Math.min(999, Math.round(Number(savedArmyPref.ownArt)))) : 30;
             let armyRatioPct = [50, 60, 75, 100].includes(Number(savedArmyPref.ratioPct)) ? Number(savedArmyPref.ratioPct) : 50;
             let armyInfCa = Number.isFinite(Number(savedArmyPref.infCa)) ? Number(savedArmyPref.infCa) : 0;
             let armyCavCa = Number.isFinite(Number(savedArmyPref.cavCa)) ? Number(savedArmyPref.cavCa) : 0;
             let armyArtCa = Number.isFinite(Number(savedArmyPref.artCa)) ? Number(savedArmyPref.artCa) : 0;
             let armyFlatTerrain = Boolean(savedArmyPref.flatTerrain);
-            let armyTroopBudget = Number(savedArmyPref.troopBudget) >= 4 ? Number(savedArmyPref.troopBudget) : 0;
             let armyTableMode = savedArmyPref.tmode === 'all32' ? 'all32' : 'key';
             let currentArmyPlanCopyText = '';
 
             function saveArmyPref() {
                 saveStorage(STORAGE_KEYS.armyCompPref, {
-                    tech: armyTech, style: armyStyle, ratioPct: armyRatioPct,
-                    infCa: armyInfCa, cavCa: armyCavCa, artCa: armyArtCa,
-                    flatTerrain: armyFlatTerrain, troopBudget: armyTroopBudget, tmode: armyTableMode
+                    tech: armyTech, ownInf: armyOwnInf, ownCav: armyOwnCav, ownArt: armyOwnArt,
+                    ratioPct: armyRatioPct, infCa: armyInfCa, cavCa: armyCavCa, artCa: armyArtCa,
+                    flatTerrain: armyFlatTerrain, tmode: armyTableMode
                 });
             }
 
             function getArmyFormulaOpts() {
-                return { mode: armyStyle, ratioPct: armyRatioPct, infCa: armyInfCa, cavCa: armyCavCa, artCa: armyArtCa, flatTerrain: armyFlatTerrain, troopBudget: armyTroopBudget };
+                return { mode: 'standard', ratioPct: armyRatioPct, infCa: armyInfCa, cavCa: armyCavCa, artCa: armyArtCa, flatTerrain: armyFlatTerrain };
             }
 
             function getPlainTechTip(r) {
-                if (r.t < 7) return r.cav === 0 ? '无炮期：当前步兵比骑兵更能打，纯步兵性价比最高' : `无炮期：靠 ${r.cav} 团骑兵打两翼侧翼爆发，上高冲击将领`;
-                if (r.t <= 12) return r.art >= r.cw ? '不计金币铺满后排炮白嫖输出，前排防炮上墙' : `炮兵战伤还很低，只带 ${r.art} 门帮忙拆城堡，别花冤枉钱`;
-                if (r.t <= 15) return '炮兵伤害开始起飞，经济宽裕就可以逐步铺满后排炮';
+                if (r.t < 7) return r.cav === 0 ? '无炮期：当前步兵比骑兵更能打，纯步兵伤害最高' : `无炮期：靠 ${r.cav} 团骑兵打两翼侧翼爆发，上高冲击将领`;
+                if (r.t <= 12) return `前期炮兵战伤低，常规带 ${r.art} 门帮拆城堡就行`;
+                if (r.t <= 15) return '炮兵伤害起飞，经济宽裕就可以逐步铺满后排炮';
                 if (r.t === 16) return '★ 炮兵伤害翻倍质变！主力必须配满后排炮';
                 if (r.t < 22) return '满炮后排主宰战场，大仗记得用纯步兵分批添油';
-                if (r.t < 26) return '后期重火力阶段，选高火力将领+偶数防御炮兵';
+                if (r.t < 26) return '后期重火力阶段，优先选高火力将领+偶数防御炮兵';
                 return '战场宽度封顶 40！终极满编主力 + 邻省纯步添油';
+            }
+
+            function allocateOwnedTroops(tech, ownInf, ownCav, ownArt, opts) {
+                const t = Math.max(1, Math.min(32, Math.round(Number(tech) || 16)));
+                const [cw, tac, infF, infS, cavF, cavS, artF, artS, flank] = MIL_TECH_SPEC[t];
+                const rc = Math.max(0.5, Math.min(1.0, (Number(opts.ratioPct) || 50) / 100));
+                const safeRatio = rc >= 1.0 ? 1.0 : Math.max(0, rc - 0.10);
+                const fb = opts.flatTerrain ? 1.25 : 1.0;
+                const infCa = (Number(opts.infCa) || 0) / 100;
+                const cavCa = (Number(opts.cavCa) || 0) / 100;
+                const artCa = (Number(opts.artCa) || 0) / 100;
+                const dInf = (infF + infS * fb) * (1 + infCa);
+                const dCav = (cavF + cavS * fb) * (1 + cavCa);
+                const dArtBack = t >= 7 ? 0.5 * (artF + artS) * (1 + artCa) : 0;
+                const buf = cw >= 30 ? 4 : 2;
+                const isPureHorde = rc >= 1.0;
+
+                const buildStack = (aI, aC, aA) => {
+                    if (aI === 0 && aC === 0) return { inf: 0, cav: 0, art: 0, actI: 0, actC: 0, actA: 0, cavPenForced: false };
+                    let actI = 0, actC = 0, cavPenForced = false;
+                    if (aI === 0 && aC > 0 && rc < 1.0) {
+                        actC = Math.min(cw, aC);
+                        cavPenForced = true;
+                    } else {
+                        let bestScore = -1;
+                        const maxC = Math.min(aC, cw);
+                        for (let c = 0; c <= maxC; c++) {
+                            if (rc < 1.0 && c > 0) {
+                                const minI = Math.ceil((c * (1 - safeRatio)) / safeRatio - 1e-9);
+                                if (minI > aI) continue;
+                                const i = Math.min(aI, cw - c);
+                                if (i < minI) continue;
+                                const sc = i * dInf + c * dCav + (i + c) * 0.0001 - c * 0.00001;
+                                if (sc > bestScore) { bestScore = sc; actI = i; actC = c; }
+                            } else {
+                                const i = Math.min(aI, cw - c);
+                                const sc = i * dInf + c * dCav + (i + c) * 0.0001 - c * 0.00001;
+                                if (sc > bestScore) { bestScore = sc; actI = i; actC = c; }
+                            }
+                        }
+                    }
+                    const remI = aI - actI, remC = aC - actC;
+                    const wantBuf = actI + actC >= cw || aA > 0;
+                    const bufI = wantBuf ? Math.min(remI, buf) : 0;
+                    const bufC = (wantBuf && isPureHorde && aI === 0) ? Math.min(remC, buf) : 0;
+                    const mInf = actI + bufI, mCav = actC + bufC, front = mInf + mCav;
+                    const mArt = t >= 7 ? Math.min(cw, aA, front) : 0;
+                    return { inf: mInf, cav: mCav, art: mArt, actI, actC, actA: Math.min(cw, mArt), cavPenForced };
+                };
+
+                const main = buildStack(ownInf, ownCav, ownArt);
+                let remInf = ownInf - main.inf, remCav = ownCav - main.cav, remArt = ownArt - main.art;
+
+                // Optional 2nd main battle stack when player has enough front + cannons for two fronts
+                let stack2 = null;
+                if (t >= 7 && (remInf + remCav) >= cw && remArt >= Math.max(5, Math.round(cw * 0.4))) {
+                    const s2 = buildStack(remInf, remCav, remArt);
+                    if (s2.inf + s2.cav >= cw && s2.art >= Math.max(5, Math.round(cw * 0.4))) {
+                        stack2 = s2;
+                        remInf -= s2.inf; remCav -= s2.cav; remArt -= s2.art;
+                    }
+                }
+
+                // Pure horde with 0 infantry uses spare cav as reinforcement waves
+                let reinfUnit = '步', reinfCount = remInf, excessCav = remCav;
+                if (isPureHorde && ownInf === 0 && remCav > 0) {
+                    reinfUnit = '骑'; reinfCount = remCav; excessCav = 0;
+                }
+
+                // Ideal max-damage stack under same country rules for comparison
+                const ideal = buildStack(cw + buf, cw + buf, t >= 7 ? cw : 0);
+                const dmgInf = main.actI * dInf, dmgCav = main.actC * dCav, dmgArt = main.actA * dArtBack;
+                const myDmg = dmgInf + dmgCav + dmgArt;
+                const idealDmg = ideal.actI * dInf + ideal.actC * dCav + ideal.actA * dArtBack;
+                const pct = idealDmg > 0 ? Math.min(100, Math.round((myDmg / idealDmg) * 100)) : 0;
+                const fireDmg = main.actI * infF * (1 + infCa) + main.actC * cavF * (1 + cavCa) + main.actA * 0.5 * artF * (1 + artCa);
+                const shockDmg = main.actI * infS * fb * (1 + infCa) + main.actC * cavS * fb * (1 + cavCa) + main.actA * 0.5 * artS * (1 + artCa);
+
+                // Why was excessCav left out?
+                let excessCavReason = '';
+                if (excessCav > 0) {
+                    const mainFront = main.inf + main.cav;
+                    if (mainFront < cw && rc < 1.0) excessCavReason = 'ratio';
+                    else if (dCav <= dInf) excessCavReason = 'inf_stronger';
+                    else if (rc < 1.0 && main.cav >= Math.floor((mainFront * safeRatio))) excessCavReason = 'ratio';
+                    else excessCavReason = 'full';
+                }
+
+                return {
+                    t, cw, tac, flank, buf, rc, safeRatio, dInf, dCav, dArtBack,
+                    ownInf, ownCav, ownArt, ownTotal: ownInf + ownCav + ownArt,
+                    main, stack2, reinfUnit, reinfCount, excessCav, excessCavReason, excessArt: remArt,
+                    ideal, dmgInf, dmgCav, dmgArt, myDmg, idealDmg, pct, fireDmg, shockDmg
+                };
+            }
+
+            function fmtSplitHalf(inf, cav, art) {
+                const tot = inf + cav + art;
+                if (tot < 32) return null;
+                const hI = Math.ceil(inf / 2), hC = Math.ceil(cav / 2), hA = Math.ceil(art / 2);
+                return `平时防饿死拆成 2 队：各 ${hI}步 / ${hC}骑 / ${hA}炮（每队约 ${hI + hC + hA}k），走相邻省，开打前 1 天合兵！`;
             }
 
             function renderArmyCompWorkbench(scrollActiveRow = false) {
                 const opts = getArmyFormulaOpts();
-                const r = computeArmyFormula(armyTech, opts);
-                armyTech = r.t;
+                const a = allocateOwnedTroops(armyTech, armyOwnInf, armyOwnCav, armyOwnArt, opts);
+                armyTech = a.t;
 
-                armyTechBadge.textContent = `军科 ${r.t} · 宽${r.cw}`;
-                if (Number(armyTechSlider.value) !== r.t) armyTechSlider.value = String(r.t);
-                armyTechDecBtn.disabled = r.t <= 1;
-                armyTechIncBtn.disabled = r.t >= 32;
+                armyTechBadge.textContent = `军科 ${a.t} · 宽${a.cw}`;
+                if (Number(armyTechSlider.value) !== a.t) armyTechSlider.value = String(a.t);
+                armyTechDecBtn.disabled = a.t <= 1;
+                armyTechIncBtn.disabled = a.t >= 32;
+                if (Number(armyOwnInfInput.value) !== armyOwnInf) armyOwnInfInput.value = String(armyOwnInf);
+                if (Number(armyOwnCavInput.value) !== armyOwnCav) armyOwnCavInput.value = String(armyOwnCav);
+                if (Number(armyOwnArtInput.value) !== armyOwnArt) armyOwnArtInput.value = String(armyOwnArt);
                 if (Number(armyInfCaInput.value) !== armyInfCa) armyInfCaInput.value = String(armyInfCa);
                 if (Number(armyCavCaInput.value) !== armyCavCa) armyCavCaInput.value = String(armyCavCa);
                 if (Number(armyArtCaInput.value) !== armyArtCa) armyArtCaInput.value = String(armyArtCa);
                 armyFlatTerrainChk.checked = armyFlatTerrain;
-                const budStr = armyTroopBudget > 0 ? String(armyTroopBudget) : '';
-                if (armyTroopBudgetInput.value !== budStr) armyTroopBudgetInput.value = budStr;
 
-                armyMilestoneBar.querySelectorAll('[data-army-tech]').forEach((b) => { const bt = Number(b.dataset.armyTech); b.classList.toggle('is-active', bt === r.t || (bt === 26 && r.t >= 26)); });
-                armyStyleBar.querySelectorAll('[data-army-style]').forEach((b) => b.classList.toggle('is-active', b.dataset.armyStyle === armyStyle));
+                armyMilestoneBar.querySelectorAll('[data-army-tech]').forEach((b) => { const bt = Number(b.dataset.armyTech); b.classList.toggle('is-active', bt === a.t || (bt === 26 && a.t >= 26)); });
                 armyRatioBar.querySelectorAll('[data-army-ratio]').forEach((b) => b.classList.toggle('is-active', Number(b.dataset.armyRatio) === armyRatioPct));
-                armyBudgetQuickBar.querySelectorAll('[data-army-budget]').forEach((b) => b.classList.toggle('is-active', Number(b.dataset.armyBudget) === armyTroopBudget));
                 armyTableModeBar.querySelectorAll('[data-army-tmode]').forEach((b) => b.classList.toggle('is-active', b.dataset.armyTmode === armyTableMode));
                 armyPresetBar.querySelectorAll('[data-army-preset]').forEach((b) => {
                     const p = ARMY_PRESETS[b.dataset.armyPreset];
-                    const match = p && p.mode === armyStyle && p.ratioPct === armyRatioPct && p.infCa === armyInfCa && p.cavCa === armyCavCa && p.artCa === armyArtCa && p.flatTerrain === armyFlatTerrain;
+                    const match = p && p.ratioPct === armyRatioPct && p.infCa === armyInfCa && p.cavCa === armyCavCa && p.artCa === armyArtCa && p.flatTerrain === armyFlatTerrain;
                     b.classList.toggle('is-active', Boolean(match));
                 });
 
-                // 3-Unit Big Plain Answer Cards
-                armyInfVal.textContent = `${r.inf} 团`;
-                armyInfSub.textContent = r.inf === 0 ? '纯长生天游牧：100% 步骑比，可直接全骑上阵' : (r.art > 0 ? `填满前排并多留 ${Math.max(0, r.frontTotal - r.cw)} 团替补，防止炮兵顶上前排` : `前排主力抗线（总兵力 ${r.totalK}k 人）`);
+                // 1. Utilization Meter & Damage Share Bar
+                const leadPhase = a.fireDmg >= a.shockDmg ? '当前火力伤害更高（选高「火力」将领）' : '当前冲击伤害更高（选高「冲击」将领）';
+                armyMeterTitle.textContent = a.ownTotal === 0
+                    ? '请在上方输入你现有的步兵、骑兵、炮兵数量'
+                    : `手头共 ${a.ownTotal}k 兵（${a.ownInf}步/${a.ownCav}骑/${a.ownArt}炮）· 主力已发挥军科 ${a.t} 理论最高伤害的`;
+                armyMeterPct.textContent = `${a.pct}%`;
+                armyMeterPct.className = 'army-meter-pct' + (a.pct < 60 ? ' is-low' : (a.pct < 85 ? ' is-mid' : ''));
+                armyMeterFill.style.width = `${a.pct}%`;
 
-                armyCavVal.textContent = `${r.cav} 团`;
-                armyCavSub.textContent = r.cav === 0
-                    ? (r.dCav <= r.dInf ? '当前步兵比骑兵更能打，不用造骑兵' : '省下昂贵骑兵钱，全部投入满编步炮更划算')
-                    : (r.inf === 0 ? `全骑前排！优先在平原/草原开战 (+25% 冲击)` : `占前排 ${Math.round((r.cav / r.frontTotal) * 100)}%（安全不超线），侧翼可打 ${r.flank} 格`);
-
-                armyArtVal.textContent = `${r.art} 团`;
-                armyArtSub.textContent = r.t < 7
-                    ? '还没解锁炮兵（升到军科 7 级才会解锁）'
-                    : (r.art >= r.cw ? `已铺满 ${r.cw} 格后排！安全白嫖 50% 输出 + 送前排防御` : (r.t <= 12 ? `前期炮兵打架伤害低，带 ${r.art} 门帮拆城堡就行` : `占后排 ${Math.round((r.art / r.cw) * 100)}%，有钱后尽量补满到 ${r.cw} 门`));
-
-                // Split & Reinforce cards
-                armySplitVal.textContent = r.splitTxt;
-                armySplitSub.textContent = r.splitNeeded ? `一队 ${r.totalK}k 太重会饿死人！拆成两队各 ${r.splitHalfK}k 走相邻省，开打前 1 天合兵` : `整队才 ${r.totalK}k 人，不容易超补给，避开山地和冬天就能直接走`;
-                armyReinfVal.textContent = r.reinfTxt;
-                armyReinfSub.textContent = r.extraReinf > 0 ? `你手头有 ${r.budgetN}k，凑完满编主力 ${r.fullTotal}k 后，多出的 ${r.extraReinf}k 全当纯步预备队！` : '打大仗时别一次性全塞进去！留纯步兵在旁边省，每隔 5 天送一队进场';
-
-                // Plain-Chinese 3-line explanation
-                const tot = r.totalDmg || 1;
-                const pInf = Math.round((r.dmgInf / tot) * 100), pCav = Math.round((r.dmgCav / tot) * 100), pArt = Math.max(0, 100 - pInf - pCav);
-                const leadPhase = r.fireTotal >= r.shockTotal ? '火力阶段伤害更高 → 优先选「火力」高的将领' : '冲击阶段伤害更高 → 优先选「冲击」高的将领';
-                const whyRows = [
-                    ['① 看战场宽度', 'is-cyan', `军科 ${r.t} 级前排一次最多上 `, `${r.cw} 团`, `，我们配前排 `, `${r.frontTotal} 团`, `（多留 ${Math.max(0, r.frontTotal - r.cw)} 团替补防减员），总计 `, `${r.totalK}k 人`, r.usedBudget ? `（已按你手头 ${r.budgetN}k 兵力最优换算）` : '。'],
-                    ['② 看单团伤害', 'is-gold', `当前每 1 团伤害：步兵 `, `${r.dInf.toFixed(2)}`, ` / 骑兵 `, `${r.dCav.toFixed(2)}`, ` / 后排炮 `, r.t >= 7 ? `${r.dArtBack.toFixed(2)}` : '未解锁', ` → ${leadPhase}。`],
-                    ['③ 怎么配最痛', '', getPlainTechTip(r)]
-                ];
-                armyWhyBox.replaceChildren(...whyRows.map(([tag, cls, ...parts]) => {
-                    const kids = [el('span', { cls: 'army-why-tag' + (cls ? ` ${cls}` : '') }, tag)];
-                    parts.forEach((p, idx) => kids.push(idx % 2 === 1 ? el('strong', null, p) : p));
-                    return el('div', { cls: 'army-why-row' }, kids);
-                }));
-
-                // Visual Damage Share Bar
+                const totD = a.myDmg || 1;
+                const pInf = a.myDmg > 0 ? Math.round((a.dmgInf / totD) * 100) : 0;
+                const pCav = a.myDmg > 0 ? Math.round((a.dmgCav / totD) * 100) : 0;
+                const pArt = a.myDmg > 0 ? Math.max(0, 100 - pInf - pCav) : 0;
                 armyBarInf.style.width = `${pInf}%`;
                 armyBarCav.style.width = `${pCav}%`;
                 armyBarArt.style.width = `${pArt}%`;
                 armyDmgLegend.replaceChildren(
-                    el('span', null, '伤害占比：'),
+                    el('span', null, '主力伤害来源：'),
                     el('span', null, '■ ', el('b', { css: 'color:#32D74B;' }, `步兵 ${pInf}%`)),
                     el('span', null, '■ ', el('b', { css: 'color:#FF9F0A;' }, `骑兵 ${pCav}%`)),
-                    el('span', null, '■ ', el('b', { css: 'color:#64D2FF;' }, `后排炮兵 ${pArt}%`))
+                    el('span', null, '■ ', el('b', { css: 'color:#64D2FF;' }, `后排炮兵 ${pArt}%`)),
+                    el('span', { css: 'margin-left:auto;color:#FFE08A;' }, leadPhase)
                 );
 
-                const spikeTxt = TECH_SPIKE_NOTES[r.t] || `小提示：当前军科 ${r.t}（基础战术 ${r.tac.toFixed(2)}），如果对面军科比你高，先别硬拼，等追平军科再反打！`;
-                armyAdviceBox.textContent = spikeTxt;
+                // 2. Build Smart Allocation Squad Cards
+                const squads = [];
+                const copyParts = [];
+                if (a.ownTotal === 0) {
+                    squads.push({
+                        cls: 'is-reinf', badge: '等待输入兵力', total: '0k',
+                        comp: '先填上面的步 / 骑 / 炮数量',
+                        desc: '填完你游戏里现有的军队数，系统会自动帮你拆分成「主力决战团 + 邻省添油队 + 独立攻城/避坑拆出队」，或者直接点「一键填本级理想满编」看标准答案！'
+                    });
+                } else {
+                    const mTot = a.main.inf + a.main.cav + a.main.art;
+                    const mFront = a.main.inf + a.main.cav;
+                    const cavPct = mFront > 0 ? Math.round((a.main.cav / mFront) * 100) : 0;
+                    const mSplit = fmtSplitHalf(a.main.inf, a.main.cav, a.main.art);
+                    squads.push({
+                        cls: a.main.cavPenForced || mFront === 0 ? 'is-warn' : 'is-main',
+                        badge: a.stack2 ? '第 1 梯队 · 主力决战 1 团' : '第 1 梯队 · 主力决战团（先手接敌）',
+                        total: `共 ${mTot}k 人`,
+                        comp: `${a.main.inf} 步 / ${a.main.cav} 骑 / ${a.main.art} 炮`,
+                        desc: mFront === 0
+                            ? '⚠️ 你现在 0 步 0 骑，千万别拿纯炮兵去接敌！炮兵没有前排保护会吃 200% 双倍伤亡直接蒸发。'
+                            : `前排共 ${mFront} 团（战场宽度 ${a.cw} 格，骑占比 ${cavPct}%），后排 ${a.main.art} 炮安全齐射。开打第 1 天先用这队正面硬碰！`,
+                        split: mSplit || (mTot > 0 ? `人数适中（${mTot}k），可直接整队推进，避开山地和冬天即可。` : '')
+                    });
+                    copyParts.push(`主力1团 ${a.main.inf}步/${a.main.cav}骑/${a.main.art}炮`);
 
-                currentArmyPlanCopyText = `EU4 军科 ${r.t}（战宽 ${r.cw}）配兵方案：${r.inf}步 / ${r.cav}骑 / ${r.art}炮（共 ${r.totalK}k）| 行军 ${r.splitTxt} | 添油 ${r.reinfTxt}`;
+                    if (a.stack2) {
+                        const s2Tot = a.stack2.inf + a.stack2.cav + a.stack2.art;
+                        squads.push({
+                            cls: 'is-main',
+                            badge: '第 1 梯队 · 副主力决战 2 团',
+                            total: `共 ${s2Tot}k 人`,
+                            comp: `${a.stack2.inf} 步 / ${a.stack2.cav} 骑 / ${a.stack2.art} 炮`,
+                            desc: '你的兵力足够同时养 2 支主力！可以南北双线开战，或大决战时等 1 团打残后立刻换 2 团顶上！',
+                            split: fmtSplitHalf(a.stack2.inf, a.stack2.cav, a.stack2.art) || ''
+                        });
+                        copyParts.push(`主力2团 ${a.stack2.inf}步/${a.stack2.cav}骑/${a.stack2.art}炮`);
+                    }
 
-                // Simplified 5-column Table
+                    if (a.reinfCount > 0) {
+                        const waveTarget = Math.max(8, Math.round(a.cw / 2));
+                        const waves = Math.max(1, Math.round(a.reinfCount / waveTarget));
+                        const perWave = Math.round(a.reinfCount / waves);
+                        const waveStr = waves === 1 ? `1 队 × ${a.reinfCount} ${a.reinfUnit}` : `${waves} 队 × 约 ${perWave} ${a.reinfUnit}（共 ${a.reinfCount} 团）`;
+                        squads.push({
+                            cls: 'is-reinf',
+                            badge: '第 2 梯队 · 邻省添油预备队',
+                            total: `共 ${a.reinfCount}k 人`,
+                            comp: waveStr,
+                            desc: `千万别第 1 天一起塞进战场白掉士气！把这 ${a.reinfCount} 团纯${a.reinfUnit}兵停在旁边省，主力开打后每隔 4~6 天分批点进战场换下残血前排！`
+                        });
+                        copyParts.push(`添油队 ${waveStr}`);
+                    }
+
+                    if (a.excessArt > 0) {
+                        const noFront = (a.main.inf + a.main.cav) < a.cw;
+                        const preTech7 = a.t < 7;
+                        squads.push({
+                            cls: preTech7 || noFront ? 'is-warn' : 'is-siege',
+                            badge: preTech7 ? '尚未解锁炮兵' : (noFront ? '⚠️ 严禁上场 · 炮兵过多' : '独立围城拆堡炮队'),
+                            total: `多出 ${a.excessArt} 门炮`,
+                            comp: `${a.excessArt} 炮（留在主力外）`,
+                            desc: preTech7
+                                ? `军科 7 级才会解锁炮兵！当前军科 ${a.t} 级还造不了炮，可以把炮兵数量调回 0。`
+                                : (noFront
+                                    ? `你的前排只有 ${a.main.inf + a.main.cav} 团，最多只能保护 ${a.main.art} 门炮！多出的 ${a.excessArt} 门炮如果进场会被强行拉到前排吃 200% 双倍伤亡，务必先补步兵！`
+                                    : `战场后排最多只站得下 ${a.cw} 门炮，多出的 ${a.excessArt} 门放主力里不会开火！拆出去配少量步兵专门去拆敌方城堡，或补步兵组第 2 支主力。`)
+                        });
+                        copyParts.push(`剩余${a.excessArt}炮(拆出/围城)`);
+                    }
+
+                    if (a.excessCav > 0) {
+                        const isRatio = a.excessCavReason === 'ratio';
+                        const isInfBetter = a.excessCavReason === 'inf_stronger';
+                        const needInfForAllCav = isRatio ? Math.max(0, Math.ceil((a.ownCav * (1 - a.safeRatio)) / a.safeRatio) - a.ownInf) : 0;
+                        squads.push({
+                            cls: isRatio ? 'is-warn' : 'is-siege',
+                            badge: isRatio ? '⚠️ 已自动剔除 · 骑兵超标' : (isInfBetter ? '多余骑兵（建议踩地/解散）' : '后方机动踩地骑兵'),
+                            total: `拆出 ${a.excessCav} 骑`,
+                            comp: `${a.excessCav} 骑（别混进主力）`,
+                            desc: isRatio
+                                ? `如果把这 ${a.excessCav} 骑塞进主力，步骑比会超安全线，打完第一天步兵一掉血就会全军吃「-25% 战术重罚（多挨 33% 伤）」！想全上阵需再补至少 ${needInfForAllCav} 团步兵，或直接解散换步兵。`
+                                : (isInfBetter
+                                    ? `军科 ${a.t} 级在当前国家加成下，步兵单团伤害 (${a.dInf.toFixed(2)}) 已超过骑兵 (${a.dCav.toFixed(2)})！把这 ${a.excessCav} 骑拿去后方快速踩无堡地块，或解散省金币。`
+                                    : `主力前排已经填满 ${a.cw} 格，多出的 ${a.excessCav} 骑可单独拆出去绕后快速地毯式占领敌方无堡省份！`)
+                        });
+                        copyParts.push(`拆出${a.excessCav}骑`);
+                    }
+                }
+
+                armySquadGrid.replaceChildren(...squads.map((sq) => el('div', { cls: `army-squad-card ${sq.cls}` },
+                    el('div', { cls: 'army-squad-head' }, el('span', { cls: 'army-squad-badge' }, sq.badge), el('span', { cls: 'army-squad-total' }, sq.total)),
+                    el('div', { cls: 'army-squad-comp' }, sq.comp),
+                    el('div', { cls: 'army-squad-desc' }, sq.desc),
+                    sq.split && el('div', { cls: 'army-squad-split' }, `🚶 ${sq.split}`)
+                )));
+
+                // 3. Diagnosis & Next Best Upgrade Advice
+                const diags = [];
+                if (a.ownTotal > 0) {
+                    const mFront = a.main.inf + a.main.cav;
+                    if (a.main.cavPenForced) {
+                        diags.push(['is-danger', '🚨 严重警告：你现在只有骑兵没有步兵！非纯长生天游牧纯骑上阵会吃 -25% 战术重罚，立刻招募步兵！']);
+                    } else if (mFront < a.cw) {
+                        const lackF = a.cw - mFront;
+                        diags.push(['is-danger', `📌 优先补兵：你的前排还没填满 ${a.cw} 格战场宽度（还差 ${lackF} 团步兵）！优先把步兵补到至少 ${a.cw + a.buf} 团，伤害和抗线能力提升最大。`]);
+                    } else if (a.main.art > 0 && mFront < a.cw + a.buf) {
+                        diags.push(['is-tip', `🛡️ 保炮提醒：你的前排刚好 ${mFront} 团，缺少替补缓冲！建议再补 ${a.cw + a.buf - mFront} 团步兵，防止前排一掉血让后排炮兵顶上前排白死。`]);
+                    }
+
+                    if (a.t >= 13 && a.main.art < a.cw && mFront >= a.cw) {
+                        const lackA = a.cw - a.main.art;
+                        const gainPct = a.myDmg > 0 ? Math.round(((lackA * a.dArtBack) / a.myDmg) * 100) : 0;
+                        diags.push(['is-tip', `💥 最划算提伤：当前军科 ${a.t} 级炮兵伤害很猛！后排还空着 ${lackA} 个炮位，如果把炮兵补满到 ${a.cw} 门，主力单轮伤害立刻再涨约 +${gainPct}%！`]);
+                    } else if (a.t >= 7 && a.t <= 12 && a.main.art === 0) {
+                        diags.push(['is-tip', `🏰 拆堡建议：军科 ${a.t} 级已解锁炮兵，虽然打架伤害还低不需要满炮，但建议造 1~5 门炮专门加速拆敌方城堡。`]);
+                    }
+
+                    if (diags.length === 0) {
+                        diags.push(['is-ok', `✅ 兵力结构极佳！当前主力已打出军科 ${a.t} 级 ${a.pct}% 的理论极限伤害，直接按上方分队开打，接战前记得按 Shift+K 合并残血团！`]);
+                    }
+                    if (TECH_SPIKE_NOTES[a.t]) diags.push(['', TECH_SPIKE_NOTES[a.t]]);
+                }
+                armyDiagList.replaceChildren(...diags.map(([cls, txt]) => el('div', { cls: 'army-diag-item' + (cls ? ` ${cls}` : '') }, txt)));
+
+                currentArmyPlanCopyText = `EU4 军科 ${a.t}（战宽 ${a.cw}）现有 ${a.ownInf}步/${a.ownCav}骑/${a.ownArt}炮 智能分配：${copyParts.join(' | ')}（发挥度 ${a.pct}%）`;
+
+                // 4. Reference Table (Ideal full-width by tech)
                 const techList = armyTableMode === 'all32' ? Array.from({ length: 32 }, (_, i) => i + 1) : KEY_TECH_ROWS;
                 let activeTr = null;
                 armyTableBody.replaceChildren(...techList.map((lv) => {
                     const rowR = computeArmyFormula(lv, opts);
-                    const isCur = lv === r.t;
+                    const isCur = lv === a.t;
                     const tr = el('tr', { cls: (isCur ? 'is-active-row' : '') + (SPIKE_TECH_SET.has(lv) ? ' is-spike-row' : ''), data: { rowTech: String(lv) } },
                         el('td', null, `军科 ${lv}`),
                         el('td', { cls: 'army-col-mono' }, `${rowR.cw} 格`),
@@ -7464,6 +7699,7 @@
                 const curRow = armyTableBody.querySelector('.is-active-row');
                 if (curRow) curRow.scrollIntoView({ block: 'nearest' });
             }
+            const clampOwn = (v) => Math.max(0, Math.min(999, Math.round(Number(v) || 0)));
             on(openArmyCompBtn, 'click', () => openArmyCompModal(null, openArmyCompBtn));
             on(wikiJumpArmyCompBtn, 'click', () => openArmyCompModal(compTech, wikiJumpArmyCompBtn));
             on(armyGoCombatGuideBtn, 'click', () => openWikiModal('wiki_damage_formula', armyGoCombatGuideBtn));
@@ -7471,31 +7707,46 @@
             on(armyTechDecBtn, 'click', () => { if (armyTech > 1) { armyTech -= 1; saveArmyPref(); renderArmyCompWorkbench(true); } });
             on(armyTechIncBtn, 'click', () => { if (armyTech < 32) { armyTech += 1; saveArmyPref(); renderArmyCompWorkbench(true); } });
             on(armyMilestoneBar, 'click', (e) => { const b = e.target.closest('[data-army-tech]'); if (b) { armyTech = Number(b.dataset.armyTech) || 16; saveArmyPref(); renderArmyCompWorkbench(true); } });
-            on(armyStyleBar, 'click', (e) => { const b = e.target.closest('[data-army-style]'); if (b) { armyStyle = b.dataset.armyStyle; saveArmyPref(); renderArmyCompWorkbench(false); } });
-            on(armyRatioBar, 'click', (e) => { const b = e.target.closest('[data-army-ratio]'); if (b) { armyRatioPct = Number(b.dataset.armyRatio) || 50; saveArmyPref(); renderArmyCompWorkbench(false); } });
+            on(armyOwnInfInput, 'input', () => { armyOwnInf = clampOwn(armyOwnInfInput.value); saveArmyPref(); renderArmyCompWorkbench(false); });
+            on(armyOwnCavInput, 'input', () => { armyOwnCav = clampOwn(armyOwnCavInput.value); saveArmyPref(); renderArmyCompWorkbench(false); });
+            on(armyOwnArtInput, 'input', () => { armyOwnArt = clampOwn(armyOwnArtInput.value); saveArmyPref(); renderArmyCompWorkbench(false); });
+            on(armyCompModalOverlay, 'click', (e) => {
+                const adjBtn = e.target.closest('[data-own-adj]');
+                if (!adjBtn) return;
+                const [kind, deltaStr] = adjBtn.dataset.ownAdj.split(':');
+                const d = Number(deltaStr) || 0;
+                if (kind === 'inf') armyOwnInf = clampOwn(armyOwnInf + d);
+                else if (kind === 'cav') armyOwnCav = clampOwn(armyOwnCav + d);
+                else if (kind === 'art') armyOwnArt = clampOwn(armyOwnArt + d);
+                saveArmyPref(); renderArmyCompWorkbench(false);
+            });
+            on(armyFillIdealBtn, 'click', () => {
+                const ideal = computeArmyFormula(armyTech, getArmyFormulaOpts());
+                armyOwnInf = ideal.inf; armyOwnCav = ideal.cav; armyOwnArt = ideal.art;
+                saveArmyPref(); renderArmyCompWorkbench(false);
+                showToast(`已填入军科 ${armyTech} 理想满编：${ideal.inf}步 / ${ideal.cav}骑 / ${ideal.art}炮`);
+            });
+            on(armyClearOwnedBtn, 'click', () => { armyOwnInf = 0; armyOwnCav = 0; armyOwnArt = 0; saveArmyPref(); renderArmyCompWorkbench(false); });
+            on(armySamplePoolBar, 'click', (e) => {
+                const b = e.target.closest('[data-own-sample]');
+                if (!b) return;
+                const [i, c, a] = b.dataset.ownSample.split(',').map(Number);
+                armyOwnInf = clampOwn(i); armyOwnCav = clampOwn(c); armyOwnArt = clampOwn(a);
+                saveArmyPref(); renderArmyCompWorkbench(false);
+            });
             on(armyPresetBar, 'click', (e) => {
                 const b = e.target.closest('[data-army-preset]');
                 const p = b && ARMY_PRESETS[b.dataset.armyPreset];
                 if (!p) return;
-                armyStyle = p.mode; armyRatioPct = p.ratioPct; armyInfCa = p.infCa; armyCavCa = p.cavCa; armyArtCa = p.artCa; armyFlatTerrain = p.flatTerrain;
+                armyRatioPct = p.ratioPct; armyInfCa = p.infCa; armyCavCa = p.cavCa; armyArtCa = p.artCa; armyFlatTerrain = p.flatTerrain;
                 saveArmyPref(); renderArmyCompWorkbench(false);
             });
-            on(armyBudgetQuickBar, 'click', (e) => {
-                const b = e.target.closest('[data-army-budget]');
-                if (!b) return;
-                armyTroopBudget = Number(b.dataset.armyBudget) || 0;
-                saveArmyPref(); renderArmyCompWorkbench(false);
-            });
+            on(armyRatioBar, 'click', (e) => { const b = e.target.closest('[data-army-ratio]'); if (b) { armyRatioPct = Number(b.dataset.armyRatio) || 50; saveArmyPref(); renderArmyCompWorkbench(false); } });
             on(armyFlatTerrainChk, 'change', () => { armyFlatTerrain = armyFlatTerrainChk.checked; saveArmyPref(); renderArmyCompWorkbench(false); });
             const clampCa = (el) => Math.max(-50, Math.min(200, Number(el.value) || 0));
             on(armyInfCaInput, 'input', () => { armyInfCa = clampCa(armyInfCaInput); saveArmyPref(); renderArmyCompWorkbench(false); });
             on(armyCavCaInput, 'input', () => { armyCavCa = clampCa(armyCavCaInput); saveArmyPref(); renderArmyCompWorkbench(false); });
             on(armyArtCaInput, 'input', () => { armyArtCa = clampCa(armyArtCaInput); saveArmyPref(); renderArmyCompWorkbench(false); });
-            on(armyTroopBudgetInput, 'input', () => {
-                const v = Number(armyTroopBudgetInput.value);
-                armyTroopBudget = Number.isFinite(v) && v >= 4 ? Math.min(500, Math.round(v)) : 0;
-                saveArmyPref(); renderArmyCompWorkbench(false);
-            });
             on(armyTableModeBar, 'click', (e) => { const b = e.target.closest('[data-army-tmode]'); if (b) { armyTableMode = b.dataset.armyTmode; saveArmyPref(); renderArmyCompWorkbench(true); } });
             on(armyTableBody, 'click', (e) => { const tr = e.target.closest('tr[data-row-tech]'); if (tr) { armyTech = Number(tr.dataset.rowTech) || 16; saveArmyPref(); renderArmyCompWorkbench(false); } });
             on(armyCmdChips, 'click', (e) => {
@@ -7510,7 +7761,7 @@
                     const sp = armyCopyPlanBtn.querySelector('.btn-text');
                     if (sp) sp.textContent = '已复制方案';
                     showToast(`已复制：${currentArmyPlanCopyText}`);
-                    setTimeout(() => { if (sp) sp.textContent = '复制当前配兵方案'; }, 1400);
+                    setTimeout(() => { if (sp) sp.textContent = '复制智能分配方案'; }, 1400);
                 }).catch(() => showToast('剪贴板受限，请手动复制', true));
             });
 
