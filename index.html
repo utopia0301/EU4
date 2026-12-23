@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="referrer" content="no-referrer">
     <meta name="color-scheme" content="dark">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
     <title>EU4 控制台指令全收录 | 特质·转教·破局·事件速查</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1121,6 +1120,274 @@
             .rise-steps-wrap, .combo-detail-pane .combo-steps, .army-right-scroll, .wiki-detail-scroll { flex: none; max-height: none; overflow: visible; }
         }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+
+        /* === v38 Comprehensive Interaction Enhancements === */
+        .toast {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            pointer-events: none;
+        }
+        .toast.is-show.has-action {
+            pointer-events: auto;
+        }
+        .toast-undo-btn {
+            appearance: none;
+            border: 1px solid rgba(255, 214, 10, 0.45);
+            background: rgba(255, 214, 10, 0.16);
+            color: #FFE57F;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.18s ease, transform 0.15s ease;
+            white-space: nowrap;
+        }
+        .toast-undo-btn:hover {
+            background: rgba(255, 214, 10, 0.3);
+            transform: translateY(-1px);
+        }
+        .toast-undo-btn:active { transform: scale(0.96); }
+
+        /* Topbar Command Palette Trigger */
+        .cmd-palette-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.38rem;
+            padding: 0.44rem 0.68rem;
+            border-radius: 10px;
+            border: 1px solid rgba(100, 210, 255, 0.26);
+            background: rgba(100, 210, 255, 0.08);
+            color: #9EE5FF;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+            white-space: nowrap;
+        }
+        .cmd-palette-trigger:hover {
+            background: rgba(100, 210, 255, 0.18);
+            border-color: rgba(100, 210, 255, 0.52);
+            transform: translateY(-1px);
+        }
+        .cmd-palette-trigger kbd {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 10.5px;
+            padding: 0.08rem 0.34rem;
+            border-radius: 5px;
+            background: rgba(0, 0, 0, 0.42);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: rgba(255, 255, 255, 0.85);
+        }
+        @media (max-width: 720px) {
+            .cmd-palette-trigger .cmd-trigger-label { display: none; }
+        }
+
+        /* Live Category Match Count Badge */
+        .cat-count-badge {
+            margin-left: auto;
+            font-size: 10.5px;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            padding: 0.06rem 0.38rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            transition: background 0.18s ease, color 0.18s ease;
+        }
+        .segment-btn.active .cat-count-badge {
+            background: rgba(10, 132, 255, 0.28);
+            color: #D6ECFF;
+        }
+        .segment-btn.is-zero-match:not(.active) {
+            opacity: 0.48;
+        }
+
+        /* Search Keyword Highlight */
+        mark.search-hl {
+            background: rgba(255, 214, 10, 0.28);
+            color: #FFF4B8;
+            padding: 0 2px;
+            border-radius: 3px;
+            box-shadow: 0 0 0 1px rgba(255, 214, 10, 0.22);
+        }
+
+        /* Global Command Palette Modal */
+        .cmd-palette-box {
+            width: min(680px, 94vw);
+            max-height: min(78vh, 620px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 0;
+        }
+        .cmd-palette-head {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(14, 18, 28, 0.88);
+        }
+        .cmd-palette-input {
+            flex: 1;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .cmd-palette-input::placeholder { color: rgba(235, 235, 245, 0.42); }
+        .cmd-palette-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.28rem;
+        }
+        .cmd-palette-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            width: 100%;
+            text-align: left;
+            border: 1px solid transparent;
+            background: rgba(255, 255, 255, 0.025);
+            color: #fff;
+            padding: 0.58rem 0.72rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.14s ease, border-color 0.14s ease;
+        }
+        .cmd-palette-item:hover,
+        .cmd-palette-item.is-active {
+            background: rgba(10, 132, 255, 0.18);
+            border-color: rgba(100, 210, 255, 0.42);
+        }
+        .cmd-palette-main {
+            min-width: 0;
+            flex: 1;
+        }
+        .cmd-palette-title {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .cmd-palette-sub {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+        }
+        .cmd-palette-badge {
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 0.16rem 0.48rem;
+            border-radius: 999px;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.84);
+        }
+        .cmd-palette-badge.is-cmd { background: rgba(10, 132, 255, 0.2); border-color: rgba(10, 132, 255, 0.4); color: #9EE5FF; }
+        .cmd-palette-badge.is-rise { background: rgba(255, 214, 10, 0.16); border-color: rgba(255, 214, 10, 0.36); color: #FFE57F; }
+        .cmd-palette-badge.is-combo { background: rgba(255, 159, 10, 0.16); border-color: rgba(255, 159, 10, 0.36); color: #FFD18A; }
+        .cmd-palette-badge.is-wiki { background: rgba(100, 210, 255, 0.16); border-color: rgba(100, 210, 255, 0.36); color: #9EE5FF; }
+        .cmd-palette-badge.is-tag { background: rgba(48, 209, 88, 0.16); border-color: rgba(48, 209, 88, 0.36); color: #8EF0A6; }
+        .cmd-palette-badge.is-prov { background: rgba(191, 90, 242, 0.16); border-color: rgba(191, 90, 242, 0.36); color: #E2B3FF; }
+        .cmd-palette-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.55rem 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(10, 13, 20, 0.72);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .cmd-palette-foot kbd {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 10.5px;
+            padding: 0.05rem 0.32rem;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+        }
+
+        /* Queue Drag-and-Drop & Inline Edit */
+        .queue-item {
+            transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+        }
+        .queue-drag-handle {
+            cursor: grab;
+            color: rgba(235, 235, 245, 0.38);
+            font-size: 13px;
+            padding: 0 0.28rem 0 0;
+            user-select: none;
+            flex-shrink: 0;
+        }
+        .queue-drag-handle:active { cursor: grabbing; }
+        .queue-item.is-dragging {
+            opacity: 0.45;
+            border-style: dashed;
+        }
+        .queue-item.is-drag-over {
+            border-color: var(--cyan) !important;
+            box-shadow: 0 -2px 0 0 var(--cyan);
+        }
+        .queue-inline-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(100, 210, 255, 0.55);
+            border-radius: 6px;
+            color: #fff;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 12px;
+            padding: 0.22rem 0.42rem;
+            outline: none;
+        }
+
+        /* History Panel Filter Bar & FAB Pulse */
+        .history-filter-wrap {
+            padding: 0.42rem 0.72rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .history-filter-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.32);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 12px;
+            padding: 0.34rem 0.6rem;
+            outline: none;
+        }
+        .history-filter-input:focus {
+            border-color: rgba(100, 210, 255, 0.55);
+        }
+        @keyframes fabPop {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(100, 210, 255, 0.22); }
+            100% { transform: scale(1); }
+        }
+        .is-pulse-pop {
+            animation: fabPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+        }
     </style>
 </head>
 <body>
@@ -1166,7 +1433,7 @@
             <div id="sidebarBrandSlot" class="sidebar-brand-slot">
                 <button type="button" class="brand-btn" id="scrollTopBtn" aria-label="返回页面顶部">
                     <img id="eu4Logo" src="https://i.ibb.co/k2PdmTQr/IMG-6517.png" alt="EU4 Logo" width="45" height="45" decoding="async" referrerpolicy="no-referrer" class="brand-logo">
-                    <span class="eu4-title-text">EU4 快捷工具箱</span>
+                    <span class="eu4-title-text">EU4 快捷控制台</span>
                 </button>
             </div>
             <button type="button" id="closeSidebarBtn" class="sidebar-close-mobile" aria-label="关闭工作台菜单">✕</button>
@@ -1186,7 +1453,7 @@
             </div>
         </div>
         <div class="sidebar-section">
-            <div class="sidebar-section-label">高级工作台</div>
+            <div class="sidebar-section-label">高频工作台</div>
             <div class="sidebar-tool-stack">
                 <button type="button" id="openRiseModalBtn" class="tool-btn is-gold" title="模拟 20 个热门国家的历史崛起路线，逐条复制指令 (Alt+R)"><svg class="ico"><use href="#i-crown"/></svg> 国家崛起 (20)</button>
                 <button type="button" id="openComboModalBtn" class="tool-btn is-orange" title="通用开局连招与自定义连招助手 (Alt+C)"><svg class="ico"><use href="#i-play"/></svg> 开局连招 (9+)</button>
@@ -1219,6 +1486,7 @@
                     <input id="searchInput" type="search" autocomplete="off" spellcheck="false" aria-label="搜索指令或黑话别名" placeholder="搜指令 / 说人话如「加10万人力」「给土鸡砸彗星」/ 粘贴纠错 (/)" class="search-input">
                     <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="清除搜索" title="清除搜索 (Esc)"><svg class="ico"><use href="#i-close"/></svg></button>
                 </div>
+                <button type="button" id="openCmdPaletteBtn" class="cmd-palette-trigger" title="全局命令面板：秒搜指令/国家/省份/崛起/连招/Wiki (Ctrl+K)" aria-label="打开全局命令面板"><svg class="ico"><use href="#i-flash"/></svg><span class="cmd-trigger-label">命令面板</span><kbd>Ctrl+K</kbd></button>
                 <div class="global-param-group">
                     <div class="global-field" id="globalTagWrap" title="支持直接输入中文国名/英文名联想选择，或输入 3 位 Tag (如 TUR)">
                         <label for="globalTagInput">全局国家</label>
@@ -1561,7 +1829,7 @@
                         <div class="army-ctrl-head">
                             <span class="army-ctrl-title"><span class="army-step-tag">2</span> 现有兵力（团 / k）</span>
                             <div style="display:flex;gap:0.28rem;">
-                                <button type="button" id="armyFillIdealBtn" class="tool-btn is-green" style="padding:0.16rem 0.48rem;font-size:11px;" title="按当前军科自动填入标准满编">一键填入理想配置</button>
+                                <button type="button" id="armyFillIdealBtn" class="tool-btn is-green" style="padding:0.16rem 0.48rem;font-size:11px;" title="按当前军科自动填入标准满编">填满编</button>
                                 <button type="button" id="armyClearOwnedBtn" class="tool-btn is-ghost" style="padding:0.16rem 0.44rem;font-size:11px;">清零</button>
                             </div>
                         </div>
@@ -1990,7 +2258,8 @@
             <span id="queueDockTitle" class="combo-dock-title" style="color:var(--cyan);">临时队列</span>
             <div style="display:flex;align-items:center;gap:0.3rem;flex-shrink:0;">
                 <button type="button" id="queueToggleListBtn" class="tool-btn is-ghost" style="padding:0.16rem 0.48rem;font-size:11px;">明细</button>
-                <button type="button" id="queueCopyAllBtn" class="tool-btn is-ghost" style="padding:0.16rem 0.48rem;font-size:11px;" title="复制整个临时队列清单">清单</button>
+                <button type="button" id="queueCopyPureBtn" class="tool-btn is-ghost" style="padding:0.16rem 0.48rem;font-size:11px;" title="仅复制队列纯指令（不含注释，便于脚本或连贴）">纯指令</button>
+                <button type="button" id="queueCopyAllBtn" class="tool-btn is-ghost" style="padding:0.16rem 0.48rem;font-size:11px;" title="复制整个临时队列清单（含注释）">清单</button>
                 <button type="button" id="queueSaveComboBtn" class="tool-btn is-orange" style="padding:0.16rem 0.5rem;font-size:11px;" title="将当前队列保存为永久自定义连招">存为连招</button>
                 <button type="button" id="queueClearBtn" class="tool-btn is-ghost" style="padding:0.16rem 0.45rem;font-size:11px;color:var(--red);">清空</button>
             </div>
@@ -2048,10 +2317,11 @@
                     <div class="kbd-group-card">
                         <h3 class="kbd-group-title">搜索与复制流</h3>
                         <div class="kbd-list">
+                            <div class="kbd-row"><span>打开全局命令面板（全站秒跳）</span><kbd>Ctrl / ⌘ + K</kbd></div>
                             <div class="kbd-row"><span>聚焦搜索框并全选旧词</span><kbd>/</kbd></div>
-                            <div class="kbd-row"><span>卡片间上下切换高亮框</span><kbd>↑ / ↓</kbd></div>
-                            <div class="kbd-row"><span>复制高亮卡片 / 智能意图</span><kbd>Enter</kbd></div>
-                            <div class="kbd-row"><span>强制复制智能意图首条</span><kbd>Shift + Enter</kbd></div>
+                            <div class="kbd-row"><span>卡片间上下切换高亮框</span><kbd>J / K 或 ↑ / ↓</kbd></div>
+                            <div class="kbd-row"><span>复制 / 收藏 / 入队高亮卡片</span><kbd>Enter(C) / F / Q</kbd></div>
+                            <div class="kbd-row"><span>复制按钮直接加入临时队列</span><kbd>Shift + 点击</kbd></div>
                             <div class="kbd-row"><span>复制临时队列 / 浮条下一条</span><kbd>Alt + Q</kbd></div>
                             <div class="kbd-row"><span>清空搜索 / 切回全部 / 关弹窗</span><kbd>Esc</kbd></div>
                         </div>
@@ -2103,6 +2373,9 @@
                 <button type="button" id="clearHistoryBtn" class="tool-btn is-ghost" style="padding:0.22rem 0.52rem;font-size:11.5px;">清空</button>
             </div>
         </div>
+        <div class="history-filter-wrap">
+            <input id="historySearchInput" type="search" class="history-filter-input" autocomplete="off" spellcheck="false" placeholder="筛选历史指令或说明..." aria-label="筛选最近复制记录">
+        </div>
         <div id="historyList" class="popover-body"></div>
     </div>
     <div class="fab-group">
@@ -2118,6 +2391,22 @@
             <span>最近复制</span>
             <span id="historyCount" style="color:var(--text-muted);font-size:12px;">(0)</span>
         </button>
+    </div>
+    <!-- Global Command Palette (Ctrl/Cmd + K) -->
+    <div id="cmdPaletteOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="cmdPaletteLabel" aria-hidden="true">
+        <div class="modal-box cmd-palette-box">
+            <div class="cmd-palette-head">
+                <svg class="ico" style="color:var(--cyan);flex-shrink:0;"><use href="#i-search"/></svg>
+                <span id="cmdPaletteLabel" class="sr-only">全局命令面板</span>
+                <input id="cmdPaletteInput" type="search" class="cmd-palette-input" autocomplete="off" spellcheck="false" placeholder="秒搜全站：指令、国家崛起(20)、开局连招、Wiki、976国家Tag、70省份、快捷操作...">
+                <button type="button" class="close-modal-btn" data-close="cmdPaletteOverlay" aria-label="关闭命令面板"><svg class="ico"><use href="#i-close"/></svg></button>
+            </div>
+            <div id="cmdPaletteList" class="cmd-palette-list" role="listbox" aria-label="命令面板候选结果"></div>
+            <div class="cmd-palette-foot">
+                <span><kbd>↑</kbd><kbd>↓</kbd> 选择 · <kbd>Enter</kbd> 复制/直达 · <kbd>Shift+Enter</kbd> 指令入队</span>
+                <span id="cmdPaletteCount">快捷入口</span>
+            </div>
+        </div>
     </div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script>
@@ -2863,13 +3152,52 @@
         }
         const toastEl = $('toast');
         let toastTimer = 0;
+        let toastPaused = false;
+        let toastDismissMs = 2300;
+        toastEl.addEventListener('mouseenter', () => {
+            if (toastEl.classList.contains('has-action')) {
+                toastPaused = true;
+                clearTimeout(toastTimer);
+            }
+        });
+        toastEl.addEventListener('mouseleave', () => {
+            if (toastPaused) {
+                toastPaused = false;
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toastEl.classList.remove('is-show', 'has-action'), 1800);
+            }
+        });
 
-        function showToast(msg, isWarn = false) {
-            toastEl.textContent = msg;
-            toastEl.classList.toggle('is-warn', isWarn);
+        function showToast(msg, isWarn = false, undoAction = null) {
+            toastEl.replaceChildren(document.createTextNode(msg));
+            toastEl.classList.toggle('is-warn', Boolean(isWarn));
+            const hasUndo = typeof undoAction === 'function';
+            toastEl.classList.toggle('has-action', hasUndo);
+            if (hasUndo) {
+                const undoBtn = document.createElement('button');
+                undoBtn.type = 'button';
+                undoBtn.className = 'toast-undo-btn';
+                undoBtn.textContent = '撤销';
+                undoBtn.addEventListener('click', () => {
+                    clearTimeout(toastTimer);
+                    toastPaused = false;
+                    toastEl.classList.remove('is-show', 'has-action');
+                    try { undoAction(); } catch (_) {}
+                });
+                toastEl.appendChild(undoBtn);
+            }
             toastEl.classList.add('is-show');
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2300);
+            toastPaused = false;
+            toastDismissMs = hasUndo ? 5200 : 2300;
+            toastTimer = setTimeout(() => toastEl.classList.remove('is-show', 'has-action'), toastDismissMs);
+        }
+
+        function pulseElement(node) {
+            if (!node) return;
+            node.classList.remove('is-pulse-pop');
+            void node.offsetWidth;
+            node.classList.add('is-pulse-pop');
         }
 
         function loadStorage(key, fallback) {
@@ -3320,14 +3648,27 @@
             if (changed) saveStorage(STORAGE_KEYS.history, copyHistory);
         }
 
+        let historyFilterQuery = '';
+
         function renderHistory() {
             historyCount.textContent = `(${copyHistory.length})`;
             if (copyHistory.length === 0) {
                 historyList.replaceChildren(el('p', { css: 'margin:0.4rem 0;font-size:12.5px;color:var(--text-muted);text-align:center;' }, '暂无复制记录'));
                 return;
             }
+            const q = historyFilterQuery.trim().toLowerCase();
+            const list = q
+                ? copyHistory.filter((entry) => {
+                    const noteText = entry.note || resolveCommandNote(entry.cmd);
+                    return entry.cmd.toLowerCase().includes(q) || noteText.toLowerCase().includes(q);
+                })
+                : copyHistory;
+            if (list.length === 0) {
+                historyList.replaceChildren(el('p', { css: 'margin:0.4rem 0;font-size:12px;color:var(--text-muted);text-align:center;' }, '未找到匹配的历史记录'));
+                return;
+            }
             const frag = document.createDocumentFragment();
-            copyHistory.forEach((entry) => {
+            list.forEach((entry) => {
                 const noteText = entry.note || resolveCommandNote(entry.cmd);
                 frag.appendChild(el('div', { cls: 'history-item', title: `${entry.cmd}\n# ${noteText}` },
                     el('div', { cls: 'history-meta' },
@@ -3350,9 +3691,10 @@
             const prev = copyHistory.find((x) => x.cmd === clean);
             const prevNote = (prev && prev.note && prev.note !== '自定义/未收录指令') ? prev.note : '';
             const resolvedNote = sanitizeArg(explicitNote || prevNote || resolveCommandNote(clean)).slice(0, 160);
-            copyHistory = [{ cmd: clean, note: resolvedNote }, ...copyHistory.filter((x) => x.cmd !== clean)].slice(0, 12);
+            copyHistory = [{ cmd: clean, note: resolvedNote }, ...copyHistory.filter((x) => x.cmd !== clean)].slice(0, 25);
             saveStorage(STORAGE_KEYS.history, copyHistory);
             renderHistory();
+            pulseElement($('historyFab'));
             if (typeof onHistoryPushHook === 'function') {
                 onHistoryPushHook(clean, opts || {});
             }
@@ -3611,8 +3953,9 @@
                 type: 'button', cls: isFav ? 'icon-action-btn fav-btn is-fav' : 'icon-action-btn fav-btn',
                 title: isFav ? '取消收藏' : '加入收藏', 'aria-label': isFav ? `取消收藏 ${trait.name}` : `收藏 ${trait.name}`, 'aria-pressed': String(isFav)
             }, createIcon(isFav ? '#i-star' : '#i-star-line'));
+            const nameEl = el('h3', { cls: 'card-name' }, trait.name);
             const header = el('div', { cls: 'card-header' },
-                el('h3', { cls: 'card-name' }, trait.name),
+                nameEl,
                 el('div', { cls: 'card-top-right' },
                     el('span', { cls: `pill ${typeCfg.bgClass} ${typeCfg.colorClass}` }, createIcon(typeCfg.icon), typeCfg.label),
                     favBtn,
@@ -3666,14 +4009,15 @@
             });
             const clearBtn = !inputDisabled ? el('button', { type: 'button', cls: 'input-clear-btn', title: '清空局部参数（恢复全局联动）', 'aria-label': `清空 ${trait.name} 参数` }, '✕') : null;
             const copyBtn = el('button', { type: 'button', cls: 'copy-btn' }, createIcon('#i-copy'), el('span', { cls: 'btn-text' }, '复制代码'));
+            const effectEl = el('p', { cls: `card-effect ${polCfg.colorClass}` }, trait.effect);
             const card = el('article', { cls: 'trait-card', title: `${trait.name}：${trait.effect}` },
                 header,
-                el('p', { cls: `card-effect ${polCfg.colorClass}` }, trait.effect),
+                effectEl,
                 termBox,
                 el('div', { cls: 'card-footer' }, presetRow, el('div', { cls: inputDisabled ? 'input-wrap' : 'input-wrap has-clear' }, createIcon('#i-term', 'input-icon'), input, clearBtn), copyBtn)
             );
             const item = {
-                el: card, key: cardKey, name: trait.name, category: trait.type, subtype: trait.subtype || '',
+                el: card, nameEl, effectEl, key: cardKey, name: trait.name, category: trait.type, subtype: trait.subtype || '',
                 polarity: trait.polarity || 'neutral', effect: trait.effect || '', cmdHead,
                 inputType: trait.inputType || 'none', allowExtraArgs: Boolean(trait.allowExtraArgs),
                 allowOptTag: Boolean(trait.allowOptTag), pairDefault: trait.pairDefault || '',
@@ -4170,25 +4514,89 @@
                 const terms = currentSearch ? currentSearch.split(/\s+/).filter(Boolean) : [];
                 eventSubfilterBar.classList.toggle('is-visible', currentFilter === 'event');
                 renderCatSubfilterBar();
+                const catCounts = { all: 0, favorites: 0, breakthrough: 0, monarch: 0, general: 0, religion: 0, event: 0 };
+                const hlRegex = terms.length > 0
+                    ? new RegExp('(' + terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi')
+                    : null;
+
+                function setHighlightedText(node, rawText, re) {
+                    if (!node) return;
+                    if (!re) {
+                        if (node.dataset.hlActive === '1') {
+                            node.textContent = rawText;
+                            delete node.dataset.hlActive;
+                        }
+                        return;
+                    }
+                    const parts = rawText.split(re);
+                    if (parts.length <= 1) {
+                        if (node.dataset.hlActive === '1') {
+                            node.textContent = rawText;
+                            delete node.dataset.hlActive;
+                        }
+                        return;
+                    }
+                    const frag = document.createDocumentFragment();
+                    for (let p = 0; p < parts.length; p++) {
+                        if (!parts[p]) continue;
+                        if (p % 2 === 1) {
+                            const m = document.createElement('mark');
+                            m.className = 'search-hl';
+                            m.textContent = parts[p];
+                            frag.appendChild(m);
+                        } else {
+                            frag.appendChild(document.createTextNode(parts[p]));
+                        }
+                    }
+                    node.replaceChildren(frag);
+                    node.dataset.hlActive = '1';
+                }
+
                 for (let i = 0; i < cards.length; i++) {
                     const item = cards[i];
-                    let match = currentFilter === 'all'
-                        || (currentFilter === 'favorites' ? favSet.has(item.key) : item.category === currentFilter);
+                    const searchMatch = terms.length === 0 || matchesSearchTerms(item, terms);
+                    if (searchMatch) {
+                        catCounts.all++;
+                        if (favSet.has(item.key)) catCounts.favorites++;
+                        if (Object.prototype.hasOwnProperty.call(catCounts, item.category)) catCounts[item.category]++;
+                    }
+                    let match = searchMatch && (currentFilter === 'all'
+                        || (currentFilter === 'favorites' ? favSet.has(item.key) : item.category === currentFilter));
                     if (match && currentFilter === 'event' && currentEventSubfilter !== 'all') {
                         match = item.subtype === currentEventSubfilter;
                     }
                     if (match && CAT_SUBFILTERS[currentFilter]) {
                         match = matchCatSub(item);
                     }
-                    if (match && terms.length > 0) {
-                        match = matchesSearchTerms(item, terms);
+                    if (match) {
+                        visibleCount++;
+                        setHighlightedText(item.nameEl, item.name, hlRegex);
+                        setHighlightedText(item.effectEl, item.effect, hlRegex);
+                    } else if (!hlRegex && item.nameEl && item.nameEl.dataset.hlActive === '1') {
+                        setHighlightedText(item.nameEl, item.name, null);
+                        setHighlightedText(item.effectEl, item.effect, null);
                     }
-                    if (match) visibleCount++;
                     if (match !== item.visible) {
                         item.visible = match;
                         item.el.classList.toggle('is-hidden', !match);
                     }
                 }
+                filterBtns.forEach((btn) => {
+                    const f = btn.dataset.filter;
+                    if (f === 'favorites') {
+                        btn.classList.toggle('is-zero-match', terms.length > 0 && catCounts.favorites === 0);
+                        return;
+                    }
+                    let badge = btn.querySelector('.cat-count-badge');
+                    if (!badge) {
+                        badge = document.createElement('span');
+                        badge.className = 'cat-count-badge';
+                        btn.appendChild(badge);
+                    }
+                    const cnt = catCounts[f] || 0;
+                    badge.textContent = String(cnt);
+                    btn.classList.toggle('is-zero-match', terms.length > 0 && cnt === 0);
+                });
                 clearKbdFocus();
                 noResult.classList.toggle('is-visible', visibleCount === 0);
                 noResult.classList.remove('is-smart-active');
@@ -4579,6 +4987,14 @@
                 showToast(globalLinkEnabled ? '已开启全局目标联动' : '已暂停全局联动（所有卡片默认仅作用本国）');
             });
             clearGlobalBtn.addEventListener('click', () => {
+                const prevTag = globalTag;
+                const prevProv = globalProv;
+                const prevTagVal = globalTagInput.value;
+                const prevProvVal = globalProvInput.value;
+                if (!prevTag && !prevProv && !prevTagVal && !prevProvVal) {
+                    showToast('全局目标参数已为空');
+                    return;
+                }
                 globalTagInput.value = '';
                 globalProvInput.value = '';
                 globalTag = '';
@@ -4586,7 +5002,15 @@
                 contextBarHiddenForKey = '';
                 refreshGlobalLinkedPreviews();
                 renderRecentTargets();
-                showToast('已清空全局目标参数');
+                showToast('已清空全局目标参数', false, () => {
+                    globalTag = prevTag;
+                    globalProv = prevProv;
+                    globalTagInput.value = prevTagVal;
+                    globalProvInput.value = prevProvVal;
+                    refreshGlobalLinkedPreviews();
+                    renderRecentTargets();
+                    showToast('已恢复全局目标参数');
+                });
             });
             // Search & Filter (Full Keyboard Speed Flow)
             let searchTimer = 0;
@@ -4782,20 +5206,43 @@
                     if (currentFilter === 'favorites') updateDisplay();
                     return;
                 }
-                // Delete custom card
+                // Delete custom card (with Undo)
                 const delBtn = e.target.closest('.del-custom-btn');
                 if (delBtn && item.isCustom) {
+                    const removedItem = customItems.find((x) => x.id === item.key);
+                    const wasFav = favSet.has(item.key);
                     customItems = customItems.filter((x) => x.id !== item.key);
                     favSet.delete(item.key);
                     saveStorage(STORAGE_KEYS.custom, customItems);
                     saveStorage(STORAGE_KEYS.favs, Array.from(favSet));
                     rebuildGrid();
-                    showToast(`已删除自定义指令「${item.name}」`);
+                    showToast(`已删除自定义指令「${item.name}」`, false, removedItem ? () => {
+                        customItems.unshift(removedItem);
+                        if (wasFav) favSet.add(removedItem.id);
+                        saveStorage(STORAGE_KEYS.custom, customItems);
+                        saveStorage(STORAGE_KEYS.favs, Array.from(favSet));
+                        rebuildGrid();
+                        showToast(`已恢复自定义指令「${removedItem.name}」`);
+                    } : null);
                     return;
                 }
-                // Copy button with validation
+                // Copy button with validation (Shift+Click directly enqueues)
                 if (e.target.closest('.copy-btn')) {
-                    triggerCardCopy(item);
+                    if (e.shiftKey) {
+                        const { val } = getEffectiveArg(item);
+                        const errMsg = validateCardArg(item, val);
+                        if (errMsg) {
+                            item.input.classList.remove('is-invalid');
+                            void item.input.offsetWidth;
+                            item.input.classList.add('is-invalid');
+                            item.input.focus();
+                            showToast(errMsg, true);
+                            return;
+                        }
+                        addToExecQueue(item.preview.textContent.trim(), item.name, formatItemNote(item, val));
+                    } else {
+                        triggerCardCopy(item);
+                    }
                 }
             });
 
@@ -4874,17 +5321,60 @@
                 if (targetIdx < 0) targetIdx = execQueue.findIndex((x) => !x.done);
                 if (targetIdx < 0) { queueDockCmd.textContent = '✓ 队列指令已全部复制完成'; queueNextBtnText.textContent = '重来'; }
                 else { execQueueCursor = targetIdx; queueDockCmd.textContent = `${targetIdx + 1}. ${execQueue[targetIdx].cmd}`; queueNextBtnText.textContent = `复制 #${targetIdx + 1}`; }
-                queueListEl.replaceChildren(...execQueue.map((step, idx) => el('div', {
-                    cls: 'queue-item' + (idx === execQueueCursor && !step.done ? ' is-cur' : '') + (step.done ? ' is-done' : ''),
-                    data: { qIdx: String(idx) }
-                },
-                    el('div', { cls: 'queue-item-body' }, el('code', null, `${idx + 1}. ${step.cmd}`), el('div', { cls: 'queue-item-sub' }, step.note || step.name)),
-                    el('div', { cls: 'queue-item-controls' },
-                        el('button', { type: 'button', cls: 'queue-ctrl-btn', title: '上移一步', disabled: idx === 0, data: { qUp: String(idx) } }, '↑'),
-                        el('button', { type: 'button', cls: 'queue-ctrl-btn', title: '下移一步', disabled: idx === execQueue.length - 1, data: { qDown: String(idx) } }, '↓'),
-                        el('button', { type: 'button', cls: 'queue-ctrl-btn is-rm', 'aria-label': `移除第 ${idx + 1} 条`, data: { qRemove: String(idx) } }, '✕')
-                    )
-                )));
+                queueListEl.replaceChildren(...execQueue.map((step, idx) => {
+                    const rowEl = el('div', {
+                        cls: 'queue-item' + (idx === execQueueCursor && !step.done ? ' is-cur' : '') + (step.done ? ' is-done' : ''),
+                        data: { qIdx: String(idx) }
+                    },
+                        el('span', { cls: 'queue-drag-handle', title: '拖拽调整顺序', 'aria-hidden': 'true' }, '⠿'),
+                        el('div', { cls: 'queue-item-body' }, el('code', { title: '双击可原地编辑指令' }, `${idx + 1}. ${step.cmd}`), el('div', { cls: 'queue-item-sub' }, step.note || step.name)),
+                        el('div', { cls: 'queue-item-controls' },
+                            el('button', { type: 'button', cls: 'queue-ctrl-btn', title: '编辑此条指令', 'aria-label': `编辑第 ${idx + 1} 条`, data: { qEdit: String(idx) } }, '✎'),
+                            el('button', { type: 'button', cls: 'queue-ctrl-btn', title: '上移一步', disabled: idx === 0, data: { qUp: String(idx) } }, '↑'),
+                            el('button', { type: 'button', cls: 'queue-ctrl-btn', title: '下移一步', disabled: idx === execQueue.length - 1, data: { qDown: String(idx) } }, '↓'),
+                            el('button', { type: 'button', cls: 'queue-ctrl-btn is-rm', 'aria-label': `移除第 ${idx + 1} 条`, data: { qRemove: String(idx) } }, '✕')
+                        )
+                    );
+                    rowEl.draggable = true;
+                    return rowEl;
+                }));
+            }
+
+            function startQueueInlineEdit(idx) {
+                const step = execQueue[idx];
+                const row = queueListEl.querySelector(`.queue-item[data-q-idx="${idx}"]`);
+                if (!step || !row) return;
+                const body = row.querySelector('.queue-item-body');
+                if (!body || body.querySelector('.queue-inline-input')) return;
+                const inp = document.createElement('input');
+                inp.type = 'text';
+                inp.className = 'queue-inline-input';
+                inp.value = step.cmd;
+                inp.setAttribute('aria-label', `编辑第 ${idx + 1} 条指令`);
+                let committed = false;
+                const finish = (save) => {
+                    if (committed) return;
+                    committed = true;
+                    if (save) {
+                        const nextCmd = sanitizeArg(inp.value).slice(0, 140);
+                        if (nextCmd) {
+                            step.cmd = nextCmd;
+                            step.note = resolveCommandNote(nextCmd) || step.note;
+                            showToast(`已更新队列 #${idx + 1}：${nextCmd}`);
+                        }
+                    }
+                    renderExecQueue();
+                };
+                inp.addEventListener('keydown', (ev) => {
+                    ev.stopPropagation();
+                    if (ev.key === 'Enter') { ev.preventDefault(); finish(true); }
+                    else if (ev.key === 'Escape') { ev.preventDefault(); finish(false); }
+                });
+                inp.addEventListener('blur', () => finish(true));
+                inp.addEventListener('click', (ev) => ev.stopPropagation());
+                body.replaceChildren(inp);
+                inp.focus();
+                inp.select();
             }
 
             function addToExecQueue(cmd, name, note) {
@@ -4896,6 +5386,7 @@
                 }
                 execQueue.push({ cmd: clean, name: sanitizeArg(name || clean).slice(0, 60), note: sanitizeArg(note || '').slice(0, 140), done: false });
                 renderExecQueue();
+                pulseElement(queueDock);
                 showToast(`已加入临时队列 (${execQueue.length})：${clean}`);
             }
 
@@ -4938,13 +5429,89 @@
                     showToast('复制失败', true);
                 }
             });
+            $('queueCopyPureBtn').addEventListener('click', async () => {
+                if (!execQueue.length) return;
+                const lines = execQueue.map((s) => s.cmd);
+                try {
+                    await copyText(lines.join('\n'));
+                    showToast(`已复制 ${execQueue.length} 条纯指令（不含注释）`);
+                } catch (_) {
+                    showToast('复制失败', true);
+                }
+            });
             $('queueClearBtn').addEventListener('click', () => {
+                if (!execQueue.length) return;
+                const snapshot = execQueue.map((x) => ({ ...x }));
+                const prevCursor = execQueueCursor;
                 execQueue = [];
                 execQueueCursor = 0;
                 renderExecQueue();
-                showToast('已清空临时队列');
+                showToast(`已清空临时队列（${snapshot.length} 条）`, false, () => {
+                    execQueue = snapshot;
+                    execQueueCursor = prevCursor;
+                    renderExecQueue();
+                    showToast('已恢复临时队列');
+                });
+            });
+            let dragQueueIdx = -1;
+            queueListEl.addEventListener('dragstart', (e) => {
+                const row = e.target.closest('.queue-item[data-q-idx]');
+                if (!row) return;
+                dragQueueIdx = Number(row.dataset.qIdx);
+                row.classList.add('is-dragging');
+                if (e.dataTransfer) {
+                    e.dataTransfer.effectAllowed = 'move';
+                    e.dataTransfer.setData('text/plain', String(dragQueueIdx));
+                }
+            });
+            queueListEl.addEventListener('dragover', (e) => {
+                if (dragQueueIdx < 0) return;
+                const row = e.target.closest('.queue-item[data-q-idx]');
+                if (!row) return;
+                e.preventDefault();
+                queueListEl.querySelectorAll('.queue-item.is-drag-over').forEach((n) => {
+                    if (n !== row) n.classList.remove('is-drag-over');
+                });
+                row.classList.add('is-drag-over');
+            });
+            queueListEl.addEventListener('dragleave', (e) => {
+                const row = e.target.closest('.queue-item[data-q-idx]');
+                if (row) row.classList.remove('is-drag-over');
+            });
+            queueListEl.addEventListener('drop', (e) => {
+                if (dragQueueIdx < 0) return;
+                const row = e.target.closest('.queue-item[data-q-idx]');
+                queueListEl.querySelectorAll('.queue-item.is-drag-over, .queue-item.is-dragging').forEach((n) => n.classList.remove('is-drag-over', 'is-dragging'));
+                if (!row) { dragQueueIdx = -1; return; }
+                e.preventDefault();
+                const targetIdx = Number(row.dataset.qIdx);
+                if (targetIdx !== dragQueueIdx && targetIdx >= 0 && targetIdx < execQueue.length) {
+                    const [moved] = execQueue.splice(dragQueueIdx, 1);
+                    execQueue.splice(targetIdx, 0, moved);
+                    execQueueCursor = targetIdx;
+                    renderExecQueue();
+                    showToast(`已调整顺序至第 ${targetIdx + 1} 步`);
+                }
+                dragQueueIdx = -1;
+            });
+            queueListEl.addEventListener('dragend', () => {
+                dragQueueIdx = -1;
+                queueListEl.querySelectorAll('.queue-item.is-drag-over, .queue-item.is-dragging').forEach((n) => n.classList.remove('is-drag-over', 'is-dragging'));
+            });
+            queueListEl.addEventListener('dblclick', (e) => {
+                const row = e.target.closest('.queue-item[data-q-idx]');
+                if (row && !e.target.closest('button')) {
+                    e.stopPropagation();
+                    startQueueInlineEdit(Number(row.dataset.qIdx));
+                }
             });
             queueListEl.addEventListener('click', (e) => {
+                if (e.target.closest('.queue-inline-input')) return;
+                const ed = e.target.closest('[data-q-edit]');
+                if (ed) {
+                    startQueueInlineEdit(Number(ed.dataset.qEdit));
+                    return;
+                }
                 const up = e.target.closest('[data-q-up]');
                 if (up) {
                     const idx = Number(up.dataset.qUp);
@@ -5821,16 +6388,25 @@
             function openModal(id, triggerEl) {
                 const target = document.getElementById(id);
                 if (!target) return;
-                document.querySelectorAll('.overlay.is-open').forEach((el) => { if (el !== target) el.classList.remove('is-open'); });
+                document.querySelectorAll('.overlay.is-open').forEach((el) => {
+                    if (el !== target) {
+                        el.classList.remove('is-open');
+                        el.setAttribute('aria-hidden', 'true');
+                    }
+                });
                 lastTriggerEl = triggerEl || document.activeElement;
                 target.classList.add('is-open');
+                target.setAttribute('aria-hidden', 'false');
                 document.body.classList.add('modal-open');
             }
 
             function closeAllModals() {
                 const opened = document.querySelectorAll('.overlay.is-open');
                 if (!opened.length) return;
-                opened.forEach((el) => el.classList.remove('is-open'));
+                opened.forEach((el) => {
+                    el.classList.remove('is-open');
+                    el.setAttribute('aria-hidden', 'true');
+                });
                 document.body.classList.remove('modal-open');
                 if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
                     lastTriggerEl.focus();
@@ -6946,12 +7522,19 @@
             comboDeleteCustomBtn.addEventListener('click', () => {
                 const preset = getActiveCombo();
                 if (!preset.isCustomCombo) return;
+                const removedCombo = { ...preset, steps: preset.steps.map((s) => ({ ...s })) };
                 customCombos = customCombos.filter((c) => c.id !== preset.id);
                 comboStates.delete(preset.id);
                 saveStorage(STORAGE_KEYS.combos, customCombos);
                 activeComboId = getAllCombos()[0].id;
                 renderCombo();
-                showToast(`已删除自定义连招「${preset.name}」`);
+                showToast(`已删除自定义连招「${preset.name}」`, false, () => {
+                    customCombos.unshift(removedCombo);
+                    saveStorage(STORAGE_KEYS.combos, customCombos);
+                    activeComboId = removedCombo.id;
+                    renderCombo();
+                    showToast(`已恢复自定义连招「${removedCombo.name}」`);
+                });
             });
             comboEditorForm.addEventListener('submit', (e) => {
                 e.preventDefault();
@@ -7218,10 +7801,25 @@
                 queueDock.classList.add('is-expanded');
                 showToast(`已将 ${added} 条最近记录导入临时队列，可调整顺序或存为连招`);
             });
+            const historySearchInput = $('historySearchInput');
+            if (historySearchInput) {
+                historySearchInput.addEventListener('input', () => {
+                    historyFilterQuery = historySearchInput.value;
+                    renderHistory();
+                });
+            }
             $('clearHistoryBtn').addEventListener('click', () => {
+                if (!copyHistory.length) return;
+                const snapshot = copyHistory.map((x) => ({ ...x }));
                 copyHistory = [];
                 saveStorage(STORAGE_KEYS.history, copyHistory);
                 renderHistory();
+                showToast(`已清空 ${snapshot.length} 条历史复制记录`, false, () => {
+                    copyHistory = snapshot;
+                    saveStorage(STORAGE_KEYS.history, copyHistory);
+                    renderHistory();
+                    showToast('已恢复历史复制记录');
+                });
             });
 
             // === Official Wiki Hands-On Combat Guides, Army Comp Calculator & Rotating Tip Strip ===
@@ -8017,10 +8615,365 @@
                 }).catch(() => showToast('剪贴板受限，请手动复制', true));
             });
 
+            // === v38 Global Command Palette (Ctrl/Cmd + K) ===
+            const cmdPaletteOverlay = $('cmdPaletteOverlay');
+            const cmdPaletteInput = $('cmdPaletteInput');
+            const cmdPaletteList = $('cmdPaletteList');
+            const cmdPaletteCount = $('cmdPaletteCount');
+            const openCmdPaletteBtn = $('openCmdPaletteBtn');
+            let cmdPaletteResults = [];
+            let cmdPaletteIdx = 0;
+
+            function buildPaletteResults(rawQ) {
+                const q = rawQ.trim().toLowerCase();
+                const out = [];
+                const quickActions = [
+                    { kind: 'action', badge: '工作台', cls: 'is-rise', title: '打开国家崛起模拟 (20国)', sub: 'Alt+R · 逐条复制历史崛起路线', run: () => openRiseModalBtn.click() },
+                    { kind: 'action', badge: '工作台', cls: 'is-combo', title: '打开开局连招助手 (9+)', sub: 'Alt+C · 批量开局与自定义连招', run: () => openComboModalBtn.click() },
+                    { kind: 'action', badge: '工作台', cls: 'is-tag', title: '打开智能配兵分配器 (1~32军科)', sub: 'Alt+A · 按现有兵力计算最高伤编队', run: () => openArmyCompBtn.click() },
+                    { kind: 'action', badge: '工作台', cls: 'is-wiki', title: '打开实战教学 / 官方 Wiki (28篇)', sub: 'Alt+W · 高伤打法、造核、贸易与破产', run: () => openWikiModalBtn.click() },
+                    { kind: 'action', badge: '工作台', cls: 'is-prov', title: '打开国家代码 / 热门省份速查', sub: 'Alt+T · 976 国家 Tag + 70 热门省份', run: () => openTagDrawerBtn.click() },
+                    { kind: 'action', badge: '偏好', cls: '', title: '切换紧凑列表 / 卡片视图', sub: 'Alt+L · 双屏/窄窗适用', run: () => toggleCompactBtn.click() },
+                    { kind: 'action', badge: '偏好', cls: '', title: '切换「点选即复制」开关', sub: '点击快捷胶囊直接填入并复制', run: () => toggleAutoCopyBtn.click() },
+                    { kind: 'action', badge: '联动', cls: '', title: '开启 / 暂停全局参数联动', sub: 'Alt+G · 控制全局国家/省份自动代入', run: () => toggleGlobalLinkBtn.click() }
+                ];
+                if (!q) {
+                    return quickActions;
+                }
+                const terms = q.split(/\s+/).filter(Boolean);
+                // 1. Matching commands (up to 10)
+                let cmdAdded = 0;
+                for (let i = 0; i < cards.length && cmdAdded < 10; i++) {
+                    const item = cards[i];
+                    if (matchesSearchTerms(item, terms)) {
+                        const previewCmd = item.preview.textContent.trim();
+                        out.push({
+                            kind: 'cmd',
+                            badge: '指令',
+                            cls: 'is-cmd',
+                            title: item.name,
+                            sub: `${previewCmd} · ${item.effect}`,
+                            item,
+                            run: () => {
+                                closeAllModals();
+                                triggerCardCopy(item);
+                            },
+                            enqueue: () => {
+                                closeAllModals();
+                                const { val } = getEffectiveArg(item);
+                                addToExecQueue(item.preview.textContent.trim(), item.name, formatItemNote(item, val));
+                            }
+                        });
+                        cmdAdded++;
+                    }
+                }
+                // 2. Nation Rises (up to 4)
+                let riseAdded = 0;
+                for (let i = 0; i < NATION_RISE_PRESETS.length && riseAdded < 4; i++) {
+                    const r = NATION_RISE_PRESETS[i];
+                    const hay = `${r.name} ${r.tag} ${r.subtitle || ''} ${r.region || ''}`.toLowerCase();
+                    if (terms.every((t) => hay.includes(t))) {
+                        out.push({
+                            kind: 'rise',
+                            badge: '崛起',
+                            cls: 'is-rise',
+                            title: `${r.name} (${r.tag}) 崛起路线`,
+                            sub: r.subtitle || `${r.steps.length} 步历史破局路线`,
+                            run: () => {
+                                activeRiseId = r.id;
+                                activeRiseRegion = 'all';
+                                renderNationRise(true);
+                                openModal('riseModalOverlay', openCmdPaletteBtn);
+                            }
+                        });
+                        riseAdded++;
+                    }
+                }
+                // 3. Combos (up to 3)
+                const allCombos = getAllCombos();
+                let comboAdded = 0;
+                for (let i = 0; i < allCombos.length && comboAdded < 3; i++) {
+                    const c = allCombos[i];
+                    const hay = `${c.name} ${c.desc || ''}`.toLowerCase();
+                    if (terms.every((t) => hay.includes(t))) {
+                        out.push({
+                            kind: 'combo',
+                            badge: '连招',
+                            cls: 'is-combo',
+                            title: c.name,
+                            sub: `${c.steps.length} 步 · ${c.desc || '开局连招'}`,
+                            run: () => {
+                                activeComboId = c.id;
+                                renderCombo(true);
+                                openModal('comboModalOverlay', openCmdPaletteBtn);
+                            }
+                        });
+                        comboAdded++;
+                    }
+                }
+                // 4. Wiki Guides (up to 4)
+                let wikiAdded = 0;
+                for (let i = 0; i < WIKI_GUIDES.length && wikiAdded < 4; i++) {
+                    const w = WIKI_GUIDES[i];
+                    const hay = `${w.title} ${w.catLabel} ${w.slang || ''} ${w.summary || ''}`.toLowerCase();
+                    if (terms.every((t) => hay.includes(t))) {
+                        out.push({
+                            kind: 'wiki',
+                            badge: 'Wiki',
+                            cls: 'is-wiki',
+                            title: w.title,
+                            sub: `${w.catLabel} · ${w.summary}`,
+                            run: () => {
+                                openWikiModal(w.id, openCmdPaletteBtn);
+                            }
+                        });
+                        wikiAdded++;
+                    }
+                }
+                // 5. Country Tags (up to 4)
+                let tagAdded = 0;
+                for (let i = 0; i < COUNTRY_TAGS.length && tagAdded < 4; i++) {
+                    const c = COUNTRY_TAGS[i];
+                    if (terms.every((t) => c.tagLower.includes(t) || c.cnLower.includes(t) || c.enLower.includes(t))) {
+                        out.push({
+                            kind: 'tag',
+                            badge: '设全局国',
+                            cls: 'is-tag',
+                            title: `${c.cn} (${c.tag})`,
+                            sub: `${c.en} · 回车设为全局联动国家`,
+                            run: () => applyGlobalTag(c.tag)
+                        });
+                        tagAdded++;
+                    }
+                }
+                // 6. Hot Provinces (up to 4)
+                let provAdded = 0;
+                for (let i = 0; i < HOT_PROVINCES.length && provAdded < 4; i++) {
+                    const p = HOT_PROVINCES[i];
+                    const hay = `${p.id} ${p.cnLower} ${p.enLower} ${(p.note || '').toLowerCase()}`;
+                    if (terms.every((t) => hay.includes(t))) {
+                        out.push({
+                            kind: 'prov',
+                            badge: '设全局省',
+                            cls: 'is-prov',
+                            title: `${p.cn} (ID: ${p.id})`,
+                            sub: `${p.note || p.en} · 回车设为全局联动省份`,
+                            run: () => applyGlobalProv(p.id)
+                        });
+                        provAdded++;
+                    }
+                }
+                // 7. Quick Actions
+                quickActions.forEach((a) => {
+                    const hay = `${a.title} ${a.sub}`.toLowerCase();
+                    if (terms.every((t) => hay.includes(t))) out.push(a);
+                });
+                return out;
+            }
+
+            function renderCmdPalette() {
+                cmdPaletteResults = buildPaletteResults(cmdPaletteInput.value);
+                if (cmdPaletteIdx >= cmdPaletteResults.length) cmdPaletteIdx = 0;
+                cmdPaletteCount.textContent = cmdPaletteInput.value.trim()
+                    ? `找到 ${cmdPaletteResults.length} 项匹配`
+                    : `快捷工作台 (${cmdPaletteResults.length})`;
+                if (cmdPaletteResults.length === 0) {
+                    cmdPaletteList.replaceChildren(el('p', { css: 'margin:1.2rem 0;text-align:center;font-size:13px;color:var(--text-muted);' }, '未找到匹配项，试试输入国名（如「奥斯曼」）、省份（如「罗马」）或功能（如「配兵」「造核」）'));
+                    return;
+                }
+                const frag = document.createDocumentFragment();
+                cmdPaletteResults.forEach((entry, idx) => {
+                    const btn = el('button', {
+                        type: 'button',
+                        cls: 'cmd-palette-item' + (idx === cmdPaletteIdx ? ' is-active' : ''),
+                        role: 'option',
+                        'aria-selected': String(idx === cmdPaletteIdx),
+                        data: { palIdx: String(idx) }
+                    },
+                        el('div', { cls: 'cmd-palette-main' },
+                            el('div', { cls: 'cmd-palette-title' }, entry.title),
+                            el('div', { cls: 'cmd-palette-sub' }, entry.sub)
+                        ),
+                        el('span', { cls: `cmd-palette-badge ${entry.cls || ''}` }, entry.badge)
+                    );
+                    frag.appendChild(btn);
+                });
+                cmdPaletteList.replaceChildren(frag);
+            }
+
+            function openCmdPalette(triggerEl = openCmdPaletteBtn) {
+                cmdPaletteInput.value = '';
+                cmdPaletteIdx = 0;
+                renderCmdPalette();
+                openModal('cmdPaletteOverlay', triggerEl);
+                requestAnimationFrame(() => cmdPaletteInput.focus());
+            }
+
+            if (openCmdPaletteBtn) {
+                openCmdPaletteBtn.addEventListener('click', () => openCmdPalette(openCmdPaletteBtn));
+            }
+            cmdPaletteInput.addEventListener('input', () => {
+                cmdPaletteIdx = 0;
+                renderCmdPalette();
+            });
+            cmdPaletteInput.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    if (cmdPaletteResults.length) {
+                        cmdPaletteIdx = (cmdPaletteIdx + 1) % cmdPaletteResults.length;
+                        renderCmdPalette();
+                        const activeEl = cmdPaletteList.querySelector('.cmd-palette-item.is-active');
+                        if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
+                    }
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    if (cmdPaletteResults.length) {
+                        cmdPaletteIdx = (cmdPaletteIdx - 1 + cmdPaletteResults.length) % cmdPaletteResults.length;
+                        renderCmdPalette();
+                        const activeEl = cmdPaletteList.querySelector('.cmd-palette-item.is-active');
+                        if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
+                    }
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const picked = cmdPaletteResults[cmdPaletteIdx];
+                    if (picked) {
+                        if (e.shiftKey && typeof picked.enqueue === 'function') picked.enqueue();
+                        else if (typeof picked.run === 'function') picked.run();
+                    }
+                }
+            });
+            cmdPaletteList.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-pal-idx]');
+                if (!btn) return;
+                const picked = cmdPaletteResults[Number(btn.dataset.palIdx)];
+                if (!picked) return;
+                if (e.shiftKey && typeof picked.enqueue === 'function') picked.enqueue();
+                else if (typeof picked.run === 'function') picked.run();
+            });
+
+            // === v38 Smart Card Parameter Resolution (Chinese Country/Province -> Tag/ID) ===
+            function tryResolveCardInput(item) {
+                if (!item || !item.input || item.input.disabled) return;
+                const raw = sanitizeArg(item.input.value);
+                if (!raw) return;
+                const low = raw.toLowerCase();
+                if (item.inputType === 'tag' || item.inputType === 'optional_tag') {
+                    if (/^[A-Za-z0-9]{3}$/.test(raw)) return;
+                    const exact = COUNTRY_TAGS.find((c) => c.cnLower === low || c.enLower === low);
+                    const partial = exact || COUNTRY_TAGS.find((c) => c.cnLower.startsWith(low) || c.enLower.startsWith(low));
+                    if (partial) {
+                        item.input.value = partial.tag;
+                        updatePreview(item);
+                        showToast(`已自动识别国家：${partial.cn} → ${partial.tag}`);
+                    }
+                } else if (['province', 'optional_prov', 'colonize_target'].includes(item.inputType)) {
+                    if (/^\d+$/.test(raw)) return;
+                    const exact = HOT_PROVINCES.find((p) => p.cnLower === low || p.enLower === low);
+                    const partial = exact || HOT_PROVINCES.find((p) => p.cnLower.includes(low) || p.enLower.includes(low));
+                    if (partial) {
+                        item.input.value = partial.id;
+                        updatePreview(item);
+                        showToast(`已自动识别省份：${partial.cn} → ${partial.id}`);
+                    }
+                }
+            }
+            grid.addEventListener('focusout', (e) => {
+                const inp = e.target.closest('.target-id-input');
+                if (!inp) return;
+                const cardEl = inp.closest('.trait-card');
+                const item = cardEl ? cardByEl.get(cardEl) : null;
+                if (item) tryResolveCardInput(item);
+            });
+
+            // === v38 Mobile Sidebar Swipe-Left to Close ===
+            if (appSidebar) {
+                let swipeStartX = 0, swipeStartY = 0;
+                appSidebar.addEventListener('touchstart', (e) => {
+                    if (!appSidebar.classList.contains('is-mobile-open') || !e.touches.length) return;
+                    swipeStartX = e.touches[0].clientX;
+                    swipeStartY = e.touches[0].clientY;
+                }, { passive: true });
+                appSidebar.addEventListener('touchend', (e) => {
+                    if (!appSidebar.classList.contains('is-mobile-open') || !e.changedTouches.length) return;
+                    const dx = e.changedTouches[0].clientX - swipeStartX;
+                    const dy = Math.abs(e.changedTouches[0].clientY - swipeStartY);
+                    if (dx < -55 && dy < 70) closeMobileSidebar();
+                }, { passive: true });
+            }
+
             // Global Keyboard Shortcuts
             document.addEventListener('keydown', (e) => {
                 const tag = document.activeElement ? document.activeElement.tagName : '';
                 const isEditable = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+                // Ctrl+K / Cmd+K -> Toggle Global Command Palette
+                if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+                    e.preventDefault();
+                    if (cmdPaletteOverlay.classList.contains('is-open')) closeAllModals();
+                    else openCmdPalette(document.activeElement);
+                    return;
+                }
+                // Accessible Tab Focus Trap inside active modal
+                if (e.key === 'Tab') {
+                    const activeOv = document.querySelector('.overlay.is-open');
+                    if (activeOv) {
+                        const focusables = Array.from(activeOv.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+                            .filter((node) => node.offsetParent !== null);
+                        if (focusables.length > 0) {
+                            const first = focusables[0], last = focusables[focusables.length - 1];
+                            if (e.shiftKey && (document.activeElement === first || !activeOv.contains(document.activeElement))) {
+                                e.preventDefault();
+                                last.focus();
+                                return;
+                            }
+                            if (!e.shiftKey && (document.activeElement === last || !activeOv.contains(document.activeElement))) {
+                                e.preventDefault();
+                                first.focus();
+                                return;
+                            }
+                        }
+                    }
+                }
+                // Pro Keyboard Card Workflow outside inputs & modals (J/K/↑/↓, C/Enter, F, Q)
+                if (!isEditable && !e.ctrlKey && !e.metaKey && !e.altKey && !document.querySelector('.overlay.is-open')) {
+                    const kl = e.key.toLowerCase();
+                    if (kl === 'j' || e.key === 'ArrowDown') {
+                        const vis = getVisibleCardItems();
+                        if (vis.length > 0) {
+                            e.preventDefault();
+                            moveKbdFocus(kbdFocusIndex < 0 ? 0 : kbdFocusIndex + 1);
+                            return;
+                        }
+                    } else if (kl === 'k' || e.key === 'ArrowUp') {
+                        const vis = getVisibleCardItems();
+                        if (vis.length > 0) {
+                            e.preventDefault();
+                            moveKbdFocus(kbdFocusIndex <= 0 ? vis.length - 1 : kbdFocusIndex - 1);
+                            return;
+                        }
+                    } else if (kbdFocusIndex >= 0 && (kl === 'c' || kl === 'f' || kl === 'q' || e.key === 'Enter')) {
+                        const vis = getVisibleCardItems();
+                        const focusedItem = vis[kbdFocusIndex];
+                        if (focusedItem) {
+                            if (kl === 'c' || e.key === 'Enter') {
+                                e.preventDefault();
+                                triggerCardCopy(focusedItem);
+                                return;
+                            }
+                            if (kl === 'f') {
+                                e.preventDefault();
+                                focusedItem.favBtn.click();
+                                showToast(favSet.has(focusedItem.key) ? `已收藏「${focusedItem.name}」` : `已取消收藏「${focusedItem.name}」`);
+                                return;
+                            }
+                            if (kl === 'q') {
+                                e.preventDefault();
+                                const { val } = getEffectiveArg(focusedItem);
+                                addToExecQueue(focusedItem.preview.textContent.trim(), focusedItem.name, formatItemNote(focusedItem, val));
+                                return;
+                            }
+                        }
+                    }
+                }
                 if (e.altKey && !e.ctrlKey && !e.metaKey) {
                     const k = e.key.toLowerCase();
                     if (k >= '1' && k <= '7') {
