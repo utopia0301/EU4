@@ -1958,6 +1958,90 @@
         }
 
 
+
+        /* === Nation Rise Start-Year Recommendation === */
+        .rise-detail-year {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: #A6F4C5;
+            background: rgba(50, 215, 75, 0.14);
+            border: 1px solid rgba(50, 215, 75, 0.4);
+            padding: 0.12rem 0.48rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .rise-detail-year.is-strict {
+            color: #FFD082;
+            background: rgba(255, 159, 10, 0.18);
+            border-color: rgba(255, 159, 10, 0.5);
+        }
+        .rise-start-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+            padding: 0.48rem 0.68rem;
+            border-radius: 10px;
+            background: rgba(50, 215, 75, 0.08);
+            border: 1px solid rgba(50, 215, 75, 0.28);
+            font-size: 11.7px;
+            line-height: 1.48;
+            color: rgba(232, 250, 238, 0.92);
+        }
+        .rise-start-banner.is-strict {
+            background: rgba(255, 159, 10, 0.09);
+            border-color: rgba(255, 159, 10, 0.34);
+            color: rgba(255, 241, 216, 0.94);
+        }
+        .rise-start-text {
+            flex: 1 1 240px;
+            min-width: 0;
+        }
+        .rise-start-text strong {
+            color: #A6F4C5;
+            font-weight: 700;
+        }
+        .rise-start-banner.is-strict .rise-start-text strong {
+            color: #FFE08A;
+        }
+        .rise-prep-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.24rem 0.58rem;
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 11.2px;
+            font-weight: 600;
+            background: rgba(10, 132, 255, 0.18);
+            border: 1px solid rgba(10, 132, 255, 0.48);
+            color: #9ED0FF;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background-color 0.16s, border-color 0.16s, color 0.16s;
+        }
+        .rise-prep-btn:hover {
+            background: rgba(10, 132, 255, 0.34);
+            border-color: rgba(10, 132, 255, 0.78);
+            color: #fff;
+        }
+        .rise-prep-btn.is-copied {
+            background: var(--green);
+            border-color: var(--green);
+            color: #000;
+        }
+        .rise-nation-year-tag {
+            color: #A6F4C5;
+            font-family: var(--font-mono);
+            font-weight: 600;
+        }
+        .rise-nation-year-tag.is-strict {
+            color: #FFD082;
+        }
+
         /* === Wiki Advanced Guide & Pro Tips === */
         .tool-btn.is-cyan {
             background: linear-gradient(135deg, rgba(100, 210, 255, 0.17) 0%, rgba(10, 132, 255, 0.18) 100%);
@@ -2741,7 +2825,7 @@
 
             <div class="rise-intro-banner">
                 <svg class="ico" style="color:var(--yellow);font-size:17px;margin-top:2px;" aria-hidden="true"><use href="#i-magic"/></svg>
-                <span><strong>玩法说明：</strong>如果你正在操作这些国家，想模拟它们在历史上的崛起之路，只需在左侧选中对应国家，即可按顺序逐条复制下方指令（弹窗内按 <span class="combo-kbd">Space</span> 自动复制并推进；第 1 步切国指令默认跳过，如需切国体验可自行勾选）。</span>
+                <span><strong>玩法说明：</strong>选中国家即可顺次复制历史崛起指令（按 <span class="combo-kbd">Space</span> 自动推进；第 1 步切国默认跳过）。请优先按各国标明的<strong>推荐开局年份</strong>建档，避免晚年剧本中目标国家已灭亡、无主省已被殖民或理念槽未开导致指令失效。</span>
             </div>
 
             <div class="rise-split">
@@ -2763,6 +2847,7 @@
                                 <span id="riseDetailTag" class="rise-detail-tag">TUR</span>
                                 <h3 id="riseDetailName" class="rise-detail-name">奥斯曼帝国崛起</h3>
                                 <span id="riseDetailEra" class="rise-detail-era">欧洲崛起</span>
+                                <span id="riseDetailYear" class="rise-detail-year">推荐 1444.11.11</span>
                             </div>
                             <div class="rise-detail-actions">
                                 <button type="button" id="riseSendQueueBtn" class="tool-btn is-accent" style="padding:0.24rem 0.56rem;font-size:11.5px;" title="将已勾选步骤一键导入底部临时队列">+ 全部入队列</button>
@@ -2770,6 +2855,7 @@
                             </div>
                         </div>
                         <p id="riseDetailDesc" class="combo-desc"></p>
+                        <div id="riseStartBanner" class="rise-start-banner" aria-label="推荐开局年份与生效说明"></div>
                         <div id="riseSelfBar" class="rise-self-bar" aria-label="切换当前操控国家阶段 Tag"></div>
                         <div class="combo-progress-row">
                             <div class="combo-progress-track" aria-hidden="true"><div id="riseProgressFill" class="combo-progress-fill"></div></div>
@@ -4063,6 +4149,11 @@
         const NATION_RISE_PRESETS = [
             {
                 id: "rise_tur",
+                startYear: "1444.11.11",
+                startWindow: "1444–1453前最佳",
+                startStrict: false,
+                startTip: "1444.11.11（奥斯曼的兴起）开局时君士坦丁堡仍属拜占庭，可完整执行夺城升港；若选 1453 年后剧本请取消勾选 own_core 151。1444 开局为行政 3 级，立刻解锁进攻理念需先补 tech 2 开第 1 理念槽。",
+                prepCmd: {"cmd": "tech 2", "label": "先补 tech 2（开行政5级理念槽）"},
                 region: "eu",
                 mainTag: "TUR",
                 era: "欧洲 · 欧亚霸主",
@@ -4083,6 +4174,11 @@
             },
             {
                 id: "rise_byz",
+                startYear: "1444.11.11",
+                startWindow: "必选 1453.5.29 前",
+                startStrict: true,
+                startTip: "必须选 1444.11.11 开局（严格早于 1453.5.29）：1453 年君堡陷落后拜占庭（BYZ）在地图上已灭亡，所有指令将无目标可用。本路线不含理念组，1444 开局当天即可全套生效。",
+                prepCmd: null,
                 region: "eu",
                 mainTag: "BYZ",
                 selfTags: ["BYZ", "ROM"],
@@ -4104,6 +4200,11 @@
             },
             {
                 id: "rise_fra",
+                startYear: "1444.11.11",
+                startWindow: "须早于 1477 年",
+                startStrict: true,
+                startTip: "推荐 1444.11.11 开局（必须早于 1477 年）：1477 年查理大胆战死后勃艮第（BUR）即被历史瓜分，form_union BUR 与继承事件将失效。1444 当天立刻解锁进攻理念需先补 tech 2。",
+                prepCmd: {"cmd": "tech 2", "label": "先补 tech 2（开行政5级理念槽）"},
                 region: "eu",
                 mainTag: "FRA",
                 era: "欧洲 · 欧陆霸权",
@@ -4125,6 +4226,11 @@
             },
             {
                 id: "rise_pru",
+                startYear: "1444.11.11",
+                startWindow: "1444起步 / 1525+直玩PRU",
+                startStrict: false,
+                startTip: "推荐 1444.11.11 选勃兰登堡（BRA）开局（1455 年前新马克 49 仍属条顿）；若选 1525/1701+ 剧本直接玩普鲁士，请点下方 PRU 阶段并跳过前 4 步。1444 立刻点质量理念需先补 tech 2。",
+                prepCmd: {"cmd": "tech 2", "label": "先补 tech 2（开行政5级理念槽）"},
                 region: "eu",
                 mainTag: "PRU",
                 selfTags: ["BRA", "PRU"],
@@ -4148,6 +4254,11 @@
             },
             {
                 id: "rise_hab",
+                startYear: "1444.11.11",
+                startWindow: "须早于 1477 年",
+                startStrict: true,
+                startTip: "推荐 1444.11.11 开局（必须早于 1477 年）：1477 年后勃艮第（BUR）消失、1526 年后波希米亚/匈牙利已历史并入，对应联统指令会失效。1444 立刻解锁外交理念需先补 tech 2。",
+                prepCmd: {"cmd": "tech 2", "label": "先补 tech 2（开行政5级理念槽）"},
                 region: "eu",
                 mainTag: "HAB",
                 era: "欧洲 · 哈布斯堡神罗",
@@ -4168,6 +4279,11 @@
             },
             {
                 id: "rise_spa",
+                startYear: "1444.11.11",
+                startWindow: "须早于 1479 年",
+                startStrict: true,
+                startTip: "推荐 1444.11.11 选卡斯蒂利亚（CAS）开局（最晚早于 1479 年）：1479 年后阿拉贡已历史联统，1516 年后 CAS 变为 SPA，伊比利亚婚礼等指令将不适用。1444 立刻解锁探索理念需先补 tech 2。",
+                prepCmd: {"cmd": "tech 2", "label": "先补 tech 2（开行政5级理念槽）"},
                 region: "eu",
                 mainTag: "SPA",
                 era: "欧洲 · 日不落帝国",
@@ -4188,6 +4304,11 @@
             },
             {
                 id: "rise_gbr",
+                startYear: "1444.11.11",
+                startWindow: "须早于 1603 年",
+                startStrict: true,
+                startTip: "推荐 1444.11.11 选英格兰（ENG）开局（必须早于 1603 年）：1609 年后百慕大（481）已有归属导致 colonize 481 失效，1707 年后 ENG/SCO 已合并为 GBR。1444 立刻点海军理念需先补 tech 2。",
+                prepCmd: {"cmd": "tech 2", "label": "先补 tech 2（开行政5级理念槽）"},
                 region: "eu",
                 mainTag: "GBR",
                 era: "欧洲 · 海上霸主",
@@ -4209,6 +4330,11 @@
             },
             {
                 id: "rise_rus",
+                startYear: "1444.11.11",
+                startWindow: "须早于 1478 年",
+                startStrict: true,
+                startTip: "推荐 1444.11.11 选莫斯科（MOS）开局（必须早于 1478 年）：1478 年诺夫哥罗德（NOV）灭亡、1521 年梁赞（RYA）灭亡、1547 年 MOS 变 RUS，吞并步骤将失效。1444 立刻点数量理念需先补 tech 2。",
+                prepCmd: {"cmd": "tech 2", "label": "先补 tech 2（开行政5级理念槽）"},
                 region: "eu",
                 mainTag: "RUS",
                 selfTags: ["MOS", "RUS"],
@@ -4231,6 +4357,11 @@
             },
             {
                 id: "rise_plc",
+                startYear: "1444.11.11",
+                startWindow: "须早于 1447 年",
+                startStrict: true,
+                startTip: "推荐 1444.11.11 选波兰（POL）开局（最晚早于 1447 年）：波立联统事件依赖开局空位期且立陶宛独立存在，1569 年后已直接是 PLC。同时解锁贵族+质量双理念需行政 7 级（1444 先补 tech 4）。",
+                prepCmd: {"cmd": "tech 4", "label": "先补 tech 4（开行政7级双槽）"},
                 region: "eu",
                 mainTag: "PLC",
                 era: "欧洲 · 翼骑兵联邦",
@@ -4251,6 +4382,11 @@
             },
             {
                 id: "rise_swe",
+                startYear: "1444.11.11",
+                startWindow: "1444–1523 卡尔马期",
+                startStrict: false,
+                startTip: "推荐 1444.11.11 开局：此时瑞典为丹麦联统小弟，正好按路线用 yesman 独立破局；若选 1523 年后瑞典已独立剧本，可取消勾选 yesman。1444 立刻解锁进攻理念需先补 tech 2。",
+                prepCmd: {"cmd": "tech 2", "label": "先补 tech 2（开行政5级理念槽）"},
                 region: "eu",
                 mainTag: "SWE",
                 era: "欧洲 · 波罗的海狮王",
@@ -4271,6 +4407,11 @@
             },
             {
                 id: "rise_ned",
+                startYear: "1444.11.11",
+                startWindow: "1444起步 / 1579+直玩NED",
+                startStrict: false,
+                startTip: "推荐 1444.11.11 选荷兰（HOL）开局凑齐低地建国核心；若选 1579 年八十年战争之后剧本，尼德兰（NED）已独立建国，可跳过前 5 步。1444 立刻解锁贸易理念需先补 tech 2。",
+                prepCmd: {"cmd": "tech 2", "label": "先补 tech 2（开行政5级理念槽）"},
                 region: "eu",
                 mainTag: "NED",
                 era: "欧洲 · 海上马车夫",
@@ -4294,6 +4435,11 @@
             },
             {
                 id: "rise_ita",
+                startYear: "1444.11.11",
+                startWindow: "须早于 1569 年（思潮 1450+）",
+                startStrict: false,
+                startTip: "推荐 1444.11.11 选佛罗伦萨（LAN）开局（须早于 1569 年，1569 年后 LAN 变为托斯卡纳 TUS）。注意：文艺复兴思潮 1450 年才诞生，最后一步 embrace 116 renaissance 需等 1450 年后再执行。",
+                prepCmd: null,
                 region: "mena",
                 mainTag: "ITA",
                 era: "南欧 · 文艺复兴",
@@ -4315,6 +4461,11 @@
             },
             {
                 id: "rise_por",
+                startYear: "1444.11.11",
+                startWindow: "须早于 1462 年",
+                startStrict: true,
+                startTip: "推荐 1444.11.11 开局（必须早于 1462 年）：1462 年后佛得角（1096）已被殖民、1652 年后好望角（1177）已被殖民，colonize 指令会因省份非无主而失效。同时解锁探索+扩张双理念需行政 7 级（先补 tech 4）。",
+                prepCmd: {"cmd": "tech 4", "label": "先补 tech 4（开行政7级双槽）"},
                 region: "mena",
                 mainTag: "POR",
                 era: "伊比利亚 · 大航海",
@@ -4336,6 +4487,11 @@
             },
             {
                 id: "rise_per",
+                startYear: "1444.11.11",
+                startWindow: "1444选ARL / 1501+直玩PER",
+                startStrict: false,
+                startTip: "推荐 1444.11.11 选阿尔达比勒（ARL）开局（早于 1501 年，1501 年后萨法维已建波斯 PER 且 ARL 消失；若选 1501+ 剧本请切下方 PER 阶段并跳过前 2 步）。1444 立刻点宗教理念需先补 tech 2。",
+                prepCmd: {"cmd": "tech 2", "label": "先补 tech 2（开行政5级理念槽）"},
                 region: "mena",
                 mainTag: "PER",
                 selfTags: ["ARL", "QOM", "PER"],
@@ -4358,6 +4514,11 @@
             },
             {
                 id: "rise_mug",
+                startYear: "1444.11.11",
+                startWindow: "必选 1447 年前",
+                startStrict: true,
+                startTip: "必须选 1444.11.11 开局（严格早于 1447 年）：1447 年沙哈鲁去世后帖木儿宗室迅速分裂且 1507 年灭亡，收编 TRS/AFG/KHO/FRS 指令会直接失效。1444 立刻解锁行政理念需先补 tech 2。",
+                prepCmd: {"cmd": "tech 2", "label": "先补 tech 2（开行政5级理念槽）"},
                 region: "mena",
                 mainTag: "MUG",
                 era: "印度 · 莫卧儿霸主",
@@ -4380,6 +4541,11 @@
             },
             {
                 id: "rise_qng",
+                startYear: "1444.11.11",
+                startWindow: "须早于 1616 年",
+                startStrict: true,
+                startTip: "推荐 1444.11.11 选建州女真（MJZ）开局（必须早于 1616 年）：1616 年后建州已合并女真各部建满洲（MCH），1644 年后大明（MNG）灭亡，整合女真与炸明事件均会失效。本路线 1444 当天即可全套生效。",
+                prepCmd: null,
                 region: "asia",
                 mainTag: "QNG",
                 era: "东亚 · 满清入关",
@@ -4401,6 +4567,11 @@
             },
             {
                 id: "rise_jap",
+                startYear: "1444.11.11",
+                startWindow: "须早于 1573 年",
+                startStrict: true,
+                startTip: "推荐 1444.11.11 选织田（ODA）或足利（ASK）开局（必须早于 1573 年）：1573 年室町幕府灭亡后 ASK 不再存在，1603 年后已进入德川时期。1444 立刻解锁进攻理念需先补 tech 2。",
+                prepCmd: {"cmd": "tech 2", "label": "先补 tech 2（开行政5级理念槽）"},
                 region: "asia",
                 mainTag: "JAP",
                 era: "东亚 · 战国统一",
@@ -4422,6 +4593,11 @@
             },
             {
                 id: "rise_kor",
+                startYear: "1444.11.11",
+                startWindow: "全剧本可用（思潮 1450+）",
+                startStrict: false,
+                startTip: "推荐 1444.11.11 开局（任务树与世宗大王开局最完整）：1444 行政 3 级，立刻解锁创新+经济双理念需先补 tech 4 升至行政 7 级；最后一步文艺复兴须等 1450 年诞生后再执行。",
+                prepCmd: {"cmd": "tech 4", "label": "先补 tech 4（开行政7级双槽）"},
                 region: "asia",
                 mainTag: "KOR",
                 era: "东亚 · 科技种地",
@@ -4442,6 +4618,11 @@
             },
             {
                 id: "rise_yua",
+                startYear: "1444.11.11",
+                startWindow: "须早于 1462 年",
+                startStrict: true,
+                startTip: "推荐 1444.11.11 选瓦剌（OIR）开局（必须早于 1462 年）：1462 年后察合台（CHG）分裂、1644 年后大明（MNG）灭亡，整合与炸明指令会失效。1444 立刻解锁游牧理念需先补 tech 2（需 1.31+）。",
+                prepCmd: {"cmd": "tech 2", "label": "先补 tech 2（开行政5级理念槽）"},
                 region: "asia",
                 mainTag: "YUA",
                 era: "东亚 · 黄金家族",
@@ -4462,6 +4643,11 @@
             },
             {
                 id: "rise_azt",
+                startYear: "1444.11.11",
+                startWindow: "须早于 1521 年",
+                startStrict: true,
+                startTip: "推荐 1444.11.11 选阿兹特克（AZT）或库斯科（CSU）开局（必须早于 1521 年，1521 年阿兹特克灭亡、1533 年印加灭亡）。路线已内置 tech 5 开理念槽，1444 当天可接封建制；文艺复兴须等 1450 年后勾选。",
+                prepCmd: null,
                 region: "asia",
                 mainTag: "AZT",
                 era: "美洲 · 日落入侵",
@@ -8700,7 +8886,9 @@
             const riseDetailTag = document.getElementById('riseDetailTag');
             const riseDetailName = document.getElementById('riseDetailName');
             const riseDetailEra = document.getElementById('riseDetailEra');
+            const riseDetailYear = document.getElementById('riseDetailYear');
             const riseDetailDesc = document.getElementById('riseDetailDesc');
+            const riseStartBanner = document.getElementById('riseStartBanner');
             const riseSelfBar = document.getElementById('riseSelfBar');
 
             function getRiseSelfTag(preset) {
@@ -8927,7 +9115,7 @@
                 const filtered = NATION_RISE_PRESETS.filter((r) => {
                     if (activeRiseRegion !== 'all' && r.region !== activeRiseRegion) return false;
                     if (q) {
-                        const hay = `${r.name} ${r.mainTag} ${r.era} ${r.slang || ''} ${r.desc}`.toLowerCase();
+                        const hay = `${r.name} ${r.mainTag} ${r.era} ${r.startYear || ''} ${r.startWindow || ''} ${r.startTip || ''} ${r.slang || ''} ${r.desc}`.toLowerCase();
                         if (!hay.includes(q) && !isSubsequence(q, hay)) return false;
                     }
                     return true;
@@ -8967,7 +9155,10 @@
                         nameEl.textContent = r.name;
                         const subEl = document.createElement('div');
                         subEl.className = 'rise-nation-sub';
-                        subEl.textContent = r.era;
+                        const yrSpan = document.createElement('span');
+                        yrSpan.className = 'rise-nation-year-tag' + (r.startStrict ? ' is-strict' : '');
+                        yrSpan.textContent = r.startWindow ? `${r.startYear} · ${r.startWindow}` : (r.startYear || r.era);
+                        subEl.appendChild(yrSpan);
                         meta.append(nameEl, subEl);
 
                         const prog = document.createElement('span');
@@ -8988,7 +9179,35 @@
                 riseDetailTag.appendChild(document.createTextNode(preset.mainTag));
                 riseDetailName.textContent = preset.name;
                 riseDetailEra.textContent = preset.era;
+                if (riseDetailYear) {
+                    const yPrefix = preset.startStrict ? '必选/限期 ' : '推荐 ';
+                    riseDetailYear.textContent = `${yPrefix}${preset.startYear || '1444.11.11'}${preset.startWindow ? `（${preset.startWindow}）` : ''}`;
+                    riseDetailYear.classList.toggle('is-strict', Boolean(preset.startStrict));
+                }
                 riseDetailDesc.textContent = preset.desc;
+                if (riseStartBanner) {
+                    riseStartBanner.classList.toggle('is-strict', Boolean(preset.startStrict));
+                    riseStartBanner.replaceChildren();
+                    const textWrap = document.createElement('span');
+                    textWrap.className = 'rise-start-text';
+                    const lead = document.createElement('strong');
+                    lead.textContent = `开局建议（${preset.startYear || '1444.11.11'} · ${preset.startWindow || '标准开局'}）：`;
+                    textWrap.append(lead, document.createTextNode(preset.startTip || ''));
+                    riseStartBanner.appendChild(textWrap);
+                    if (preset.prepCmd && preset.prepCmd.cmd) {
+                        const pBtn = document.createElement('button');
+                        pBtn.type = 'button';
+                        pBtn.className = 'rise-prep-btn';
+                        pBtn.title = `1444 开局行政 3 级时先复制执行 ${preset.prepCmd.cmd}，再点理念指令`;
+                        pBtn.append(createIcon('#i-copy'));
+                        const pTxt = document.createElement('span');
+                        pTxt.className = 'btn-text';
+                        pTxt.textContent = preset.prepCmd.label;
+                        pBtn.appendChild(pTxt);
+                        pBtn.addEventListener('click', () => handleCopyButton(preset.prepCmd.cmd, pBtn, `${preset.name} · ${preset.prepCmd.label}`));
+                        riseStartBanner.appendChild(pBtn);
+                    }
+                }
 
                 if (Array.isArray(preset.selfTags) && preset.selfTags.length > 1) {
                     const curSelf = getRiseSelfTag(preset);
@@ -9193,7 +9412,7 @@
                 return NATION_RISE_PRESETS.filter((r) => {
                     if (activeRiseRegion !== 'all' && r.region !== activeRiseRegion) return false;
                     if (q) {
-                        const hay = `${r.name} ${r.mainTag} ${r.era} ${r.slang || ''} ${r.desc}`.toLowerCase();
+                        const hay = `${r.name} ${r.mainTag} ${r.era} ${r.startYear || ''} ${r.startWindow || ''} ${r.startTip || ''} ${r.slang || ''} ${r.desc}`.toLowerCase();
                         if (!hay.includes(q) && !isSubsequence(q, hay)) return false;
                     }
                     return true;
