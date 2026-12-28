@@ -2169,6 +2169,9 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             }, strict);
         }
 
+        function policyLimit(ids,category) {
+            return 3 + Number(category === 'dip' && ids.includes('court_ideas'));
+        }
         function plannerPrefs(raw, strict = false) {
             const p = readPrefs(raw, {
                 ideas: [
@@ -2189,7 +2192,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 dip: 0,
                 mil: 0
             };
-            const policies = [...new Set(p.policies.slice(0, POLICIES_DB.length))].filter(x => valid.has(x) && ++n[valid.get(x)] <= 3);
+            const policies = [...new Set(p.policies.slice(0, POLICIES_DB.length))].filter(x => valid.has(x) && ++n[valid.get(x)] <= policyLimit(ids,valid.get(x)));
             if (strict) need(p.policies.every(x => typeof x === 'string' && POLICIES_DB.some(row => row.id === x)));
             return {
                 ...p,
@@ -7995,6 +7998,21 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
         const CW_BY_TECH = MIL_TECH_SPEC.map((s) => s[0]);
         const SPIKE_TECH_SET = new Set([4, 6, 7, 8, 9, 12, 13, 15, 16, 20, 22, 25, 26, 30, 31, 32]);
 
+        // Split odd remainders across the two columns without creating troops.
+        function marchingPair(inf,cav,art) {
+            const a=[0,0,0], b=[0,0,0];
+            let side=0;
+            [inf,cav,art].forEach((v,k)=>{
+                a[k]=Math.floor(v/2)+(side===0?v%2:0);
+                b[k]=v-a[k];
+                side=(side+v)%2;
+            });
+            return a.join('/')+' + '+b.join('/');
+        }
+        function wavesText(count,waves,type) {
+            const low=Math.floor(count/waves), extra=count%waves;
+            return [[waves-extra,low],[extra,low+1]].filter(([n])=>n).map(([n,v])=>n+' 队 × '+v+type).join(' + ');
+        }
         function computeArmyFormula(tech, opts = {}) {
             const t = Math.max(1, Math.min(32, Math.round(Number(tech) || 16)));
             const [cw, tac, infF, infS, cavF, cavS, artF, artS, flank] = MIL_TECH_SPEC[t];
@@ -8007,14 +8025,15 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             const budgetN = opts.troopBudget && Number(opts.troopBudget) >= 4 ? Math.min(500, Math.round(Number(opts.troopBudget))) : 0;
             const dInf = (infF + infS * flatBonus) * (1 + infCa);
             const dCav = (cavF + cavS * flatBonus) * (1 + cavCa);
-            const dArtBack = t >= 7 ? 0.5 * (artF + artS) * (1 + artCa) : 0;
+            const dArtBack = t >= 7 ? 0.5 * (artF + artS * flatBonus) * (1 + artCa) : 0;
             const eta = dInf > 0 ? dCav / dInf : 1;
             const safeRatio = ratioCap >= 1 ? 1.0 : Math.max(0, ratioCap - 0.10);
             const buffer = cw >= 30 ? 4 : 2;
             const fullFront = cw + buffer;
             const calcCavForFront = (frontSize) => {
                 if (frontSize <= 0) return 0;
-                const maxSafe = safeRatio >= 1 ? frontSize : Math.floor((frontSize * safeRatio) / 2) * 2;
+                const active = Math.min(cw,frontSize);
+                const maxSafe = safeRatio >= 1 ? frontSize : Math.floor(active * safeRatio + 1e-9);
                 if (mode === 'maxdps') {
                     if (dCav <= dInf) return 0;
                     return Math.min(frontSize, maxSafe);
@@ -8083,16 +8102,13 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             const dmgArt = activeArt * dArtBack;
             const totalDmg = dmgInf + dmgCav + dmgArt;
             const fireTotal = activeInf * infF * (1 + infCa) + activeCav * cavF * (1 + cavCa) + activeArt * 0.5 * artF * (1 + artCa);
-            const shockTotal = activeInf * infS * flatBonus * (1 + infCa) + activeCav * cavS * flatBonus * (1 + cavCa) + activeArt * 0.5 * artS * (1 + artCa);
+            const shockTotal = activeInf * infS * flatBonus * (1 + infCa) + activeCav * cavS * flatBonus * (1 + cavCa) + activeArt * 0.5 * artS * flatBonus * (1 + artCa);
             const totalK = inf + cav + art;
             const splitNeeded = totalK >= 32;
-            const hI = Math.ceil(inf / 2),
-                hC = Math.ceil(cav / 2),
-                hA = Math.ceil(art / 2);
-            const splitTxt = splitNeeded ? `2 队 × (${hI}/${hC}/${hA})` : `整队直推 (${totalK}k)`;
+            const splitTxt = splitNeeded ? marchingPair(inf,cav,art) : `整队推进 (${totalK}k)`;
             const reinfEach = Math.max(10, Math.round(cw / 2));
             const reinfWaves = extraReinf > 0 ? Math.max(1, Math.round(extraReinf / reinfEach)) : (t >= 26 ? 3 : (t >= 16 ? 2 : 1));
-            const reinfTxt = extraReinf > 0 ? `${reinfWaves} 队 × ${Math.round(extraReinf/reinfWaves)} 步（共 ${extraReinf}k）` : `${t>=16?(t>=26?'3队':'2~3队'):(t>=11?'2队':'1~2队')} × ${reinfEach}步`;
+            const reinfTxt = extraReinf > 0 ? wavesText(extraReinf,reinfWaves,'步') : `${t>=16?(t>=26?'3队':'2~3队'):(t>=11?'2队':'1~2队')} × ${reinfEach}步`;
             return {
                 t,
                 cw,
@@ -8127,7 +8143,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 shockTotal,
                 splitNeeded,
                 splitTxt,
-                splitHalfK: hI + hC + hA,
+                splitHalfK: Math.ceil(totalK/2),
                 reinfTxt,
                 extraReinf,
                 usedBudget,
@@ -8763,16 +8779,18 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             const [cw, tac, infF, infS, cavF, cavS, artF, artS, flank] = MIL_TECH_SPEC[t];
             const rc = Math.max(0.5, Math.min(1.0, (Number(opts.ratioPct) || 50) / 100));
             const safeRatio = rc >= 1.0 ? 1.0 : Math.max(0, rc - 0.10);
-            const fb = opts.flatTerrain ? 1.25 : 1.0;
+            const flatBonus = opts.flatTerrain ? 1.25 : 1.0;
+            
             const infCa = (Number(opts.infCa) || 0) / 100;
             const cavCa = (Number(opts.cavCa) || 0) / 100;
             const artCa = (Number(opts.artCa) || 0) / 100;
-            const dInf = (infF + infS * fb) * (1 + infCa);
-            const dCav = (cavF + cavS * fb) * (1 + cavCa);
-            const dArtBack = t >= 7 ? 0.5 * (artF + artS) * (1 + artCa) : 0;
+            const dInf = (infF + infS * flatBonus) * (1 + infCa);
+            const dCav = (cavF + cavS * flatBonus) * (1 + cavCa);
+            const dArtBack = t >= 7 ? 0.5 * (artF + artS * flatBonus) * (1 + artCa) : 0;
             const buf = cw >= 30 ? 4 : 2;
             const isPureHorde = rc >= 1.0;
-            const buildStack = (aI, aC, aA) => {
+            const idealFormula = computeArmyFormula(t, opts);
+            const buildStack = (aI, aC, aA, reference=false) => {
                 if (aI === 0 && aC === 0) return {
                     inf: 0,
                     cav: 0,
@@ -8790,39 +8808,25 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     cavPenForced = true;
                 } else {
                     let bestScore = -1;
-                    const maxC = Math.min(aC, cw);
-                    for (let c = 0; c <= maxC; c++) {
-                        if (rc < 1.0 && c > 0) {
-                            const minI = Math.ceil((c * (1 - safeRatio)) / safeRatio - 1e-9);
-                            if (minI > aI) continue;
-                            const i = Math.min(aI, cw - c);
-                            if (i < minI) continue;
-                            const sc = i * dInf + c * dCav + (i + c) * 0.0001 - c * 0.00001;
-                            if (sc > bestScore) {
-                                bestScore = sc;
-                                actI = i;
-                                actC = c;
-                            }
-                        } else {
-                            const i = Math.min(aI, cw - c);
-                            const sc = i * dInf + c * dCav + (i + c) * 0.0001 - c * 0.00001;
-                            if (sc > bestScore) {
-                                bestScore = sc;
-                                actI = i;
-                                actC = c;
-                            }
-                        }
+                    const target = idealFormula.activeCav;
+                    for (let c=0;c<=Math.min(aC,cw);c++) {
+                        const i=Math.min(aI,cw-c);
+                        if (c > (i+c)*safeRatio+1e-9) continue;
+                        // Fill the line first. In standard/economy modes use the selected template for tie breaking.
+                        const score=(i+c)*10000 + (reference || opts.mode==='maxdps' ?
+                            i*dInf+c*dCav : -Math.abs(c-target));
+                        if (score>bestScore) {bestScore=score;actI=i;actC=c;}
                     }
                 }
                 const remI = aI - actI,
                     remC = aC - actC;
                 const wantBuf = actI + actC >= cw || aA > 0;
-                const bufI = wantBuf ? Math.min(remI, buf) : 0;
-                const bufC = (wantBuf && isPureHorde && aI === 0) ? Math.min(remC, buf) : 0;
+                const bufI = wantBuf && !(isPureHorde && actC===cw) ? Math.min(remI, buf) : 0;
+                const bufC = wantBuf && isPureHorde ? Math.min(remC,buf-bufI) : 0;
                 const mInf = actI + bufI,
                     mCav = actC + bufC,
                     front = mInf + mCav;
-                const mArt = t >= 7 ? Math.min(cw, aA, front) : 0;
+                const mArt = t >= 7 ? Math.min(cw, aA, actI+actC) : 0;
                 return {
                     inf: mInf,
                     cav: mCav,
@@ -8855,16 +8859,15 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 reinfCount = remCav;
                 excessCav = 0;
             }
-            const idealFormula = computeArmyFormula(t, opts);
-            const idealMax = buildStack(cw + buf, cw + buf, t >= 7 ? cw : 0);
+            const idealMax = buildStack(cw + buf, cw + buf, t >= 7 ? cw : 0,true);
             const dmgInf = main.actI * dInf,
                 dmgCav = main.actC * dCav,
                 dmgArt = main.actA * dArtBack;
             const myDmg = dmgInf + dmgCav + dmgArt;
             const idealDmg = idealMax.actI * dInf + idealMax.actC * dCav + idealMax.actA * dArtBack;
-            const pct = idealDmg > 0 ? Math.min(100, Math.round((myDmg / idealDmg) * 100)) : 0;
+            const pct = idealDmg > 0 && !main.cavPenForced ? Math.min(100, Math.round((myDmg / idealDmg) * 100)) : 0;
             const fireDmg = main.actI * infF * (1 + infCa) + main.actC * cavF * (1 + cavCa) + main.actA * 0.5 * artF * (1 + artCa);
-            const shockDmg = main.actI * infS * fb * (1 + infCa) + main.actC * cavS * fb * (1 + cavCa) + main.actA * 0.5 * artS * (1 + artCa);
+            const shockDmg = main.actI * infS * flatBonus * (1 + infCa) + main.actC * cavS * flatBonus * (1 + cavCa) + main.actA * 0.5 * artS * flatBonus * (1 + artCa);
             let excessCavReason = '';
             if (excessCav > 0) {
                 const mainFront = main.inf + main.cav;
@@ -8917,10 +8920,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
         function fmtSplitHalf(inf, cav, art) {
             const tot = inf + cav + art;
             if (tot < 32) return null;
-            const hI = Math.ceil(inf / 2),
-                hC = Math.ceil(cav / 2),
-                hA = Math.ceil(art / 2);
-            return `防损耗拆 2 队：各 ${hI}步/${hC}骑/${hA}炮（每队约 ${hI+hC+hA}k），走相邻省，接战前 1 天合兵`;
+            return '行军分队（步/骑/炮）'+marchingPair(inf,cav,art)+'。接战前合兵，并核对两省补给。';
         }
 
         function renderBattlefieldViz(a) {
@@ -9072,11 +9072,13 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             const siegeInfNeed = Math.max(safeSiegeTroops - maxArtNeed, armyFortLv >= 4 ? 4 : 2);
             const siegeCmd = `${siegeInfNeed} 步 / 0 骑 / ${maxArtNeed} 炮`;
             const sMsgs = [];
+            const siegePool=a.ownInf+a.ownCav+(a.t>=7?a.ownArt:0);
+            if (siegePool < minSiegeTroops) sMsgs.push(['is-danger',`满员合计 ${siegePool}k，距最低围城兵力还差 ${minSiegeTroops-siegePool}k。炮兵档位仅表示潜在加成。`]);
             if (a.t < 7) {
                 sMsgs.push(['is-tip', `🏰 攻打 ${armyFortLv} 级堡至少需 ${minSiegeTroops}k 兵（防月底损耗停进度请带 ${safeSiegeTroops}k 步兵）。当前军科 ${a.t} 级尚未解锁炮兵。`]);
             } else {
                 sMsgs.push([curBonus >= maxBonus ? 'is-ok' : 'is-tip', `🏰 目标 ${armyFortLv} 级堡：最低围城兵力 ${minSiegeTroops}k（安全带 ${safeSiegeTroops}k）；以 ${a.ownArt} 个满员炮兵团估算 +${curBonus} 围城骰点加成（上限 +${maxBonus} 需 ${maxArtNeed} 个满员炮兵团）。`]);
-                sMsgs.push(['', `🎯 满加成独立围城队推荐：${siegeCmd}（共 ${siegeInfNeed+maxArtNeed}k，请按实有人数核实 +${maxBonus} 炮击；旁边放主力防敌军解围）。`]);
+                sMsgs.push(['', `🎯 满加成独立围城队推荐：${siegeCmd}（共 ${siegeInfNeed+maxArtNeed}k，按存活人数核实 +${maxBonus} 围城骰点；旁边放主力防敌军解围）。`]);
             }
             armySiegeSummary.replaceChildren(...sMsgs.map(([c, t]) => el('div', {
                 cls: 'army-diag-item' + (c ? ` ${c}` : '')
@@ -9157,17 +9159,17 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 cls: 'army-kpi-sub'
             }, a.t >= 7 ? `后排50%输出 ${a.dArtBack.toFixed(2)}` : leadPhase)));
             armyMeterTitle.textContent = a.ownTotal === 0 ? '请在左侧输入你现有的步兵、骑兵、炮兵数量' : `手头共 ${a.ownTotal}k 兵（${a.ownInf}步/${a.ownCav}骑/${a.ownArt}炮）· 军科 ${a.t} 主力评分占参考编队的比例`;
-            armyMeterPct.textContent = `${a.pct}%`;
+            armyMeterPct.textContent = a.main.cavPenForced?'超限':`${a.pct}%`;
             armyMeterPct.className = 'army-meter-pct' + (a.pct < 60 ? ' is-low' : (a.pct < 85 ? ' is-mid' : ''));
             armyMeterFill.style.width = `${a.pct}%`;
             const totD = a.myDmg || 1;
             const pInf = a.myDmg > 0 ? Math.round((a.dmgInf / totD) * 100) : 0;
-            const pCav = a.myDmg > 0 ? Math.round((a.dmgCav / totD) * 100) : 0;
+            const pCav = a.myDmg > 0 ? Math.min(100-pInf,Math.round((a.dmgCav / totD) * 100)) : 0;
             const pArt = a.myDmg > 0 ? Math.max(0, 100 - pInf - pCav) : 0;
             armyBarInf.style.width = `${pInf}%`;
             armyBarCav.style.width = `${pCav}%`;
             armyBarArt.style.width = `${pArt}%`;
-            armyDmgLegend.replaceChildren(el('span', null, '伤害占比：'), el('span', null, '■ ', el('b', {
+            armyDmgLegend.replaceChildren(el('span', null, '模型权重占比：'), el('span', null, '■ ', el('b', {
                 css: 'color:#32D74B;'
             }, `步兵 ${pInf}%`)), el('span', null, '■ ', el('b', {
                 css: 'color:#FF9F0A;'
@@ -9177,7 +9179,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 css: 'margin-left:auto;color:#FFE08A;'
             }, leadPhase));
             renderBattlefieldViz(a);
-            const myEcon = calcArmyEcon(a.ownInf, a.ownCav, a.ownArt, a.t);
+            const myEcon = calcArmyEcon(a.ownInf, a.ownCav, a.t>=7?a.ownArt:0, a.t);
             const needInf = Math.max(0, a.ideal.inf - a.ownInf);
             const needCav = Math.max(0, a.ideal.cav - a.ownCav);
             const needArt = Math.max(0, a.ideal.art - a.ownArt);
@@ -9231,7 +9233,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 css: 'color:#8AE1FF;'
             }, `${idealEcon.maint.toFixed(1)} 金币/月`), el('span', {
                 cls: 'army-econ-sub'
-            }, gainIfFill > 0 ? `补齐后主力单轮伤害预计再涨 +${gainIfFill}%` : `总募兵 ${idealEcon.recruit} 金 · 行军 ${a.ideal.splitTxt}`)));
+            }, gainIfFill > 0 ? `目标模板的模型评分高出 +${gainIfFill}%` : `总募兵 ${idealEcon.recruit} 金 · 行军 ${a.ideal.splitTxt}`)));
             const squads = [];
             const copyParts = [];
             if (a.ownTotal === 0) {
@@ -9243,7 +9245,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     desc: '填完你游戏里现有的军队数，系统会自动帮你拆分成「多主力决战团 + 邻省添油队 + 独立攻城/避坑拆出队」，或者点左侧「填满编」看标准答案！'
                 });
             } else {
-                const allMains = [a.main, ...a.extraStacks];
+                const allMains = [a.main, ...a.extraStacks].filter(v=>v.inf+v.cav>0);
                 const sameKey = (s) => `${s.inf}/${s.cav}/${s.art}`;
                 const groupedMains = [];
                 allMains.forEach((st) => {
@@ -9270,7 +9272,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                         badge: badgeTxt,
                         total: gm.count > 1 ? `每队 ${sTot}k · 共 ${sTot*gm.count}k` : `共 ${sTot}k 人`,
                         comp: compTxt,
-                        desc: sFront === 0 ? '⚠️ 你现在 0 步 0 骑，千万别拿纯炮兵去接敌！炮兵没有前排保护会吃 200% 双倍伤亡直接蒸发。' : (gm.count > 1 ? `你的兵力足够同时运转 ${gm.count} 支完整主力！可多线开战，或大决战轮换接敌；每支前排 ${sFront} 团（骑占比 ${cavPct}%），后排 ${st.art} 炮齐射。` : `前排共 ${sFront} 团（战场宽度 ${a.cw} 格，骑占比 ${cavPct}%），后排 ${st.art} 炮安全齐射。开打第 1 天先用这队正面硬碰！`),
+                        desc: sFront === 0 ? '⚠️ 你现在 0 步 0 骑，千万别拿纯炮兵去接敌！炮兵没有前排保护会吃 200% 双倍伤亡直接蒸发。' : (gm.count > 1 ? `你的兵力足够同时运转 ${gm.count} 支完整主力！可多线开战，或大决战轮换接敌；每支步骑合计 ${sFront} 团（含替补）（骑占比 ${cavPct}%），后排 ${st.art} 炮齐射。` : `步骑共 ${sFront} 团，骑兵占 ${cavPct}%。首排部署 ${st.actI+st.actC}/${a.cw} 团，替补 ${sFront-st.actI-st.actC} 团，后排 ${st.art} 团炮兵。`),
                         split: mSplit || (sTot > 0 ? `人数适中（${sTot}k），可直接整队推进，避开山地和严冬即可。` : '')
                     });
                     copyParts.push(gm.count > 1 ? `主力×${gm.count}队(${st.inf}步/${st.cav}骑/${st.art}炮)` : `主力${gi+1}团 ${st.inf}步/${st.cav}骑/${st.art}炮`);
@@ -9278,8 +9280,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 if (a.reinfCount > 0) {
                     const waveTarget = Math.max(8, Math.round(a.cw / 2));
                     const waves = Math.max(1, Math.round(a.reinfCount / waveTarget));
-                    const perWave = Math.round(a.reinfCount / waves);
-                    const waveStr = waves === 1 ? `1 队 × ${a.reinfCount} ${a.reinfUnit}` : `${waves} 队 × 约 ${perWave} ${a.reinfUnit}（共 ${a.reinfCount} 团）`;
+                    const waveStr = wavesText(a.reinfCount,waves,a.reinfUnit);
                     squads.push({
                         cls: 'is-reinf',
                         badge: '第 2 梯队 · 邻省添油预备队',
@@ -9295,19 +9296,19 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     squads.push({
                         cls: preTech7 || noFront ? 'is-warn' : 'is-siege',
                         badge: preTech7 ? '尚未解锁炮兵' : (noFront ? '⚠️ 严禁上场 · 炮兵过多' : '独立围城拆堡炮队'),
-                        total: `多出 ${a.excessArt} 门炮`,
+                        total: `剩余 ${a.excessArt} 个炮兵团`,
                         comp: `${a.excessArt} 炮（留在主力外）`,
                         desc: preTech7 ? `军科 7 级才会解锁炮兵！当前军科 ${a.t} 级还造不了炮，可以把炮兵数量调回 0。` : (noFront ? `你的前排只有 ${a.main.inf+a.main.cav} 团，最多只能保护 ${a.main.art} 门炮！多出的 ${a.excessArt} 门炮如果进场会被强行拉到前排吃 200% 双倍伤亡，务必先补步兵！` : `战场后排最多只站得下 ${a.cw} 门炮，多出的 ${a.excessArt} 门放主力里不会开火！拆出去配少量步兵专门去拆敌方城堡（详见「选兵 & 拆堡炮表」）。`)
                     });
-                    copyParts.push(`剩余${a.excessArt}炮(拆出/围城)`);
+                    copyParts.push(`剩余${a.excessArt}炮(${preTech7?"未解锁，不计入编队":"单独留置"})`);
                 }
                 if (a.excessCav > 0) {
-                    const isRatio = a.excessCavReason === 'ratio';
+                    const isRatio = a.excessCavReason === 'ratio' && a.ownCav > (a.ownInf+a.ownCav)*a.safeRatio+1e-9;
                     const isInfBetter = a.excessCavReason === 'inf_stronger';
-                    const needInfForAllCav = isRatio ? Math.max(0, Math.ceil((a.ownCav * (1 - a.safeRatio)) / a.safeRatio) - a.ownInf) : 0;
+                    const needInfForAllCav = isRatio ? Math.max(0, Math.ceil((a.ownCav * (1 - a.safeRatio)) / a.safeRatio - 1e-9) - a.ownInf) : 0;
                     squads.push({
                         cls: isRatio ? 'is-warn' : 'is-siege',
-                        badge: isRatio ? '⚠️ 已自动剔除 · 骑兵超标' : (isInfBetter ? '多余骑兵（建议踩地/解散）' : '后方机动踩地骑兵'),
+                        badge: isRatio ? '⚠️ 骑兵超过预留安全线' : (isInfBetter ? '多余骑兵（建议踩地/解散）' : '后方机动踩地骑兵'),
                         total: `拆出 ${a.excessCav} 骑`,
                         comp: `${a.excessCav} 骑（别混进主力）`,
                         desc: isRatio ? `如果把这 ${a.excessCav} 骑塞进主力，步骑比会超安全线，打完第一天步兵一掉血可能使骑兵因超过比例上限而受到战术惩罚！想全上阵需再补至少 ${needInfForAllCav} 团步兵，或直接解散换步兵。` : (isInfBetter ? `军科 ${a.t} 级在当前国家加成下，步兵的估算评分 (${a.dInf.toFixed(2)}) 已超过骑兵 (${a.dCav.toFixed(2)})！把这 ${a.excessCav} 骑拿去后方快速踩无堡地块，或解散省金币。` : `主力前排已经填满 ${a.cw} 格，多出的 ${a.excessCav} 骑可单独拆出去绕后快速地毯式占领敌方无堡省份！`)
@@ -9337,19 +9338,19 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     diags.push(['is-danger', '🚨 严重警告：你现在只有骑兵没有步兵！若骑兵比例上限低于 100%，超出部分会导致骑兵战术下降。']);
                 } else if (mFront < a.cw) {
                     const lackF = a.cw - mFront;
-                    diags.push(['is-danger', `📌 优先补兵：你的前排还没填满 ${a.cw} 格战场宽度（还差 ${lackF} 团步兵）！优先把步兵补到至少 ${a.cw+a.buf} 团，伤害和抗线能力提升最大。`]);
+                    diags.push(['is-danger', `📌 优先补兵：你的前排还没填满 ${a.cw} 格战场宽度（还差 ${lackF} 团步兵）！步骑合计以 ${a.cw+a.buf} 团为参考，含 ${a.buf} 团替补。`]);
                 } else if (a.main.art > 0 && mFront < a.cw + a.buf) {
                     diags.push(['is-tip', `🛡️ 保炮提醒：你的前排刚好 ${mFront} 团，缺少替补缓冲！建议再补 ${a.cw+a.buf-mFront} 团步兵，防止前排一掉血让后排炮兵顶上前排白死。`]);
                 }
                 if (a.t >= 13 && a.main.art < a.cw && mFront >= a.cw) {
                     const lackA = a.cw - a.main.art;
                     const gainPct = a.myDmg > 0 ? Math.round(((lackA * a.dArtBack) / a.myDmg) * 100) : 0;
-                    diags.push(['is-tip', `💥 最划算提伤：当前军科 ${a.t} 级炮兵伤害很猛！后排还空着 ${lackA} 个炮位，补满到 ${a.cw} 门主力单轮伤害立刻再涨约 +${gainPct}%！`]);
+                    diags.push(['is-tip', `后排空 ${lackA} 格。补到 ${a.cw} 团炮兵，模型评分约增加 ${gainPct}%，另需考虑维护费。`]);
                 } else if (a.t >= 7 && a.t <= 12 && a.main.art === 0) {
                     diags.push(['is-tip', `🏰 拆堡建议：军科 ${a.t} 级已解锁炮兵，虽然打架伤害还低不需要满炮，但建议造 1~5 门炮专门加速拆敌方城堡。`]);
                 }
                 if (diags.length === 0) {
-                    diags.push(['is-ok', `✅ 兵力结构极佳！当前主力已打出军科 ${a.t} 级 ${a.pct}% 的理论极限伤害，接战前记得按 Shift+K 合并残血团！`]);
+                    diags.push(['is-ok', `主力评分为军科 ${a.t} 级参考值的 ${a.pct}%。接战前请检查兵团人数与士气。`]);
                 }
                 if (TECH_SPIKE_NOTES[a.t]) diags.push(['', TECH_SPIKE_NOTES[a.t]]);
             }
@@ -9409,7 +9410,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     armyNote: cs.note
                 }
             }, `${cs.cmd} `, el('span', null, cs.lbl))));
-            currentArmyPlanCopyText = `EU4 军科 ${a.t}（战宽 ${a.cw}·${modeLabel}）现有 ${a.ownInf}步/${a.ownCav}骑/${a.ownArt}炮 智能分配：${copyParts.join(' | ')}（发挥度 ${a.pct}%，满维护约 ${myEcon.maint.toFixed(1)} 金/月）`;
+            currentArmyPlanCopyText = `EU4 军科 ${a.t}（战宽 ${a.cw}·${modeLabel}）现有 ${a.ownInf}步/${a.ownCav}骑/${a.ownArt}炮 智能分配：${copyParts.join(' | ')}（${a.main.cavPenForced?"骑兵超限，暂不评分":"参考评分 "+a.pct+"%"}，满维护约 ${myEcon.maint.toFixed(1)} 金/月）`;
             armyPaneDirty.result = false;
             armyPaneDirty.units = true;
             armyPaneDirty.table = true;
@@ -10107,35 +10108,12 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             const p = calcShipPowers(t, sea, heavyCa, galleyCa, dur);
             let heavy = 0,
                 galley = 0;
-            if (sea === 'inland') {
-                if (mode === 'budget') {
-                    galley = w;
-                } else if (mode === 'maxdps') {
-                    if (p.hPerSlot >= p.gPerSlot * 0.95 && t >= 22) {
-                        heavy = Math.floor(w / 3);
-                        galley = w - heavy * 3;
-                    } else {
-                        heavy = Math.min(Math.floor(w / 6), Math.max(2, Math.floor(w / 9)));
-                        galley = w - heavy * 3;
-                    }
-                } else {
-                    if (p.gPerSlot >= p.hPerSlot) {
-                        heavy = t >= 19 ? Math.min(4, Math.floor(w / 9)) : 0;
-                        galley = w - heavy * 3;
-                    } else {
-                        heavy = Math.floor(w / 3);
-                        galley = w - heavy * 3;
-                    }
-                }
-            } else {
-                if (mode === 'budget' && t < 15 && p.gPerSlot >= p.hPerSlot * 0.72) {
-                    heavy = Math.max(3, Math.floor(w / 6));
-                    galley = w - heavy * 3;
-                } else {
-                    heavy = Math.floor(w / 3);
-                    galley = 0;
-                }
-            }
+            // Evaluate feasible full-width integer combinations. Galleys fill residual slots.
+            const maxH=Math.floor(w/3);
+            if(mode==='maxdps') heavy=p.hPerSlot>p.gPerSlot ? maxH : 0;
+            else if(mode==='budget') heavy=0;
+            else heavy=sea==='open' || p.hPerSlot>=p.gPerSlot ? maxH : 0;
+            galley=w-3*heavy;
             const usedW = heavy * 3 + galley;
             const totalPow = heavy * p.hPow + galley * p.gPow;
             const econ = calcNavyEcon(heavy, galley, 0, 0, t);
@@ -10163,10 +10141,11 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     bestH = 0,
                     bestG = 0;
                 const maxH = Math.min(avH, Math.floor(w / 3));
-                const heavyTieBias = navySea === 'inland' ? 1.02 : 1.12;
+                const targetH=ideal.heavy;
                 for (let h = 0; h <= maxH; h++) {
                     const g = Math.min(avG, w - h * 3);
-                    const sc = h * p.hPow * heavyTieBias + g * p.gPow + (h * 3 + g) * 0.001;
+                    const sc = navyMode==='maxdps' ? h*p.hPow+g*p.gPow :
+                        (h*3+g)*1000-Math.abs(h-targetH);
                     if (sc > bestScore) {
                         bestScore = sc;
                         bestH = h;
@@ -10194,11 +10173,9 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             const leftoverH = remH,
                 leftoverG = remG;
             const noCombatShips = (navyOwnHeavy === 0 && navyOwnGalley === 0);
-            const forcedLight = (noCombatShips && navyOwnLight > 0) ? Math.min(w, navyOwnLight) : 0;
-            const forcedTrans = (noCombatShips && forcedLight === 0 && navyOwnTrans > 0) ? Math.min(w, navyOwnTrans) : 0;
             const idealMaxH = Math.floor(w / 3);
             const theoryMaxPow = Math.max(idealMaxH * p.hPow + (w - idealMaxH * 3) * p.gPow, w * p.gPow, 1);
-            const myMainPow = noCombatShips ? (forcedLight * p.lPow * 0.45) : main.pow;
+            const myMainPow = main.pow;
             const pct = Math.min(100, Math.round((myMainPow / theoryMaxPow) * 100));
             const totalShips = navyOwnHeavy + navyOwnGalley + navyOwnLight + navyOwnTrans;
             const totalCannons = navyOwnHeavy * p.h[2] + navyOwnGalley * p.g[2] + navyOwnLight * p.l[2] + navyOwnTrans * p.tr[2];
@@ -10215,8 +10192,6 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 leftoverH,
                 leftoverG,
                 noCombatShips,
-                forcedLight,
-                forcedTrans,
                 myMainPow,
                 theoryMaxPow,
                 pct,
@@ -10232,18 +10207,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             if (!navyBfGrid) return;
             const w = n.w;
             const cells = [];
-            if (n.noCombatShips && (n.forcedLight > 0 || n.forcedTrans > 0)) {
-                const cnt = n.forcedLight || n.forcedTrans;
-                const lbl = n.forcedLight > 0 ? '轻' : '运';
-                for (let i = 0; i < cnt; i++) cells.push(el('div', {
-                    cls: 'navy-bf-cell is-warn',
-                    title: '⚠️ 脆皮非主力船被迫接战：极易被秒沉触发全队士气雪崩！'
-                }, lbl));
-                for (let i = cnt; i < w; i++) cells.push(el('div', {
-                    cls: 'navy-bf-cell is-empty',
-                    title: '空闲海战宽度'
-                }));
-            } else {
+            {
                 for (let i = 0; i < n.main.heavy; i++) {
                     const c = el('div', {
                         cls: 'navy-bf-cell is-heavy',
@@ -10269,7 +10233,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             navyBfGrid.replaceChildren(...cells);
             const seaName = navySea === 'inland' ? '内海（宽-20%）' : (navySea === 'coastal' ? '沿海（宽-20%）' : '远洋深海（100% 战宽）');
             navyBfTitle.textContent = `海战交战宽度实景图（有效战宽 ${w} 格 · ${seaName}）`;
-            const leftTxt = n.noCombatShips ? '🚨 致命警告：当前无重船/桨帆，严禁用轻船或运输船打决战！' : (n.main.usedW < w ? `主力占 ${n.main.usedW}/${w} 格（空 ${w-n.main.usedW} 格，可再补 ${Math.floor((w-n.main.usedW)/3)} 重或 ${w-n.main.usedW} 桨）` : `主力 ${n.main.usedW}/${w} 格满宽接战！${navyFlagship?' · 含旗舰光环':''}`);
+            const leftTxt = n.noCombatShips ? '🚨 致命警告：当前无重船或桨帆船。护贸与运输队不计入决战评分。' : (n.main.usedW < w ? `主力占 ${n.main.usedW}/${w} 格（空 ${w-n.main.usedW} 格，可再补 ${Math.floor((w-n.main.usedW)/3)} 重或 ${w-n.main.usedW} 桨）` : `主力 ${n.main.usedW}/${w} 格满宽接战！${navyFlagship?' · 含旗舰光环':''}`);
             const rightTxt = `基础 ${n.baseW} × 全局 ${(1 + navyWidthMod / 100).toFixed(2)} × 本地 ${(1 + navyAdmMan / 10 + n.coastPen).toFixed(2)}`;
             navyBfFoot.replaceChildren(el('span', {
                 css: n.noCombatShips ? 'color:#FF7B72;font-weight:700;' : ''
@@ -10329,7 +10293,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             const trips = navyOwnTrans > 0 ? Math.ceil(navyLandStack / navyOwnTrans) : 0;
             const msgs = [
                 [canFullBlk ? 'is-ok' : 'is-tip', `⚓ 同一海区基础封锁力 ${available} / ${needed}（重船 5、轻船 10、桨帆船 8、运输船 5）。单用轻船约需 ${lightNeedBlk} 艘，单用重船约需 ${heavyNeedBlk} 艘。${canFullBlk?'达到基础需求':'还差 '+(needed-available)+' 点'}。未计封锁效率、岸防和其他地方修正。`],
-                [transGap === 0 ? 'is-ok' : 'is-tip', transGap === 0 ? `🚢 跨海整团登陆达标！你现有 ${navyOwnTrans} 艘运输船，可一次性运载全部 ${navyLandStack}k 陆军主力直接抢滩，无需分批被敌军半渡而击。` : `🚢 一次性运载 ${navyLandStack}k 陆军主力还差 ${transGap} 艘运输船（当前 ${navyOwnTrans} 艘需分 ${trips||'∞'} 趟运送，跨海抢滩极易被敌军逐个击破；补齐仅需 ${transGap*12} 金 + ${transGap*tU.cur[4]} 水手）。`]
+                [transGap === 0 ? 'is-ok' : 'is-tip', transGap === 0 ? `🚢 跨海整团登陆达标！你现有 ${navyOwnTrans} 艘运输船，可一次性运载全部 ${navyLandStack}k 陆军主力直接抢滩，无需分批被敌军半渡而击。` : `🚢 一次性运载 ${navyLandStack}k 陆军主力还差 ${transGap} 艘运输船（${trips?"当前需分 "+trips+" 趟运送":"当前无运输船，无法运送"}，补齐仅需 ${transGap*12} 金 + ${transGap*tU.cur[4]} 水手）。`]
             ];
             navyOpsSummary.replaceChildren(...msgs.map(([c, txt]) => el('div', {
                 cls: 'army-diag-item' + (c ? ` ${c}` : '')
@@ -10339,7 +10303,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
         function renderNavyCompWorkbench(scrollActiveRow = false) {
             const n = allocateOwnedNavy();
             navyTech = n.t;
-            navyTechBadge.textContent = `外科技 ${n.t} · 宽${n.w}`;
+            navyTechBadge.textContent = `外交科技 ${n.t} · 宽${n.w}`;
             if (Number(navyTechSlider.value) !== n.t) navyTechSlider.value = String(n.t);
             navyTechDecBtn.disabled = n.t <= 3;
             navyTechIncBtn.disabled = n.t >= 32;
@@ -10374,7 +10338,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 cls: 'army-kpi-val is-cyan'
             }, `${n.w} 格 · 士气 ${n.morale.toFixed(1)}`), el('span', {
                 cls: 'army-kpi-sub'
-            }, `满宽=${Math.floor(n.w/3)}重 或 ${n.w}桨`)), el('div', {
+            }, `满宽 ${Math.floor(n.w/3)}重${n.w%3?" + "+n.w%3+"桨":""} 或 ${n.w}桨`)), el('div', {
                 cls: 'army-kpi-card'
             }, el('span', {
                 cls: 'army-kpi-lbl'
@@ -10405,21 +10369,17 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             navyMeterFill.style.width = `${n.pct}%`;
             const hD = n.noCombatShips ? 0 : n.main.heavy * n.p.hPow;
             const gD = n.noCombatShips ? 0 : n.main.galley * n.p.gPow;
-            const lD = n.noCombatShips ? (n.forcedLight * n.p.lPow * 0.45) : 0;
-            const sumD = (hD + gD + lD) || 1;
-            const pH = n.myMainPow > 0 ? Math.round((hD / sumD) * 100) : 0;
-            const pG = n.myMainPow > 0 ? Math.round((gD / sumD) * 100) : 0;
-            const pL = n.myMainPow > 0 ? Math.max(0, 100 - pH - pG) : 0;
+            const sumD=hD+gD;
+            const pH=sumD ? Math.round(hD*100/sumD) : 0;
+            const pG=sumD ? 100-pH : 0;
             navyBarHeavy.style.width = `${pH}%`;
             navyBarGalley.style.width = `${pG}%`;
-            navyBarLight.style.width = `${pL}%`;
-            navyDmgLegend.replaceChildren(el('span', null, '主力火力构成：'), el('span', null, '■ ', el('b', {
+            navyBarLight.style.width = '0%';
+            navyDmgLegend.replaceChildren(el('span', null, '决战评分构成：'), el('span', null, '■ ', el('b', {
                 css: 'color:#60A5FA;'
             }, `重型船 ${pH}%`)), el('span', null, '■ ', el('b', {
                 css: 'color:#FF9F0A;'
-            }, `桨帆船 ${pG}%`)), el('span', null, '■ ', el('b', {
-                css: 'color:#32D74B;'
-            }, `轻型船 ${pL}%`)), el('span', {
+            }, `桨帆船 ${pG}%`)), el('span', {
                 css: 'margin-left:auto;color:#9EE5FF;'
             }, winnerLbl));
             renderNavyBattlefieldViz(n);
@@ -10490,7 +10450,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                         badge: '⚠️ 严禁决战 · 缺少主力战舰',
                         total: `0 战舰`,
                         comp: '0 重 / 0 桨（切勿拿轻船/运输船接敌）',
-                        desc: `你当前没有重型船和桨帆船！在${navySea==='inland'?'内海':'远洋'}强行用轻船或运输船打海战会被瞬间击沉并引发全队士气崩盘，建议先造 ${n.ideal.heavy} 重 / ${n.ideal.galley} 桨！`
+                        desc: `你当前没有重型船和桨帆船！在${navySea==='inland'?'内海':navySea==='coastal'?'沿海':'远洋'}强行用轻船或运输船打海战会被瞬间击沉并引发全队士气崩盘，建议先造 ${n.ideal.heavy} 重 / ${n.ideal.galley} 桨！`
                     });
                     copyParts.push(`缺战舰(建议补${n.ideal.heavy}重/${n.ideal.galley}桨)`);
                 } else {
@@ -10499,7 +10459,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                         badge: '第 1 梯队 · 主力决战舰队（挂最高机动提督）',
                         total: `占 ${n.main.usedW}/${n.w} 宽`,
                         comp: `${n.main.heavy} 重型船 / ${n.main.galley} 桨帆船`,
-                        desc: `严格卡住有效交战宽度 ${n.w} 格，不含任何脆皮轻船或运输船！${navyFlagship?'建议把「决战重船旗舰」编入此队享全局士气与炮火光环。':''}开打后盯紧船体血条，一旦有船低于 50% 随时准备切替补队。`,
+                        desc: `严格卡住有效交战宽度 ${n.w} 格，不含任何脆皮轻船或运输船！${navyFlagship?'旗舰效果取决于所选改装，本估算未额外计入。':''}开打后盯紧船体血条，一旦有船低于 50% 随时准备切替补队。`,
                         split: n.main.heavy > 0 && n.main.galley > 0 ? '混合舰队提示：重船先吃伤、桨帆靠低成本狂倾火力，接战前确保全船 100% 耐久！' : ''
                     });
                     copyParts.push(`主力决战(${n.main.heavy}重/${n.main.galley}桨)`);
@@ -10507,25 +10467,25 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 if (n.reserveStacks.length > 0 || n.leftoverH > 0 || n.leftoverG > 0) {
                     const totResH = n.reserveStacks.reduce((s, x) => s + x.heavy, 0) + n.leftoverH;
                     const totResG = n.reserveStacks.reduce((s, x) => s + x.galley, 0) + n.leftoverG;
-                    const resCount = Math.max(1, n.reserveStacks.length);
+                    const resCount = n.reserveStacks.length + Number(totResH+totResG>0 && (n.leftoverH+n.leftoverG)>0);
                     squads.push({
                         cls: 'is-reinf',
                         badge: '第 2 梯队 · 邻海添油接力队',
                         total: `共 ${totResH+totResG} 艘战舰`,
-                        comp: resCount > 1 ? `${resCount} 支替补队（总计 ${totResH} 重 / ${totResG} 桨）` : `${totResH} 重 / ${totResG} 桨（停在相邻海格）`,
+                        comp: resCount > 1 ? `${n.reserveStacks.map(r=>r.heavy+"重/"+r.galley+"桨").join(" + ")}${n.leftoverH+n.leftoverG?"，另余 "+n.leftoverH+"重/"+n.leftoverG+"桨":""}` : `${totResH} 重 / ${totResG} 桨（停在相邻海格）`,
                         desc: '千万别把超出交战宽度的战舰第 1 天一起塞进海战！候补船每天白掉士气还吃沉船士气连锁惩罚。停在旁边海格，等主力掉血时立刻进场接替并把残血主力撤回港口修理！'
                     });
                     copyParts.push(`邻海替补(${totResH}重/${totResG}桨)`);
                 }
                 if (navyOwnLight > 0) {
                     const tradePwr = (navyOwnLight * n.p.l[5]).toFixed(1);
-                    const blkDev = Math.floor((navyOwnLight * n.p.l[2]) / 2);
+                    const blkDev = navyOwnLight * 10;
                     squads.push({
                         cls: 'is-siege',
                         badge: '第 3 梯队 · 护贸 / 私掠 / 封锁轻船队',
                         total: `${navyOwnLight} 艘轻船`,
                         comp: `${navyOwnLight} 轻型船（${tradePwr} 贸易力）`,
-                        desc: `和平期派去核心贸易节点保护贸易或私掠宿敌，开战前务必勾选「战争时避入港口」或仅在夺取制海权后分兵封锁沿海（最多可 100% 封锁约 ${blkDev} 发展度港口）。`
+                        desc: `和平期派去核心贸易节点保护贸易或私掠宿敌，开战前务必勾选「战争时避入港口」或仅在夺取制海权后分兵封锁沿海（未计修正时基础封锁力 ${blkDev}）。`
                     });
                     copyParts.push(`护贸封锁(${navyOwnLight}轻)`);
                 }
@@ -10559,10 +10519,10 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             const diags = [];
             if (n.totalShips > 0) {
                 if (n.noCombatShips) {
-                    diags.push(['is-danger', `🚨 致命缺口：你手头 0 艘主力战舰！在${navySea==='inland'?'内海':'远洋'}至少造 ${n.ideal.heavy} 重 / ${n.ideal.galley} 桨再出海决战，否则轻船和运输船会被瞬间团灭。`]);
+                    diags.push(['is-danger', `🚨 致命缺口：你手头 0 艘主力战舰！在${navySea==='inland'?'内海':navySea==='coastal'?'沿海':'远洋'}至少造 ${n.ideal.heavy} 重 / ${n.ideal.galley} 桨再出海决战，否则轻船和运输船会被瞬间团灭。`]);
                 } else if (n.main.usedW < n.w) {
                     const freeW = n.w - n.main.usedW;
-                    diags.push(['is-tip', `📌 战宽未填满：主力仅占 ${n.main.usedW}/${n.w} 格（还空 ${freeW} 格）！补足 ${gapParts.join(' ')||'战舰'} 可避免在海战中被敌方多船集火单点秒沉。`]);
+                    diags.push(['is-tip', `📌 战宽未填满：主力仅占 ${n.main.usedW}/${n.w} 格（还空 ${freeW} 格）！如只补空位，可增加 ${freeW} 艘桨帆船。模板缺口另按目标船型计算。`]);
                 }
                 if (navySea === 'inland' && navyOwnHeavy > 0 && navyOwnGalley === 0 && navyMode !== 'maxdps') {
                     diags.push(['is-tip', `💡 内海性价比提示：桨帆船在内海对非桨帆船伤害增加 100%，月维护不到重船的 1/10！前期经济紧张可大胆用桨帆海替代重船。`]);
@@ -10573,7 +10533,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     diags.push(['is-tip', `🧭 提督机动偏低（当前 ${navyAdmMan} 点）：每 1 点机动直接 +10% 己方交战宽度！刷个高机动提督（或用海军传统/舰队学说）比多造几艘船提升更大。`]);
                 }
                 if (diags.length === 0) {
-                    diags.push(['is-ok', `✅ 舰队结构极佳！主力已发挥外科技 ${n.t} 级 ${n.pct}% 的理论极限战力，开战前别忘确认全队已在港口完成「升级舰队」并满耐久！`]);
+                    diags.push(['is-ok', `舰队模型评分为外交科技 ${n.t} 级参考值的 ${n.pct}%，开战前别忘确认全队已在港口完成「升级舰队」并满耐久！`]);
                 }
                 if (NAVY_SPIKE_NOTES[n.t]) diags.push(['', NAVY_SPIKE_NOTES[n.t]]);
             }
@@ -10611,7 +10571,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             chipSpecs.push({
                 cmd: 'dip 999',
                 lbl: '补外点',
-                note: '补充外交点数抢升外科技解锁新船'
+                note: '补充外交点数抢升外交科技解锁新船'
             }, {
                 cmd: 'admiral 6 6 6 6',
                 lbl: '刷6666提督',
@@ -10634,7 +10594,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 }
             }, `${cs.cmd} `, el('span', null, cs.lbl))));
             const seaShort = navySea === 'inland' ? '内海' : (navySea === 'coastal' ? '沿海' : '远洋深海');
-            currentNavyPlanCopyText = `EU4 外科技 ${n.t}（${seaShort}·有效战宽 ${n.w}·机动${navyAdmMan}）现有 ${navyOwnHeavy}重/${navyOwnGalley}桨/${navyOwnLight}轻/${navyOwnTrans}运 智能分配：${copyParts.join(' | ')}（发挥度 ${n.pct}%，月维护约 ${myEcon.maint.toFixed(1)} 金）`;
+            currentNavyPlanCopyText = `EU4 外交科技 ${n.t}（${seaShort}·有效战宽 ${n.w}·机动${navyAdmMan}）现有 ${navyOwnHeavy}重/${navyOwnGalley}桨/${navyOwnLight}轻/${navyOwnTrans}运 智能分配：${copyParts.join(' | ')}（参考评分 ${n.pct}%，月维护约 ${myEcon.maint.toFixed(1)} 金）`;
             navyPaneDirty.result = false;
             navyPaneDirty.ships = true;
             navyPaneDirty.table = true;
@@ -10664,7 +10624,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     data: {
                         navyRowTech: String(lv)
                     }
-                }, el('td', null, `外科技 ${lv}`), el('td', {
+                }, el('td', null, `外交科技 ${lv}`), el('td', {
                     cls: 'army-col-mono'
                 }, `${idR.w} 格`), el('td', {
                     cls: 'army-col-mono army-col-reinf'
@@ -10731,7 +10691,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 const kbd = t => el('span', {
                     cls: 'combo-kbd'
                 }, t);
-                armyFooterHint.replaceChildren(isNavy ? '海战编队参考 · 费用未计超上限等修正 · 按 ' : '陆战编队参考 · 评分与实际伤害不同 · 按 ', kbd('←'), ' / ', kbd('→'), isNavy ? ' 微调外科技 · 快捷键 ' : ' 微调军科 · 快捷键 ', kbd('Alt+A'));
+                armyFooterHint.replaceChildren(isNavy ? '海战编队参考 · 费用未计超上限等修正 · 按 ' : '陆战编队参考 · 评分与实际伤害不同 · 按 ', kbd('←'), ' / ', kbd('→'), isNavy ? ' 微调外交科技 · 快捷键 ' : ' 微调军科 · 快捷键 ', kbd('Alt+A'));
             }
             if (armyFooterStatus) {
                 armyFooterStatus.textContent = isNavy ? '已自动记忆舰队、海域与提督配置' : '已自动记忆兵力、策略与科技组';
@@ -10845,11 +10805,9 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             const id = computeIdealNavy(navyTech, navySea, navyMode, navyAdmMan, navyWidthMod, navyHeavyCa, navyGalleyCa, navyDur);
             navyOwnHeavy = id.heavy;
             navyOwnGalley = id.galley;
-            if (navyOwnLight === 0) navyOwnLight = Math.min(40, Math.max(10, Math.round(id.w * 0.5)));
-            if (navyOwnTrans === 0) navyOwnTrans = Math.min(60, Math.max(16, navyLandStack));
             saveNavyPref();
             renderNavyCompWorkbench(false);
-            showToast(`已填入外科技 ${navyTech} 理想满编：${id.heavy}重 / ${id.galley}桨（另配护贸与运输）`);
+            showToast(`已填入外交科技 ${navyTech} 理想满编：${id.heavy}重 / ${id.galley}桨（保留原轻船与运输船）`);
         });
         on(navyClearOwnedBtn, 'click', () => {
             navyOwnHeavy = 0;
@@ -10945,11 +10903,12 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
         });
         on(navySyncLandStackBtn, 'click', () => {
             const la = allocateOwnedTroops(armyTech, armyOwnInf, armyOwnCav, armyOwnArt, getArmyFormulaOpts());
-            const stackSize = Math.max(1, (la.main.inf + la.main.cav + la.main.art) || (la.ideal.inf + la.ideal.cav + la.ideal.art));
+            const stackSize = la.main.inf + la.main.cav + la.main.art;
+            if (!stackSize) {showToast('当前没有可同步的陆军主力，请先配置步兵或骑兵',true);return;}
             navyLandStack = Math.min(300, stackSize);
             saveNavyPref();
             renderNavyCompWorkbench(false);
-            showToast(`已同步陆军主力规模：${navyLandStack}k 团（军科 ${la.t}）`);
+            showToast(`已同步陆军主力规模：${navyLandStack} 团（军科 ${la.t}）`);
         });
         on(navyCmdChips, 'click', (e) => {
             const chip = e.target.closest('[data-navy-cmd]');
@@ -11052,7 +11011,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 kind: 'action',
                 badge: '海军',
                 cls: 'is-wiki',
-                title: '打开智能配兵 · 海军配兵 (3~32外科技)',
+                title: '打开智能配兵 · 海军配兵 (3~32外交科技)',
                 sub: 'Alt+A · 有效海战宽度、重船/内海桨帆分配、护贸封锁与旗舰搭配',
                 run: () => openNavyCompModal(openArmyCompBtn)
             }, {
@@ -12518,7 +12477,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
         }, {
             "id": "vassal",
             "name": "附庸联统流",
-            "ideas": ["diplomatic_ideas", "influence_ideas", "administrative_ideas", "offensive_ideas", "religious_ideas", "quality_ideas", "court_ideas", "humanist_ideas"]
+            "ideas": ["diplomatic_ideas", "administrative_ideas", "influence_ideas", "offensive_ideas", "religious_ideas", "quality_ideas", "court_ideas", "humanist_ideas"]
         }, {
             "id": "horde",
             "name": "游牧烧地流",
@@ -12535,8 +12494,8 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             ['mp', '全国人力', '%', 1, ''],
             ['fl', '陆军上限', '%', 1, ''],
             ['ccr', '造核花费', '%', -1, 'is-purple'],
-            ['annex', '外交吞并', '%', -1, 'is-purple'],
-            ['pwsc', '省战争分数', '%', -1, 'is-purple'],
+            ['annex', '外交吞并花费', '%', -1, 'is-purple'],
+            ['pwsc', '省份战争分数花费', '%', -1, 'is-purple'],
             ['ae', 'AE 影响', '%', -1, 'is-purple'],
             ['devCost', '发展度花费', '%', -1, 'is-cyan'],
             ['goods', '商品产出', '%', 1, 'is-cyan'],
@@ -12544,10 +12503,62 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             ['dipRep', '外交声誉', '', 1, 'is-cyan'],
             ['impRel', '改善关系', '%', 1, ''],
             ['missStr', '传教力量', '%', 1, ''],
-            ['unrest', '全国叛乱', '', -1, ''],
-            ['techCost', '科技花费', '%', -1, ''],
-            ['advCost', '顾问花费', '%', -1, ''],
-            ['govCap', '行政容量', '%', 1, '']
+            ['unrest', '全国叛乱度', '', -1, ''],
+            ['techCost', '全类科技花费', '%', -1, ''],
+            ['advCost', '全类顾问花费', '%', -1, ''],
+            ['govCap', '行政容量', '%', 1, ''],
+            ["tax","国家税收修正","%",1,""],
+            ["prodEff","生产效率","%",1,""],
+            ["march","移动速度","%",1,""],
+            ["armyUp","陆军维护费修正","%",-1,""],
+            ["armCost","部队花费","%",-1,""],
+            ["recover","人力恢复速度","%",1,""],
+            ["fort","要塞防御","%",1,""],
+            ["attr","陆军损耗","%",-1,""],
+            ["leader","将领围城","",1,""],
+            ["siegeMax","最大围城炮兵等级","",1,""],
+            ["shockTaken","所受冲击伤害","%",-1,""],
+            ["fireTaken","所受火力伤害","%",-1,""],
+            ["morTaken","受到士气伤害","%",-1,""],
+            ["mercDisc","雇佣兵训练度","%",1,""],
+            ["mercMP","雇佣兵人力","%",1,""],
+            ["cavRatio","骑兵比例上限","%",1,""],
+            ["cavCost","骑兵花费","%",-1,""],
+            ["heavy","重型船只作战能力","%",1,""],
+            ["galley","桨帆船作战能力","%",1,""],
+            ["dur","船只耐久度","%",1,""],
+            ["navMor","海军士气","%",1,""],
+            ["width","全局海军接战宽度","%",1,""],
+            ["navLimit","海军上限","%",1,""],
+            ["sailors","国家水手修正","%",1,""],
+            ["blockade","封锁效率","%",1,""],
+            ["shipCost","船只花费","%",-1,""],
+            ["settle","全局移民增长","",1,""],
+            ["colonist","殖民者","",1,""],
+            ["range","殖民范围","%",1,""],
+            ["merchant","商人团","",1,""],
+            ["tradePow","全局贸易力量","%",1,""],
+            ["steer","贸易引导修正","%",1,""],
+            ["diplomat","外交官","",1,""],
+            ["relation","外交关系限额","",1,""],
+            ["liberty","属国独立倾向","%",-1,""],
+            ["trueMP","正统信仰省份人力","%",1,""],
+            ["religWar","对异教的战争分数","%",-1,""],
+            ["mission","传教士","",1,""],
+            ["unity","宗教统一","%",1,""],
+            ["culture","转变文化花费","%",-1,""],
+            ["years","分离主义年数","",-1,""],
+            ["build","建筑花费","%",-1,""],
+            ["stab","稳定度花费","%",-1,""],
+            ["idea","理念花费","%",-1,""],
+            ["admTech","行政科技花费","%",-1,""],
+            ["dipTech","外交科技花费","%",-1,""],
+            ["milTech","军事科技花费","%",-1,""],
+            ["admAdv","行政顾问花费","%",-1,""],
+            ["dipAdv","外交顾问花费","%",-1,""],
+            ["milAdv","军事顾问花费","%",-1,""],
+            ["reform","改革进度增长","%",1,""],
+            ["interest","年利息","",-1,""]
         ];
         const openIdeaPlannerBtn = $('openIdeaPlannerBtn'),
             ideaPlannerOverlay = $('ideaPlannerOverlay');
@@ -12602,7 +12613,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             if (!ideaRule50) return true;
             if (selectedIdeas.length === 0) return true;
             const sameCat = selectedIdeas.filter((id) => IDEA_GROUP_BY_ID[id] && IDEA_GROUP_BY_ID[id].cat === g.cat).length;
-            return (sameCat + 1) / (selectedIdeas.length + 1) <= 0.5001;
+            return 2 * sameCat <= selectedIdeas.length;
         }
 
         function autoSelectTopPolicies(silent = false) {
@@ -12614,7 +12625,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 mil: 0
             };
             unlocked.forEach((p) => {
-                if (cnt[p.cat] < 3) {
+                if (cnt[p.cat] < policyLimit(selectedIdeas,p.cat)) {
                     next.add(p.id);
                     cnt[p.cat]++;
                 }
@@ -12627,10 +12638,10 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
 
         function buildIdeaCommands() {
             const cmds = [];
-            if (!selectedIdeas.length) return cmds;
+            if (!selectedIdeas.length || (ideaUseGlobalTag && (!globalLinkEnabled || !globalTag))) return cmds;
             const needTech = IDEA_SLOT_TECHS[selectedIdeas.length - 1] || 5;
             const delta = Math.max(0, needTech - 3);
-            if (ideaWithTech && delta > 0) {
+            if (ideaWithTech && delta > 0 && !ideaUseGlobalTag) {
                 cmds.push({
                     cmd: `tech ${delta}`,
                     note: `假定当前行政科技为 3，三项科技各加 ${delta} 级。命令只作用于当前操控国。`
@@ -12650,9 +12661,12 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
         function renderIdeaPlanner() {
             if (!ideaSlotsGrid) return;
             const unlocked = getUnlockedPolicies();
-            const unlockedIds = new Set(unlocked.map((p) => p.id));
-            for (const pid of Array.from(enabledPolicies)) {
-                if (!unlockedIds.has(pid)) enabledPolicies.delete(pid);
+            
+            const policyCats = new Map(unlocked.map(p => [p.id,p.cat]));
+            const used = {adm:0,dip:0,mil:0};
+            for (const id of enabledPolicies) {
+                const cat = policyCats.get(id);
+                if (!cat || ++used[cat] > policyLimit(selectedIdeas,cat)) enabledPolicies.delete(id);
             }
             ideaSlotCount.textContent = String(selectedIdeas.length);
             ideaPresetBar.replaceChildren(...IDEA_PRESETS_DB.map((pre) => el('button', {
@@ -12756,7 +12770,9 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     addMods(p.mods);
                 }
             });
-            ideaPolBudget.textContent = `政策槽：行 ${polCnt.adm}/3 · 外 ${polCnt.dip}/3 · 军 ${polCnt.mil}/3`;
+            const freeSlots = selectedIdeas.includes('innovativeness_ideas') ? 2 : 1;
+            const monthly = ['adm','dip','mil'].map(cat=>Math.max(0,polCnt[cat]-freeSlots));
+            ideaPolBudget.textContent = `政策槽 行 ${polCnt.adm}/3 · 外 ${polCnt.dip}/${policyLimit(selectedIdeas,'dip')} · 军 ${polCnt.mil}/3 ｜ 每类免费 ${freeSlots} ｜ 月耗（行/外/军）${monthly.join('/')}`;
             ideaPolCount.textContent = `${unlocked.length} 可用 / ${enabledPolicies.size} 已启`;
             const activeStats = IDEA_STAT_META.filter(([k]) => totals[k] && Math.abs(totals[k]) > 0.001);
             if (!activeStats.length) {
@@ -12766,7 +12782,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             } else {
                 ideaStatsGrid.replaceChildren(...activeStats.map(([k, lbl, unit, goodDir, valCls]) => {
                     const raw = totals[k];
-                    const fmt = (raw > 0 ? '+' : '') + (Number.isInteger(raw) ? String(raw) : raw.toFixed(1)) + unit;
+                    const fmt = (raw > 0 ? '+' : '') + (Number.isInteger(raw) ? String(raw) : Number(raw.toFixed(4)).toString()) + unit;
                     const isHighlight = (goodDir > 0 && raw >= 15) || (goodDir < 0 && raw <= -15) || (k === 'disc' && raw >= 10);
                     return el('div', {
                         cls: 'idea-stat-card' + (isHighlight ? ' is-hi' : '')
@@ -12798,8 +12814,8 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                             click: () => {
                                 if (isOn) enabledPolicies.delete(p.id);
                                 else {
-                                    if (polCnt[p.cat] >= 3) {
-                                        showToast(`${catName[p.cat]}政策槽常规上限为 3 个（已满）`, true);
+                                    if (polCnt[p.cat] >= policyLimit(selectedIdeas,p.cat)) {
+                                        showToast(`${catName[p.cat]}政策槽已满（上限 ${policyLimit(selectedIdeas,p.cat)}）`, true);
                                         return;
                                     }
                                     enabledPolicies.add(p.id);
@@ -12822,10 +12838,26 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 }));
             }
             const cmds = buildIdeaCommands();
+            ideaWithTechChk.disabled = ideaUseGlobalTag;
+            ideaWithTechChk.checked = ideaWithTech && !ideaUseGlobalTag;
             ideaCmdPreview.textContent = cmds.length ? cmds.map((c) => c.cmd).join('\n') : '# 请在左侧勾选理念组以生成 add_idea_group 控制台指令';
             if (selectedIdeas.length > 0) {
                 const reqAdm = IDEA_SLOT_TECHS[selectedIdeas.length - 1];
-                ideaTechHint.textContent = `已选 ${selectedIdeas.length} 组 · 需行政科技 ${reqAdm} 级开满（1444 开局需补 tech ${Math.max(0,reqAdm-3)}）`;
+                const counts = {adm:0,dip:0,mil:0};
+                const bad = selectedIdeas.findIndex((id,index)=>{
+                    const cat=IDEA_GROUP_BY_ID[id].cat;
+                    const invalid=counts[cat]*2>index;
+                    counts[cat]++;
+                    return invalid;
+                });
+                const special = selectedIdeas.filter(id=>['aristocracy_ideas','plutocracy_ideas','theocracy_gov_ideas','indigenous_ideas','horde_gov_ideas'].includes(id));
+                const notes = [`已选 ${selectedIdeas.length} 组 · 需行政科技 ${reqAdm} 级`];
+                if (ideaRule50 && bad>=0) notes.push(`第 ${bad+1} 槽违反 50% 规则，请调整顺序`);
+                if(special.length>1) notes.push('多组选项受政体限制，可能需要中途更换改革');
+                if(selectedIdeas.includes('indigenous_ideas') && selectedIdeas.some(id=>id==='naval_ideas'||id==='maritime_ideas')) notes.push('原住民政体不能直接选海军或海运理念');
+                if(ideaUseGlobalTag) notes.push(cmds.length?'指定国家时不生成仅影响当前国的 tech 指令':'请先开启全局联动并设置国家代码');
+                ideaTechHint.textContent = notes.join(' · ');
+                if(!cmds.length) ideaCmdPreview.textContent='# 等待有效的全局国家代码';
             } else {
                 ideaTechHint.textContent = '行政 5 / 7 / 10 / 14 / 18 / 22 / 26 / 29 级依次解锁 8 槽';
             }
@@ -12860,7 +12892,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
         $('ideaCopyAllBtn').addEventListener('click', async () => {
             const cmds = buildIdeaCommands();
             if (!cmds.length) {
-                showToast('请先选择至少 1 个理念组', true);
+                showToast(selectedIdeas.length?'请先启用全局联动并设置国家代码':'请先选择至少 1 个理念组', true);
                 return;
             }
             try {
@@ -12873,7 +12905,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
         $('ideaSendQueueBtn').addEventListener('click', () => {
             const cmds = buildIdeaCommands();
             if (!cmds.length) {
-                showToast('请先选择至少 1 个理念组', true);
+                showToast(selectedIdeas.length?'请先启用全局联动并设置国家代码':'请先选择至少 1 个理念组', true);
                 return;
             }
             if (!acceptBatch(cmds.length)) return;
@@ -12892,7 +12924,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
         $('ideaSaveComboBtn').addEventListener('click', () => {
             const cmds = buildIdeaCommands();
             if (!cmds.length) {
-                showToast('请先选择至少 1 个理念组', true);
+                showToast(selectedIdeas.length?'请先启用全局联动并设置国家代码':'请先选择至少 1 个理念组', true);
                 return;
             }
             const seed = {
