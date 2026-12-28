@@ -39,3 +39,9 @@ input,textarea,select,button{touch-action:manipulation}
 .idea-pick-sub .val-num.is-pos{color:#5CEB7C}
 .idea-pick-sub .val-num.is-neg{color:#FF736B}
 .val-num .search-hl{padding:0 0.08em;border-radius:3px}
+
+/* Semantic effect colours also take priority over search marks and selected rows. */
+.val-num.is-pos,.val-num.is-pos .search-hl{color:#46F06B!important}
+.val-num.is-neg,.val-num.is-neg .search-hl{color:#FF6B63!important}
+.val-num .search-hl{background:transparent!important;text-decoration:underline;text-decoration-color:#ffd666;text-underline-offset:2px}
+.idea-stat-val.val-num{background:none;border:0;padding:0;margin:0}
