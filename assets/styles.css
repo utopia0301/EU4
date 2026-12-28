@@ -56,3 +56,11 @@ input,textarea,select,button{touch-action:manipulation}
 .ev-panel strong{color:#fff;font-size:13px}
 .ev-line{border-left:2px solid #87bdf84a;padding-left:7px;margin-top:4px;white-space:normal}
 .ev-line .val-num{padding:0;margin:0;background:transparent;border:none}
+
+.mon-card{min-width:0}
+.mon-card .mon-req{font-size:12.5px;line-height:1.58;color:#d7deea;background:#080e174d;padding:9px 11px;border-radius:10px;overflow-wrap:anywhere}
+.mon-req-title{display:block;font-size:12px;color:#91cafa;margin-bottom:4px}
+.mon-req.is-free .mon-req-title{color:#93e6b3}
+.mon-req .mon-base{color:#b8c4d4;font-size:12px}
+.mon-req .mon-choice{padding-inline-start:1em;text-indent:-1em;margin-top:4px}
+.mon-req .mon-rule{margin-top:5px;font-weight:600}
