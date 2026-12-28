@@ -2135,15 +2135,19 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 ownInf: [60, countValue],
                 ownCav: [4, countValue],
                 ownArt: [30, countValue],
-                ratioPct: [50, choice(50, 60, 75, 100)],
+                ratioPct: [50, within(50, 100)],
                 infCa: [0, ability],
                 cavCa: [0, ability],
                 artCa: [0, ability],
                 flatTerrain: [false, bool],
+                terrain: ['flat', choice('flat', 'rough', 'mountain')],
+                discipline: [100, within(80, 160, true)],
+                supplyLimit: [0, within(0, 120)],
                 tmode: ['key', tableValue],
                 techGroup: ['western', x => typeof x === 'string' && own(UNIT_TECH_GROUPS, x)],
-                fortLv: [2, choice(1, 2, 4, 6, 8)],
-                napoleon: [false, bool]
+                fortLv: [2, within(1, 9)],
+                napoleon: [false, bool],
+                siegePolicy: [false, bool]
             }, strict);
         }
 
@@ -7996,9 +8000,11 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
         const WIKI_GUIDES = __D.WIKI_GUIDES;
         const MIL_TECH_SPEC = [[15,0.5,0.25,0.2,0.0,0.8,0.0,0.0,2],[15,0.5,0.35,0.3,0.0,0.8,0.0,0.0,2],[20,0.5,0.35,0.5,0.0,1.0,0.0,0.0,2],[20,0.5,0.35,0.5,0.0,1.0,0.0,0.0,2],[20,0.75,0.35,0.5,0.0,1.0,0.0,0.0,2],[22,0.75,0.35,0.65,0.0,1.2,0.0,0.0,2],[24,1.0,0.55,0.95,0.0,1.2,0.0,0.0,2],[24,1.25,0.55,0.95,0.0,1.2,1.0,0.05,2],[24,1.25,0.8,0.95,0.0,2.0,1.0,0.05,2],[25,1.5,0.8,0.95,0.0,2.0,1.0,0.05,2],[25,1.5,0.8,0.95,0.0,2.0,1.0,0.05,2],[27,1.5,0.8,1.15,0.5,2.0,1.0,0.05,2],[27,1.75,0.8,1.15,0.5,2.0,1.0,0.05,2],[27,1.75,0.8,1.15,0.5,2.0,1.4,0.15,2],[29,1.75,1.1,1.15,0.5,2.0,1.4,0.15,2],[29,2.0,1.1,1.15,0.5,2.0,1.4,0.15,2],[30,2.0,1.1,1.15,0.5,2.0,2.4,0.25,2],[30,2.0,1.1,1.15,0.5,3.0,2.4,0.25,2],[32,2.0,1.1,1.15,0.5,3.0,2.4,0.25,3],[32,2.25,1.1,1.15,0.5,3.0,2.4,0.25,3],[34,2.25,1.6,1.15,0.5,3.0,2.4,0.25,3],[34,2.5,1.6,1.65,0.5,3.0,2.4,0.25,3],[36,2.5,1.6,1.65,1.0,3.0,4.4,0.35,3],[36,2.75,1.6,1.65,1.0,4.0,4.4,0.35,4],[38,3.0,1.6,1.65,1.0,4.0,4.4,0.35,4],[38,3.0,1.6,1.65,1.0,4.0,6.4,0.45,4],[40,3.0,1.6,1.65,1.0,4.0,6.4,0.45,4],[40,3.0,2.1,1.65,1.0,4.0,6.4,0.45,4],[40,3.0,2.1,2.15,1.0,4.0,6.4,0.45,4],[40,3.0,2.1,2.15,1.0,4.0,6.4,0.45,4],[40,3.25,2.1,2.15,1.0,4.0,6.4,0.45,5],[40,3.25,3.1,2.15,1.0,5.0,6.4,0.45,5],[40,3.5,3.1,2.15,1.0,5.0,8.4,0.55,5]];
         const CW_BY_TECH = MIL_TECH_SPEC.map((s) => s[0]);
+        const MIL_TECH_MORALE = [2.0,2.0,2.0,2.5,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,5.0,5.0,5.0,5.0,6.0,6.0,6.0];
+        const MIL_TECH_TYPICAL_SUPPLY = [16,16,18,18,20,22,24,24,26,28,30,30,32,34,34,36,38,40,42,44,46,48,50,52,54,56,60,62,64,66,68,70,72];
         const SPIKE_TECH_SET = new Set([4, 6, 7, 8, 9, 12, 13, 15, 16, 20, 22, 25, 26, 30, 31, 32]);
 
-        // Split odd remainders across the two columns without creating troops.
+        // Split odd remainders across two columns without creating troops.
         function marchingPair(inf,cav,art) {
             const a=[0,0,0], b=[0,0,0];
             let side=0;
@@ -8009,6 +8015,63 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             });
             return a.join('/')+' + '+b.join('/');
         }
+        function splitBySupply(inf, cav, art, supplyLimit) {
+            const total = inf + cav + art;
+            const sup = Math.max(10, Math.round(Number(supplyLimit) || 36));
+            if (total <= 0) return { parts: 0, perMax: 0, text: '0k', shortText: '0k' };
+            if (total <= sup) {
+                return {
+                    parts: 1,
+                    perMax: total,
+                    text: `整队推进 (${total}k ≤ 补给 ${sup}k)`,
+                    shortText: `整队 (${total}k)`
+                };
+            }
+            const parts = Math.min(4, Math.max(2, Math.ceil(total / sup)));
+            const cols = Array.from({ length: parts }, () => [0, 0, 0]);
+            let offset = 0;
+            [inf, cav, art].forEach((cnt, idx) => {
+                const base = Math.floor(cnt / parts);
+                const rem = cnt % parts;
+                for (let p = 0; p < parts; p++) {
+                    cols[(p + offset) % parts][idx] = base + (p < rem ? 1 : 0);
+                }
+                offset = (offset + rem) % parts;
+            });
+            const perMax = Math.max(...cols.map((c) => c[0] + c[1] + c[2]));
+            const compact = cols.map((c) => c.join('/')).join(' + ');
+            return {
+                parts,
+                perMax,
+                text: `拆 ${parts} 队（${compact}，单队 ≤${perMax}k / 补给 ${sup}k）`,
+                shortText: `${parts}队：${compact}`
+            };
+        }
+        function evaluateCavRatioHealth(inf, cav, ratioCap) {
+            const front = inf + cav;
+            if (front <= 0 || cav <= 0) {
+                return { startPct: 0, midPct: 0, status: 'ok', safeMaxCav: 0 };
+            }
+            const startRatio = cav / front;
+            // Mid-battle attrition check: center infantry typically absorbs heavier fire/shock losses (~30%) than flanking cavalry (~15%).
+            const midInf = inf * 0.70;
+            const midCav = cav * 0.85;
+            const midRatio = (midInf + midCav) > 0 ? midCav / (midInf + midCav) : 1;
+            let status = 'ok';
+            if (ratioCap < 1.0) {
+                if (startRatio > ratioCap + 1e-9) status = 'over_start';
+                else if (midRatio > ratioCap + 1e-9) status = 'risk_mid';
+            }
+            const safeMaxCav = ratioCap >= 1.0
+                ? front
+                : Math.floor((0.70 * ratioCap * inf) / (0.85 * (1 - ratioCap)) + 1e-9);
+            return {
+                startPct: Math.round(startRatio * 100),
+                midPct: Math.round(midRatio * 100),
+                status,
+                safeMaxCav
+            };
+        }
         function wavesText(count,waves,type) {
             const low=Math.floor(count/waves), extra=count%waves;
             return [[waves-extra,low],[extra,low+1]].filter(([n])=>n).map(([n,v])=>n+' 队 × '+v+type).join(' + ');
@@ -8016,37 +8079,53 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
         function computeArmyFormula(tech, opts = {}) {
             const t = Math.max(1, Math.min(32, Math.round(Number(tech) || 16)));
             const [cw, tac, infF, infS, cavF, cavS, artF, artS, flank] = MIL_TECH_SPEC[t];
-            const mode = opts.mode || 'maxdps';
+            const morale = MIL_TECH_MORALE[t] || 2.0;
+            const mode = opts.mode || 'standard';
             const ratioCap = Math.max(0.5, Math.min(1.0, (Number(opts.ratioPct) || 50) / 100));
             const infCa = Math.max(-0.5, Math.min(2.0, (Number(opts.infCa) || 0) / 100));
             const cavCa = Math.max(-0.5, Math.min(2.0, (Number(opts.cavCa) || 0) / 100));
             const artCa = Math.max(-0.5, Math.min(2.0, (Number(opts.artCa) || 0) / 100));
-            const flatBonus = opts.flatTerrain ? 1.25 : 1.0;
+            const discipline = Math.max(80, Math.min(160, Number(opts.discipline) || 100));
+            const discMult = discipline / 100;
+            const effTac = tac * discMult;
+            const isHorde = Boolean(opts.flatTerrain);
+            const terrain = opts.terrain === 'rough' || opts.terrain === 'mountain' ? opts.terrain : 'flat';
+            // EU4 Steppe Horde mechanic: +25% shock damage on flat terrain, -25% shock damage on non-flat terrain.
+            const shockTerrainMult = isHorde ? (terrain === 'flat' ? 1.25 : 0.75) : 1.0;
+            const customSup = Number(opts.supplyLimit) || 0;
+            const supplyLimit = customSup >= 10 ? Math.min(120, Math.round(customSup)) : MIL_TECH_TYPICAL_SUPPLY[t];
             const budgetN = opts.troopBudget && Number(opts.troopBudget) >= 4 ? Math.min(500, Math.round(Number(opts.troopBudget))) : 0;
-            const dInf = (infF + infS * flatBonus) * (1 + infCa);
-            const dCav = (cavF + cavS * flatBonus) * (1 + cavCa);
-            const dArtBack = t >= 7 ? 0.5 * (artF + artS * flatBonus) * (1 + artCa) : 0;
+
+            const infFireD = infF * (1 + infCa) * discMult;
+            const infShockD = infS * shockTerrainMult * (1 + infCa) * discMult;
+            const cavFireD = cavF * (1 + cavCa) * discMult;
+            const cavShockD = cavS * shockTerrainMult * (1 + cavCa) * discMult;
+            const artFireD = t >= 7 ? 0.5 * artF * (1 + artCa) * discMult : 0;
+            const artShockD = t >= 7 ? 0.5 * artS * shockTerrainMult * (1 + artCa) * discMult : 0;
+
+            const dInf = infFireD + infShockD;
+            const dCav = cavFireD + cavShockD;
+            const dArtBack = artFireD + artShockD;
             const eta = dInf > 0 ? dCav / dInf : 1;
-            const safeRatio = ratioCap >= 1 ? 1.0 : Math.max(0, ratioCap - 0.10);
+            const safeRatio = ratioCap >= 1.0 ? 1.0 : (0.70 * ratioCap) / (0.70 * ratioCap + 0.85 * (1 - ratioCap));
             const buffer = cw >= 30 ? 4 : 2;
             const fullFront = cw + buffer;
             const calcCavForFront = (frontSize) => {
                 if (frontSize <= 0) return 0;
-                const active = Math.min(cw,frontSize);
-                const maxSafe = safeRatio >= 1 ? frontSize : Math.floor(active * safeRatio + 1e-9);
+                const maxSafe = safeRatio >= 1.0 ? frontSize : Math.floor(frontSize * safeRatio + 1e-9);
                 if (mode === 'maxdps') {
                     if (dCav <= dInf) return 0;
                     return Math.min(frontSize, maxSafe);
                 }
                 if (mode === 'budget') {
-                    if (ratioCap >= 1 && dCav >= dInf) return frontSize;
+                    if (ratioCap >= 1.0 && dCav >= dInf) return frontSize;
                     return t <= 6 && dCav > dInf ? Math.min(2, maxSafe) : 0;
                 }
-                if (ratioCap >= 1 && dCav >= dInf) return frontSize;
+                if (ratioCap >= 1.0 && dCav >= dInf) return frontSize;
                 if (eta >= 1.35) return Math.min(frontSize, maxSafe);
                 if (eta <= 1.0) return 0;
                 if (t <= 12) return Math.min(flank * 2, maxSafe);
-                if (t <= 15) return Math.min(2, maxSafe);
+                if (t <= 15) return Math.min(4, maxSafe);
                 return eta >= 1.22 ? Math.min(flank * 2, maxSafe) : 0;
             };
             let fullArt = 0;
@@ -8054,7 +8133,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 if (mode === 'maxdps') fullArt = cw;
                 else if (mode === 'budget') fullArt = t <= 12 ? 1 : (t <= 15 ? Math.round(cw * 0.4) : Math.ceil(cw * 0.65));
                 else {
-                    if (t <= 8) fullArt = Math.min(5, cw);
+                    if (t <= 8) fullArt = Math.min(4, cw);
                     else if (t <= 12) fullArt = Math.min(10, cw);
                     else if (t <= 15) fullArt = Math.round(cw * 0.75);
                     else fullArt = cw;
@@ -8101,54 +8180,24 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             const dmgCav = activeCav * dCav;
             const dmgArt = activeArt * dArtBack;
             const totalDmg = dmgInf + dmgCav + dmgArt;
-            const fireTotal = activeInf * infF * (1 + infCa) + activeCav * cavF * (1 + cavCa) + activeArt * 0.5 * artF * (1 + artCa);
-            const shockTotal = activeInf * infS * flatBonus * (1 + infCa) + activeCav * cavS * flatBonus * (1 + cavCa) + activeArt * 0.5 * artS * flatBonus * (1 + artCa);
+            const fireTotal = activeInf * infFireD + activeCav * cavFireD + activeArt * artFireD;
+            const shockTotal = activeInf * infShockD + activeCav * cavShockD + activeArt * artShockD;
             const totalK = inf + cav + art;
-            const splitNeeded = totalK >= 32;
-            const splitTxt = splitNeeded ? marchingPair(inf,cav,art) : `整队推进 (${totalK}k)`;
+            const splitInfo = splitBySupply(inf, cav, art, supplyLimit);
+            const splitNeeded = splitInfo.parts > 1;
+            const splitTxt = splitInfo.shortText;
             const reinfEach = Math.max(10, Math.round(cw / 2));
             const reinfWaves = extraReinf > 0 ? Math.max(1, Math.round(extraReinf / reinfEach)) : (t >= 26 ? 3 : (t >= 16 ? 2 : 1));
             const reinfTxt = extraReinf > 0 ? wavesText(extraReinf,reinfWaves,'步') : `${t>=16?(t>=26?'3队':'2~3队'):(t>=11?'2队':'1~2队')} × ${reinfEach}步`;
             return {
-                t,
-                cw,
-                tac,
-                flank,
-                infF,
-                infS,
-                cavF,
-                cavS,
-                artF,
-                artS,
-                dInf,
-                dCav,
-                dArtBack,
-                eta,
-                ratioCap,
-                safeRatio,
-                buffer,
-                inf,
-                cav,
-                art,
-                totalK,
-                frontTotal: inf + cav,
-                activeInf,
-                activeCav,
-                activeArt,
-                dmgInf,
-                dmgCav,
-                dmgArt,
-                totalDmg,
-                fireTotal,
-                shockTotal,
-                splitNeeded,
-                splitTxt,
-                splitHalfK: Math.ceil(totalK/2),
-                reinfTxt,
-                extraReinf,
-                usedBudget,
-                budgetN,
-                fullTotal
+                t, cw, tac, effTac, morale, discipline, discMult, terrain, isHorde, shockTerrainMult, supplyLimit, flank,
+                infF, infS, cavF, cavS, artF, artS,
+                dInf, dCav, dArtBack, eta, ratioCap, safeRatio, buffer,
+                inf, cav, art, totalK, frontTotal: inf + cav,
+                activeInf, activeCav, activeArt,
+                dmgInf, dmgCav, dmgArt, totalDmg, fireTotal, shockTotal,
+                splitNeeded, splitInfo, splitTxt, splitHalfK: splitInfo.perMax,
+                reinfTxt, extraReinf, usedBudget, budgetN, fullTotal
             };
         }
         const TECH_SPIKE_NOTES = {"4":"军科 4 · 战宽 20，基础战术 0.75，步兵射击 0.35，炮兵射击 0.0。请另行核对可选兵种。","6":"军科 6 · 战宽 24，基础战术 1.0，步兵射击 0.55，炮兵射击 0.0。请另行核对可选兵种。","7":"军科 7 · 战宽 24，基础战术 1.25，步兵射击 0.55，炮兵射击 1.0。请另行核对可选兵种。","9":"军科 9 · 战宽 25，基础战术 1.5，步兵射击 0.8，炮兵射击 1.0。请另行核对可选兵种。","12":"军科 12 · 战宽 27，基础战术 1.75，步兵射击 0.8，炮兵射击 1.0。请另行核对可选兵种。","13":"军科 13 · 战宽 27，基础战术 1.75，步兵射击 0.8，炮兵射击 1.4。请另行核对可选兵种。","15":"军科 15 · 战宽 29，基础战术 2.0，步兵射击 1.1，炮兵射击 1.4。请另行核对可选兵种。","16":"军科 16 · 战宽 30，基础战术 2.0，步兵射击 1.1，炮兵射击 2.4。请另行核对可选兵种。","22":"军科 22 · 战宽 36，基础战术 2.5，步兵射击 1.6，炮兵射击 4.4。请另行核对可选兵种。","26":"军科 26 · 战宽 40，基础战术 3.0，步兵射击 1.6，炮兵射击 6.4。请另行核对可选兵种。"};
@@ -8528,7 +8577,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             }
         };
         const UNIT_TECH_GROUPS = __D.UNIT_TECH_GROUPS;
-        const ARTILLERY_UNITS = [[7,"早期榴弹炮 / 大型青铜臼炮","同级可选型号，按攻防点数及战斗任务选择。"],[10,"长管炮 / 攻城炮","同级可选型号，按攻防点数及战斗任务选择。"],[13,"大型铸铁加农炮 / 小型铸铁加农炮","同级可选型号，按攻防点数及战斗任务选择。"],[16,"前膛装填半加农炮 / 半长管炮","同级可选型号，按攻防点数及战斗任务选择。"],[18,"皮革炮 / 前膛装填加农炮","同级可选型号，按攻防点数及战斗任务选择。"],[20,"旋转加农炮 / 榴弹炮","同级可选型号，按攻防点数及战斗任务选择。"],[22,"库霍恩臼炮 / 骑炮兵","同级可选型号，按攻防点数及战斗任务选择。"],[25,"皇家臼炮 / 独角兽炮","同级可选型号，按攻防点数及战斗任务选择。"],[29,"快速火炮 / 炮兵集群","同级可选型号，按攻防点数及战斗任务选择。"]];
+        const ARTILLERY_UNITS = [[7,"大型青铜臼炮 / 早期榴弹炮","大青铜臼炮(火1/1·冲0/0·士1/0)多1火防；早期榴弹炮(火1/0·冲0/0·士1/1)多1士防。两型防点均 <2，前排传导均为 0/0/0，主要作围城拆堡。","0火 / 0冲 / 0士"],[10,"长管炮 / 攻城炮","攻城炮(火2/0·冲0/0·士1/1)偏火力；长管炮(火1/1·冲0/0·士2/1)偏士气攻。前排传导仍为 0/0/0。","0火 / 0冲 / 0士"],[13,"小型铸铁加农炮 / 大型铸铁加农炮","推荐小铸铁(火2/1·冲0/0·士2/2)：首次向前排传导 +1 士防！大铸铁(火2/1·冲1/0·士2/1)不传导士防。","小铸铁：+0火 / +0冲 / +1士"],[16,"密闭装填半加农炮 / 半长管炮","质变档！密闭半加农(火2/2·冲1/0·士2/2)向前排传导 +1 火防 & +1 士防，野战全面优于半长管(火2/1·冲1/1·士2/2)。","密闭半加农：+1火 / +0冲 / +1士"],[18,"皮革炮 / 前膛装填加农炮","两型传导相同(+1火/+1士)；皮革炮(火2/2·冲1/1·士3/2)偏士气输出，前膛加农(火2/2·冲1/1·士2/3)偏士气防守。","两型均：+1火 / +0冲 / +1士"],[20,"旋转加农炮 / 榴弹炮","两型传导相同(+1火/+1士)；旋转加农(火3/2·冲1/1·士3/3)士防更高更稳，榴弹炮(火3/2·冲2/1·士3/2)多1冲攻。","两型均：+1火 / +0冲 / +1士"],[22,"骑炮兵 / 库霍恩臼炮","两型传导相同(+1火/+1士)；骑炮兵(火3/3·冲1/1·士3/3)多1火防，库霍恩臼炮(火3/2·冲1/1·士4/3)士气打击极强。","两型均：+1火 / +0冲 / +1士"],[25,"独角兽炮 / 皇家臼炮","首选独角兽炮(火4/3·冲1/2·士4/4)：三防全传导(+1火/+1冲/+2士)！皇家臼炮(火4/3·冲2/1·士4/4)少了 +1 冲防传导。","独角兽炮：+1火 / +1冲 / +2士"],[29,"快速火炮 / 炮兵集群","终极档均传导 +2火/+1冲/+2士；快速火炮(火4/4·冲1/2·士5/4)士气爆发最高，炮兵集群(火4/4·冲2/2·士4/4)冲攻略高。","两型均：+2火 / +1冲 / +2士"]];
         const TAG_TO_TECH_GROUP = {
             "TUR": "anatolian",
             "RUM": "anatolian",
@@ -8620,6 +8669,10 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             armySamplePoolBar = $('armySamplePoolBar');
         const armyPresetBar = $('armyPresetBar'),
             armyRatioBar = $('armyRatioBar'),
+            armyRatioCustomInput = $('armyRatioCustomInput'),
+            armyDiscInput = $('armyDiscInput'),
+            armySupplyInput = $('armySupplyInput'),
+            armyTerrainBar = $('armyTerrainBar'),
             armyFlatTerrainChk = $('armyFlatTerrainChk');
         const armyInfCaInput = $('armyInfCaInput'),
             armyCavCaInput = $('armyCavCaInput'),
@@ -8650,6 +8703,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             armyUnitCards = $('armyUnitCards');
         const armyFortLevelBar = $('armyFortLevelBar'),
             armyNapoleonChk = $('armyNapoleonChk'),
+            armySiegePolicyChk = $('armySiegePolicyChk'),
             armySiegeSummary = $('armySiegeSummary'),
             armySiegeTiers = $('armySiegeTiers');
         const savedArmyPref = loadStorage(STORAGE_KEYS.armyCompPref, null) || {};
@@ -8664,10 +8718,14 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             cavCa: armyCavCa,
             artCa: armyArtCa,
             flatTerrain: armyFlatTerrain,
+            terrain: armyTerrain,
+            discipline: armyDiscipline,
+            supplyLimit: armySupplyLimit,
             tmode: armyTableMode,
             techGroup: armyTechGroup,
             fortLv: armyFortLv,
-            napoleon: armyNapoleon
+            napoleon: armyNapoleon,
+            siegePolicy: armySiegePolicy
         } = armyPrefs(savedArmyPref);
 
         function snapshotArmy() {
@@ -8682,10 +8740,14 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 cavCa: armyCavCa,
                 artCa: armyArtCa,
                 flatTerrain: armyFlatTerrain,
+                terrain: armyTerrain,
+                discipline: armyDiscipline,
+                supplyLimit: armySupplyLimit,
                 tmode: armyTableMode,
                 techGroup: armyTechGroup,
                 fortLv: armyFortLv,
-                napoleon: armyNapoleon
+                napoleon: armyNapoleon,
+                siegePolicy: armySiegePolicy
             };
         }
 
@@ -8703,10 +8765,14 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 cavCa: armyCavCa,
                 artCa: armyArtCa,
                 flatTerrain: armyFlatTerrain,
+                terrain: armyTerrain,
+                discipline: armyDiscipline,
+                supplyLimit: armySupplyLimit,
                 tmode: armyTableMode,
                 techGroup: armyTechGroup,
                 fortLv: armyFortLv,
-                napoleon: armyNapoleon
+                napoleon: armyNapoleon,
+                siegePolicy: armySiegePolicy
             } = p);
         }
         let currentArmyPlanCopyText = '';
@@ -8750,7 +8816,10 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 infCa: armyInfCa,
                 cavCa: armyCavCa,
                 artCa: armyArtCa,
-                flatTerrain: armyFlatTerrain
+                flatTerrain: armyFlatTerrain,
+                terrain: armyTerrain,
+                discipline: armyDiscipline,
+                supplyLimit: armySupplyLimit
             };
         }
 
@@ -8775,99 +8844,93 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
         }
 
         function allocateOwnedTroops(tech, ownInf, ownCav, ownArt, opts) {
-            const t = Math.max(1, Math.min(32, Math.round(Number(tech) || 16)));
-            const [cw, tac, infF, infS, cavF, cavS, artF, artS, flank] = MIL_TECH_SPEC[t];
-            const rc = Math.max(0.5, Math.min(1.0, (Number(opts.ratioPct) || 50) / 100));
-            const safeRatio = rc >= 1.0 ? 1.0 : Math.max(0, rc - 0.10);
-            const flatBonus = opts.flatTerrain ? 1.25 : 1.0;
-            
+            const idealFormula = computeArmyFormula(tech, opts);
+            const {
+                t, cw, tac, effTac, morale, discipline, discMult, terrain, isHorde, shockTerrainMult, supplyLimit,
+                flank, infF, infS, cavF, cavS, artF, artS, dInf, dCav, dArtBack,
+                ratioCap: rc, safeRatio, buffer: buf
+            } = idealFormula;
             const infCa = (Number(opts.infCa) || 0) / 100;
             const cavCa = (Number(opts.cavCa) || 0) / 100;
             const artCa = (Number(opts.artCa) || 0) / 100;
-            const dInf = (infF + infS * flatBonus) * (1 + infCa);
-            const dCav = (cavF + cavS * flatBonus) * (1 + cavCa);
-            const dArtBack = t >= 7 ? 0.5 * (artF + artS * flatBonus) * (1 + artCa) : 0;
-            const buf = cw >= 30 ? 4 : 2;
             const isPureHorde = rc >= 1.0;
-            const idealFormula = computeArmyFormula(t, opts);
-            const buildStack = (aI, aC, aA, reference=false) => {
-                if (aI === 0 && aC === 0) return {
-                    inf: 0,
-                    cav: 0,
-                    art: 0,
-                    actI: 0,
-                    actC: 0,
-                    actA: 0,
-                    cavPenForced: false
-                };
-                let actI = 0,
-                    actC = 0,
-                    cavPenForced = false;
+
+            const buildStack = (aI, aC, aA, reference = false) => {
+                if (aI === 0 && aC === 0) {
+                    const bareArt = t >= 7 ? Math.min(cw, aA) : 0;
+                    return {
+                        inf: 0, cav: 0, art: bareArt,
+                        actI: 0, actC: 0, actA: 0,
+                        exposedArt: bareArt, unshieldedArt: 0,
+                        cavPenForced: false,
+                        ratioHealth: evaluateCavRatioHealth(0, 0, rc)
+                    };
+                }
+                let actI = 0, actC = 0, cavPenForced = false;
                 if (aI === 0 && aC > 0 && rc < 1.0) {
                     actC = Math.min(cw, aC);
                     cavPenForced = true;
                 } else {
-                    let bestScore = -1;
+                    let bestScore = -1e18;
                     const target = idealFormula.activeCav;
-                    for (let c=0;c<=Math.min(aC,cw);c++) {
-                        const i=Math.min(aI,cw-c);
-                        if (c > (i+c)*safeRatio+1e-9) continue;
-                        // Fill the line first. In standard/economy modes use the selected template for tie breaking.
-                        const score=(i+c)*10000 + (reference || opts.mode==='maxdps' ?
-                            i*dInf+c*dCav : -Math.abs(c-target));
-                        if (score>bestScore) {bestScore=score;actI=i;actC=c;}
+                    for (let c = 0; c <= Math.min(aC, cw); c++) {
+                        const i = Math.min(aI, cw - c);
+                        if (c > (i + c) * safeRatio + 1e-9) continue;
+                        const score = (i + c) * 10000 + (reference || opts.mode === 'maxdps' ? i * dInf + c * dCav : -Math.abs(c - target));
+                        if (score > bestScore) {
+                            bestScore = score;
+                            actI = i;
+                            actC = c;
+                        }
                     }
                 }
-                const remI = aI - actI,
-                    remC = aC - actC;
+                const remI = aI - actI, remC = aC - actC;
                 const wantBuf = actI + actC >= cw || aA > 0;
-                const bufI = wantBuf && !(isPureHorde && actC===cw) ? Math.min(remI, buf) : 0;
-                const bufC = wantBuf && isPureHorde ? Math.min(remC,buf-bufI) : 0;
-                const mInf = actI + bufI,
-                    mCav = actC + bufC,
-                    front = mInf + mCav;
-                const mArt = t >= 7 ? Math.min(cw, aA, actI+actC) : 0;
+                const bufI = wantBuf && !(isPureHorde && actC === cw) ? Math.min(remI, buf) : 0;
+                const bufC = wantBuf && isPureHorde ? Math.min(remC, buf - bufI) : 0;
+                const mInf = actI + bufI, mCav = actC + bufC;
+                const mArt = t >= 7 ? Math.min(cw, aA) : 0;
+                const unshieldedArt = Math.max(0, mArt - (actI + actC));
                 return {
-                    inf: mInf,
-                    cav: mCav,
-                    art: mArt,
-                    actI,
-                    actC,
-                    actA: Math.min(cw, mArt),
-                    cavPenForced
+                    inf: mInf, cav: mCav, art: mArt,
+                    actI, actC, actA: mArt,
+                    exposedArt: 0, unshieldedArt,
+                    cavPenForced,
+                    ratioHealth: evaluateCavRatioHealth(mInf, mCav, rc)
                 };
             };
+
             const main = buildStack(ownInf, ownCav, ownArt);
             let remInf = ownInf - main.inf,
                 remCav = ownCav - main.cav,
                 remArt = ownArt - main.art;
+
             const extraStacks = [];
-            const minArtForExtra = t >= 7 ? Math.max(5, Math.round(cw * 0.4)) : 0;
-            while (extraStacks.length < 3 && (remInf + remCav) >= cw && (t < 7 || remArt >= minArtForExtra)) {
+            const requireArtForExtra = t >= 13 || (t >= 7 && opts.mode === 'maxdps');
+            const minArtForExtra = requireArtForExtra ? Math.max(6, Math.round(cw * 0.4)) : 0;
+            while (extraStacks.length < 12 && (remInf + remCav) >= cw && (!requireArtForExtra || remArt >= minArtForExtra)) {
                 const sx = buildStack(remInf, remCav, remArt);
-                if (sx.inf + sx.cav < cw || (t >= 7 && sx.art < minArtForExtra)) break;
+                if (sx.inf + sx.cav < cw || (requireArtForExtra && sx.art < minArtForExtra)) break;
                 extraStacks.push(sx);
                 remInf -= sx.inf;
                 remCav -= sx.cav;
                 remArt -= sx.art;
             }
-            let reinfUnit = '步',
-                reinfCount = remInf,
-                excessCav = remCav;
+            let reinfUnit = '步', reinfCount = remInf, excessCav = remCav;
             if (isPureHorde && ownInf === 0 && remCav > 0) {
                 reinfUnit = '骑';
                 reinfCount = remCav;
                 excessCav = 0;
             }
-            const idealMax = buildStack(cw + buf, cw + buf, t >= 7 ? cw : 0,true);
-            const dmgInf = main.actI * dInf,
-                dmgCav = main.actC * dCav,
-                dmgArt = main.actA * dArtBack;
+            const idealMax = buildStack(cw + buf, cw + buf, t >= 7 ? cw : 0, true);
+            const dmgInf = main.actI * dInf, dmgCav = main.actC * dCav, dmgArt = main.actA * dArtBack;
             const myDmg = dmgInf + dmgCav + dmgArt;
             const idealDmg = idealMax.actI * dInf + idealMax.actC * dCav + idealMax.actA * dArtBack;
-            const pct = idealDmg > 0 && !main.cavPenForced ? Math.min(100, Math.round((myDmg / idealDmg) * 100)) : 0;
-            const fireDmg = main.actI * infF * (1 + infCa) + main.actC * cavF * (1 + cavCa) + main.actA * 0.5 * artF * (1 + artCa);
-            const shockDmg = main.actI * infS * flatBonus * (1 + infCa) + main.actC * cavS * flatBonus * (1 + cavCa) + main.actA * 0.5 * artS * flatBonus * (1 + artCa);
+            const pct = idealDmg > 0 && !main.cavPenForced && main.exposedArt === 0
+                ? Math.min(100, Math.round((myDmg / idealDmg) * 100))
+                : 0;
+            const fireDmg = (main.actI * infF * (1 + infCa) + main.actC * cavF * (1 + cavCa) + main.actA * 0.5 * artF * (1 + artCa)) * discMult;
+            const shockDmg = (main.actI * infS * (1 + infCa) + main.actC * cavS * (1 + cavCa) + main.actA * 0.5 * artS * (1 + artCa)) * shockTerrainMult * discMult;
             let excessCavReason = '';
             if (excessCav > 0) {
                 const mainFront = main.inf + main.cav;
@@ -8877,50 +8940,19 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 else excessCavReason = 'full';
             }
             return {
-                t,
-                cw,
-                tac,
-                flank,
-                infF,
-                infS,
-                cavF,
-                cavS,
-                artF,
-                artS,
-                buf,
-                rc,
-                safeRatio,
-                dInf,
-                dCav,
-                dArtBack,
-                ownInf,
-                ownCav,
-                ownArt,
-                ownTotal: ownInf + ownCav + ownArt,
-                main,
-                extraStacks,
-                reinfUnit,
-                reinfCount,
-                excessCav,
-                excessCavReason,
-                excessArt: remArt,
-                ideal: idealFormula,
-                idealMax,
-                dmgInf,
-                dmgCav,
-                dmgArt,
-                myDmg,
-                idealDmg,
-                pct,
-                fireDmg,
-                shockDmg
+                t, cw, tac, effTac, morale, discipline, terrain, isHorde, shockTerrainMult, supplyLimit, flank,
+                infF, infS, cavF, cavS, artF, artS, buf, rc, safeRatio, dInf, dCav, dArtBack,
+                ownInf, ownCav, ownArt, ownTotal: ownInf + ownCav + ownArt,
+                main, extraStacks, reinfUnit, reinfCount, excessCav, excessCavReason, excessArt: remArt,
+                ideal: idealFormula, idealMax,
+                dmgInf, dmgCav, dmgArt, myDmg, idealDmg, pct, fireDmg, shockDmg
             };
         }
 
-        function fmtSplitHalf(inf, cav, art) {
-            const tot = inf + cav + art;
-            if (tot < 32) return null;
-            return '行军分队（步/骑/炮）'+marchingPair(inf,cav,art)+'。接战前合兵，并核对两省补给。';
+        function fmtSplitHalf(inf, cav, art, supplyLimit) {
+            const info = splitBySupply(inf, cav, art, supplyLimit);
+            if (info.parts <= 1) return null;
+            return `行军分队（步/骑/炮）：${info.text}。接战前合兵，避免吃补给损耗。`;
         }
 
         function renderBattlefieldViz(a) {
@@ -8930,8 +8962,11 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             const leftCav = Math.floor(a.main.actC / 2);
             const rightCav = a.main.actC - leftCav;
             const infCnt = a.main.actI;
-            const emptyFront = Math.max(0, cw - infCnt - a.main.actC);
-            const exposedArt = (a.main.actI + a.main.actC === 0 && a.ownArt > 0 && a.t >= 7) ? Math.min(cw, a.ownArt) : 0;
+            const usedF = infCnt + a.main.actC;
+            const emptyFront = Math.max(0, cw - usedF);
+            const exposedArt = a.main.exposedArt || 0;
+            const frontOccupied = new Array(cw).fill(false);
+
             if (exposedArt > 0) {
                 const leftPad = Math.floor((cw - exposedArt) / 2);
                 for (let i = 0; i < cw; i++) {
@@ -8942,24 +8977,32 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     }));
                 }
             } else {
-                const usedF = infCnt + a.main.actC;
                 const padL = Math.floor((cw - usedF) / 2);
                 for (let i = 0; i < padL; i++) frontCells.push(el('div', {
                     cls: 'army-bf-cell is-empty',
                     title: '前排空位'
                 }));
-                for (let i = 0; i < leftCav; i++) frontCells.push(el('div', {
-                    cls: 'army-bf-cell is-cav',
-                    title: `左翼骑兵（侧翼射程 ±${a.flank} 格）`
-                }));
-                for (let i = 0; i < infCnt; i++) frontCells.push(el('div', {
-                    cls: 'army-bf-cell is-inf',
-                    title: '中军步兵主力线'
-                }));
-                for (let i = 0; i < rightCav; i++) frontCells.push(el('div', {
-                    cls: 'army-bf-cell is-cav',
-                    title: `右翼骑兵（侧翼射程 ±${a.flank} 格）`
-                }));
+                for (let i = 0; i < leftCav; i++) {
+                    frontOccupied[frontCells.length] = true;
+                    frontCells.push(el('div', {
+                        cls: 'army-bf-cell is-cav',
+                        title: `左翼骑兵（侧翼射程 ±${a.flank} 格）`
+                    }));
+                }
+                for (let i = 0; i < infCnt; i++) {
+                    frontOccupied[frontCells.length] = true;
+                    frontCells.push(el('div', {
+                        cls: 'army-bf-cell is-inf',
+                        title: '中军步兵主力线'
+                    }));
+                }
+                for (let i = 0; i < rightCav; i++) {
+                    frontOccupied[frontCells.length] = true;
+                    frontCells.push(el('div', {
+                        cls: 'army-bf-cell is-cav',
+                        title: `右翼骑兵（侧翼射程 ±${a.flank} 格）`
+                    }));
+                }
                 while (frontCells.length < cw) frontCells.push(el('div', {
                     cls: 'army-bf-cell is-empty',
                     title: '前排空位'
@@ -8970,9 +9013,12 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             const padB = Math.floor((cw - artCnt) / 2);
             for (let i = 0; i < cw; i++) {
                 const isArt = i >= padB && i < padB + artCnt;
+                const isUnshielded = isArt && !frontOccupied[i];
                 backCells.push(el('div', {
-                    cls: 'army-bf-cell ' + (isArt ? 'is-art' : 'is-empty'),
-                    title: isArt ? '后排炮兵（50% 伤害投射 + 提供前排一半防御点）' : '后排空闲炮位'
+                    cls: 'army-bf-cell ' + (isUnshielded ? 'is-warn' : (isArt ? 'is-art' : 'is-empty')),
+                    title: isUnshielded
+                        ? '⚠️ 后排无前排掩护：正前方为空位，易遭包夹或被拉上前排吃双倍伤亡！'
+                        : (isArt ? '后排炮兵（50% 伤害投射 + 向前排传导一半防御点）' : '后排空闲炮位')
                 }));
             }
             armyBfFront.style.gridTemplateColumns = `repeat(${cw},minmax(0,1fr))`;
@@ -8980,13 +9026,17 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             armyBfFront.replaceChildren(...frontCells);
             armyBfBack.replaceChildren(...backCells);
             armyBfTitle.textContent = `主力双排阵型预览（战场宽度 ${cw} 格 · 侧翼范围 ±${a.flank} 格）`;
-            const bufActive = Math.max(0, (a.main.inf + a.main.cav) - (a.main.actI + a.main.actC));
-            const fStatus = exposedArt > 0 ? '🚨 致命警告：前排无步骑保护，炮兵已被拉至前排！' : (emptyFront > 0 ? `前排占 ${cw-emptyFront}/${cw} 格（空 ${emptyFront} 格）` : `前排 ${cw}/${cw} 格满编（含 +${bufActive} 替补缓冲）`);
-            const bStatus = a.t < 7 ? '军科 7 级前无炮兵' : `后排炮位 ${artCnt}/${cw} 格`;
+            const bufActive = Math.max(0, (a.main.inf + a.main.cav) - usedF);
+            const fStatus = exposedArt > 0
+                ? `🚨 致命警告：0 步 0 骑，${exposedArt} 团炮兵已裸露前排吃 200% 双倍伤亡！`
+                : (emptyFront > 0 ? `前排占 ${usedF}/${cw} 格（空 ${emptyFront} 格）` : `前排 ${cw}/${cw} 格满编（含 +${bufActive} 替补缓冲）`);
+            const bStatus = a.t < 7
+                ? '军科 7 级前无炮兵'
+                : (a.main.unshieldedArt > 0 ? `⚠️ 后排 ${artCnt}/${cw} 炮（其中 ${a.main.unshieldedArt} 炮前方无步骑掩护）` : `后排炮位 ${artCnt}/${cw} 格`);
             armyBfFoot.replaceChildren(el('span', {
                 css: exposedArt > 0 ? 'color:#FF7B72;font-weight:700;' : ''
             }, fStatus), el('span', {
-                css: 'color:#8AE1FF;'
+                css: a.main.unshieldedArt > 0 ? 'color:#FFB340;font-weight:600;' : 'color:#8AE1FF;'
             }, bStatus));
         }
 
@@ -9005,8 +9055,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             }, gv.name)));
             const tg = UNIT_TECH_GROUPS[armyTechGroup] || UNIT_TECH_GROUPS.western;
             const pickTier = (arr, lv) => {
-                let cur = arr[0],
-                    next = null;
+                let cur = arr[0], next = null;
                 for (let i = 0; i < arr.length; i++) {
                     if (arr[i][0] <= lv) cur = arr[i];
                     else {
@@ -9014,10 +9063,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                         break;
                     }
                 }
-                return {
-                    cur,
-                    next
-                };
+                return { cur, next };
             };
             const infU = pickTier(tg.inf, a.t);
             const cavU = pickTier(tg.cav, a.t);
@@ -9032,7 +9078,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 cls: 'army-unit-name'
             }, infU.cur[1]), el('div', {
                 cls: 'army-unit-desc'
-            }, infU.cur[2] + '。通用原则：15 级前优先士气/冲击防御，16 级起优先火力防御保护满炮。')), el('div', {
+            }, infU.cur[2] + ' 通用原则：15 级前优先士气/冲击防御，16 级起优先火力防御保护后排满炮。')), el('div', {
                 cls: 'army-unit-card is-cav'
             }, el('span', {
                 cls: 'army-unit-meta'
@@ -9040,7 +9086,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 cls: 'army-unit-name'
             }, cavU.cur[1]), el('div', {
                 cls: 'army-unit-desc'
-            }, cavU.cur[2] + `（当前军科骑兵侧翼范围 ±${a.flank} 格，优先选高冲击点）。`)), el('div', {
+            }, cavU.cur[2] + `（当前军科骑兵侧翼范围 ±${a.flank} 格，优先选高冲击点数）。`)), el('div', {
                 cls: 'army-unit-card is-art'
             }, el('span', {
                 cls: 'army-unit-meta'
@@ -9048,19 +9094,18 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 cls: 'army-unit-name'
             }, artU ? artU.cur[1] : '尚未解锁炮兵'), el('div', {
                 cls: 'army-unit-desc'
-            }, artU ? artU.cur[2] + '。后排炮兵将自身防御点数的一半（向下取整）加给前排步兵！' : '升至军科 7 级后解锁首门围城臼炮，此前无需考虑炮兵。')));
+            }, artU ? `${artU.cur[2]} 【前排传导防御 ⌊防/2⌋：${artU.cur[3]}】` : '升至军科 7 级后解锁首阶围城臼炮，此前无需考虑炮兵。')));
             armyFortLevelBar.querySelectorAll('[data-fort-lv]').forEach((b) => b.classList.toggle('is-active', Number(b.dataset.fortLv) === armyFortLv));
             if (armyNapoleonChk) armyNapoleonChk.checked = armyNapoleon;
-            const maxBonus = armyNapoleon ? 8 : 5;
+            if (armySiegePolicyChk) armySiegePolicyChk.checked = armySiegePolicy;
+            const maxBonus = 5 + (armyNapoleon ? 3 : 0) + (armySiegePolicy ? 2 : 0);
             const minSiegeTroops = armyFortLv * 3;
-            const safeSiegeTroops = minSiegeTroops + 1;
+            const safeSiegeTroops = minSiegeTroops + (armyFortLv >= 6 ? 2 : 1);
+            const fortDivisor = Math.floor(armyFortLv / 2) + 1;
             const tierNeeds = [];
             for (let b = 1; b <= maxBonus; b++) {
-                const reqArt = b === 1 ? 1 : b * (Math.floor(armyFortLv / 2) + 1);
-                tierNeeds.push({
-                    b,
-                    reqArt
-                });
+                const reqArt = b === 1 ? 1 : b * fortDivisor;
+                tierNeeds.push({ b, reqArt });
             }
             let curBonus = 0;
             if (a.t >= 7) {
@@ -9069,21 +9114,24 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 });
             }
             const maxArtNeed = tierNeeds[tierNeeds.length - 1].reqArt;
-            const siegeInfNeed = Math.max(safeSiegeTroops - maxArtNeed, armyFortLv >= 4 ? 4 : 2);
+            const guardInf = Math.min(a.cw, Math.max(armyFortLv >= 4 ? 4 : 2, Math.ceil(maxArtNeed * 0.35)));
+            const siegeInfNeed = Math.max(safeSiegeTroops - maxArtNeed, guardInf);
             const siegeCmd = `${siegeInfNeed} 步 / 0 骑 / ${maxArtNeed} 炮`;
+            const isCapFort = armyFortLv % 2 === 1;
+            const fortTag = isCapFort ? `${armyFortLv} 级首都堡` : `${armyFortLv} 级堡`;
             const sMsgs = [];
-            const siegePool=a.ownInf+a.ownCav+(a.t>=7?a.ownArt:0);
-            if (siegePool < minSiegeTroops) sMsgs.push(['is-danger',`满员合计 ${siegePool}k，距最低围城兵力还差 ${minSiegeTroops-siegePool}k。炮兵档位仅表示潜在加成。`]);
+            const siegePool = a.ownInf + a.ownCav + (a.t >= 7 ? a.ownArt : 0);
+            if (siegePool < minSiegeTroops) sMsgs.push(['is-danger', `满员合计 ${siegePool}k，距 ${fortTag}最低围城兵力 (${minSiegeTroops}k) 还差 ${minSiegeTroops-siegePool}k。炮兵档位仅表示潜在加成。`]);
             if (a.t < 7) {
-                sMsgs.push(['is-tip', `🏰 攻打 ${armyFortLv} 级堡至少需 ${minSiegeTroops}k 兵（防月底损耗停进度请带 ${safeSiegeTroops}k 步兵）。当前军科 ${a.t} 级尚未解锁炮兵。`]);
+                sMsgs.push(['is-tip', `🏰 攻打 ${fortTag}至少需 ${minSiegeTroops}k 兵（防月底损耗停进度请带 ${safeSiegeTroops}k 步兵）。当前军科 ${a.t} 级尚未解锁炮兵。`]);
             } else {
-                sMsgs.push([curBonus >= maxBonus ? 'is-ok' : 'is-tip', `🏰 目标 ${armyFortLv} 级堡：最低围城兵力 ${minSiegeTroops}k（安全带 ${safeSiegeTroops}k）；以 ${a.ownArt} 个满员炮兵团估算 +${curBonus} 围城骰点加成（上限 +${maxBonus} 需 ${maxArtNeed} 个满员炮兵团）。`]);
-                sMsgs.push(['', `🎯 满加成独立围城队推荐：${siegeCmd}（共 ${siegeInfNeed+maxArtNeed}k，按存活人数核实 +${maxBonus} 围城骰点；旁边放主力防敌军解围）。`]);
+                sMsgs.push([curBonus >= maxBonus ? 'is-ok' : 'is-tip', `🏰 目标 ${fortTag}（系数 ×${fortDivisor}）：最低围城兵力 ${minSiegeTroops}k（防损耗建议 ≥${safeSiegeTroops}k）；手头 ${a.ownArt} 满员炮团可得 +${curBonus} 围城骰点（满上限 +${maxBonus} 需 ${maxArtNeed} 炮）。`]);
+                sMsgs.push(['', `🎯 独立满加成拆堡队推荐：${siegeCmd}（共 ${siegeInfNeed+maxArtNeed}k，兼顾防损耗停进度与基础护炮；旁边放满编主力防敌军解围）。`]);
             }
-            armySiegeSummary.replaceChildren(...sMsgs.map(([c, t]) => el('div', {
+            armySiegeSummary.replaceChildren(...sMsgs.map(([c, txt]) => el('div', {
                 cls: 'army-diag-item' + (c ? ` ${c}` : '')
-            }, t)));
-            armySiegeTiers.className = 'army-siege-tiers' + (maxBonus === 8 ? ' is-8' : '');
+            }, txt)));
+            armySiegeTiers.className = 'army-siege-tiers' + (maxBonus > 5 ? ' is-8' : '');
             armySiegeTiers.replaceChildren(...tierNeeds.map((tn) => {
                 const hit = a.t >= 7 && a.ownArt >= tn.reqArt;
                 const isCur = a.t >= 7 && curBonus === tn.b;
@@ -9111,6 +9159,9 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             if (Number(armyInfCaInput.value) !== armyInfCa) armyInfCaInput.value = String(armyInfCa);
             if (Number(armyCavCaInput.value) !== armyCavCa) armyCavCaInput.value = String(armyCavCa);
             if (Number(armyArtCaInput.value) !== armyArtCa) armyArtCaInput.value = String(armyArtCa);
+            if (armyRatioCustomInput && Number(armyRatioCustomInput.value) !== armyRatioPct) armyRatioCustomInput.value = String(armyRatioPct);
+            if (armyDiscInput && Number(armyDiscInput.value) !== armyDiscipline) armyDiscInput.value = String(armyDiscipline);
+            if (armySupplyInput && Number(armySupplyInput.value) !== armySupplyLimit) armySupplyInput.value = String(armySupplyLimit);
             armyFlatTerrainChk.checked = armyFlatTerrain;
             armyMilestoneBar.querySelectorAll('[data-army-tech]').forEach((b) => {
                 const bt = Number(b.dataset.armyTech);
@@ -9118,6 +9169,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             });
             armyStrategyBar.querySelectorAll('[data-army-mode]').forEach((b) => b.classList.toggle('is-active', b.dataset.armyMode === armyMode));
             armyRatioBar.querySelectorAll('[data-army-ratio]').forEach((b) => b.classList.toggle('is-active', Number(b.dataset.armyRatio) === armyRatioPct));
+            if (armyTerrainBar) armyTerrainBar.querySelectorAll('[data-army-terrain]').forEach((b) => b.classList.toggle('is-active', b.dataset.armyTerrain === armyTerrain));
             armyTableModeBar.querySelectorAll('[data-army-tmode]').forEach((b) => b.classList.toggle('is-active', b.dataset.armyTmode === armyTableMode));
             armyPresetBar.querySelectorAll('[data-army-preset]').forEach((b) => {
                 const p = ARMY_PRESETS[b.dataset.armyPreset];
@@ -9125,15 +9177,16 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 b.classList.toggle('is-active', Boolean(match));
             });
             const leadPhase = a.fireDmg >= a.shockDmg ? '火力主导 · 选高火力将' : '冲击主导 · 选高冲击将';
+            const terrainLbl = a.terrain === 'mountain' ? '山地(攻-2)' : (a.terrain === 'rough' ? '丘陵林地(攻-1)' : '平地');
             armyKpiStrip.replaceChildren(el('div', {
                 cls: 'army-kpi-card'
             }, el('span', {
                 cls: 'army-kpi-lbl'
-            }, '战场宽度 / 战术'), el('span', {
+            }, '战宽 / 有效战术 / 士气'), el('span', {
                 cls: 'army-kpi-val is-green'
-            }, `${a.cw} 格 · 战术 ${a.tac.toFixed(2)}`), el('span', {
+            }, `${a.cw} 格 · 战术 ${a.effTac.toFixed(2)}`), el('span', {
                 cls: 'army-kpi-sub'
-            }, `骑兵侧翼 ±${a.flank} 格`)), el('div', {
+            }, `基础士气 ${a.morale.toFixed(1)} · 侧翼 ±${a.flank} 格`)), el('div', {
                 cls: 'army-kpi-card'
             }, el('span', {
                 cls: 'army-kpi-lbl'
@@ -9149,7 +9202,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 cls: 'army-kpi-val is-gold'
             }, `火 ${a.cavF.toFixed(2)} / 冲 ${a.cavS.toFixed(2)}`), el('span', {
                 cls: 'army-kpi-sub'
-            }, `加权输出 ${a.dCav.toFixed(2)}`)), el('div', {
+            }, `加权输出 ${a.dCav.toFixed(2)}${a.isHorde?(a.terrain==='flat'?' (平地+25%)':' (非平-25%)'):''}`)), el('div', {
                 cls: 'army-kpi-card'
             }, el('span', {
                 cls: 'army-kpi-lbl'
@@ -9157,19 +9210,19 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 cls: 'army-kpi-val is-cyan'
             }, a.t >= 7 ? `火 ${a.artF.toFixed(2)} / 冲 ${a.artS.toFixed(2)}` : '7 级解锁'), el('span', {
                 cls: 'army-kpi-sub'
-            }, a.t >= 7 ? `后排50%输出 ${a.dArtBack.toFixed(2)}` : leadPhase)));
-            armyMeterTitle.textContent = a.ownTotal === 0 ? '请在左侧输入你现有的步兵、骑兵、炮兵数量' : `手头共 ${a.ownTotal}k 兵（${a.ownInf}步/${a.ownCav}骑/${a.ownArt}炮）· 军科 ${a.t} 主力评分占参考编队的比例`;
-            armyMeterPct.textContent = a.main.cavPenForced?'超限':`${a.pct}%`;
+            }, a.t >= 7 ? `后排50%输出 ${a.dArtBack.toFixed(2)} · 补给 ${a.supplyLimit}k` : `${terrainLbl} · 补给 ${a.supplyLimit}k`)));
+            armyMeterTitle.textContent = a.ownTotal === 0 ? '请在左侧输入你现有的步兵、骑兵、炮兵数量' : `手头共 ${a.ownTotal}k 兵（${a.ownInf}步/${a.ownCav}骑/${a.ownArt}炮 · 训练度 ${a.discipline}% · ${terrainLbl}）· 主力评分占比`;
+            armyMeterPct.textContent = a.main.exposedArt > 0 ? '裸炮' : (a.main.cavPenForced ? '超限' : `${a.pct}%`);
             armyMeterPct.className = 'army-meter-pct' + (a.pct < 60 ? ' is-low' : (a.pct < 85 ? ' is-mid' : ''));
             armyMeterFill.style.width = `${a.pct}%`;
             const totD = a.myDmg || 1;
             const pInf = a.myDmg > 0 ? Math.round((a.dmgInf / totD) * 100) : 0;
-            const pCav = a.myDmg > 0 ? Math.min(100-pInf,Math.round((a.dmgCav / totD) * 100)) : 0;
+            const pCav = a.myDmg > 0 ? Math.min(100 - pInf, Math.round((a.dmgCav / totD) * 100)) : 0;
             const pArt = a.myDmg > 0 ? Math.max(0, 100 - pInf - pCav) : 0;
             armyBarInf.style.width = `${pInf}%`;
             armyBarCav.style.width = `${pCav}%`;
             armyBarArt.style.width = `${pArt}%`;
-            armyDmgLegend.replaceChildren(el('span', null, '模型权重占比：'), el('span', null, '■ ', el('b', {
+            armyDmgLegend.replaceChildren(el('span', null, '双阶段输出占比：'), el('span', null, '■ ', el('b', {
                 css: 'color:#32D74B;'
             }, `步兵 ${pInf}%`)), el('span', null, '■ ', el('b', {
                 css: 'color:#FF9F0A;'
@@ -9179,7 +9232,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 css: 'margin-left:auto;color:#FFE08A;'
             }, leadPhase));
             renderBattlefieldViz(a);
-            const myEcon = calcArmyEcon(a.ownInf, a.ownCav, a.t>=7?a.ownArt:0, a.t);
+            const myEcon = calcArmyEcon(a.ownInf, a.ownCav, a.t >= 7 ? a.ownArt : 0, a.t);
             const needInf = Math.max(0, a.ideal.inf - a.ownInf);
             const needCav = Math.max(0, a.ideal.cav - a.ownCav);
             const needArt = Math.max(0, a.ideal.art - a.ownArt);
@@ -9233,7 +9286,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 css: 'color:#8AE1FF;'
             }, `${idealEcon.maint.toFixed(1)} 金币/月`), el('span', {
                 cls: 'army-econ-sub'
-            }, gainIfFill > 0 ? `目标模板的模型评分高出 +${gainIfFill}%` : `总募兵 ${idealEcon.recruit} 金 · 行军 ${a.ideal.splitTxt}`)));
+            }, gainIfFill > 0 ? `目标模板评分高出 +${gainIfFill}% · 补给上限 ${a.supplyLimit}k` : `总募兵 ${idealEcon.recruit} 金 · 行军 ${a.ideal.splitTxt}`)));
             const squads = [];
             const copyParts = [];
             if (a.ownTotal === 0) {
@@ -9245,42 +9298,47 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     desc: '填完你游戏里现有的军队数，系统会自动帮你拆分成「多主力决战团 + 邻省添油队 + 独立攻城/避坑拆出队」，或者点左侧「填满编」看标准答案！'
                 });
             } else {
-                const allMains = [a.main, ...a.extraStacks].filter(v=>v.inf+v.cav>0);
-                const sameKey = (s) => `${s.inf}/${s.cav}/${s.art}`;
+                const allMains = [a.main, ...a.extraStacks].filter((v) => v.inf + v.cav > 0 || v.exposedArt > 0);
+                const sameKey = (s) => `${s.inf}/${s.cav}/${s.art}/${s.exposedArt||0}`;
                 const groupedMains = [];
                 allMains.forEach((st) => {
                     const k = sameKey(st);
                     const found = groupedMains.find((g) => g.k === k);
                     if (found) found.count++;
-                    else groupedMains.push({
-                        k,
-                        st,
-                        count: 1
-                    });
+                    else groupedMains.push({ k, st, count: 1 });
                 });
                 groupedMains.forEach((gm, gi) => {
                     const st = gm.st;
                     const sTot = st.inf + st.cav + st.art;
                     const sFront = st.inf + st.cav;
-                    const cavPct = sFront > 0 ? Math.round((st.cav / sFront) * 100) : 0;
-                    const mSplit = fmtSplitHalf(st.inf, st.cav, st.art);
+                    const rh = st.ratioHealth || evaluateCavRatioHealth(st.inf, st.cav, a.rc);
+                    const cavPct = rh.startPct;
+                    const cavStressTxt = st.cav > 0 && a.rc < 1.0 ? `（战中步损后约 ${rh.midPct}% / 上限 ${Math.round(a.rc*100)}%）` : '';
+                    const mSplit = fmtSplitHalf(st.inf, st.cav, st.art, a.supplyLimit);
                     const isPrimary = gi === 0;
-                    const badgeTxt = gm.count > 1 ? `第 1 梯队 · ${gm.count} 支主力决战团` : (isPrimary ? (allMains.length > 1 ? '第 1 梯队 · 主力决战 1 团' : '第 1 梯队 · 主力决战团（先手接敌）') : `第 1 梯队 · 副主力决战 ${gi+1} 团`);
+                    const badgeTxt = st.exposedArt > 0
+                        ? '🚨 严禁接敌 · 纯炮兵无前排'
+                        : (gm.count > 1 ? `第 1 梯队 · ${gm.count} 支主力决战团` : (isPrimary ? (allMains.length > 1 ? '第 1 梯队 · 主力决战 1 团' : '第 1 梯队 · 主力决战团（先手接敌）') : `第 1 梯队 · 副主力决战 ${gi+1} 团`));
                     const compTxt = gm.count > 1 ? `${gm.count} 队 × (${st.inf} 步 / ${st.cav} 骑 / ${st.art} 炮)` : `${st.inf} 步 / ${st.cav} 骑 / ${st.art} 炮`;
+                    const isWarnCard = st.cavPenForced || sFront === 0 || st.unshieldedArt > 0 || rh.status !== 'ok';
                     squads.push({
-                        cls: st.cavPenForced || sFront === 0 ? 'is-warn' : 'is-main',
+                        cls: isWarnCard ? 'is-warn' : 'is-main',
                         badge: badgeTxt,
                         total: gm.count > 1 ? `每队 ${sTot}k · 共 ${sTot*gm.count}k` : `共 ${sTot}k 人`,
                         comp: compTxt,
-                        desc: sFront === 0 ? '⚠️ 你现在 0 步 0 骑，千万别拿纯炮兵去接敌！炮兵没有前排保护会吃 200% 双倍伤亡直接蒸发。' : (gm.count > 1 ? `你的兵力足够同时运转 ${gm.count} 支完整主力！可多线开战，或大决战轮换接敌；每支步骑合计 ${sFront} 团（含替补）（骑占比 ${cavPct}%），后排 ${st.art} 炮齐射。` : `步骑共 ${sFront} 团，骑兵占 ${cavPct}%。首排部署 ${st.actI+st.actC}/${a.cw} 团，替补 ${sFront-st.actI-st.actC} 团，后排 ${st.art} 团炮兵。`),
-                        split: mSplit || (sTot > 0 ? `人数适中（${sTot}k），可直接整队推进，避开山地和严冬即可。` : '')
+                        desc: sFront === 0
+                            ? `⚠️ 你现在 0 步 0 骑但有 ${st.art} 团炮兵！绝不可拿纯炮接敌，炮兵落入前排会吃 200% 双倍伤亡瞬间蒸发，务必先补足前排步兵。`
+                            : (gm.count > 1
+                                ? `你的兵力足够同时运转 ${gm.count} 支完整主力！可多线开战或轮换接敌；每支步骑合计 ${sFront} 团（骑占比 ${cavPct}%${cavStressTxt}），后排 ${st.art} 炮齐射。`
+                                : `步骑共 ${sFront} 团，骑占比 ${cavPct}%${cavStressTxt}。首排部署 ${st.actI+st.actC}/${a.cw} 团，替补 ${sFront-st.actI-st.actC} 团，后排 ${st.art} 团炮兵${st.unshieldedArt>0?`（其中 ${st.unshieldedArt} 炮无前排掩护！）`:''}。`),
+                        split: sFront === 0 ? '' : (mSplit || (sTot > 0 ? `整队推进（${sTot}k ≤ 省份补给 ${a.supplyLimit}k），避开山地与严冬损耗。` : ''))
                     });
                     copyParts.push(gm.count > 1 ? `主力×${gm.count}队(${st.inf}步/${st.cav}骑/${st.art}炮)` : `主力${gi+1}团 ${st.inf}步/${st.cav}骑/${st.art}炮`);
                 });
                 if (a.reinfCount > 0) {
                     const waveTarget = Math.max(8, Math.round(a.cw / 2));
                     const waves = Math.max(1, Math.round(a.reinfCount / waveTarget));
-                    const waveStr = wavesText(a.reinfCount,waves,a.reinfUnit);
+                    const waveStr = wavesText(a.reinfCount, waves, a.reinfUnit);
                     squads.push({
                         cls: 'is-reinf',
                         badge: '第 2 梯队 · 邻省添油预备队',
@@ -9291,27 +9349,32 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     copyParts.push(`添油队 ${waveStr}`);
                 }
                 if (a.excessArt > 0) {
-                    const noFront = (a.main.inf + a.main.cav) < a.cw;
                     const preTech7 = a.t < 7;
                     squads.push({
-                        cls: preTech7 || noFront ? 'is-warn' : 'is-siege',
-                        badge: preTech7 ? '尚未解锁炮兵' : (noFront ? '⚠️ 严禁上场 · 炮兵过多' : '独立围城拆堡炮队'),
+                        cls: preTech7 ? 'is-warn' : 'is-siege',
+                        badge: preTech7 ? '尚未解锁炮兵' : '独立围城拆堡炮队',
                         total: `剩余 ${a.excessArt} 个炮兵团`,
                         comp: `${a.excessArt} 炮（留在主力外）`,
-                        desc: preTech7 ? `军科 7 级才会解锁炮兵！当前军科 ${a.t} 级还造不了炮，可以把炮兵数量调回 0。` : (noFront ? `你的前排只有 ${a.main.inf+a.main.cav} 团，最多只能保护 ${a.main.art} 门炮！多出的 ${a.excessArt} 门炮如果进场会被强行拉到前排吃 200% 双倍伤亡，务必先补步兵！` : `战场后排最多只站得下 ${a.cw} 门炮，多出的 ${a.excessArt} 门放主力里不会开火！拆出去配少量步兵专门去拆敌方城堡（详见「选兵 & 拆堡炮表」）。`)
+                        desc: preTech7
+                            ? `军科 7 级才会解锁炮兵！当前军科 ${a.t} 级还造不了炮，可以把炮兵数量调回 0。`
+                            : `战场后排最多只站得下 ${a.cw} 门炮，多出的 ${a.excessArt} 门放主力里不会开火！拆出去配少量步兵专门去拆敌方城堡（详见「选兵 & 拆堡炮表」）。`
                     });
-                    copyParts.push(`剩余${a.excessArt}炮(${preTech7?"未解锁，不计入编队":"单独留置"})`);
+                    copyParts.push(`剩余${a.excessArt}炮(${preTech7?'未解锁，不计入编队':'单独拆堡'})`);
                 }
                 if (a.excessCav > 0) {
-                    const isRatio = a.excessCavReason === 'ratio' && a.ownCav > (a.ownInf+a.ownCav)*a.safeRatio+1e-9;
+                    const isRatio = a.excessCavReason === 'ratio' && a.ownCav > (a.ownInf + a.ownCav) * a.safeRatio + 1e-9;
                     const isInfBetter = a.excessCavReason === 'inf_stronger';
                     const needInfForAllCav = isRatio ? Math.max(0, Math.ceil((a.ownCav * (1 - a.safeRatio)) / a.safeRatio - 1e-9) - a.ownInf) : 0;
                     squads.push({
                         cls: isRatio ? 'is-warn' : 'is-siege',
-                        badge: isRatio ? '⚠️ 骑兵超过预留安全线' : (isInfBetter ? '多余骑兵（建议踩地/解散）' : '后方机动踩地骑兵'),
+                        badge: isRatio ? '⚠️ 骑兵超过战中安全线' : (isInfBetter ? '多余骑兵（建议踩地/解散）' : '后方机动踩地骑兵'),
                         total: `拆出 ${a.excessCav} 骑`,
                         comp: `${a.excessCav} 骑（别混进主力）`,
-                        desc: isRatio ? `如果把这 ${a.excessCav} 骑塞进主力，步骑比会超安全线，打完第一天步兵一掉血可能使骑兵因超过比例上限而受到战术惩罚！想全上阵需再补至少 ${needInfForAllCav} 团步兵，或直接解散换步兵。` : (isInfBetter ? `军科 ${a.t} 级在当前国家加成下，步兵的估算评分 (${a.dInf.toFixed(2)}) 已超过骑兵 (${a.dCav.toFixed(2)})！把这 ${a.excessCav} 骑拿去后方快速踩无堡地块，或解散省金币。` : `主力前排已经填满 ${a.cw} 格，多出的 ${a.excessCav} 骑可单独拆出去绕后快速地毯式占领敌方无堡省份！`)
+                        desc: isRatio
+                            ? `若把这 ${a.excessCav} 骑塞进主力，战中步兵先减员 30% 时骑兵占比会突破 ${Math.round(a.rc*100)}% 上限触发战术惩罚！想全上阵需再补至少 ${needInfForAllCav} 团步兵，或解散换步兵。`
+                            : (isInfBetter
+                                ? `军科 ${a.t} 级在当前加成与地形下，步兵评分 (${a.dInf.toFixed(2)}) 已超过骑兵 (${a.dCav.toFixed(2)})！把这 ${a.excessCav} 骑拿去后方快速踩无堡地块，或解散省维护。`
+                                : `主力前排已经填满 ${a.cw} 格，多出的 ${a.excessCav} 骑可单独拆出去绕后快速地毯式占领敌方无堡省份！`)
                     });
                     copyParts.push(`拆出${a.excessCav}骑`);
                 }
@@ -9334,23 +9397,34 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             const diags = [];
             if (a.ownTotal > 0) {
                 const mFront = a.main.inf + a.main.cav;
-                if (a.main.cavPenForced) {
-                    diags.push(['is-danger', '🚨 严重警告：你现在只有骑兵没有步兵！若骑兵比例上限低于 100%，超出部分会导致骑兵战术下降。']);
+                if (a.main.exposedArt > 0) {
+                    diags.push(['is-danger', `🚨 致命裸炮警告：当前 0 步 0 骑，${a.main.exposedArt} 团炮兵开战即落入前排承受 200% 双倍伤亡！请立刻先补步兵。`]);
+                } else if (a.main.cavPenForced) {
+                    diags.push(['is-danger', '🚨 严重警告：你现在只有骑兵没有步兵！若骑兵比例上限低于 100%，超出部分会直接削弱骑兵军事战术。']);
                 } else if (mFront < a.cw) {
                     const lackF = a.cw - mFront;
-                    diags.push(['is-danger', `📌 优先补兵：你的前排还没填满 ${a.cw} 格战场宽度（还差 ${lackF} 团步兵）！步骑合计以 ${a.cw+a.buf} 团为参考，含 ${a.buf} 团替补。`]);
+                    diags.push(['is-danger', `📌 优先补兵：你的前排还没填满 ${a.cw} 格战场宽度（还差 ${lackF} 团步兵）！步骑合计建议 ${a.cw+a.buf} 团（含 ${a.buf} 团替补）。`]);
                 } else if (a.main.art > 0 && mFront < a.cw + a.buf) {
-                    diags.push(['is-tip', `🛡️ 保炮提醒：你的前排刚好 ${mFront} 团，缺少替补缓冲！建议再补 ${a.cw+a.buf-mFront} 团步兵，防止前排一掉血让后排炮兵顶上前排白死。`]);
+                    diags.push(['is-tip', `🛡️ 保炮提醒：你的前排刚好 ${mFront} 团，缺少替补缓冲！建议再补 ${a.cw+a.buf-mFront} 团步兵，防止前排掉血后让后排炮兵顶上前排白死。`]);
+                }
+                if (a.main.unshieldedArt > 0) {
+                    diags.push(['is-danger', `⚠️ 炮兵缺护告警：前排仅 ${a.main.actI+a.main.actC} 团，但后排展开了 ${a.main.actA} 炮，有 ${a.main.unshieldedArt} 炮正前方无步骑掩护！一旦被侧翼压制或前排崩溃，炮兵将直接顶上前排吃 200% 伤亡。`]);
+                }
+                if (a.main.ratioHealth && a.main.ratioHealth.status === 'risk_mid') {
+                    diags.push(['is-tip', `⚖️ 步骑比承压预警：主力开战骑兵占比 ${a.main.ratioHealth.startPct}% 合规，但模拟步兵先减员 30% 后将升至 ${a.main.ratioHealth.midPct}%（超过 ${Math.round(a.rc*100)}% 上限）！建议将骑兵控制在 ${a.main.ratioHealth.safeMaxCav} 团以内或多配替补步兵。`]);
+                }
+                if (a.isHorde && a.terrain !== 'flat') {
+                    diags.push(['is-danger', `⛰️ 游牧地形惩罚：当前选择了「${terrainLbl}」，草原游牧在非平地会承受 -25% 冲击伤害惩罚！请尽量把决战拉回平原/草原。`]);
                 }
                 if (a.t >= 13 && a.main.art < a.cw && mFront >= a.cw) {
                     const lackA = a.cw - a.main.art;
                     const gainPct = a.myDmg > 0 ? Math.round(((lackA * a.dArtBack) / a.myDmg) * 100) : 0;
-                    diags.push(['is-tip', `后排空 ${lackA} 格。补到 ${a.cw} 团炮兵，模型评分约增加 ${gainPct}%，另需考虑维护费。`]);
+                    diags.push(['is-tip', `后排空 ${lackA} 格。补到 ${a.cw} 团炮兵，双阶段模型评分约增加 +${gainPct}%，另需评估财政维护费。`]);
                 } else if (a.t >= 7 && a.t <= 12 && a.main.art === 0) {
-                    diags.push(['is-tip', `🏰 拆堡建议：军科 ${a.t} 级已解锁炮兵，虽然打架伤害还低不需要满炮，但建议造 1~5 门炮专门加速拆敌方城堡。`]);
+                    diags.push(['is-tip', `🏰 拆堡建议：军科 ${a.t} 级已解锁炮兵，虽然野战伤害尚低不需满炮，但建议造 1~4 门炮专门加速拆敌方城堡。`]);
                 }
                 if (diags.length === 0) {
-                    diags.push(['is-ok', `主力评分为军科 ${a.t} 级参考值的 ${a.pct}%。接战前请检查兵团人数与士气。`]);
+                    diags.push(['is-ok', `主力评分为军科 ${a.t} 级参考值的 ${a.pct}%（训练度 ${a.discipline}% · 有效战术 ${a.effTac.toFixed(2)}）。接战前请确认全团满员与满士气。`]);
                 }
                 if (TECH_SPIKE_NOTES[a.t]) diags.push(['', TECH_SPIKE_NOTES[a.t]]);
             }
@@ -9410,7 +9484,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     armyNote: cs.note
                 }
             }, `${cs.cmd} `, el('span', null, cs.lbl))));
-            currentArmyPlanCopyText = `EU4 军科 ${a.t}（战宽 ${a.cw}·${modeLabel}）现有 ${a.ownInf}步/${a.ownCav}骑/${a.ownArt}炮 智能分配：${copyParts.join(' | ')}（${a.main.cavPenForced?"骑兵超限，暂不评分":"参考评分 "+a.pct+"%"}，满维护约 ${myEcon.maint.toFixed(1)} 金/月）`;
+            currentArmyPlanCopyText = `EU4 军科 ${a.t}（战宽 ${a.cw}·${modeLabel}·训练度${a.discipline}%·补给${a.supplyLimit}k）现有 ${a.ownInf}步/${a.ownCav}骑/${a.ownArt}炮 智能分配：${copyParts.join(' | ')}（${a.main.exposedArt>0?'纯炮裸露前排':(a.main.cavPenForced?'骑兵超限，暂不评分':'参考评分 '+a.pct+'%')}，满维护约 ${myEcon.maint.toFixed(1)} 金/月）`;
             armyPaneDirty.result = false;
             armyPaneDirty.units = true;
             armyPaneDirty.table = true;
@@ -9423,7 +9497,6 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 armyPaneDirty.table = false;
             }
         }
-
         function renderArmyTablePane(a, opts, modeLabel, scrollActiveRow = false) {
             if (armyTableHint) armyTableHint.textContent = `点击任意一行立即切换左侧军科（当前策略：${modeLabel} · ★ 为推荐关注的军科）`;
             const techList = armyTableMode === 'all32' ? Array.from({
@@ -9478,34 +9551,48 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
         }
         const clampOwn = (v) => Math.max(0, Math.min(999, Math.round(Number(v) || 0)));
         on(openArmyCompBtn, 'click', () => openArmyCompModal(null, openArmyCompBtn));
-        on(wikiJumpArmyCompBtn, 'click', () => openArmyCompModal(compTech, wikiJumpArmyCompBtn));
+        on(wikiJumpArmyCompBtn, 'click', () => {
+            if (compStyle === 'budget') {
+                armyMode = 'budget';
+            } else if (compStyle === 'cav') {
+                armyMode = 'standard';
+                armyRatioPct = Math.max(armyRatioPct, 60);
+                armyCavCa = Math.max(armyCavCa, 35);
+            } else {
+                armyMode = 'standard';
+            }
+            openArmyCompModal(compTech, wikiJumpArmyCompBtn);
+        });
         on(armyGoCombatGuideBtn, 'click', () => openWikiModal('wiki_damage_formula', armyGoCombatGuideBtn));
         on(armySyncIdeaBtn, 'click', () => {
+            const readMod = (obj, key, rx) => {
+                if (obj && obj.mods && typeof obj.mods[key] === 'number') return obj.mods[key];
+                if (rx && obj && obj.eff) {
+                    const m = String(obj.eff).match(rx);
+                    if (m) return Number(m[1]) || 0;
+                }
+                return 0;
+            };
+            const activePols = (typeof getUnlockedPolicies === 'function' && enabledPolicies && enabledPolicies.size)
+                ? getUnlockedPolicies().filter((p) => enabledPolicies.has(p.id))
+                : [];
             if (typeof compDomain !== 'undefined' && compDomain === 'navy') {
-                let hCa = 0,
-                    gCa = 0,
-                    dur = 0,
-                    wMod = 0;
-                if (Array.isArray(selectedIdeas)) {
-                    if (selectedIdeas.includes('naval_ideas')) {
-                        hCa += 20;
-                        gCa += 25; wMod += 10;
-                        dur += 10;
-                    }
-                    if (selectedIdeas.includes('quality_ideas')) {
-                        dur += 5;
-                    }
-                    if (selectedIdeas.includes('maritime_ideas')) {
-                        wMod += 10;
-                    }
-                    for (const pol of getUnlockedPolicies()) {
-                        if (!enabledPolicies.has(pol.id)) continue;
-                        const points = key => Number((pol.eff.match(new RegExp(key+' *([+-]?[0-9.]+)%')) || [0,0])[1]);
-                        hCa+=points('重型船只作战能力');
-                        gCa+=points('桨帆船作战能力');
-                        dur+=points('船只耐久度');
-                        wMod+=points('全局海军接战宽度');
-                    }
+                let hCa = 0, gCa = 0, dur = 0, wMod = 0;
+                if (Array.isArray(selectedIdeas) && typeof IDEA_GROUP_BY_ID === 'object') {
+                    selectedIdeas.forEach((id) => {
+                        const g = IDEA_GROUP_BY_ID[id];
+                        if (!g || !g.mods) return;
+                        hCa += g.mods.heavy || 0;
+                        gCa += g.mods.galley || 0;
+                        dur += g.mods.dur || 0;
+                        wMod += g.mods.width || 0;
+                    });
+                    activePols.forEach((pol) => {
+                        hCa += readMod(pol, 'heavy', /重(?:型)?船(?:只)?作战能力\s*([+-]?[0-9.]+)%/);
+                        gCa += readMod(pol, 'galley', /桨帆船作战能力\s*([+-]?[0-9.]+)%/);
+                        dur += readMod(pol, 'dur', /船只耐久度?\s*([+-]?[0-9.]+)%/);
+                        wMod += readMod(pol, 'width', /(?:全局)?海军(?:接战|交战)宽度\s*([+-]?[0-9.]+)%/);
+                    });
                 }
                 navyHeavyCa = Math.max(-50, Math.min(200, Math.round(hCa)));
                 navyGalleyCa = Math.max(-50, Math.min(200, Math.round(gCa)));
@@ -9518,9 +9605,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 showToast(`已同步理念政策海战加成：重船 +${navyHeavyCa}% / 桨帆 +${navyGalleyCa}% / 耐久 +${navyDur}% / 战宽 +${navyWidthMod}%`);
                 return;
             }
-            let iCa = 0,
-                cCa = 0,
-                aCa = 0;
+            let iCa = 0, cCa = 0, aCa = 0, discAdd = 0, cavRatioAdd = 0, siegeMaxAdd = 0;
             if (Array.isArray(selectedIdeas) && typeof IDEA_GROUP_BY_ID === 'object') {
                 selectedIdeas.forEach((id) => {
                     const g = IDEA_GROUP_BY_ID[id];
@@ -9528,26 +9613,30 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                         iCa += g.mods.infCa || 0;
                         cCa += g.mods.cavCa || 0;
                         aCa += g.mods.artCa || 0;
+                        discAdd += g.mods.disc || 0;
+                        cavRatioAdd += g.mods.cavRatio || 0;
                     }
                 });
-                if (typeof POLICIES_DB !== 'undefined' && enabledPolicies && enabledPolicies.size) {
-                    POLICIES_DB.forEach((p) => {
-                        if (enabledPolicies.has(p.id) && p.mods) {
-                            iCa += p.mods.infCa || 0;
-                            cCa += p.mods.cavCa || 0;
-                            aCa += p.mods.artCa || 0;
-                        }
-                    });
-                }
+                activePols.forEach((p) => {
+                    iCa += readMod(p, 'infCa');
+                    cCa += readMod(p, 'cavCa');
+                    aCa += readMod(p, 'artCa');
+                    discAdd += readMod(p, 'disc');
+                    cavRatioAdd += readMod(p, 'cavRatio', /骑兵比例(?:上限)?\s*([+-]?[0-9.]+)%/);
+                    siegeMaxAdd += readMod(p, 'siegeMax');
+                });
             }
             armyInfCa = Math.max(-50, Math.min(200, Math.round(iCa)));
             armyCavCa = Math.max(-50, Math.min(200, Math.round(cCa)));
             armyArtCa = Math.max(-50, Math.min(200, Math.round(aCa)));
+            armyDiscipline = Math.max(80, Math.min(160, Number((100 + discAdd).toFixed(1))));
+            if (cavRatioAdd > 0) armyRatioPct = Math.min(100, Math.max(armyRatioPct, 50 + Math.round(cavRatioAdd)));
+            armySiegePolicy = siegeMaxAdd >= 2;
             const adv = $('armyAdvDetails');
             if (adv) adv.open = true;
             saveArmyPref();
             renderArmyCompWorkbench(false);
-            showToast(`已同步理念政策战力：步战 +${armyInfCa}% / 骑战 +${armyCavCa}% / 炮战 +${armyArtCa}%`);
+            showToast(`已同步理念政策战力：步 +${armyInfCa}% / 骑 +${armyCavCa}% / 炮 +${armyArtCa}% / 训练度 ${armyDiscipline}%${cavRatioAdd?` / 步骑上限 ${armyRatioPct}%`:''}`);
         });
         on(armyTechSlider, 'input', () => {
             armyTech = Number(armyTechSlider.value) || 16;
@@ -9693,8 +9782,38 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 renderArmyCompWorkbench(false);
             }
         });
+        on(armyRatioCustomInput, 'input', () => {
+            armyRatioPct = Math.max(50, Math.min(100, Math.round(Number(armyRatioCustomInput.value) || 50)));
+            saveArmyPref();
+            renderArmyCompWorkbench(false);
+        });
+        on(armyDiscInput, 'input', () => {
+            const v = Number(armyDiscInput.value);
+            armyDiscipline = Number.isFinite(v) ? Math.max(80, Math.min(160, Math.round(v * 10) / 10)) : 100;
+            saveArmyPref();
+            renderArmyCompWorkbench(false);
+        });
+        on(armySupplyInput, 'input', () => {
+            const v = Math.round(Number(armySupplyInput.value) || 0);
+            armySupplyLimit = v <= 0 ? 0 : Math.max(10, Math.min(120, v));
+            saveArmyPref();
+            renderArmyCompWorkbench(false);
+        });
+        on(armyTerrainBar, 'click', (e) => {
+            const b = e.target.closest('[data-army-terrain]');
+            if (b) {
+                armyTerrain = b.dataset.armyTerrain;
+                saveArmyPref();
+                renderArmyCompWorkbench(false);
+            }
+        });
         on(armyNapoleonChk, 'change', () => {
             armyNapoleon = armyNapoleonChk.checked;
+            saveArmyPref();
+            renderArmyCompWorkbench(false);
+        });
+        on(armySiegePolicyChk, 'change', () => {
+            armySiegePolicy = armySiegePolicyChk.checked;
             saveArmyPref();
             renderArmyCompWorkbench(false);
         });
@@ -10160,10 +10279,15 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 };
             };
             const main = pickCombatStack(navyOwnHeavy, navyOwnGalley);
+            const flagshipHeavyBonus = (navyFlagship && main.heavy >= 1)
+                ? (p.h[2] * 1.5 * (1 + (Number(navyHeavyCa) || 0) / 100) * (1 + 0.008 * p.h[3] * 1.5 * (1 + (Number(navyDur) || 0) / 100)) - p.hPow)
+                : 0;
+            main.flagshipBonus = Math.max(0, flagshipHeavyBonus);
+            main.pow += main.flagshipBonus;
             let remH = navyOwnHeavy - main.heavy,
                 remG = navyOwnGalley - main.galley;
             const reserveStacks = [];
-            while (reserveStacks.length < 2 && (remH * 3 + remG) >= Math.max(9, Math.floor(w * 0.5))) {
+            while (reserveStacks.length < 8 && (remH * 3 + remG) >= Math.max(9, Math.floor(w * 0.5))) {
                 const rs = pickCombatStack(remH, remG);
                 if (rs.usedW === 0) break;
                 reserveStacks.push(rs);
@@ -10174,7 +10298,8 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 leftoverG = remG;
             const noCombatShips = (navyOwnHeavy === 0 && navyOwnGalley === 0);
             const idealMaxH = Math.floor(w / 3);
-            const theoryMaxPow = Math.max(idealMaxH * p.hPow + (w - idealMaxH * 3) * p.gPow, w * p.gPow, 1);
+            const refFlagBonus = (navyFlagship && idealMaxH >= 1) ? Math.max(0, flagshipHeavyBonus || (p.h[2] * 1.5 * (1 + (Number(navyHeavyCa) || 0) / 100) * (1 + 0.008 * p.h[3] * 1.5 * (1 + (Number(navyDur) || 0) / 100)) - p.hPow)) : 0;
+            const theoryMaxPow = Math.max(idealMaxH * p.hPow + refFlagBonus + (w - idealMaxH * 3) * p.gPow, w * p.gPow, 1);
             const myMainPow = main.pow;
             const pct = Math.min(100, Math.round((myMainPow / theoryMaxPow) * 100));
             const totalShips = navyOwnHeavy + navyOwnGalley + navyOwnLight + navyOwnTrans;
@@ -10219,7 +10344,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 for (let i = 0; i < n.main.galley; i++) {
                     cells.push(el('div', {
                         cls: 'navy-bf-cell is-galley',
-                        title: `桨帆船 ${n.p.g[1]}（占 1 格宽 · ${n.p.g[2]} 炮 / ${n.p.g[3]} 船体${navySea==='inland'?' · 对非桨帆船伤害+100%':navySea==='coastal'?' · 对非桨帆船伤害+50%':''}）`
+                        title: `桨帆船 ${n.p.g[1]}（占 1 格宽 · ${n.p.g[2]} 炮 / ${n.p.g[3]} 船体${navySea==='inland'?' · 内海作战能力+100%':navySea==='coastal'?' · 沿海作战能力+50%':''}）`
                     }, '桨'));
                 }
                 const emptySlots = Math.max(0, w - n.main.usedW);
@@ -10265,7 +10390,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 cls: 'army-unit-name'
             }, gU.cur[1]), el('div', {
                 cls: 'army-unit-desc'
-            }, `${gU.cur[2]} 门炮 / ${gU.cur[3]} 船体 / 占 1 格宽 / ${gU.cur[4]} 水手 / 造价 10 金。对非桨帆船伤害在内海 +100%，在沿海 +50%。`)), el('div', {
+            }, `${gU.cur[2]} 门炮 / ${gU.cur[3]} 船体 / 占 1 格宽 / ${gU.cur[4]} 水手 / 造价 10 金。内海作战能力 +100%，沿海 +50%。`)), el('div', {
                 cls: 'army-unit-card is-light'
             }, el('span', {
                 cls: 'army-unit-meta'
@@ -10367,7 +10492,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             navyMeterPct.textContent = `${n.pct}%`;
             navyMeterPct.className = 'army-meter-pct' + (n.pct < 60 ? ' is-low' : (n.pct < 85 ? ' is-mid' : ''));
             navyMeterFill.style.width = `${n.pct}%`;
-            const hD = n.noCombatShips ? 0 : n.main.heavy * n.p.hPow;
+            const hD = n.noCombatShips ? 0 : (n.main.heavy * n.p.hPow + (n.main.flagshipBonus || 0));
             const gD = n.noCombatShips ? 0 : n.main.galley * n.p.gPow;
             const sumD=hD+gD;
             const pH=sumD ? Math.round(hD*100/sumD) : 0;
@@ -10459,7 +10584,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                         badge: '第 1 梯队 · 主力决战舰队（挂最高机动提督）',
                         total: `占 ${n.main.usedW}/${n.w} 宽`,
                         comp: `${n.main.heavy} 重型船 / ${n.main.galley} 桨帆船`,
-                        desc: `严格卡住有效交战宽度 ${n.w} 格，不含任何脆皮轻船或运输船！${navyFlagship?'旗舰效果取决于所选改装，本估算未额外计入。':''}开打后盯紧船体血条，一旦有船低于 50% 随时准备切替补队。`,
+                        desc: `严格卡住有效交战宽度 ${n.w} 格，不含任何脆皮轻船或运输船！${navyFlagship && n.main.heavy >= 1 ? '已计入旗舰重船基础 +50% 炮/船体加成（额外改装视方案另计）。' : (navyFlagship ? '已勾选旗舰（需至少 1 艘重船生效）。' : '')}开打后盯紧船体血条，一旦有船低于 50% 随时准备切替补队。`,
                         split: n.main.heavy > 0 && n.main.galley > 0 ? '混合舰队提示：重船先吃伤、桨帆靠低成本狂倾火力，接战前确保全船 100% 耐久！' : ''
                     });
                     copyParts.push(`主力决战(${n.main.heavy}重/${n.main.galley}桨)`);
@@ -10525,7 +10650,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     diags.push(['is-tip', `📌 战宽未填满：主力仅占 ${n.main.usedW}/${n.w} 格（还空 ${freeW} 格）！如只补空位，可增加 ${freeW} 艘桨帆船。模板缺口另按目标船型计算。`]);
                 }
                 if (navySea === 'inland' && navyOwnHeavy > 0 && navyOwnGalley === 0 && navyMode !== 'maxdps') {
-                    diags.push(['is-tip', `💡 内海性价比提示：桨帆船在内海对非桨帆船伤害增加 100%，月维护不到重船的 1/10！前期经济紧张可大胆用桨帆海替代重船。`]);
+                    diags.push(['is-tip', `💡 内海性价比提示：桨帆船在内海获得 +100% 作战能力，月维护不到重船的 1/10！前期经济紧张可大胆用桨帆海替代重船。`]);
                 } else if (navySea === 'open' && navyOwnGalley >= 10) {
                     diags.push(['is-danger', `🌊 远洋避坑警告：你在远洋海域带了 ${navyOwnGalley} 艘桨帆船！离开内海后桨帆失去 +100% 加成且船体极脆，会被敌方重船迅速击沉并拖垮全队士气，建议远洋换纯重船！`]);
                 }
@@ -10686,7 +10811,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             }
             const titleEl = $('armyCompModalTitle');
             if (titleEl) titleEl.textContent = isNavy ? '智能配兵工作台 · 海军' : '智能配兵工作台 · 陆军';
-            if (armyCompModalSubtitle) armyCompModalSubtitle.textContent = isNavy ? '外交科技 3~32 · 全船型解锁后编队估算，按对手为非桨帆船计算。预设值可编辑。' : '军事科技 1~32 · 按战宽和兵种系数提供配兵参考，不含骰点、敌军与地形。';
+            if (armyCompModalSubtitle) armyCompModalSubtitle.textContent = isNavy ? '外交科技 3~32 · 按有效交战宽度、提督机动、海域修正、旗舰与船体火力编队估算。' : '军事科技 1~32 · 战宽布阵、双阶段火力/冲击、训练度、地形、补给拆队与步骑比承压校验。';
             if (armyFooterHint) {
                 const kbd = t => el('span', {
                     cls: 'combo-kbd'
