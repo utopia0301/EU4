@@ -1734,6 +1734,11 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             typeCfg,
             polCfg,
             wikiPage: trait.wikiPage || '',
+            branches: trait.branches,
+            branchSearch: trait.branches?.map(([,rows])=>rows.map(r=>r[1]).join(' ')).join(' ').toLowerCase(),
+            eventSource: trait.eventSource,
+            eventVersion: trait.eventVersion,
+            pendingEffect: trait.pendingEffect,
             polarity: trait.polarity || 'neutral',
             effect: trait.effect || '',
             cmdHead,
@@ -2069,9 +2074,34 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
         }, presetRow, el('div', {
             cls: inputDisabled ? 'input-wrap' : 'input-wrap has-clear'
         }, createIcon('#i-term', 'input-icon'), input, clearBtn), copyBtn));
-        if (!item.isCustom && item.category === 'event' && item.wikiPage) {
-            const lnk=el('a',{target:'_blank',rel:'noopener noreferrer',href:'https://eu4.parawikis.com/zh-hans/'+encodeURIComponent(item.wikiPage),css:'display:inline-block;font-size:12px;color:var(--text-muted);margin:0 0 8px;align-self:flex-start;text-decoration:underline;text-underline-offset:3px;',on:{click:evt=>evt.stopPropagation()}},'中文百科 · '+item.wikiPage+' ↗');
-            effectEl.after(lnk);
+        if (item.branches?.length) {
+            const title = item.pendingEffect ? '查看待核说明' : '查看效果与数值 · '+item.branches.length+' 段';
+            const details = el('details',{cls:'ev-breakdown',on:{click:e=>e.stopPropagation(),keydown:e=>e.stopPropagation()}},
+                el('summary',{},title));
+            details.addEventListener('toggle',()=>{
+                if(!details.open) return;
+                const panel=el('div',{cls:'ev-panel',tabIndex:0});
+                if(!item.pendingEffect) panel.append(el('p',{},item.eventSource ?
+                    '以下为专题摘要。可用分支受游戏版本和实际条件限制。' :
+                    '按资料页顺序列出。缩进表示条件或作用对象，各选项分开计算。游戏版本和 DLC 可能影响可用选项。'));
+                for(const [label,rows] of item.branches){
+                    const section=el('section',{},el('strong',{},label));
+                    for(const [level,raw] of rows){
+                        const line=el('div',{cls:'ev-line',css:'margin-inline-start:'+Math.min(level,10)*.65+'em'});
+                        setEffectRichText(line,raw,item.branchRegex || null);
+                        section.append(line);
+                    }
+                    panel.append(section);
+                }
+                const href=item.eventSource ? 'https://eu4.paradoxwikis.com/'+item.eventSource :
+                    'https://eu4.parawikis.com/zh-hans/'+encodeURIComponent(item.wikiPage);
+                const source=item.eventSource?'官方 Wiki · '+item.eventSource.replaceAll('_',' '):
+                    '中文社区百科 · '+item.wikiPage+' '+(item.eventVersion||'');
+                panel.append(el('a',{href,target:'_blank',rel:'noopener noreferrer'},source+' ↗'));
+                details.querySelector('.ev-panel')?.remove();
+                details.append(panel);
+            });
+            effectEl.after(details);
         }
         item.el = card;
         item.nameEl = nameEl;
@@ -2773,7 +2803,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             if (!item.el) return;
             if (item.highlightQuery !== currentSearch) {
                 item.highlightQuery = currentSearch;
-                setHighlightedText(item.nameEl, item.name, currentHlRegex);
+                item.branchRegex=currentHlRegex; setHighlightedText(item.nameEl, item.name, currentHlRegex);
                 setEffectRichText(item.effectEl, item.effect, currentHlRegex);
             }
         }
@@ -2918,7 +2948,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
         function matchesSearchTerms(item, terms) {
             for (let t = 0; t < terms.length; t++) {
                 const term = terms[t];
-                if (!item.searchData.includes(term) && !isSubsequence(term, item.searchData)) return false;
+                if (!item.searchData.includes(term) && !item.branchSearch?.includes(term) && !isSubsequence(term, item.searchData)) return false;
             }
             return true;
         }
