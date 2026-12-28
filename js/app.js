@@ -12913,7 +12913,8 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
         const MON_CAT_DEFS = [
             ['all', `全部 (${MONUMENTS_DB.length})`],
             ['t0', 'T0 推荐'],
-            ['free', '未列额外使用条件'],
+            ['free', '无额外条件 (50)'],
+            ['restricted', '有专属条件 (88)'],
             ['move', '可迁往首都'],
             ['exp', '扩张/行政'],
             ['mil', '军事战力'],
@@ -12989,8 +12990,9 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 if (monReg !== 'all' && m.reg !== monReg) return false;
                 if (monCat === 't0' && m.tier !== 'T0') return false;
                 if (monCat === 'free' && !m.free) return false;
+                if (monCat === 'restricted' && (m.free || m.isCanal)) return false;
                 if (monCat === 'move' && !m.move) return false;
-                if (monCat !== 'all' && monCat !== 't0' && monCat !== 'free' && monCat !== 'move' && !m.cats.includes(monCat)) return false;
+                if (monCat !== 'all' && monCat !== 't0' && monCat !== 'free' && monCat !== 'restricted' && monCat !== 'move' && !m.cats.includes(monCat)) return false;
                 if (!terms.length) return true;
                 const regLbl = MON_REG_LABELS[m.reg] || '';
                 const hay = `${m.name} ${m.prov} ${m.id} ${regLbl} ${m.eff} ${m.req} ${m.alias||''} ${m.move?'可搬迁 搬迁 移动':''} ${m.free?'通用 无限制':''}`.toLowerCase();
@@ -13111,7 +13113,8 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                         cls: 'mon-eff'
                     }, buildRichEffectFrag((m.isCanal ? '通航后 · ' : '3级 · ') + m.eff, null)), el('div', {
                         cls: 'mon-req' + (m.free ? ' is-free' : '')
-                    }, `激活条件：${m.req}`), el('div', {
+                    }, el('strong', {cls:'mon-req-title'}, m.isCanal ? '开工条件' : (m.free ? '激活条件 · 通用' : '激活与升级条件')),
+                        ...m.req.split('\n').map((line,index)=>el('div',{cls:line.startsWith('• ')?'mon-choice':index===0?'mon-base':'mon-rule'},line))), el('div', {
                         cls: 'mon-cmdbar'
                     }, el('code', null, cmd), el('div', {
                         cls: 'mon-cmd-acts'
