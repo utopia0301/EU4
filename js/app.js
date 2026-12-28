@@ -1343,7 +1343,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             }, el('span', {
                 cls: 'history-comment-mark',
                 'aria-hidden': 'true'
-            }, '#'), el('span', null, noteText))), el('div', {
+            }, '#'), el('span', null, buildRichEffectFrag(noteText, null)))), el('div', {
                 cls: 'history-actions'
             }, el('button', {
                 type: 'button',
@@ -1803,60 +1803,46 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
         }
         if (item.syncedGlobalVer !== globalLinkVersion) updatePreview(item);
     }
-    const NUM_VAL_RE = /([+\-−±]\s*\d+(?:\.\d+)?%?(?:\s*[~～]\s*[+\-−]?\s*\d+(?:\.\d+)?%?|\/[+\-−]\d+(?:\/[+\-−]\d+)?)?)/g;
-    const NUM_INV_RE = /(?:花费|费用|造价|维护费?|成本|时间|叛乱度?|动乱度?|起义|自治度?(?:上限)?|厌战度?|通货膨胀|腐败度?|独立倾向|独倾|侵略扩张|\bAE\b|分离主义|利率|利息|枯竭(?:概率)?|威望衰减|传统衰减|(?:承受|受到).{0,4}伤害|伤害承受|士气打击|雇佣|招募|征召|镇压|战争分数|战分|文化转换|洗文化|外吞|外交吞并|吞并花费|造核|稳定度?花费|顾问花费|造船|殖民维护|要塞维护|佣兵维护|省治(?:容量)?|减费|半价|打折|折扣|降本|荒废度?|降通胀|降叛乱|降厌战|降自治|降腐败|降维护|降利率|降独倾|消\s*AE)/;
-    const NUM_SHORT_COST_RE = /(?:科技|理念|顾问|建造|建筑|发展度|造核|稳定|造船|文化)\s*[:：]?\s*$/;
-    const NUM_POS_TAIL_RE = /(?:价格|威望|正统性?|稳定度?|天命|贤能|共和传统|游牧团结|陆军传统|海军传统|训练度|士气|战力|作战能力|税收|生产效率|商品产出|贸易效率|贸易力量|重商主义|人力|水手|上限|防御|围城|补员|补给|革新度|思潮传播|传教力量|传教士|容忍|宗教统一|教廷影响|牧首权威|教会力量|热忱|和谐|忠诚度?|殖民增长|殖民范围|关税|外誉|外交声誉|改善关系|附庸收入|行政效率|行政容量|帝国权威|专制度|点数|行政点|外交点|军事点|好感|改革进度|职业度|谷物|酒类|鱼|羊毛|奴隶|香料|染料|盐|毛皮|煤炭|伤害|移速|行军速度|间谍|私掠|商人|文化|敌军损耗|敌方损耗|通胀衰减|年衰减)\s*[:：]?\s*$/;
-    const NUM_COST_SUFFIX_RE = /(?:花费|费用|造价|维护费?|枯竭|承受|成本|时间|上限)\s*[:：]?\s*$/;
-    const NUM_SPEND_RE = /(?:损失|扣除|失去|支付)\s*$/;
-    const NUM_HUA_RE = /(?:^|[，、；。｜·：（）\(]|可选)\s*花费?\s*$/;
-    const NUM_AFTER_INV_RE = /^(?:全国)?(?:造核|科技|理念|发展度?|建造|建筑|维护|造价|花费|费用|叛乱|动乱|自治|厌战|通胀|通货膨胀|腐败|独立倾向|独倾|侵略扩张|AE|分离主义|损耗|利率|利息|战争分数|战分|雇佣|全(?:君主)?点数花费|稳定(?:度)?花费|顾问花费|造船|文化转换|外吞|威望衰减|传统衰减)/;
+    // Keep the original token intact for text selection, search, and copy.
+    const NUM_VAL_RE = /([+＋−－±-]\s*\d+(?:\.\d+)?[%％]?|\d+(?:\.\d+)?[%％]?)/g;
+    const lowerIsBetter = /敌方强攻|本地提升发展度修正|花费|费用|成本|维护|造价|耗时|时间|冷却|损耗|叛乱|动乱|土著暴乱|自治度|厌战|通胀|通货膨胀|腐败|独立倾向|独倾|侵略扩张|过度扩张|分离主义|利率|利息|枯竭|威望衰[减退]|传统衰[减退]|(?:减少|承受|受到|所受|遭受|所遭).{0,8}(?:伤害|打击)|伤害承受|士气打击|战争分数|战分|外交吞并|造核|洗文化|荒废|不正当的?要求|末日值|惩罚|整合所需年数|被联统国合并年数|秘密行动对关系的影响|^AE(?:影响)?$|^(?:顾问|科技|理念|外吞|降自治|降叛乱|降维护)$/i;
+    const higherExceptions = /敌(?:人|军|方|对).{0,6}(?:损耗|登陆时间)|(?:镇压|支持)叛乱效率|叛乱支持效率|(?:通胀|通货膨胀|腐败度?|厌战度?|自治度?|荒废度?)(?:减量|衰减|降低速度)|损耗减免|伤害减免|造核速度|招募速度|造船速度|外交吞并速度|自治领地数量|对抗(?:叛乱|腐败)/;
+    const unsignedStat = /^点?\s*(?:个?行政点|外交点|军事点|君主点|金币|金钱|年收入|威望|稳定度|正统性|基础(?:税收|生产|人力)|叛乱度|厌战度|通货膨胀|腐败度|天命|专制度|忠诚度|陆军传统|海军传统|人力|训练度|士气|射击伤害|冲击伤害|侵略扩张|行政效率|陆军士气|海军士气|造核花费|发展成本|设立修会花费|税收|外交声誉|每年威望|船只耐久度|作战能力|所受伤害|伤害)/;
 
-    function classifyNumToken(fullText, start, end, token) {
-        if (token[0] === '±') return 'neu';
-        const isMinus = token[0] === '-' || token[0] === '−';
-        let segStart = -1;
-        for (const sep of ['，', '、', '；', '。', '｜', '·']) {
-            const idx = fullText.lastIndexOf(sep, start - 1);
-            if (idx > segStart) segStart = idx;
+    function classifyNumToken(text, start, end, token) {
+        const signed = /^[+＋−－±-]/.test(token);
+        const negative = /^[−－-]/.test(token);
+        if (token.startsWith('±') || !parseFloat(token.replace(/^[+＋−－-]\s*/,''))) return null;
+        const prefix = text.slice(Math.max(0,start-90),start);
+        const suffix = text.slice(end,end+62);
+        const boundary = /[，,、；;。｜|·/！!?？\n]/;
+        let left = prefix.split(boundary).pop().split(/[+＋−－-]\s*\d+(?:\.\d+)?[%％]?/).pop().trim();
+        let right = suffix.split(boundary)[0].split(/[+＋−－-]\s*\d|如果|若该|（|\(/)[0].trim();
+        left = left.replace(/^.*[）)]/,'').replace(/[（(：:\s]+$/,'').trim();
+        // Exclude version numbers, ranges, numeric requirements and command examples.
+        if (signed && (/[0-9_.]$/.test(prefix) || /(?:输入|填|如|例如|参数|如\s*\d+|战斗骰子|command)\s*$/i.test(prefix) || /^(?:恢复随机|清零|降自治)/.test(right))) return null;
+        if (/(?:需要|低于|高于|至少|达到|不超过|上限为|最高为|条件为|≥|≤|[<>])\s*$/.test(prefix)) return null;
+        let down = negative;
+        if (!signed) {
+            if (/[\d.\w]/.test(prefix.slice(-1)) || !unsignedStat.test(right)) return null;
+            if (/(?:支付|消耗|花费|损失|失去|扣除|扣掉|扣|付出|可用|或以|换掉|和约|降低|减免|减少|减去|削减)\s*$/.test(prefix)) down = true;
+            else if (!/(?:获得|得到|增加|增添|增益|奖励|换取|提高|提供|提升|给予|加|带来|增加了|得到的|给予的)\s*$/.test(prefix)) return null;
+            right = right.match(unsignedStat)[0];
+            left = '';
         }
-        const beforeRaw = fullText.slice(segStart + 1, start).trim();
-        let before = beforeRaw;
-        const pIdx = Math.max(beforeRaw.lastIndexOf('（'), beforeRaw.lastIndexOf('('));
-        if (pIdx !== -1) {
-            const inner = beforeRaw.slice(pIdx + 1).trim();
-            if (inner.length >= 3 && inner !== '每月' && inner !== '每年' && inner !== '最低' && inner !== '最高' && inner !== '可选' && inner !== '或随机省') before = inner;
+        // Project descriptions usually put the number first. Events and policies usually put it last.
+        let label = left;
+        if (!label || /^(?:区域|全国|本省|全局|省份|当地|本地|可选|获得|增加|给予|降低|减少|提高|额外|提供|以及|另有|有|或|并)$/.test(label) || /(?:获得|得到|增加|提供|带来|额外|提高|给予|受到|降低|减少|可获|即得)$/.test(label)) {
+            label = right || left;
+            if (/受到$/.test(left)) label = '受到'+right;
         }
-        if (before.includes('：')) {
-            if (before.endsWith('：')) {
-                const ps = before.slice(0, -1).split('：');
-                before = ps[ps.length - 1].trim() + '：';
-            } else {
-                const ps = before.split('：');
-                before = ps[ps.length - 1].trim();
-            }
-        }
-        const after = fullText.slice(end, end + 18).split(/[，、；。｜·：（）()!！?？\n]/)[0].trim();
-        if (isMinus && (NUM_SPEND_RE.test(before) || (NUM_HUA_RE.test(before) && /(?:年收入|金币|国库)/.test(after)))) return 'neg';
-        if (/(?:年|每年|每月)(?:通胀|腐败|自治|厌战)?衰减\s*[:：]?\s*$/.test(before) && !before.includes('传统') && !before.includes('威望')) return 'pos';
-        if (/(?:如|填|填负数如|如\s*\d+)\s*$/.test(before) || /^\s*(?:清零|降|消)/.test(after)) {
-            const near = fullText.slice(Math.max(0, start - 26), Math.min(fullText.length, end + 14));
-            if (/(?:清厌战|降通胀|清零|荒废|独立倾向|厌战|腐败|自治|叛乱|动乱)/.test(near)) return isMinus ? 'pos' : 'neg';
-        }
-        if (/(?:改?给|获得|获|得)\s*$/.test(before)) return isMinus ? 'neg' : 'pos';
-        if (isMinus && token.includes('%') && NUM_SHORT_COST_RE.test(before)) return 'pos';
-        let isInv = false;
-        if (NUM_INV_RE.test(before) || (before.includes('通胀') && !before.includes('通胀衰减')) || (before.includes('损耗') && !before.includes('敌军损耗') && !before.includes('敌方损耗'))) {
-            isInv = true;
-        } else if (after && NUM_AFTER_INV_RE.test(after)) {
-            isInv = true;
-        }
-        if (NUM_POS_TAIL_RE.test(before) && !NUM_COST_SUFFIX_RE.test(before) && !/(?:(?:承受|受到).{0,4}伤害|士气打击|洗文化|文化转换|自治度?上限)\s*[:：]?\s*$/.test(before)) {
-            isInv = false;
-        }
-        return isInv ? (isMinus ? 'pos' : 'neg') : (isMinus ? 'neg' : 'pos');
+        if (!label && /·\s*$/.test(prefix)) label=prefix.replace(/·\s*$/,'').split(boundary).pop();
+        label=label.replace(/\s+/g,'').replace(/^.*[（(：:](?=.{3,}$)/,'');
+        if (/^(?:以|可用|消耗|支付|损失|扣除|失去)$/.test(label)) return 'neg';
+        if (/^(?:~|～|至)/.test(right) && !left) return null;
+        const inverse = !higherExceptions.test(label) && lowerIsBetter.test(label);
+        return inverse === down ? 'pos' : 'neg';
     }
-
     function appendSearchText(parent, txt, re) {
         if (!txt) return;
         if (!re) {
@@ -1891,11 +1877,12 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             const s = m.index,
                 tok = m[1],
                 e = s + tok.length;
-            if (s > 0 && /[A-Za-z0-9_/]/.test(rawText[s - 1])) continue;
-            if (s > last) appendSearchText(frag, rawText.slice(last, s), re);
             const pol = classifyNumToken(rawText, s, e, tok);
+            if (!pol) continue;
+            if (s > last) appendSearchText(frag, rawText.slice(last, s), re);
             const sp = document.createElement('span');
             sp.className = `val-num is-${pol}`;
+            sp.title = pol === 'pos' ? '有利效果' : '不利效果';
             appendSearchText(sp, tok, re);
             frag.appendChild(sp);
             last = e;
@@ -3985,7 +3972,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     title: '双击可原地编辑指令'
                 }, `${idx+1}. ${step.cmd}`), el('div', {
                     cls: 'queue-item-sub'
-                }, step.note || step.name)), el('div', {
+                }, buildRichEffectFrag(step.note || step.name, null))), el('div', {
                     cls: 'queue-item-controls'
                 }, el('button', {
                     type: 'button',
@@ -5584,7 +5571,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     cls: 'smart-intent-code'
                 }, it.cmd), el('div', {
                     cls: 'smart-intent-desc'
-                }, it.desc), it.warn && el('div', {
+                }, buildRichEffectFrag(it.desc, null)), it.warn && el('div', {
                     cls: 'smart-intent-warn'
                 }, it.warn)), el('div', {
                     cls: 'smart-intent-actions'
@@ -6825,7 +6812,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     cls: 'rise-req-badge' + (isTime ? ' is-time' : (isOpt ? ' is-opt' : ''))
                 }, step.req)), el('div', {
                     cls: 'combo-step-note'
-                }, step.note || resolveCommandNote(resolvedCmd))), el('div', {
+                }, buildRichEffectFrag(step.note || resolveCommandNote(resolvedCmd), null))), el('div', {
                     cls: 'combo-step-actions'
                 }, isDone && el('span', {
                     cls: 'combo-step-done-badge'
@@ -7369,7 +7356,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     cls: 'combo-step-num'
                 }, isDone ? '✓' : String(idx + 1)), cmdEl), el('div', {
                     cls: 'combo-step-note'
-                }, step.note || resolveCommandNote(resolved.full))), el('div', {
+                }, buildRichEffectFrag(step.note || resolveCommandNote(resolved.full), null))), el('div', {
                     cls: 'combo-step-actions'
                 }, isDone && el('span', {
                     cls: 'combo-step-done-badge'
@@ -8219,7 +8206,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 wikiTipPill.textContent = tip.cat === 'comp' ? '配兵教学' : (tip.cat === 'combat' ? '高伤打法' : 'Wiki 进阶');
             }
             wikiTipCat.textContent = tip.catLabel;
-            wikiTipText.textContent = tip.tipOneLiner || `${tip.title} — ${tip.summary}`;
+            setEffectRichText(wikiTipText,tip.tipOneLiner || `${tip.title} — ${tip.summary}`,null);
         }
 
         function getFilteredWikiGuides() {
@@ -8273,7 +8260,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             wikiDetailCat.textContent = current.catLabel;
             wikiDetailSource.replaceChildren(el('a',{target:'_blank',rel:'noopener noreferrer',css:'color:inherit;text-underline-offset:3px;',href:'https://eu4.paradoxwikis.com/'+encodeURIComponent(current.source.split(' · ').pop().replace(/ /g,'_'))},current.source+' ↗'));
             wikiDetailTitle.textContent = current.title;
-            wikiDetailSummary.textContent = current.summary;
+            setEffectRichText(wikiDetailSummary,current.summary,null);
             if (wikiCompCalcSection) {
                 const showCalc = Boolean(current.hasCompCalc);
                 wikiCompCalcSection.style.display = showCalc ? '' : 'none';
@@ -8289,7 +8276,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 cls: 'wiki-step-head'
             }, st.h), el('div', {
                 cls: 'wiki-step-desc'
-            }, st.d)))));
+            }, buildRichEffectFrag(st.d, null))))));
             if (current.table && Array.isArray(current.table.headers) && Array.isArray(current.table.rows)) {
                 wikiTableSection.style.display = '';
                 wikiTableTitle.textContent = current.tableTitle || '实战速查表';
@@ -8300,8 +8287,8 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                 wikiTableHead.replaceChildren();
                 wikiTableBody.replaceChildren();
             }
-            wikiDetailFormula.textContent = current.formula;
-            wikiDetailPitfall.textContent = current.pitfall;
+            setEffectRichText(wikiDetailFormula,current.formula,null);
+            setEffectRichText(wikiDetailPitfall,current.pitfall,null);
             const cmds = Array.isArray(current.cmds) ? current.cmds : [];
             wikiCmdSection.style.display = cmds.length ? '' : 'none';
             wikiDetailCmds.replaceChildren(...cmds.map((c) => {
@@ -8322,7 +8309,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     cls: 'wiki-cmd-code'
                 }, resolved), el('span', {
                     cls: 'wiki-cmd-note'
-                }, (/\{TAG\}/.test(c.cmd)&&!(globalLinkEnabled&&globalTag)?'示例目标 TUR · ':/\{PROV\}/.test(c.cmd)&&!(globalLinkEnabled&&globalProv)?'示例省份 151 · ':'')+c.note)), el('div', {
+                }, buildRichEffectFrag((/\{TAG\}/.test(c.cmd)&&!(globalLinkEnabled&&globalTag)?'示例目标 TUR · ':/\{PROV\}/.test(c.cmd)&&!(globalLinkEnabled&&globalProv)?'示例省份 151 · ' :'')+c.note,null))), el('div', {
                     cls: 'wiki-cmd-actions'
                 }, copyBtn, el('button', {
                     type: 'button',
@@ -12107,7 +12094,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     }
                 }, cmdText), pipEl(doc, 'div', {
                     cls: 'p-note'
-                }, noteText), pipEl(doc, 'div', {
+                }, buildRichEffectFrag(noteText, null)), pipEl(doc, 'div', {
                     cls: 'p-acts'
                 }, pipEl(doc, 'button', {
                     type: 'button',
@@ -12288,7 +12275,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                         cls: 'p-row'
                     }, pipEl(doc, 'div', {
                         cls: 'p-row-info'
-                    }, pipEl(doc, 'code', null, entry.cmd), pipEl(doc, 'span', null, entry.note || resolveCommandNote(entry.cmd))), pipEl(doc, 'button', {
+                    }, pipEl(doc, 'code', null, entry.cmd), pipEl(doc, 'span', null, buildRichEffectFrag(entry.note || resolveCommandNote(entry.cmd), null))), pipEl(doc, 'button', {
                         type: 'button',
                         cls: 'p-mini is-accent',
                         on: {
@@ -12384,7 +12371,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
             const doc = w.document;
             doc.title = 'EU4 置顶控制台浮窗';
             const styleEl = doc.createElement('style');
-            styleEl.textContent = PIP_STYLES;
+            styleEl.textContent = PIP_STYLES + '.val-num.is-pos{color:#46F06B!important}.val-num.is-neg{color:#FF6B63!important}';
             doc.head.replaceChildren(styleEl);
             const root = doc.createElement('div');
             root.id = 'pipRoot';
@@ -12756,7 +12743,7 @@ const LOCAL_LOGO_SVG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
                     }, el('span', {
                         cls: 'idea-stat-lbl'
                     }, lbl), el('span', {
-                        cls: `idea-stat-val ${valCls}`
+                        cls: 'idea-stat-val val-num ' + (raw * goodDir > 0 ? 'is-pos' : 'is-neg')
                     }, fmt));
                 }));
             }
