@@ -26,16 +26,16 @@ input,textarea,select,button{touch-action:manipulation}
     font-size:16px!important;
   }
 }
-/* v12.6: EU4 Semantic Positive (Green) / Negative (Red) Numeric Value Highlights */
-.trait-card .card-effect.c-pos{color:rgba(232,242,236,0.9);border-left-color:#34C759}
-.trait-card .card-effect.c-neg{color:rgba(246,232,232,0.9);border-left-color:#FF453A}
-.trait-card .card-effect.c-neutral{color:rgba(226,238,248,0.9);border-left-color:#64D2FF}
-.mon-eff{color:rgba(236,242,248,0.92)}
-.num-hl{display:inline-block;padding:0 0.28em;margin:0 0.06em;border-radius:5px;font-family:var(--font-mono);font-weight:700;font-size:0.95em;line-height:1.35;letter-spacing:-0.01em;vertical-align:baseline}
-.num-hl.is-pos{color:#4CE87A;background:rgba(52,199,89,0.16);border:1px solid rgba(52,199,89,0.34);text-shadow:0 0 10px rgba(52,199,89,0.22)}
-.num-hl.is-neg{color:#FF6B63;background:rgba(255,69,58,0.18);border:1px solid rgba(255,69,58,0.4);text-shadow:0 0 10px rgba(255,69,58,0.22)}
-.num-hl.is-neu{color:#FFD166;background:rgba(255,159,10,0.16);border:1px solid rgba(255,159,10,0.34)}
-.idea-pick-sub .num-hl{padding:0 0.2em;margin:0 0.03em;border:none;font-size:1em}
-.idea-pick-sub .num-hl.is-pos{background:rgba(52,199,89,0.14)}
-.idea-pick-sub .num-hl.is-neg{background:rgba(255,69,58,0.16)}
-body.is-compact .num-hl{padding:0 0.2em;border:none}
+/* v12.6: EU4 Semantic Positive/Negative Numerical Highlighting */
+.card-effect.c-pos{color:rgba(235,242,248,0.9);border-left-color:#32D74B;opacity:1}
+.card-effect.c-neg{color:rgba(245,232,232,0.92);border-left-color:#FF453A;opacity:1}
+.card-effect.c-neutral{color:rgba(226,238,248,0.9);border-left-color:#64D2FF;opacity:1}
+.mon-eff,.idea-pol-eff{color:rgba(235,242,250,0.92)}
+.val-num{display:inline;font-family:var(--font-mono);font-weight:700;padding:0.02em 0.3em;margin:0 0.04em;border-radius:5px;white-space:nowrap;letter-spacing:-0.01em}
+.val-num.is-pos{color:#46F06B;background:rgba(50,215,75,0.14);border:1px solid rgba(50,215,75,0.32)}
+.val-num.is-neg{color:#FF6B63;background:rgba(255,69,58,0.16);border:1px solid rgba(255,69,58,0.38)}
+.val-num.is-neu{color:#FFD666;background:rgba(255,214,10,0.13);border:1px solid rgba(255,214,10,0.3)}
+.idea-pick-sub .val-num{padding:0 0.14em;margin:0;border:none;background:transparent;font-family:inherit}
+.idea-pick-sub .val-num.is-pos{color:#5CEB7C}
+.idea-pick-sub .val-num.is-neg{color:#FF736B}
+.val-num .search-hl{padding:0 0.08em;border-radius:3px}
