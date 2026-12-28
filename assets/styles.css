@@ -45,3 +45,14 @@ input,textarea,select,button{touch-action:manipulation}
 .val-num.is-neg,.val-num.is-neg .search-hl{color:#FF6B63!important}
 .val-num .search-hl{background:transparent!important;text-decoration:underline;text-decoration-color:#ffd666;text-underline-offset:2px}
 .idea-stat-val.val-num{background:none;border:0;padding:0;margin:0}
+
+.ev-breakdown{font-size:13px;line-height:1.65;margin:0 0 12px;min-width:0;overflow-wrap:anywhere;color:#e4edf6}
+.ev-breakdown summary{cursor:pointer;color:#8acbff;padding:7px 0;font-weight:600}
+.ev-breakdown summary:hover,.ev-breakdown a:hover{color:white}
+.ev-panel{max-height:min(55vh,440px);overflow:auto;background:rgba(0,0,0,.24);padding:10px 12px;border:1px solid #ffffff20;border-radius:12px;scrollbar-width:thin}
+.ev-panel p,.ev-panel a{display:block;font-size:12px;color:#b4c5d5;margin:0}
+.ev-panel a{color:#8acbff;text-underline-offset:3px}
+.ev-panel section{padding:8px 0;border-top:1px solid #ffffff18;margin-top:6px}
+.ev-panel strong{color:#fff;font-size:13px}
+.ev-line{border-left:2px solid #87bdf84a;padding-left:7px;margin-top:4px;white-space:normal}
+.ev-line .val-num{padding:0;margin:0;background:transparent;border:none}
