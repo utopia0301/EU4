@@ -6,3 +6,15 @@
 
 /* Event gain filter and branch recommendation */
 .event-gain-filter{display:flex;flex-direction:column;gap:.45rem;padding:.55rem .65rem;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:rgba(255,255,255,.025)}.event-gain-heading{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .65rem;font-size:12px}.event-gain-heading strong{color:var(--text-main,#eee)}.event-gain-note{margin:0;font-size:11.5px;line-height:1.5;color:var(--text-muted)}.event-gain-filter .subfilter-btn[data-gain="strong"].active,.event-gain-filter .subfilter-btn[data-gain="pure"].active,.event-gain-filter .subfilter-btn[data-gain="many"].active,.event-gain-filter .subfilter-btn[data-gain="lasting"].active{color:#86e6ad;border-color:rgba(48,209,88,.6);background:rgba(48,209,88,.15)}.event-gain-badge{align-self:flex-start;max-width:100%;font-size:11.5px;line-height:1.4;font-weight:600;color:var(--text-muted);overflow-wrap:anywhere;margin:.1rem 0 .25rem}.event-gain-badge[data-kind="strong"],.event-gain-badge[data-kind="pure"]{color:var(--green,#72dc98)}.event-gain-badge[data-kind="trade"]{color:var(--orange,#ffad58)}.event-gain-badge[data-kind="bad"]{color:var(--red,#ff7777)}
+
+.code-actions,.notes-tools{display:flex;align-items:stretch;gap:.45rem;min-width:0}
+.notes-tools{align-items:center;flex-wrap:wrap;font-size:12px}
+.notes-tools strong{font-weight:500;color:var(--text-muted)}
+.note-copy{font-family:inherit;font-size:13px;font-weight:600;line-height:1.45;color:#abd9ff;background:rgba(67,157,255,.105);border:1px solid rgba(99,177,255,.26);border-radius:10px;padding:.43rem .64rem;cursor:pointer}
+.note-copy:hover,.note-copy:focus-visible{color:white;background:rgba(67,157,255,.24)}
+.note-copy:disabled{opacity:.48;cursor:default}
+.code-actions>*{flex:1 1 0;min-width:0}
+.code-actions .copy-btn{width:auto}
+body.is-compact .code-actions{flex-wrap:wrap;max-width:100%}
+body.is-compact .code-actions>*{flex:auto;padding:.35rem .45rem;font-size:12px;white-space:nowrap}
+@media(max-width:600px){.notes-tools{width:100%}.notes-tools strong{width:100%}.notes-tools button{flex:auto}.code-actions .copy-btn,.note-copy{padding:.48rem .35rem;font-size:12px}body.is-compact .code-actions{flex-direction:column}}
