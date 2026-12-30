@@ -535,7 +535,7 @@ function scan(rows){
  }
  return hits
 }
-let previous='训练度',preview='',records=[],groups=new Map(),chosen=new Map(),shown=[],limit=30,only=false,ready=false,category='训练度';
+let previous='训练度',records=[],groups=new Map(),chosen=new Map(),shown=[],limit=24,only=false,ready=false,category='训练度';
 const fmt=(n,u)=>(n>0?'+':'')+Number(n.toFixed(5))+u, label=h=>h.name+' '+fmt(h.n,h.unit), code=r=>'event '+r.e.cmd;
 function indexEvents(){
  for(const e of __D.EVENT_COMMANDS){
@@ -550,7 +550,7 @@ function indexEvents(){
   }
   if(!branches.length)continue;
   const names=new Set(branches.flatMap(b=>b.hits.map(h=>h.name)));
-  const r={e,branches,text:[e.name,e.cmd,e.alias,...names].join(' ').toLowerCase()};
+  const r={e,branches,text:[e.name,e.cmd,e.alias,e.wikiPage,...names,...branches.flatMap(b=>b.hits.map(label))].join(' ').toLowerCase()};
   records.push(r);
   for(const name of names){
    if(!groups.has(name))groups.set(name,[]);
@@ -575,86 +575,220 @@ function totals(from=chosen){
  }
  return [...sums.values()]
 }
-function update(){
- const all=totals(),current=all.filter(h=>h.name===category);
- $('optTotal').textContent=category==='全部增益'?'已选 '+all.length+' 种增益':current.map(label).join(' · ')||category+' 0';
- $('gbCount').textContent='已选 '+chosen.size+' 个事件 · 当前结果 '+shown.length+' 个'+preview;
- $('gbTotals').replaceChildren(...all.map(h=>el('div',{cls:'orow'},h.name,el('b',{},fmt(h.n,h.unit)))));
- $('gbCopy').disabled=$('gbClear').disabled=!chosen.size;
- $('gbOnly').textContent=only?'返回分类':'只看已选';
- $('gbOnly').disabled=!chosen.size&&!only;
- $('gbAll').disabled=!shown.length||only
+const visibleCards=new Map(),favorites=new Set(),done=new Map(),draft=new Map(),lookup=new Map(),storage='eu4.eventCollection.v2';
+let undo=null,fav=false,sort='',duration='',busy=false,searchTimer,categoryList=[],matchMap=new Map(),resultSum='',query='',prior=null;
+const all='全部增益',tabs=['gbBrowse','gbFav','gbOnly'],btn=(name,fn,cls='calc-pill')=>el('button',{type:'button',cls,on:{click:fn}},name);
+const pressed=(n,on)=>n.setAttribute('aria-pressed',String(!!on));
+const save=()=>saveStorage(storage,{category,stars:[...favorites].map(r=>r.e.cmd),selections:[...chosen].map(([r,b])=>[r.e.cmd,r.branches.indexOf(b)])});
+function restore(){
+ const data=loadStorage(storage,null);if(!data)return;
+ if(groups.has(data.category))category=data.category;
+ if(Array.isArray(data.stars))for(const id of data.stars){const r=lookup.get(id);if(r)favorites.add(r)}
+ if(Array.isArray(data.selections))for(const p of data.selections){
+  if(!Array.isArray(p)||!Number.isInteger(p[1]))continue;
+  const r=lookup.get(p[0]);if(r?.branches[p[1]])chosen.set(r,r.branches[p[1]])
+ }
 }
-async function send(text){
- try{await copyText(text);showToast('已复制到剪贴板')}catch(_){showToast('无法复制，请检查剪贴板权限',true)}
+function timeType(h){
+ if(/统治者修正|君主修正|ruler modifier/i.test(h.desc))return 'other';
+ if(/游戏结束|永久|rest of the game/i.test(h.desc))return 'long';
+ if(/\d\s*(年|天|月|years|months|days)/i.test(h.desc))return 'timed';
+ return 'other'
+}
+function showCats(){
+ const q=$('gbFindCat').value.trim().toLowerCase().replace(/纪律/g,'训练度').replace(/攻城/g,'围城').replace(/核心化/g,'造核');
+ const names=categoryList.filter(n=>n.includes(q));
+ $('gbCatNum').textContent=(names.length-(names.includes(all)?1:0))+' 类';
+ $('gbCats').replaceChildren(...names.map(name=>{
+  const node=btn(name,()=>change(name),'gbLine gbCat');
+  node.append(el('small',{},groups.get(name).length));pressed(node,category===name);return node
+ }));
+ if(!names.length)$('gbCats').append(el('small',{cls:'gbSub'},'未找到分类'))
+}
+function setHeader(){
+ $('gbType').value=category;
+ for(const [i,n] of [...$('gbQuick').children].entries())pressed(n,quick[i]===category);
+ pressed($('gbBrowse'),!only&&!fav);pressed($('gbFav'),fav);pressed($('gbOnly'),only);
+ $('gbFav').textContent='收藏 '+favorites.size;
+ $('gbOnly').textContent='已选 '+chosen.size;
+ $('gbTitle').textContent=(only?'已选':fav?'收藏':category)+' · '+shown.length;
+ $('gbCount').textContent=resultSum;
+ const selected=shown.length>0&&shown.every(r=>chosen.has(r));
+ $('gbAll').textContent=selected?'取消全选':'全选结果';
+ $('gbAll').disabled=!shown.length;
+ $('gbAll').title='作用于所有匹配页，保留已选事件的选项，未指定选项时优先取本类最高值';
+}
+function previewSum(){
+ resultSum='';
+ if(category!==all&&shown.length){
+  const projected=totals(shown.map(r=>{
+   const opts=matchMap.get(r);return [r,chosen.get(r)||(opts.includes(draft.get(r))?draft.get(r):opts[0])]
+  })).filter(h=>h.name===category);
+  resultSum='全选预计 '+(projected.map(h=>fmt(h.n,h.unit)).join(' / ')||'0')
+ }
+}
+function summary(){
+ const sums=totals(),current=sums.filter(h=>h.name===category);
+ $('optTotal').textContent=category===all?'已选 '+chosen.size+' 条 · '+sums.length+' 项增益':'已选 '+(current.map(label).join(' · ')||category+' 0');
+ $('gbTotals').replaceChildren(...sums.map(h=>el('div',{},h.name,el('b',{},fmt(h.n,h.unit)))));
+ const completed=[...chosen].filter(([r,b])=>done.get(r)===b).length;
+ $('gbProgress').textContent='已选 '+chosen.size+' 条　已复制 '+completed+' 条';
+ $('gbNext').textContent=completed===chosen.size&&chosen.size?'从头复制':'复制下一条'+(chosen.size?' '+completed+'/'+chosen.size:'');
+ for(const id of ['gbCopy','gbNote','gbClear','gbQueue','gbNext'])$(id).disabled=!chosen.size;
+ $('gbUndo').disabled=!undo;
+ setHeader()
+}
+function snapshot(){undo=new Map(chosen)}
+function picked(r,b,n){
+ snapshot();if(b)chosen.set(r,b);else chosen.delete(r);
+ save();if(only&&!b){render();return}previewSum();
+ n.classList.toggle('picked',!!b);summary()
+}
+const note=(r,b)=>r.e.name+' · '+b.title+' · '+b.hits.map(label).join('、');
+const annotated=(r,b)=>'# '+note(r,b)+'\n'+code(r);
+async function send(text,entries,button,restart=false){
+ if(busy||!text)return;busy=true;
+ try{
+  await copyText(text);
+  if(restart)for(const r of chosen.keys())done.delete(r);
+  for(const [r,b] of entries)done.set(r,b);
+  if(button)button.textContent='已复制';
+  summary();visibleCards.forEach(fn=>fn());
+  showToast(entries.length===1?'已复制 '+code(entries[0][0])+' · '+entries[0][1].title:'已复制 '+entries.length+' 条指令')
+ }catch(_){showToast('复制失败，请检查浏览器剪贴板权限',true)}
+ finally{busy=false}
 }
 function card(r){
- const opts=options(r),original=chosen.get(r);
- let b=original||opts[0];
- const check=el('input',{type:'checkbox',checked:!!original});
- const select=el('select',{'aria-label':r.e.name+'的增益选项'});
+ const opts=matchMap.get(r),active=chosen.get(r);
+ let b=active||(opts.includes(draft.get(r))?draft.get(r):opts[0]);
+ const check=el('input',{type:'checkbox',checked:!!active});
+ const star=btn('',()=>{
+  if(favorites.has(r))favorites.delete(r);else favorites.add(r);
+  save();paintStar();if(fav)render();else setHeader()
+ },'gbStar');
+ function paintStar(){
+  pressed(star,favorites.has(r));star.title=favorites.has(r)?'取消收藏':'收藏事件';
+  star.setAttribute('aria-label',star.title+' '+r.e.name);
+  star.replaceChildren(createIcon(favorites.has(r)?'#i-star':'#i-star-line'))
+ }
+ paintStar();
+ const select=el('select',{cls:'form-control','aria-label':r.e.name+'的事件选项'});
  const rows=[...opts,...r.branches.filter(item=>!opts.includes(item))];
  rows.forEach((item,i)=>select.append(el('option',{value:String(i)},item.title+' · '+(focusHits(item).map(label).join('、')||'其他增益'))));
- select.value=String(rows.indexOf(b));select.style.maxWidth='100%';
- const chips=el('div'),context=el('small'),detail=el('div',{cls:'odetail'});
+ select.value=String(rows.indexOf(b));
+ const chips=el('div',{cls:'gbLine gbChips'}),context=el('div',{cls:'gbSub'}),detail=el('div',{cls:'gbDetail'});
+ const cp=btn('复制指令',()=>send(code(r),[[r,b]],cp),'tool-btn is-purple');
+ const cpNote=btn('带注释',()=>send(annotated(r,b),[[r,b]],cp),'tool-btn');
+ const box=el('article',{cls:'idea-block gbCard'+(active?' picked':'')},
+ el('div',{cls:'gbLine'},el('label',{},check,el('strong',{},r.e.name)),el('span',{cls:'gbSub'},r.e.inputType==='optional_prov'?'省份事件':'国家事件'),star),
+ rows.length>1?select:el('span',{cls:'gbSub'},b.title),chips,context,
+ el('details',{},el('summary',{},'条件、代价与选项原文'),detail),
+ el('div',{cls:'gbLine gbCmd'},el('code',{},code(r)),cpNote,cp));
  function refresh(){
-  const focused=focusHits(b);
-  chips.replaceChildren(el('b',{},focused.map(label).join('　')||'当前选项不含本分类增益'),el('small',{},b.hits.filter(h=>!focused.includes(h)).map(label).join(' · ')));
-  context.textContent=[...new Set(focused.map(h=>h.desc).filter(Boolean))].join(' / ');
+  const focus=focusHits(b);
+  const others=b.hits.filter(h=>!focus.includes(h));
+  chips.replaceChildren(...focus.map(h=>el('span',{cls:'gbHot'},label(h))),...others.map(h=>el('span',{},label(h))));
+  context.textContent=(!opts.includes(b)?'当前选项不符合筛选条件 · ':'')+[...new Set(focus.map(h=>h.desc.replace(/[，,]\s*效果如下$/,'')).filter(Boolean))].join(' / ');
+  context.hidden=!context.textContent;
+  cp.textContent=done.get(r)===b?'已复制':'复制指令';
   detail.textContent=b.data.map(([d,s])=>'  '.repeat(d)+s).join('\n')
  }
- refresh();
- select.addEventListener('change',()=>{b=rows[+select.value];refresh();if(check.checked){chosen.set(r,b);update()}});
- check.addEventListener('change',()=>{
-  if(check.checked)chosen.set(r,b);else chosen.delete(r);
-  if(only)render();else update()
- });
- return el('article',{cls:'ob'},el('div',{cls:'orow'},el('label',{},check,el('strong',{},r.e.name)),el('small',{},r.e.inputType==='optional_prov'?'省份事件':'国家事件')),
- rows.length>1?select:el('small',{},b.title),chips,context,
- el('div',{cls:'orow'},el('code',{},code(r)),el('button',{type:'button',cls:'opPrimary',on:{click:()=>send(code(r))}},'复制指令'),
- el('button',{type:'button',on:{click:()=>send('# '+r.e.name+' · '+b.title+' · '+b.hits.map(label).join('、')+'\n'+code(r))}},'带注释复制')),
- el('details',{},el('summary',{},'查看条件、代价与选项原文'),detail))
+ visibleCards.set(r,()=>{cp.textContent=done.get(r)===b?'已复制':'复制指令'});refresh();
+ select.addEventListener('change',()=>{b=rows[+select.value];draft.set(r,b);refresh();if(check.checked)picked(r,b,box);else{previewSum();setHeader()}});
+ check.addEventListener('change',()=>picked(r,check.checked?b:null,box));
+ return box
 }
-function render(){
- const q=$('gbQuery').value.trim().toLowerCase().replace(/^event\s+/,'');
- shown=(groups.get(category)||[]).filter(r=>(!only||chosen.has(r))&&(!q||q.split(/\s+/).every(w=>r.text.includes(w))));
- if(category!=='全部增益')shown.sort((a,b)=>score(options(b)[0])-score(options(a)[0]));
- preview='';
- if(category!=='全部增益'&&shown.length){
-  const all=totals(shown.map(r=>[r,options(r)[0]])).filter(h=>h.name===category);
-  preview=' · 全部匹配理论合计 '+all.map(h=>fmt(h.n,h.unit)).join(' / ')
- }
- $('gbList').replaceChildren(...(shown.length?shown.slice(0,limit).map(card):[el('div',{cls:'ob'},'没有符合条件的事件。')]));
+function appendPage(from){
+ if(!from)visibleCards.clear();
+ const next=shown.slice(from,limit).map(card);
+ if(!from)$('gbList').replaceChildren(...next);else $('gbList').append(...next);
+ if(!shown.length)$('gbList').append(el('div',{cls:'idea-block'},el('strong',{},only?'没有匹配的已选事件':fav?'没有匹配的收藏':'没有匹配的事件'),el('small',{cls:'gbSub'},fav?'点击事件右上角的星标即可收藏。':'可以更换关键词或重置筛选。'),btn('重置筛选',reset)));
  $('gbMore').hidden=shown.length<=limit;
- $('gbTitle').textContent=(only?'已选事件':category)+' · '+Math.min(limit,shown.length)+' / '+shown.length;
- update()
+ $('gbMore').textContent='加载更多 · 已显示 '+Math.min(limit,shown.length)+' / '+shown.length
 }
-function change(name,keepQuery=false){
- category=name;limit=30;$('gbType').value=name;
- if(!keepQuery)$('gbQuery').value='';
- $('optBody').scrollTop=0;render()
+function render(top=false){
+ if(top){limit=24;$('optBody').scrollTop=0}
+ const words=query.toLowerCase().replace(/^event\s+/,'').trim().split(/\s+/);
+ matchMap=new Map();
+ shown=groups.get(category).filter(r=>{
+  if(only&&!chosen.has(r)||fav&&!favorites.has(r)||!words.every(w=>r.text.includes(w)))return false;
+  const opts=options(r).filter(b=>!duration||focusHits(b).some(h=>timeType(h)===duration));
+  if(!opts.length)return false;
+  matchMap.set(r,opts);return true
+ });
+ const rank=r=>score(matchMap.get(r)[0]);
+ if(sort==='name')shown.sort((a,b)=>a.e.name.localeCompare(b.e.name,'zh'));
+ else if(sort==='id')shown.sort((a,b)=>a.e.cmd.localeCompare(b.e.cmd,'en',{numeric:true}));
+ else shown.sort((a,b)=>(sort==='first'?Number(done.has(a))-Number(done.has(b)):0)||(category===all?0:rank(b)-rank(a)));
+ previewSum();
+ appendPage(0);summary()
+}
+function change(name){
+ clearTimeout(searchTimer);category=name;query=$('gbQuery').value='';
+ only=fav=false;prior=null;showCats();render(true);save()
+}
+function reset(){
+ duration=$('gbTime').value='';sort=$('gbOrder').value='';
+ $('gbFindCat').value='';change(all)
+}
+function tab(mode){
+ clearTimeout(searchTimer);
+ if(!only&&!fav)prior={category,query,duration};
+ if(mode==='browse'||mode==='only'&&only||mode==='fav'&&fav){
+  if(prior){category=prior.category;query=prior.query;duration=prior.duration}
+  only=fav=false;prior=null
+ }else{
+  category=all;query=duration='';only=mode==='only';fav=mode==='fav'
+ }
+ $('gbTime').value=duration;$('gbQuery').value=query;showCats();render(true)
 }
 function start(e){
  if(!ready){
-  indexEvents();
-  for(const name of [...new Set([...quick,...[...groups.keys()].sort((a,b)=>groups.get(b).length-groups.get(a).length)])]){
-   if(!groups.has(name))continue;
+  indexEvents();records.forEach(r=>lookup.set(r.e.cmd,r));restore();
+  categoryList=[...new Set([...quick,...[...groups.keys()].sort((a,b)=>groups.get(b).length-groups.get(a).length)])].filter(n=>groups.has(n));
+  for(const name of categoryList){
    $('gbType').append(el('option',{value:name},name+' · '+groups.get(name).length));
-   if(quick.includes(name))$('gbQuick').append(el('button',{type:'button',on:{click:()=>{only=false;change(name)}}},name))
+   if(quick.includes(name))$('gbQuick').append(btn(name,()=>change(name)))
   }
-  $('gbType').addEventListener('change',()=>{only=false;change($('gbType').value)});
-  let timer;
-  $('gbQuery').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{const q=$('gbQuery').value.trim();only=false;
-   if(groups.has(q)){change(q,true)}else change('全部增益',true)},140)});
+  $('gbSub').textContent=records.length+' 个事件 · '+(groups.size-1)+' 个分类　按选项合计正增益，未扣除代价';
+  $('gbFindCat').addEventListener('input',showCats);
+  $('gbFindCat').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.isComposing)$('gbCats').firstChild?.click?.()});
+  $('gbType').addEventListener('change',()=>change($('gbType').value));
+  const search=()=>{
+   clearTimeout(searchTimer);query=$('gbQuery').value.trim().replace(/纪律/g,'训练度').replace(/攻城能力/g,'围城能力').replace(/核心化花费/g,'造核花费');
+   category=groups.has(query)?query:all;showCats();render(true)
+  };
+  $('gbQuery').addEventListener('input',ev=>{clearTimeout(searchTimer);if(!ev.isComposing)searchTimer=setTimeout(search,145)});
+  $('gbQuery').addEventListener('compositionend',search);
+  $('gbQuery').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();search()}});
+  $('gbTime').addEventListener('change',()=>{duration=$('gbTime').value;render(true)});
+  $('gbOrder').addEventListener('change',()=>{sort=$('gbOrder').value;render(true)});
+  $('gbReset').addEventListener('click',reset);
   $('gbAll').addEventListener('click',()=>{
-   for(const r of shown)if(!chosen.has(r))chosen.set(r,options(r)[0]);
-   render()
+   snapshot();const remove=shown.every(r=>chosen.has(r));
+   for(const r of shown){
+    const opts=matchMap.get(r);
+    if(remove)chosen.delete(r);else if(!chosen.has(r))chosen.set(r,opts.includes(draft.get(r))?draft.get(r):opts[0])
+   }
+   save();render()
   });
-  $('gbOnly').addEventListener('click',()=>{if(!only)previous=category;only=!only;change(only?'全部增益':previous)});
-  $('gbClear').addEventListener('click',()=>{chosen.clear();only=false;render()});
-  $('gbCopy').addEventListener('click',()=>send([...chosen.keys()].map(code).join('\n')));
-  $('gbMore').addEventListener('click',()=>{limit+=30;render()});
-  ready=true;change('训练度')
+  tabs.forEach((id,i)=>$(id).addEventListener('click',()=>tab(['browse','fav','only'][i])));
+  $('gbClear').addEventListener('click',()=>{snapshot();chosen.clear();save();render()});
+  $('gbUndo').addEventListener('click',()=>{if(!undo)return;chosen.clear();undo.forEach((b,r)=>chosen.set(r,b));undo=null;save();render()});
+  $('gbStats').addEventListener('click',()=>{
+   const panel=$('gbPanel');panel.hidden=!panel.hidden;
+   $('gbStats').setAttribute('aria-expanded',String(!panel.hidden));$('gbExpand').textContent=panel.hidden?'合计明细 ▴':'收起明细 ▾'
+  });
+  $('gbQueue').addEventListener('click',()=>sendListToQueueAndOptPip([...chosen].map(([r,b])=>({cmd:code(r),name:r.e.name,note:note(r,b)})),'增益事件',true));
+  for(const id of ['gbCopy','gbNote'])$(id).addEventListener('click',async()=>{
+   const items=[...chosen];await send(items.map(([r,b])=>id==='gbNote'?annotated(r,b):code(r)).join('\n'),items);if(sort==='first')render()
+  });
+  $('gbNext').addEventListener('click',async()=>{
+   const list=[...chosen],next=list.find(([r,b])=>done.get(r)!==b),entry=next||list[0];
+   if(entry){await send(code(entry[0]),[entry],null,!next);if(sort==='first')render()}
+  });
+  $('gbMore').addEventListener('click',()=>{const from=limit;limit+=24;appendPage(from)});
+  ready=true;showCats();render(true)
  }
  openModal('optOverlay',e.currentTarget||$('openOptimizer'))
 }
