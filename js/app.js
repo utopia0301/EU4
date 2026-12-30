@@ -436,7 +436,7 @@ nationList.addEventListener('click',e=>{
 nationGlobal.addEventListener('click',()=>{if(globalLinkEnabled)applyNationPlan(nationPlans.get(globalTag))});
 nationUndo.addEventListener('click',()=>{
  if(!nationPrevious)return;
- if(typeof nationPrevious.rule==='boolean'){ideaRule50=nationPrevious.rule;ideaRule50Chk.checked=ideaRule50}selectedIdeas=nationPrevious.ideas;enabledPolicies=new Set(nationPrevious.policies);nationCurrent=nationPrevious.tag;
+ selectedIdeas=nationPrevious.ideas;enabledPolicies=new Set(nationPrevious.policies);nationCurrent=nationPrevious.tag;
  nationPrevious=null;saveStorage(nationStore,nationCurrent);persistIdeaPlanner();renderIdeaPlanner();showToast('已恢复套用前的理念与政策')
 });
 nationInput.addEventListener('input',e=>{if(!e.isComposing)renderNationPlans()});
@@ -497,191 +497,169 @@ $('monReset').addEventListener('click',()=>{
  if(monTab==='monuments'){monCat='all';monReg='all'}else packCat='all';
  monBody.scrollTop=0;renderMonHub()
 });
-if(monCopyFilteredBtn)monCopyFilteredBtn.addEventListener('click',async()=>{const list=[...new Map(getFilteredMonuments().map(x=>[x.id,x])).values()];if(!list.length){showToast('当前没有可复制的奇观',true);return;}try{await copyText(list.map((m)=>formatMonCmd(m.id)).join('\n'));showToast(`已复制 ${list.length} 条奇观指令`);}catch(_){showToast('复制失败',true);}});if(monQueueFilteredBtn)monQueueFilteredBtn.addEventListener('click',()=>{const list=[...new Map(getFilteredMonuments().map(x=>[x.id,x])).values()],actLbl=getMonActLabel();sendListToQueueAndOptPip(list.map((m)=>({cmd:formatMonCmd(m.id),name:m.name,note:`${actLbl} ${m.prov}（${m.name}）`})),'筛选奇观',false);});if(monBatchPipBtn)monBatchPipBtn.addEventListener('click',()=>{const list=[...new Map(getFilteredMonuments().map(x=>[x.id,x])).values()],actLbl=getMonActLabel();sendListToQueueAndOptPip(list.map((m)=>({cmd:formatMonCmd(m.id),name:m.name,note:`${actLbl} ${m.prov}（${m.name}）`})),'筛选奇观',true);});try{document.querySelectorAll('.event-desc').forEach((nd)=>{setEffectRichText(nd,nd.textContent,null);});}catch(_){}const optGoals=[...IDEA_STAT_META,['admEff','行政效率','%',1]],optSpecial=['aristocracy_ideas','plutocracy_ideas','theocracy_gov_ideas','horde_gov_ideas','indigenous_ideas'];
-function optSolve([key,,,dir],max,cap,rule,special,fav=[]){
- const gain=x=>Number(x.mods?.[key]||0),weight=id=>fav.includes(id)?10-fav.indexOf(id):0;
- const pool=IDEA_GROUPS_DB.filter(g=>(!optSpecial.includes(g.id)||g.id===special)&&!(special==='indigenous_ideas'&&['maritime_ideas','naval_ideas'].includes(g.id))).sort((a,b)=>weight(b.id)-weight(a.id));
- const allowed=new Set(pool.map(g=>g.id)),pol=cap?POLICIES_DB.filter(p=>allowed.has(p.a)&&allowed.has(p.b)&&gain(p)*dir>0).sort((a,b)=>dir*(gain(b)-gain(a))||b.rank-a.rank):[];
- const req=new Set(pol.flatMap(p=>[p.a,p.b]));
- if(cap>3&&pol.filter(p=>p.cat==='dip').length>3)req.add('court_ideas');
- const relevant=pool.filter(g=>gain(g)||req.has(g.id)),pick=[];
- let best={groups:[],policies:[],sum:0,pref:0};
- function visit(start){
-  const groups=pick.slice(),counts={adm:0,mil:0,dip:0};
-  groups.forEach(g=>counts[g.cat]++);
-  const major=Object.keys(counts).find(c=>2*counts[c]>groups.length+1);
-  if(rule&&major){
-   const need=counts[major]*2-1-groups.length;
-   if(groups.length+need<=max){
-    const fill=pool.filter(g=>g.cat!==major&&!groups.includes(g)&&!gain(g)).slice(0,need);
-    groups.push(...fill);
+if(monCopyFilteredBtn)monCopyFilteredBtn.addEventListener('click',async()=>{const list=[...new Map(getFilteredMonuments().map(x=>[x.id,x])).values()];if(!list.length){showToast('当前没有可复制的奇观',true);return;}try{await copyText(list.map((m)=>formatMonCmd(m.id)).join('\n'));showToast(`已复制 ${list.length} 条奇观指令`);}catch(_){showToast('复制失败',true);}});if(monQueueFilteredBtn)monQueueFilteredBtn.addEventListener('click',()=>{const list=[...new Map(getFilteredMonuments().map(x=>[x.id,x])).values()],actLbl=getMonActLabel();sendListToQueueAndOptPip(list.map((m)=>({cmd:formatMonCmd(m.id),name:m.name,note:`${actLbl} ${m.prov}（${m.name}）`})),'筛选奇观',false);});if(monBatchPipBtn)monBatchPipBtn.addEventListener('click',()=>{const list=[...new Map(getFilteredMonuments().map(x=>[x.id,x])).values()],actLbl=getMonActLabel();sendListToQueueAndOptPip(list.map((m)=>({cmd:formatMonCmd(m.id),name:m.name,note:`${actLbl} ${m.prov}（${m.name}）`})),'筛选奇观',true);});try{document.querySelectorAll('.event-desc').forEach((nd)=>{setEffectRichText(nd,nd.textContent,null);});}catch(_){}{
+const quick=['训练度','陆军士气','海军士气','步兵作战能力','围城能力','人力恢复速度','造核花费','科技花费','全部增益'];
+const aliases={'possible advisor':'可能的顾问','max promoted culture':'最大可接受文化','trade efficiency':'贸易效率','monthly war exhaustion':'每月厌战度','core-creation cost':'造核花费','diplomatic reputation':'外交声誉','administrative efficiency':'行政效率','national manpower modifier':'国家人力修正','manpower recovery speed':'人力恢复速度','development cost':'发展成本','nobility loyalty equilibrium':'贵族忠诚均衡点','burghers loyalty equilibrium':'市民忠诚均衡点','clergy loyalty equilibrium':'教士忠诚均衡点','正统信仰容忍':'正统信仰容忍度','异教容忍':'异教容忍度','本地传教力量':'本地传教强度','年度腐败度':'每年腐败度','每年奉献度':'年度奉献度','月度自治度变化':'每月自治度变化','要塞维护费用':'要塞维护费','每年教廷影响力':'年度教廷影响力','年度利息':'年利息','海军维护费用修正':'海军维护费修正','morale of armies':'陆军士气','land morale':'陆军士气','morale of navies':'海军士气','naval morale':'海军士气','discipline':'训练度','advisor cost':'顾问花费','ship cost':'造船花费','regiment cost':'部队花费','church power':'教会力量','merchant':'商人团','diplomat':'外交官','missionary':'传教士','monthly fervor':'每月狂热','yearly devotion':'每年奉献度','siege ability':'围城能力','infantry combat ability':'步兵作战能力','cavalry combat ability':'骑兵作战能力','artillery combat ability':'炮兵作战能力','核心化花费':'造核花费','全国人力修正':'国家人力修正','传教力量':'传教强度','全国叛乱':'全国叛乱度','本地叛乱':'本地叛乱度','提升发展度花费':'发展成本','本地提升发展度花费':'本地发展成本','本地发展成本修正':'本地发展成本','政府改革进度':'改革进度','年的人力值':'人力（年）','年增长的水手':'水手（年）','每年共和传统':'年度共和传统','每年威望':'年度威望','每年正统性':'年度正统性','每年陆军传统':'年度陆军传统','每年海军传统':'年度海军传统','这些阶层忠诚度':'阶层忠诚度','陆军数量上限修正':'陆军规模上限修正','外交合并花费':'外交吞并花费','最大专制度':'专制度最大值'};
+function readGain(raw){
+ let t=raw.trim().replace(/[＋]/g,'+').replace(/[−－]/g,'-').replace(/％/g,'%').replace(/^(?:则|否则|启用.+?时[，,]|File:[^|]+\||统治者\s*(?=获得))\s*|DLC$|\(1\.33\.3及之前为.*\)$/g,'').trim();
+ if(/至少为|至多为|低于|高于|小于|大于|^(若|如果|失去|消耗|支付|花费|敌方|敌军|敌人|外国|损失|扣除)/.test(t))return;
+ let m=t.match(/^(.+?)\s*([+-]\s*\d+(?:\.\d+)?)\s*(%)?$/),name,n,unit;
+ if(m){name=m[1];n=Number(m[2].replace(/\s/g,''));unit=m[3]||''}
+ else if(m=t.match(/^([+-]|获得|增加|得到|降低|减少)\s*(\d+(?:\.\d+)?)\s*(%)?\s*(.+)$/)){
+  name=m[4];n=Number(m[2])*(/^(?:-|减少|降低)$/.test(m[1])?-1:1);unit=m[3]||''
+ }else if(m=t.match(/^获得相当于\s*([\d.]+)\s*年收入的金币/)){name='金币（年收入）';n=+m[1];unit=''}
+ else if(/^我国\s*获得该省(永久宣称|宣称|核心)/.test(t))return {name:t.replace(/^我国\s*获得该省/,''),n:1,unit:'项'};
+ else if(/^获得(?:一位新的|相当于).*(将军|将领|提督)/.test(t))return {name:'招募将领',n:1,unit:'次'};
+ else return;
+ name=name.trim();name=aliases[name.toLowerCase()]||name;
+ if(!n||name.length>36||/[，：。<>=]/.test(name))return;
+ let dir=evGainDirection(name);
+ if(/^(?:末日值|陆军损耗|威望衰退|部队操练度损失|年的分裂主义|所受火力伤害|所受冲击伤害|要塞维护费用)$/.test(name))dir=-1;
+ if(/^(?:金币（年收入）|人力（年）|水手（年）|天命值|游牧团结|牧首权威|行政能力|外交能力|军事能力|专制度最大值|新继承人产生几率|狂热|每月狂热|每年奉献度|年度奉献度|繁荣进度|移民人口|陆军规模上限修正|补给上限修正|全局繁荣度增长|雇佣兵人力|外交关系|商人团|外交官|传教士|可能的顾问|行政容量修正|帝国权威增长修正|最大可接受文化|封锁效率|补充速度|部落统一度|附庸国进贡收入|革命热情|本地防御|贸易值修正|要塞驻军增长|和谐值|掠夺速度|附庸提供的军队数量上限|陆军士气恢复速度|海军士气恢复速度|每月人情增长修正|本地贸易力量修正|焚掠获得点数)$|忠诚均衡点$|思潮上的进度$/.test(name))dir=1;
+ if(n*dir>0)return {name,n,unit}
+}
+function scan(rows){
+ const hits=[],stack=[];
+ for(const [depth,raw] of rows){
+  while(stack.length&&stack.at(-1).depth>=depth)stack.pop();
+  if(stack.at(-1)?.skip)continue;
+  if(/^(条件如下|排除以下情况|至少满足之一|全部)[:：]?$/.test(raw)||/^(医院骑士团|霍尔木兹|祖鲁)[:：]$/.test(raw)){stack.push({depth,skip:true});continue}
+  if(/获得.*修正.*[“「]|giving:|giving the following effects/i.test(raw)){
+   stack.push({depth,mod:raw.match(/[「“](.+?)[」”]/)?.[1],desc:raw});continue
+  }
+  if(/only applies to janissary/i.test(raw)&&stack.length){stack.at(-1).special=true;continue}
+  const h=readGain(raw);if(!h)continue;
+  const context=stack.at(-1);
+  if(context?.special)h.name='耶尼切里'+h.name;
+  hits.push({...h,raw,desc:context?.desc||'',mod:context?.mod})
+ }
+ return hits
+}
+let previous='训练度',preview='',records=[],groups=new Map(),chosen=new Map(),shown=[],limit=30,only=false,ready=false,category='训练度';
+const fmt=(n,u)=>(n>0?'+':'')+Number(n.toFixed(5))+u, label=h=>h.name+' '+fmt(h.n,h.unit), code=r=>'event '+r.e.cmd;
+function indexEvents(){
+ for(const e of __D.EVENT_COMMANDS){
+  const common=e.branches.filter(b=>b[0]==='立即生效').flatMap(b=>b[1]),opts=e.branches.filter(b=>b[0]!=='立即生效'),branches=[];
+  for(const [title,rows] of opts.length?opts:[['立即生效',[]]]){
+   const data=[...common,...rows],best=new Map();
+   for(const h of scan(data)){
+    const k=h.name+'|'+h.unit;
+    if(!best.has(k)||Math.abs(best.get(k).n)<Math.abs(h.n))best.set(k,h)
    }
+   if(best.size)branches.push({title,data,hits:[...best.values()]})
   }
-  if(!rule||!major||counts[major]*2<=groups.length+1){
-   const ids=groups.map(g=>g.id),used={adm:0,dip:0,mil:0};
-   const policies=pol.filter(p=>ids.includes(p.a)&&ids.includes(p.b)&&++used[p.cat]<=Math.min(cap,policyLimit(ids,p.cat)));
-   const sum=Number([...groups,...policies].reduce((s,x)=>s+gain(x),0).toFixed(5)),pref=ids.reduce((s,id)=>s+weight(id),0);
-   if(dir*(sum-best.sum)>0||(sum===best.sum&&(groups.length<best.groups.length||groups.length===best.groups.length&&pref>best.pref)))best={groups,policies,sum,pref};
+  if(!branches.length)continue;
+  const names=new Set(branches.flatMap(b=>b.hits.map(h=>h.name)));
+  const r={e,branches,text:[e.name,e.cmd,e.alias,...names].join(' ').toLowerCase()};
+  records.push(r);
+  for(const name of names){
+   if(!groups.has(name))groups.set(name,[]);
+   groups.get(name).push(r)
   }
-  if(pick.length<max)for(let i=start;i<relevant.length;i++){pick.push(relevant[i]);visit(i+1);pick.pop()}
  }
- visit(0);
- if(rule){
-  const left=best.groups.slice(),out=[],used={adm:0,dip:0,mil:0};
-  while(left.length){
-   const rem={adm:0,dip:0,mil:0};left.forEach(g=>rem[g.cat]++);
-   const g=left.filter(g=>used[g.cat]*2<=out.length).sort((a,b)=>rem[b.cat]-rem[a.cat])[0];
-   used[g.cat]++;out.push(g);left.splice(left.indexOf(g),1)
-  }
-  best.groups=out
- }
- return best
+ groups.set('全部增益',records)
 }
-const optAliases={infCa:['步兵作战能力'],cavCa:['骑兵作战能力'],artCa:['炮兵作战能力'],heavy:['重型船作战能力'],ae:['侵略扩张影响','侵略扩张'],mp:['国家人力修正','全国人力修正','国家人力'],fl:['陆军规模上限','陆军上限修正'],devCost:['发展成本','发展花费'],goods:['全国商品产出修正','商品产出修正'],techCost:['科技花费'],advCost:['顾问花费'],missStr:['传教强度'],tax:['全国税收修正'],march:['陆军移动速度'],shockTaken:['受到冲击伤害','受到的陆战冲击伤害'],fireTaken:['受到的陆战火力伤害'],stab:['提升稳定度花费'],navLimit:['海军规模上限'],unrest:['国家叛乱度'],govCap:['行政容量修正']};
-let optIndex;
-function optSources([key,title,unit,dir],tag){
- const result=[],names=new Set([title,...optAliases[key]||[]]);
- function read(s){
-  const m=s.trim().replace(/−/g,'-').match(/^(.+?)\s*[：:]?\s*([+-]\d+(?:\.\d+)?)(%?)$/);
-  if(m&&names.has(m[1].trim())&&m[3]===unit&&+m[2]*dir>0)return +m[2];
-  const r=s.trim().match(/^([+-]\d+(?:\.\d+)?)(%?)\s*(.+)$/);
-  return r&&names.has(r[3])&&r[2]===unit&&+r[1]*dir>0?+r[1]:0
+function focusHits(b){return b.hits.filter(h=>category==='全部增益'||h.name===category)}
+function score(b){return Math.max(0,...focusHits(b).map(h=>Math.abs(h.n)))}
+function options(r){return r.branches.filter(b=>score(b)>0).sort((a,b)=>score(b)-score(a))}
+function totals(from=chosen){
+ const sums=new Map(),unique=new Map();
+ for(const [r,b] of from)for(const h of b.hits){
+  const id=[h.name,h.unit,h.mod||r.e.cmd].join('|');
+  if(!unique.has(id)||Math.abs(unique.get(id).n)<Math.abs(h.n))unique.set(id,h)
  }
- function add(kind,name,val,detail,cmd='',temp=false,lock='',note=''){
-  if(val)result.push({kind,name,val,detail,cmd,temp,lock,note})
+ for(const h of unique.values()){
+  const k=h.name+'|'+h.unit;
+  if(!sums.has(k))sums.set(k,{...h,n:0});
+  sums.get(k).n+=h.n
  }
- for(const [id,mods] of Object.entries({PRU:{disc:5,infCa:20,morale:20,ae:-10},FRA:{disc:5,morale:20},TUR:{disc:5,ccr:-25,recover:20}})){
-  if(!tag||id===tag)add('国家理念',nationPlans.get(id)?.country.cn||id,mods[key],'需使用该国理念并解锁对应传统、理念或野心。','',false,'national')
+ return [...sums.values()]
+}
+function update(){
+ const all=totals(),current=all.filter(h=>h.name===category);
+ $('optTotal').textContent=category==='全部增益'?'已选 '+all.length+' 种增益':current.map(label).join(' · ')||category+' 0';
+ $('gbCount').textContent='已选 '+chosen.size+' 个事件 · 当前结果 '+shown.length+' 个'+preview;
+ $('gbTotals').replaceChildren(...all.map(h=>el('div',{cls:'orow'},h.name,el('b',{},fmt(h.n,h.unit)))));
+ $('gbCopy').disabled=$('gbClear').disabled=!chosen.size;
+ $('gbOnly').textContent=only?'返回分类':'只看已选';
+ $('gbOnly').disabled=!chosen.size&&!only;
+ $('gbAll').disabled=!shown.length||only
+}
+async function send(text){
+ try{await copyText(text);showToast('已复制到剪贴板')}catch(_){showToast('无法复制，请检查剪贴板权限',true)}
+}
+function card(r){
+ const opts=options(r),original=chosen.get(r);
+ let b=original||opts[0];
+ const check=el('input',{type:'checkbox',checked:!!original});
+ const select=el('select',{'aria-label':r.e.name+'的增益选项'});
+ const rows=[...opts,...r.branches.filter(item=>!opts.includes(item))];
+ rows.forEach((item,i)=>select.append(el('option',{value:String(i)},item.title+' · '+(focusHits(item).map(label).join('、')||'其他增益'))));
+ select.value=String(rows.indexOf(b));select.style.maxWidth='100%';
+ const chips=el('div'),context=el('small'),detail=el('div',{cls:'odetail'});
+ function refresh(){
+  const focused=focusHits(b);
+  chips.replaceChildren(el('b',{},focused.map(label).join('　')||'当前选项不含本分类增益'),el('small',{},b.hits.filter(h=>!focused.includes(h)).map(label).join(' · ')));
+  context.textContent=[...new Set(focused.map(h=>h.desc).filter(Boolean))].join(' / ');
+  detail.textContent=b.data.map(([d,s])=>'  '.repeat(d)+s).join('\n')
  }
- if(!tag||tag==='PRU'){
-  add('国家机制','普鲁士 · 早期军事化',{disc:5,recover:10}[key],'需对应政体及 100% 早期军事化。','',false,'militarization');
-  add('国家机制','普鲁士 · 常规或高级军事化',{disc:10,recover:20}[key],'需对应政体及 100% 军事化，不能与早期阶段叠加。','',false,'militarization')
+ refresh();
+ select.addEventListener('change',()=>{b=rows[+select.value];refresh();if(check.checked){chosen.set(r,b);update()}});
+ check.addEventListener('change',()=>{
+  if(check.checked)chosen.set(r,b);else chosen.delete(r);
+  if(only)render();else update()
+ });
+ return el('article',{cls:'ob'},el('div',{cls:'orow'},el('label',{},check,el('strong',{},r.e.name)),el('small',{},r.e.inputType==='optional_prov'?'省份事件':'国家事件')),
+ rows.length>1?select:el('small',{},b.title),chips,context,
+ el('div',{cls:'orow'},el('code',{},code(r)),el('button',{type:'button',cls:'opPrimary',on:{click:()=>send(code(r))}},'复制指令'),
+ el('button',{type:'button',on:{click:()=>send('# '+r.e.name+' · '+b.title+' · '+b.hits.map(label).join('、')+'\n'+code(r))}},'带注释复制')),
+ el('details',{},el('summary',{},'查看条件、代价与选项原文'),detail))
+}
+function render(){
+ const q=$('gbQuery').value.trim().toLowerCase().replace(/^event\s+/,'');
+ shown=(groups.get(category)||[]).filter(r=>(!only||chosen.has(r))&&(!q||q.split(/\s+/).every(w=>r.text.includes(w))));
+ if(category!=='全部增益')shown.sort((a,b)=>score(options(b)[0])-score(options(a)[0]));
+ preview='';
+ if(category!=='全部增益'&&shown.length){
+  const all=totals(shown.map(r=>[r,options(r)[0]])).filter(h=>h.name===category);
+  preview=' · 全部匹配理论合计 '+all.map(h=>fmt(h.n,h.unit)).join(' / ')
  }
- if(key==='morale')add('宗教','什叶派',5,'需国教为什叶派。改宗会改变国家状态。','change_religion shiite',false,'religion');
- for(const m of MONUMENTS_DB){
-  const val=(m.eff?.match(/全国([^]*?)(?=本省|区域|本地|当地|$)/)?.[1]||'').split(' · ').map(read).find(Boolean);
-  add('奇观',m.name+' · '+m.prov,val,m.req+'\n'+m.eff+'\n下方指令将改变省份归属并加核心，仍需满足激活条件和升级。','own_core '+m.id,false,'','转移省份并加核心')
- }
- for(const x of __D.CORE_COMMANDS){
-  const leader=x.type==='general';
-  if(!leader&&x.type!=='monarch')continue;
-  const val=x.effect?.split(/[，,]/).map(read).find(Boolean);
-  add(leader?'将领特质':'君主特质',x.name,val,x.effect+(leader?'。先选中目标部队，仅该将领带领时有效。':'。需有可用特质槽。'),(leader?'set_leader_trait ':'add_trait ')+x.cmd,true,leader?'leader':'')
- }
- if(!optIndex){
-  optIndex=[];
-  for(const e of __D.EVENT_COMMANDS){
-   if(e.inputType!=='optional_tag'||!e.branches?.length||['knights_missions.1','flavor_per.60','flavor_tur.107'].includes(e.cmd))continue;
-   for(const [i,b] of e.branches.entries()){
-    let scope=null;
-    for(const [depth,raw] of b[1]){
-     if(scope&&depth<=scope.depth)scope=null;
-     if(/获得(国家|统治者)修正/.test(raw)&&raw.includes('效果如下')){
-      scope={depth,raw,temp:!/(游戏结束|永久)/.test(raw)||raw.includes('统治者修正')};continue
-     }
-     if(scope&&depth>scope.depth&&/[+-]\d/.test(raw)&&!(/only applies to/i.test(scope.raw)))optIndex.push({e,i,scope,raw})
-    }
-   }
+ $('gbList').replaceChildren(...(shown.length?shown.slice(0,limit).map(card):[el('div',{cls:'ob'},'没有符合条件的事件。')]));
+ $('gbMore').hidden=shown.length<=limit;
+ $('gbTitle').textContent=(only?'已选事件':category)+' · '+Math.min(limit,shown.length)+' / '+shown.length;
+ update()
+}
+function change(name,keepQuery=false){
+ category=name;limit=30;$('gbType').value=name;
+ if(!keepQuery)$('gbQuery').value='';
+ $('optBody').scrollTop=0;render()
+}
+function start(e){
+ if(!ready){
+  indexEvents();
+  for(const name of [...new Set([...quick,...[...groups.keys()].sort((a,b)=>groups.get(b).length-groups.get(a).length)])]){
+   if(!groups.has(name))continue;
+   $('gbType').append(el('option',{value:name},name+' · '+groups.get(name).length));
+   if(quick.includes(name))$('gbQuick').append(el('button',{type:'button',on:{click:()=>{only=false;change(name)}}},name))
   }
- }
- const events=new Map();
- for(const {e,i,scope,raw} of optIndex){
-  const val=read(raw);
-  if(!val)continue;
-  const old=events.get(e.cmd);
-  if(old&&(!old.temp&&scope.temp||old.temp===scope.temp&&dir*(old.val-val)>=0))continue;
-  events.set(e.cmd,{e,i,scope,val,temp:scope.temp})
- }
- for(const {e,i,scope,val,temp} of events.values()){
-  const label=e.branches[i][0],detail=e.branches.filter((b,j)=>j===i||b[0]==='立即生效').map(([l,rows])=>l+'\n'+rows.map(([d,s])=>'  '.repeat(d)+s).join('\n')).join('\n');
-  add('事件',e.name+' · '+e.cmd+' · '+label,val,detail,'event '+e.cmd,temp,'event:'+(scope.raw.match(/[「“](.+?)[」”]/)?.[1]||e.cmd),scope.raw)
- }
- return result.sort((a,b)=>Number(a.temp)-Number(b.temp)||dir*(b.val-a.val))
-}
-let optReady=false,optGoal,optBest,optExtra=[],optPicked=new Set(),optInputs=[],optLines=[];
-const optVal=id=>$('opt'+id).value,optFmt=n=>(n>0?'+':'')+Number(n.toFixed(4))+optGoal[2];
-function optSum(){
- const lines=[...optPicked].map(x=>[x.kind+' · '+x.name,x.val]);
- for(const [name,input] of optInputs)if(Number(input.value)&&Number.isFinite(+input.value))lines.push([name,+input.value]);
- const extra=lines.reduce((s,[,v])=>s+v,0);
- $('optTotal').textContent=optGoal[1]+' '+optFmt(optBest.sum+extra);
- $('optParts').textContent='理念政策 '+optFmt(optBest.sum)+'　额外 '+optFmt(extra);
- $('optActive').textContent=lines.length?'已计入 '+lines.length+' 项额外加成 · '+lines.slice(0,2).map(([n])=>n).join('、')+(lines.length>2?' 等':''):'尚未计入额外来源';
- return lines
-}
-function optShowExtra(){
- const visible=optExtra.filter(x=>!$('optLong').checked||!x.temp);
- $('optNum').textContent=visible.length+' 项候选';
- const nodes=[],checks=new Map();
- for(const x of visible){
-  const c=el('input',{type:'checkbox',checked:optPicked.has(x)});
-  checks.set(x,c);
-  c.addEventListener('change',()=>{
-   if(c.checked){
-    if(x.lock)for(const y of optPicked)if(x.lock===y.lock){optPicked.delete(y);checks.get(y).checked=false}
-    optPicked.add(x)
-   }else optPicked.delete(x);
-   optSum()
+  $('gbType').addEventListener('change',()=>{only=false;change($('gbType').value)});
+  let timer;
+  $('gbQuery').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{const q=$('gbQuery').value.trim();only=false;
+   if(groups.has(q)){change(q,true)}else change('全部增益',true)},140)});
+  $('gbAll').addEventListener('click',()=>{
+   for(const r of shown)if(!chosen.has(r))chosen.set(r,options(r)[0]);
+   render()
   });
-  const detail=el('details',{},el('summary',{},x.kind==='事件'?'查看选项与代价、复制事件代码':'查看条件与获取方式'),el('div',{cls:'odetail'},x.detail));
-  if(x.cmd)detail.append(el('button',{type:'button',on:{click:()=>optClipboard(x.cmd)}},'复制 '+x.cmd));
-  nodes.push(el('div',{cls:'oItem'},el('label',{},c,el('b',{},optFmt(x.val)),'　'+x.kind+' · '+x.name),el('small',{},(x.temp?'临时 · ':'长期 · ')+(x.kind==='事件'?x.note:'满足条件时生效')),detail))
- }
- $('optExtras').replaceChildren(...(nodes.length?nodes:[el('small',{},'暂无匹配的额外来源，可以手动补录。')]))
-}
-function optRender(reset=false){
- optGoal=optGoals.find(x=>x[0]===optVal('Goal'))||optGoals[0];
- const key=optGoal[0],tag=optVal('Country');
- optBest=optSolve(optGoal,+optVal('Slots')||8,Number(optVal('Cap')||4),optVal('Rule')!=='off',optVal('Gov'),nationPlans.get(tag)?.ideas);
- const {groups,policies}=optBest;
- $('optCount').textContent='推荐 '+groups.length+' 组理念 · '+policies.length+' 项政策';
- const cat={adm:'行政',mil:'军事',dip:'外交'};
- optLines=[...groups.map((g,i)=>[i+1+' · '+g.name+'理念',g.mods[key]||0,g.short]),...policies.map(p=>[cat[p.cat]+'政策 · '+IDEA_GROUP_BY_ID[p.a].name+' × '+IDEA_GROUP_BY_ID[p.b].name,p.mods[key],p.name+' · '+p.eff])];
- $('optRows').replaceChildren(...optLines.map(([n,v,d])=>el('div',{cls:'oItem'},el('div',{cls:'orow'},n,el('strong',{},v?optFmt(v):'解锁政策 / 平衡类别')),el('small',{},d))));
- if(!groups.length)$('optRows').textContent='当前限制下没有能提升该目标的理念政策组合，可调整限制或查看下方来源。';
- for(const id of ['optCopy','optApply','optNotes'])$(id).disabled=!groups.length;
- if(reset){
-  optPicked.clear();optInputs.forEach(([,n])=>n.value='');
-  $('optHint').textContent=optGoal[1]+' · '+(optGoal[2]?'按百分点输入，如 5 表示 +5%':'按数值输入')+'，减费请填负数。仅填写未计入的部分。';
-  optExtra=optSources(optGoal,tag);optShowExtra()
- }
- optSum()
-}
-function optCode(notes){
- return optBest.groups.map((g,i)=>(notes?'# 第 '+(i+1)+' 槽 · '+g.name+'理念 · '+g.short+'\n':'')+'add_idea_group '+g.id).join('\n')+(notes?optBest.policies.map(p=>'\n# 手动开启 '+IDEA_GROUP_BY_ID[p.a].name+' × '+IDEA_GROUP_BY_ID[p.b].name+' · '+p.eff).join(''):'')
-}
-async function optClipboard(content){
- try{await copyText(content);showToast('已复制到剪贴板')}catch(_){showToast('无法复制，请检查浏览器剪贴板权限',true)}
-}
-function optOpen(e){
- if(!optReady){
-  for(const [k,n] of optGoals)$('optGoal').append(el('option',{value:k},n));
-  for(const id of optSpecial)$('optGov').append(el('option',{value:id},IDEA_GROUP_BY_ID[id].name));
-  for(const p of [...nationPlans.values()].sort((a,b)=>a.tag.localeCompare(b.tag)))$('optCountry').append(el('option',{value:p.tag},p.tag+' · '+p.country.cn));
-  $('optCountry').value=getNationPlan()?.tag||'';
-  for(const name of ['国家理念','政体改革','宗教','阶层特权','其他修正']){
-   const n=el('input',{type:'number',step:'any',placeholder:'0',on:{input:optSum}});
-   optInputs.push([name,n]);$('optManual').append(el('label',{},name,n))
-  }
-  for(const id of ['Goal','Country','Gov','Slots','Cap','Rule'])$('opt'+id).addEventListener('change',()=>optRender(['Goal','Country'].includes(id)));
-  $('optLong').addEventListener('change',()=>{if($('optLong').checked)for(const x of optPicked)if(x.temp)optPicked.delete(x);optShowExtra();optSum()});
-  $('optClear').addEventListener('click',()=>optRender(true));
-  $('optCopy').addEventListener('click',()=>optClipboard(optCode(false)));
-  $('optNotes').addEventListener('click',()=>optClipboard(optCode(true)));
-  $('optReport').addEventListener('click',()=>optClipboard(['全局增益搭配 · '+$('optTotal').textContent+'（未套用游戏上限）',$('optParts').textContent,...optLines.map(([n,v,d])=>n+' '+optFmt(v)+' · '+d),...optSum().map(([n,v])=>n+' '+optFmt(v)),...[...optPicked].map(x=>x.note).filter(Boolean),optCode(true)].join('\n')));
-  $('optApply').addEventListener('click',()=>{
-   if(!optBest.groups.length)return;
-   nationPrevious={ideas:selectedIdeas.slice(),policies:[...enabledPolicies],tag:getNationPlan()?.tag||'',rule:ideaRule50};
-   nationCurrent='';saveStorage(nationStore,'');
-   selectedIdeas=optBest.groups.map(g=>g.id);enabledPolicies=new Set(optBest.policies.map(p=>p.id));
-   ideaRule50=optVal('Rule')!=='off';ideaRule50Chk.checked=ideaRule50;
-   persistIdeaPlanner();renderIdeaPlanner();openModal('ideaPlannerOverlay',openIdeaPlannerBtn);showToast('已套用理念和政策，额外加成仅用于估算')
-  });
-  optRender(true);optReady=true
+  $('gbOnly').addEventListener('click',()=>{if(!only)previous=category;only=!only;change(only?'全部增益':previous)});
+  $('gbClear').addEventListener('click',()=>{chosen.clear();only=false;render()});
+  $('gbCopy').addEventListener('click',()=>send([...chosen.keys()].map(code).join('\n')));
+  $('gbMore').addEventListener('click',()=>{limit+=30;render()});
+  ready=true;change('训练度')
  }
  openModal('optOverlay',e.currentTarget||$('openOptimizer'))
 }
-$('openOptimizer').addEventListener('click',optOpen);
-$('ideaOptimizer').addEventListener('click',optOpen);
+$('openOptimizer').addEventListener('click',start);
+$('ideaOptimizer').addEventListener('click',start);
+}
 
 rebuildGrid();hydrateHistoryNotes();renderHistory();renderRecentTargets();renderContextSmartBar();renderToggleGuard();renderExecQueue(false);const rfrBtn=$('riseFlagRouteBtn');if(rfrBtn)rfrBtn.addEventListener('click',cycleFlagRouteMode);updateFlagRouteUi();updateEventRunnerPreview();checkPhosphorFontFallback();(()=>{let tLastX=0,tLastY=0,bound=false;function getTopLayer(){const ovs=Array.from(document.querySelectorAll('.overlay.is-open'));if(ovs.length){ovs.sort((a,b)=>(parseInt(getComputedStyle(b).zIndex)||0)-(parseInt(getComputedStyle(a).zIndex)||0));return ovs[0];}return(appSidebar&&appSidebar.classList.contains('is-mobile-open'))?appSidebar:null;}function canScrollInDir(startEl,boundary,axis,delta){let node=startEl;while(node&&node!==document.body&&node!==document.documentElement){if(node.nodeType===1){const cs=window.getComputedStyle(node);if(axis==='y'){const oy=cs.overflowY;if((oy==='auto'||oy==='scroll'||oy==='overlay')&&node.scrollHeight>node.clientHeight+1){if((delta>0&&node.scrollTop>0)||(delta<0&&node.scrollTop+node.clientHeight<node.scrollHeight-1))return true;}}else{const ox=cs.overflowX;if((ox==='auto'||ox==='scroll'||ox==='overlay')&&node.scrollWidth>node.clientWidth+1){if((delta>0&&node.scrollLeft>0)||(delta<0&&node.scrollLeft+node.clientWidth<node.scrollWidth-1))return true;}}}if(node===boundary)break;node=node.parentElement;}return false;}const onTs=(e)=>{if(e.touches.length!==1)return;tLastX=e.touches[0].clientX;tLastY=e.touches[0].clientY;};const onTm=(e)=>{if(e.touches.length!==1)return;const tgt=e.target;if(tgt===monSearchInput||tgt?.closest?.('#monHubOverlay .mon-modal-box')&&window.CSS?.supports?.('overscroll-behavior','contain'))return;if(tgt&&tgt.tagName==='INPUT'&&tgt.type==='range')return;const layer=getTopLayer();if(!layer)return;const curX=e.touches[0].clientX,curY=e.touches[0].clientY;const dx=curX-tLastX,dy=curY-tLastY;tLastX=curX;tLastY=curY;if(!tgt||!layer.contains(tgt)){e.preventDefault();return;}if(Math.abs(dx)>Math.abs(dy)){if(layer===appSidebar&&Math.abs(dx)>Math.abs(dy)*1.5)return;if(!canScrollInDir(tgt,layer,'x',dx))e.preventDefault();return;}if(dy!==0&&!canScrollInDir(tgt,layer,'y',dy))e.preventDefault();};const onWh=(e)=>{if(e.ctrlKey||e.target?.closest?.('#monHubOverlay .mon-modal-box')&&window.CSS?.supports?.('overscroll-behavior','contain'))return;const layer=getTopLayer();if(!layer)return;if(!e.target||!layer.contains(e.target)){e.preventDefault();return;}if(Math.abs(e.deltaY)>=Math.abs(e.deltaX)&&e.deltaY!==0){if(!canScrollInDir(e.target,layer,'y',-e.deltaY))e.preventDefault();}};setScrollBlockActive=(active)=>{if(active&&!bound){bound=true;document.addEventListener('touchstart',onTs,{passive:true});document.addEventListener('touchmove',onTm,{passive:false});document.addEventListener('wheel',onWh,{passive:false});}else if(!active&&bound){bound=false;document.removeEventListener('touchstart',onTs);document.removeEventListener('touchmove',onTm);document.removeEventListener('wheel',onWh);}};if(pageScrollLocked)setScrollBlockActive(true);})();(()=>{const version=document.querySelector('meta[name="app-version"]').content.trim();const manual=$('checkUpdateBtn'),apply=$('updateApplyBtn'),dialog=$('updateModalOverlay');$('appVersionLabel').textContent='v'+version;$('updateCurVer').textContent='v'+version;const remote=/^https?:$/.test(location.protocol);if(remote){try{const url=new URL(location.href);if(url.searchParams.has('_v')&&url.searchParams.has('_t')){url.searchParams.delete('_v');url.searchParams.delete('_t');history.replaceState(history.state,'',url.href);}}catch(_){}}function components(v){const match=/^v?(\d{1,6}(?:\.\d{1,6}){0,3})$/i.exec(v);if(!match)throw new Error('version');return match[1].split('.').map(Number);}function newer(v){const a=components(v),b=components(version);for(let i=0;i<Math.max(a.length,b.length);++i){const d=(a[i]||0)-(b[i]||0);if(d)return d>0;}return false;}const limit=16384;function metaVersion(text){const prefix=text.split(/<body\b|<\/head\b/i,1)[0].replace(/<!--[\s\S]*?(?:-->|$)/g,'').replace(/<(script|style|title)\b[\s\S]*?(?:<\/\1\s*>|$)/ig,'');for(const match of prefix.matchAll(/<meta\s+([^<>]+)>/ig)){const attrs=Object.create(null);for(const a of match[1].matchAll(/(?:^|\s)([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+))/g)){attrs[a[1].toLowerCase()]=a[2]??a[3]??a[4];}if(attrs.name?.toLowerCase()==='app-version')return(attrs.content||'').trim();}return'';}async function readVersion(res){if(!res.ok||!/^text\/html\b/i.test(res.headers.get('content-type')||''))throw new Error('response');if(!res.body?.getReader){const size=Number(res.headers.get('content-length'));if(!size||size>4*1024*1024)throw new Error('size');return metaVersion((await res.text()).slice(0,limit));}const reader=res.body.getReader(),decoder=new TextDecoder();let text='',remaining=limit;try{while(remaining>0){const{done,value}=await reader.read();if(done)break;const part=value.subarray(0,remaining);remaining-=part.byteLength;text+=decoder.decode(part,{stream:true});const found=metaVersion(text);if(found)return found;if(/<\/head\s*>|<body\b/i.test(text))break;}throw new Error('metadata');}finally{reader.cancel().catch(()=>{});}}let checking=false,requested=false,pending='',later='',scheduled=0;const busy=()=>document.hidden||!!document.querySelector('.overlay.is-open,.app-sidebar.is-mobile-open,.history-panel.is-open,.queue-inline-input')||document.activeElement?.matches('input,textarea,select,[contenteditable="true"]');function present(v,user){if(!user&&busy()){later=v;return;}later='';pending=v;$('updateNewVer').textContent='v'+v;openModal(dialog.id,user?manual:null);}function tryLater(){if(!later)return;clearTimeout(scheduled);scheduled=setTimeout(()=>{if(later&&!busy())present(later,false);},350);}document.addEventListener('visibilitychange',tryLater);document.addEventListener('focusout',tryLater);document.addEventListener('click',tryLater);document.addEventListener('keyup',tryLater);async function check(user=false){if(!remote){if(user)showToast('当前为本地文件 (v'+version+')，部署到网站后可联网检查更新');return;}if(navigator.onLine===false){if(user)showToast('当前处于离线状态，无法检查更新',true);return;}if(user){requested=true;manual.disabled=true;manual.textContent='检测中…';}if(checking)return;checking=true;later='';const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),6500);try{const url=new URL(location.href);url.hash='';url.searchParams.set('_vcheck',String(Date.now()));const res=await fetch(url.href,{cache:'no-store',mode:'same-origin',credentials:'same-origin',redirect:'error',signal:ctrl.signal});const candidate=(await readVersion(res)).replace(/^v/i,'');if(newer(candidate)){const direct=requested&&!document.querySelector('.overlay.is-open');present(candidate,direct);if(requested&&!direct)showToast('发现新版本，关闭当前窗口后可查看');}else if(requested)showToast('当前已是最新版本 (v'+version+')');}catch(_){if(requested)showToast('检查更新失败，请检查网络或网站版本信息',true);}finally{ctrl.abort();clearTimeout(timer);requested=checking=false;manual.disabled=false;manual.textContent='检查更新';}}apply.addEventListener('click',()=>{if(!pending||!remote||!dialog.classList.contains('is-open')||!newer(pending))return;if(unsavedKeys.size&&!window.confirm('部分更改还没有保存，继续刷新会丢失这些更改。仍要更新吗？'))return;if((armySaveTimer&&!flushArmyPref())||(navySaveTimer&&!flushNavyPref()))return;const url=new URL(location.href);url.searchParams.set('_v',pending);url.searchParams.set('_t',String(Date.now()));location.replace(url.href);});let autoTimer=remote?setTimeout(()=>check(),1800):0;manual.addEventListener('click',()=>{clearTimeout(autoTimer);check(true);});})();}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init,{once:true});}else{init();}})();
