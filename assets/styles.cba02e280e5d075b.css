@@ -284,3 +284,43 @@ body.is-compact .code-actions>*{flex:auto;padding:.35rem .45rem;font-size:12px;w
 body.is-compact .query-match{display:none}
 .query-examples summary{cursor:pointer;color:var(--text-muted)}
 .query-examples p{line-height:1.7;margin:.42rem 0}
+
+/* Card hierarchy */
+:root {
+  --tile-outer: 22px;
+  --tile-panel: 18px;
+  --tile-small: 14px;
+  --tile-inset: 12px;
+  --tile-compact: 16px;
+}
+@media (max-width: 767px) {
+  :root {
+    --tile-outer: 18px;
+    --tile-panel: 15px;
+    --tile-small: 12px;
+    --tile-inset: 10px;
+    --tile-compact: 14px;
+  }
+}
+.hero-strip .hero-panel, .trait-card, .history-panel, .smart-intent-panel,
+.context-smart-bar, .combo-dock, .queue-dock, .rise-dock {
+  border-radius: var(--tile-outer);
+}
+.event-card, .mon-card, .army-panel, .idea-block, .wiki-block,
+.backup-card, .custom-section-card, .kbd-group-card, .debug-box,
+.event-runner, .guide-subbox, .results-bar, .wiki-tip-strip,
+.rise-intro-banner, .ev-panel, .event-gain-filter {
+  border-radius: var(--tile-panel);
+}
+.army-input-card, .army-own-card, .army-rule-card, .army-unit-card,
+.army-squad-card, .army-kpi-card, .army-econ-card, .calc-stat-card,
+.idea-stat-card, .navy-flagship-card, .army-ctrl-group, .army-meter-box,
+.army-bf-box, .combo-step, .smart-intent-row, .calc-advice-box {
+  border-radius: var(--tile-small);
+}
+.trait-card .terminal-box, .mon-card .mon-req, .mon-cmdbar,
+.event-codebar, .idea-cmd-box, .wiki-step-item, .wiki-cmd-row {
+  border-radius: var(--tile-inset);
+}
+body.is-compact .trait-card { border-radius: var(--tile-compact); }
+body.is-compact .trait-card .terminal-box { border-radius: calc(var(--tile-inset) - 2px); }
